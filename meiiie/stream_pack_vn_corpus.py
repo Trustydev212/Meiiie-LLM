@@ -338,6 +338,10 @@ def pack_streaming_corpus(
     edu_mode: bool = False,
     skip_docs_offset: int = 0,
     wiki_epochs: int = 1,
+    seen_bloom_in: Path | None = None,
+    seen_bloom_out: Path | None = None,
+    lsh_bloom_in: Path | None = None,
+    lsh_bloom_out: Path | None = None,
 ) -> dict:
     """Stream, filter, 0-leak check, hash-split, exact-dedup, and write uint16 `.bin` shards."""
     t0 = time.perf_counter()
@@ -384,6 +388,24 @@ def pack_streaming_corpus(
 
     seen_train: set[int] = set()
     seen_eval: set[int] = set()
+    exact_bloom = None
+    lsh_bloom = None
+    if seen_bloom_in or seen_bloom_out:
+        from meiiie.data_ledger import ExactBloomFilter
+
+        exact_bloom = (
+            ExactBloomFilter.load(Path(seen_bloom_in))
+            if (seen_bloom_in and Path(seen_bloom_in).exists())
+            else ExactBloomFilter.create(capacity=25_000_000, fpr=0.001)
+        )
+    if lsh_bloom_in or lsh_bloom_out:
+        from meiiie.data_ledger import LSHBloomIndex
+
+        lsh_bloom = (
+            LSHBloomIndex.load(Path(lsh_bloom_in))
+            if (lsh_bloom_in and Path(lsh_bloom_in).exists())
+            else LSHBloomIndex.create(capacity_docs=10_000_000, fpr_per_band=0.0005)
+        )
     rejects = Counter()
     kept_by_source = Counter()
     tokens_by_source = Counter()
@@ -533,6 +555,14 @@ def pack_streaming_corpus(
                 if (h64 in seen_eval) or (not allow_wiki_repeat and h64 in seen_train):
                     rejects["dedup_train"] += 1
                     continue
+                if not allow_wiki_repeat and exact_bloom is not None:
+                    if exact_bloom.add_normalized(norm_cf):
+                        rejects["dedup_cross_stage_exact"] += 1
+                        continue
+                if not allow_wiki_repeat and lsh_bloom is not None:
+                    if lsh_bloom.check_and_add_normalized(norm_cf):
+                        rejects["dedup_cross_stage_lsh"] += 1
+                        continue
                 seen_train.add(h64)
                 if len(audit_kept) < 30:
                     audit_kept.append(
@@ -550,6 +580,10 @@ def pack_streaming_corpus(
         eval_fh.close()
 
     assert len(seen_train & seen_eval) == 0, "Train/eval exact hash leak!"
+    if exact_bloom is not None and seen_bloom_out is not None:
+        exact_bloom.save(Path(seen_bloom_out))
+    if lsh_bloom is not None and lsh_bloom_out is not None:
+        lsh_bloom.save(Path(lsh_bloom_out))
     with (output_dir / "sample_audit_kept_rejected.jsonl").open("w", encoding="utf-8") as af:
         for rec in audit_kept + audit_rejected:
             af.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -587,6 +621,10 @@ def main() -> None:
     ap.add_argument("--edu-mode", action="store_true", help="Enable Stage 6B VN-Edu high-educational-density filter")
     ap.add_argument("--skip-docs-offset", type=int, default=0, help="Skip first N docs per web/PDF stream for fresh shards")
     ap.add_argument("--wiki-epochs", type=int, default=1, help="Upsample clean Wikipedia VI across N epochs (eval still isolated)")
+    ap.add_argument("--seen-bloom-in", type=Path, default=None, help="Historical ExactBloomFilter to block cross-stage exact repeats")
+    ap.add_argument("--seen-bloom-out", type=Path, default=None, help="Output path for updated ExactBloomFilter")
+    ap.add_argument("--lsh-bloom-in", type=Path, default=None, help="Historical LSHBloomIndex to block cross-stage/cross-source near-dups")
+    ap.add_argument("--lsh-bloom-out", type=Path, default=None, help="Output path for updated LSHBloomIndex")
     args = ap.parse_args()
     m = pack_streaming_corpus(
         output_dir=args.output_dir,
@@ -600,6 +638,10 @@ def main() -> None:
         edu_mode=args.edu_mode,
         skip_docs_offset=args.skip_docs_offset,
         wiki_epochs=args.wiki_epochs,
+        seen_bloom_in=args.seen_bloom_in,
+        seen_bloom_out=args.seen_bloom_out,
+        lsh_bloom_in=args.lsh_bloom_in,
+        lsh_bloom_out=args.lsh_bloom_out,
     )
     print(json.dumps(m, indent=2, ensure_ascii=False), flush=True)
     # Bypass HuggingFace streaming / pyarrow background HTTP thread exit hang
