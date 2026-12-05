@@ -1,0 +1,172 @@
+# math/logic
+Cô bảo rằng hễ phiếu có dấu thư viện thì phiếu hợp lệ. Em phải tìm được phiếu thế nào mới bác được lời cô?|Tìm một phiếu có dấu thư viện mà vẫn không hợp lệ. Phiếu thiếu dấu nằm ngoài điều kiện cô nêu, dù nó hợp lệ hay không.|Em tìm được một phiếu hợp lệ nhưng thiếu dấu thì sao?|Phiếu đó chỉ bác được lời khẳng định theo chiều ngược lại. Cô chưa hề bảo mọi phiếu hợp lệ đều có dấu.
+Quy định ghi rằng nếu đến trễ thì phải ký sổ. Thấy Mai ký sổ, em kết luận Mai đến trễ được không?|Có thể Mai ký vì nhận chìa khóa. Ký sổ là việc người đến trễ phải làm, nhưng người đến đúng giờ cũng có thể ký.
+Nếu chuông hỏng thì đèn báo sáng. Biết quy tắc ấy luôn đúng và đang thấy đèn tắt, em suy ra gì về chuông?|Chuông không hỏng. Giả sử nó hỏng thì đèn phải sáng, trái với điều vừa thấy.|Nếu thấy đèn sáng thì sao?|Có thể đèn còn báo một việc khác. Chỉ từ đèn sáng thì chưa khẳng định được chuông hỏng.
+Câu “cả cửa sổ lẫn cửa chính đều khóa” sai. Em có cần mở thử cả hai mới chắc rằng cả hai đều chưa khóa không?|Câu ấy sai chỉ có nghĩa là ít nhất một cửa chưa khóa. Cửa còn lại vẫn có thể đang khóa.
+Phủ định câu “Nam đi xe buýt hoặc đi bộ” thế nào nếu chữ “hoặc” cho phép cả hai?|Nam không đi xe buýt và cũng không đi bộ. Chỉ cần còn một cách di chuyển trong hai cách kia thì câu ban đầu vẫn đúng.
+Lớp thống nhất ai mượn kính lúp cũng phải ghi tên. Em viết lại bằng câu bắt đầu với “ai không ghi tên” được không?|Ai không ghi tên thì không mượn kính lúp, nếu cả lớp thực hiện đúng thỏa thuận. Đây là cách nói phản đảo của cùng một điều kiện.
+“Có ít nhất một luống rau chưa tưới” khác “các luống rau đều chưa tưới” ở đâu?|Câu đầu đúng ngay khi còn một luống khô, dù những luống khác đã tưới. Câu sau đòi từng luống đều chưa được tưới.
+Nếu mọi quyển sách trên bàn đều có bìa xanh, mang một quyển bìa đỏ từ trong cặp ra có bác được câu đó không?|Lúc quyển đỏ còn trong cặp, nó ở ngoài tập sách đang xét. Nếu đặt nó lên bàn thì câu nói về bàn lúc này mới sai.
+# math/sets
+Một người có tên trong cả đội hậu cần lẫn đội văn nghệ. Khi lấy hợp của hai đội, có nên ghi tên ấy ở hai dòng?|Chỉ ghi tên một lần. Hợp gom tất cả người thuộc ít nhất một đội, còn mỗi phần tử chỉ xuất hiện một lần trong tập kết quả.
+Em gạch tên đội bóng khỏi danh sách lớp rồi gọi kết quả là phần bù của đội bóng. Có cần nói đang xét tập nào không?|Cần nói rõ đang xét trong lớp. Nếu lấy cả trường làm tập nền thì những học sinh lớp khác không đá bóng cũng thuộc phần bù.
+# math/probability
+Bốc một viên bi từ túi có bi xanh và bi trắng. Chỉ vì có hai màu mà nói hai màu dễ bốc như nhau thì thiếu gì?|Phải biết số bi từng màu và cách bốc. Nếu mỗi viên dễ được chọn như nhau thì màu nào có nhiều viên hơn sẽ dễ xuất hiện hơn.
+# math/trees
+Bản đồ có vài cụm nhà tách hẳn nhau. Em thấy không có vòng nào nên gọi cả bản đồ là một cây được chưa?|Cây còn phải liên thông. Nếu từng cụm đều không có vòng, toàn bộ bản đồ là một rừng và có thể gồm nhiều cây.
+# math/counting
+Hai bạn đổi chỗ đứng trong ảnh lưu niệm, còn danh sách người tham gia thì giữ nguyên. Vì sao cùng một lần đổi mà cách đếm khác nhau?|Đếm ảnh theo vị trí thì đổi chỗ làm được một cách xếp khác. Đếm nhóm người được mời thì hai bạn vẫn thuộc cùng một nhóm.
+# chem/periodic_table
+Clo nhận thêm một electron. Trên bảng tuần hoàn, em có phải chuyển nó sang ô của nguyên tố kế tiếp không?|Clo vẫn ở ô cũ vì số proton trong hạt nhân chưa đổi. Electron nhận thêm chỉ làm hạt trở thành ion âm.
+Hai nguyên tử khác số neutron nhưng cùng số proton. Vì sao chúng có chung kí hiệu nguyên tố?|Số proton quyết định nguyên tố. Hai hạt nhân này thuộc cùng nguyên tố nhưng là hai đồng vị khác nhau.
+Nhìn hai nguyên tố cùng một nhóm chính, vì sao người ta thường dự đoán chúng có nét hóa học giống nhau?|Các nguyên tử ấy thường có cách sắp electron lớp ngoài tương tự. Chính những electron ngoài cùng tham gia nhiều vào việc tạo liên kết.
+Trên sơ đồ lớp electron của một nguyên tử trung hòa ở trạng thái cơ bản, em tìm số thứ tự chu kì ở đâu?|Đếm các lớp đã có electron. Lớp có electron ở xa nhất cho biết nguyên tử thuộc chu kì nào.
+# chem/valence
+Một bạn chép hóa trị của oxi là “âm hai”. Có chỗ nào bị lẫn khái niệm?|Hóa trị cho biết khả năng liên kết và được ghi không kèm dấu. Giá trị có dấu âm mà bạn nghĩ tới thường là số oxi hóa.
+Canxi tạo ion dương hai, clo tạo ion âm một. Vì sao trong canxi clorua mỗi canxi đi cùng hai clo?|Hai điện tích âm đơn vừa bù điện tích dương đôi. Cả đơn vị công thức nhờ vậy trung hòa về điện.
+Cho mô hình cacbon trong metan với bốn que nối sang bốn hiđro. Từ mô hình đọc hóa trị của cacbon ra sao?|Mỗi que biểu diễn một liên kết đơn. Trong phân tử này cacbon tạo bốn liên kết nên có hóa trị IV.
+# chem/balance
+Bạn em cân bằng phương trình bằng cách đổi chỉ số nhỏ trong công thức nước. Vì sao cách ấy làm sai bài?|Chỉ số nhỏ thuộc về thành phần của một phân tử. Thay nó có thể biến chất ban đầu thành chất khác, trong khi cân bằng chỉ được đổi số hạt của từng chất.
+Sắt tác dụng với lưu huỳnh tạo FeS. Viết Fe + S → FeS có cần thêm hệ số nào khác một không?|Hai vế đều có một nguyên tử sắt và một nguyên tử lưu huỳnh. Theo cách viết lưu huỳnh là S, các hệ số ngầm định đã cân bằng.
+Đọc phương trình CaCO₃ → CaO + CO₂, em thấy bên phải nhiều công thức hơn. Khối lượng có tăng không?|Một đơn vị canxi cacbonat tách thành hai chất, nhưng số nguyên tử mỗi nguyên tố vẫn nguyên. Nếu thu đủ cả khí thoát ra thì tổng khối lượng được bảo toàn.
+Khi cân bằng Mg + O₂ → MgO, em bị lẻ số nguyên tử oxi ở bên phải. Viết lại thế nào?|Viết 2Mg + O₂ → 2MgO. Hai đơn vị magie oxit nhận vừa hai nguyên tử oxi và cũng cần đúng hai nguyên tử magie.
+Vì sao phương trình tạo nước viết được là 2H₂ + O₂ → 2H₂O?|Hai vế đều có bốn nguyên tử hiđro và hai nguyên tử oxi. Hệ số trước công thức nhân với toàn bộ số nguyên tử trong công thức ấy.
+# chem/redox
+Trong phản ứng giữa kẽm và ion đồng dương hai, nguyên tử kẽm nhường electron. Kẽm bị oxi hóa hay bị khử?|Kẽm bị oxi hóa vì mất electron. Ion đồng nhận số electron đó nên bị khử thành đồng kim loại.
+Một chất được gọi là chất khử. Sau phản ứng, chính chất đó nhận hay nhường electron?|Chất khử nhường electron cho chất khác. Bản thân nó bị oxi hóa trong quá trình ấy.
+Oxi hóa có nhất thiết phải có đơn chất oxi tham gia không?|Có thể nhận ra sự oxi hóa qua số oxi hóa tăng. Chẳng hạn khi magie nhường electron cho clo, magie bị oxi hóa dù không có oxi tham gia.
+Thấy có kết tủa, em có thể kết luận đã xảy ra oxi hóa khử chưa?|Kết tủa chỉ cho thấy có chất ít tan tách ra. Muốn kết luận oxi hóa khử, phải xác định có nguyên tố đổi số oxi hóa.
+# chem/acidity
+Tờ giấy quỳ tím chuyển đỏ khi gặp một mẫu nước. Màu đó cho biết tên chính xác của chất tan chưa?|Màu quỳ gợi ý dung dịch có tính axit. Nhiều axit cho cùng hiện tượng nên chưa thể gọi tên chất tan.
+Hai cốc chứa cùng số mol axit axetic và axit clohiđric, thể tích bằng nhau. Vì sao độ chua tính bằng pH có thể khác?|Axit clohiđric phân li gần như hoàn toàn trong dung dịch loãng, còn axit axetic chỉ phân li một phần. Lượng ion gây tính axit vì vậy có thể khác dù nồng độ ban đầu bằng nhau.
+Thêm nước vào dung dịch axit loãng, vì sao pH thường tiến gần mức trung tính?|Axit được phân bố trong thể tích lớn hơn, khiến hoạt độ ion H⁺ giảm. Dung dịch vẫn có thể còn tính axit sau khi pha.
+Trong cốc nước ở nhiệt độ phòng, giấy quỳ tím hóa xanh. Em có thể gọi đó là bằng chứng dung dịch có tính gì?|Màu xanh cho biết mẫu có tính bazơ trong điều kiện thử. Màu quỳ không cho biết chính xác pH hay nồng độ chất tan.
+# chem/identification
+Chỉ nhìn hai cốc nước trong suốt, em có phân biệt được nước muối với nước đường không?|Đều trong suốt nên vẻ ngoài chưa đủ. Nếu hai mẫu chỉ gồm nước và chất đã nêu, đo độ dẫn điện giúp phân biệt vì muối tan cho ion còn đường hầu như không.
+Sục một khí vào nước vôi trong thấy xuất hiện vẩn đục. Nếu chỉ có hai khả năng là CO₂ và O₂, em nghiêng về khí nào?|CO₂ có thể tạo canxi cacbonat ít tan làm nước vôi đục. O₂ không tạo kết tủa đó với nước vôi trong.
+Bột trắng chuyển xanh tím khi gặp dung dịch iot. Hiện tượng ấy gợi ý gì khi so bột gạo với đường cát?|Tinh bột trong bột gạo tạo màu với iot. Đường cát không cho màu xanh tím đặc trưng đó.
+# chem/hydrocarbons
+Etanol chứa cả cacbon lẫn hiđro. Sao em không xếp nó vào nhóm hiđrocacbon?|Hiđrocacbon chỉ gồm hai nguyên tố cacbon và hiđro. Etanol còn có oxi trong phân tử.
+Eten và etan đều có hai nguyên tử cacbon. Khác biệt nào trong liên kết giúp giải thích phản ứng cộng của eten?|Eten có liên kết đôi giữa hai cacbon. Phần liên kết π có thể bị phá vỡ để hai nguyên tử cacbon tạo liên kết mới với chất cộng.
+# bio/cell_structure
+Soi một tế bào thấy ADN nằm trong vùng không có màng nhân bao quanh. Có nên nói tế bào ấy không có vật chất di truyền?|ADN vẫn mang thông tin di truyền dù không nằm trong nhân có màng. Đó là cách tổ chức quen thuộc của tế bào nhân sơ.|Vậy gọi vùng đó là nhân tế bào có chính xác không?|Nên gọi là vùng nhân. Từ “nhân” ở tế bào nhân thực chỉ một cấu trúc có màng bao.
+Ribôxôm nằm tự do trong tế bào vi khuẩn. Nó làm được việc gì dù vi khuẩn không có lưới nội chất?|Ribôxôm đọc mARN và nối các axit amin thành chuỗi. Bản thân việc tổng hợp chuỗi này không đòi ribôxôm phải bám vào màng.
+Một tế bào tiết nhiều prôtêin ra ngoài thường có lưới nội chất hạt phát triển. Các hạt nhìn thấy là gì?|Đó là ribôxôm bám ở mặt ngoài của màng lưới nội chất. Chúng tổng hợp những chuỗi prôtêin có thể đi tiếp vào đường bài tiết.
+Nếu bộ máy Golgi của một tế bào tiết bị rối loạn, prôtêin vừa tổng hợp có thể gặp trục trặc ở đâu?|Nhiều prôtêin cần được sửa đổi, phân loại và đóng vào túi vận chuyển ở Golgi. Tạo được chuỗi prôtêin chưa bảo đảm nó sẽ đến đúng nơi.
+Một lá cây héo đi dù thành tế bào vẫn còn. Thành tế bào không đủ giữ cho lá căng sao?|Độ căng còn nhờ nước trong tế bào ép lên thành. Khi tế bào mất nước, áp suất trương giảm nên mô mềm rũ xuống.
+Nấm có thành tế bào, vậy có thể dựa riêng dấu hiệu đó để gọi nấm là thực vật không?|Thành tế bào có ở nhiều nhóm sinh vật. Nấm không quang hợp và thành tế bào nấm thường chứa kitin, khác với thành giàu xenlulôzơ ở thực vật.
+Vì sao lá có lục lạp mà rễ nằm sâu trong đất thường không xanh?|Tế bào lá nhận ánh sáng và có lục lạp chứa diệp lục. Nhiều tế bào rễ làm nhiệm vụ hút hoặc dự trữ nên không phát triển lục lạp như lá.
+# bio/mitosis
+Vết xước trên da liền dần có phần đóng góp của nguyên phân ra sao?|Những tế bào còn khả năng phân chia tạo thêm tế bào để bù số bị mất. Các tế bào mới giữ bộ nhiễm sắc thể đặc trưng của mô.
+# bio/meiosis
+Vì sao không thể chỉ nguyên phân liên tiếp mà vẫn tạo được giao tử có bộ nhiễm sắc thể giảm một nửa?|Nguyên phân phân chia các bản sao để giữ bộ nhiễm sắc thể. Giảm phân có bước phân li các cặp tương đồng, nhờ đó giao tử chỉ giữ một chiếc từ mỗi cặp.
+Tại sao sau thụ tinh bộ nhiễm sắc thể lưỡng bội lại được khôi phục?|Mỗi giao tử bình thường mang một bộ đơn bội. Hai nhân giao tử hợp lại, hợp tử nhận một bộ từ bố và một bộ từ mẹ.
+# bio/photosynthesis
+Cây trong chậu lớn dần dù khối lượng đất gần như không đổi. Phần cacbon trong thân cây chủ yếu từ đâu?|Lá lấy CO₂ từ không khí. Qua quang hợp, cacbon ấy đi vào đường rồi vào các chất tạo nên thân và lá.|Rễ hút khoáng có còn cần thiết không?|Cây vẫn cần các nguyên tố khoáng để tạo nhiều thành phần tế bào. Chỉ riêng nguồn cacbon cho chất hữu cơ chủ yếu đi qua lá.
+Ban đêm cây đậu có ngừng dùng oxi khi không còn ánh sáng không?|Những tế bào sống vẫn hô hấp để tạo ATP. Thiếu ánh sáng làm quang hợp ngừng cung cấp oxi, còn hô hấp có thể tiếp diễn.
+Khí oxi thoát ra ở lá khi có ánh sáng lấy nguyên tử oxi trực tiếp từ CO₂ hay từ nước?|Trong pha sáng, nước bị tách và giải phóng oxi. CO₂ cung cấp cacbon cho quá trình tổng hợp chất hữu cơ.
+Tảo trong lọ kín có ánh sáng nhưng lượng oxi đo được không tăng. Có chắc tảo không quang hợp không?|Máy đo thấy biến đổi ròng. Oxi do quang hợp tạo ra có thể vừa đủ bù phần bị tiêu thụ trong hô hấp.
+# bio/respiration
+Hạt đang nảy mầm chưa có lá xanh, năng lượng cho rễ mầm mọc lấy từ đâu?|Hạt phân giải chất hữu cơ dự trữ và dùng hô hấp tế bào để tạo ATP. Rễ mầm có thể lớn trước khi lá tự quang hợp được.
+Tế bào lá đã có lục lạp, giữ ti thể để làm gì?|Lục lạp dùng ánh sáng để tổng hợp chất hữu cơ. Ti thể giúp tế bào khai thác năng lượng từ chất hữu cơ, kể cả khi trời tối.
+Nghe nói đường chứa năng lượng, sao tế bào còn phải tạo ATP?|Năng lượng trong đường được giải phóng qua nhiều bước. ATP giúp ghép những bước giải phóng năng lượng với các công việc như vận chuyển chất hay co cơ.
+# bio/food_web
+Vẽ mối quan hệ sâu ăn lá rồi chim ăn sâu, mũi tên từ lá đi về phía nào?|Vẽ từ lá đến sâu, rồi từ sâu đến chim. Mũi tên theo chiều vật chất và năng lượng được truyền cho sinh vật ăn.
+Nếu số chim ăn sâu giảm, có chắc mọi loài sâu trong vườn đều tăng như nhau không?|Lưới thức ăn còn có những loài săn mồi khác và các loài sâu không dùng chung hết nguồn thức ăn. Mức thay đổi tùy mối liên hệ của từng loài.
+Một lá khô rụng xuống ao. Vì sao lá đã chết vẫn có mặt trong câu chuyện về hệ sinh thái?|Vi sinh vật và động vật ăn mùn có thể khai thác vật chất hữu cơ từ lá. Qua phân giải, các nguyên tố dinh dưỡng trở lại môi trường.
+Cá rô ăn cả côn trùng lẫn sinh vật ăn tảo. Có gán cho nó đúng một bậc dinh dưỡng trong mọi chuỗi được không?|Bậc dinh dưỡng được xét theo đường truyền thức ăn cụ thể. Một loài ăn tạp có thể ở những bậc khác nhau trong cùng một lưới.
+
+# econ/supply_demand
+Cùng một quán, khách mua ít cà phê hơn sau khi quán tăng giá, còn thời tiết và thu nhập đều như cũ. Có phải cả đường cầu dịch chuyển?|Quán đang đi giữa hai điểm trên cùng đường cầu. Chính giá của ly cà phê đổi, còn các điều kiện quyết định đường cầu được giữ nguyên.
+Mưa kéo dài làm hư một phần vụ rau. Với cùng một giá bán như trước, các sạp đem ra chợ ít rau hơn. Điều gì đã đổi?|Khả năng cung ứng đã giảm ở ngay cùng mức giá. Nếu vẽ cung theo giá và lượng, đường cung rau dịch sang trái.
+Gần bến xe vừa mở trường nghề. Ở từng mức giá cũ đều có thêm người muốn ăn phở buổi sáng. Quán nên hiểu thay đổi này thế nào?|Số người mua tiềm năng đã tăng. Đường cầu phở buổi sáng dịch sang phải dù quán chưa hề sửa bảng giá.
+Giá của cả trà lẫn cà phê đều tăng sau một trận bão. Chỉ vậy đã đủ kết luận khách chuyển từ cà phê sang trà chưa?|Chưa biết lượng khách chọn từng thứ ở những mức giá đó. Bão cũng có thể làm chi phí cung ứng của cả hai quầy cùng tăng.
+Giá gạo tăng và nông dân bán được nhiều gạo hơn. Có phải quy luật cầu sai?|Giá và lượng giao dịch là kết quả của cả cung lẫn cầu. Chẳng hạn khi có thêm đơn hàng xuất khẩu, cầu tăng có thể đẩy cả giá lẫn lượng bán lên.
+Giá trần vé xe thấp hơn giá cân bằng, lượng chỗ ngồi chưa kịp tăng. Vì sao có người cầm đủ tiền vẫn không mua được vé?|Ở giá trần, số ghế khách muốn mua có thể vượt số ghế nhà xe muốn bán. Khi thiếu ghế, xếp hàng hay đặt sớm sẽ quyết định ai có vé.
+# econ/market_structure
+Một hộ trồng lúa rất nhỏ bán cùng giống lúa như bao hộ khác. Trong mô hình cạnh tranh hoàn hảo, vì sao hộ ấy lấy giá chợ làm căn cứ?|Riêng sản lượng của hộ quá nhỏ để chi phối giá chung. Nếu đòi giá cao hơn, thương lái có thể mua loại lúa tương đương từ hộ khác.
+Một nhà cung cấp nước duy nhất muốn tăng giá để thu nhiều hơn. Có chắc doanh thu sẽ tăng không?|Người dùng có thể giảm tiêu thụ khi giá tăng. Doanh thu còn tùy phần lượng bán mất đi so với mức tăng giá.
+Hai quán bún cạnh nhau nhưng khách sẵn sàng đi xa vì thích nước dùng của một quán. Có nên coi hai tô bún là hàng đồng nhất hoàn toàn?|Hương vị làm khách nhận ra khác biệt và chấp nhận trả giá khác nhau. Giả thiết hàng đồng nhất của cạnh tranh hoàn hảo không còn sát với ví dụ này.
+Vì sao chỉ nhìn thấy một tiệm sửa xe ở đầu hẻm chưa đủ để bảo tiệm đó độc quyền?|Còn phải xác định khách có lựa chọn thay thế ở đâu và với chi phí nào. Một tiệm ở hẻm bên cũng có thể gây áp lực lên giá sửa xe.
+Độc quyền có đồng nghĩa muốn bán bao nhiêu ở bất cứ giá nào cũng được không?|Người bán vẫn đối diện với sức mua và phản ứng của khách. Chọn giá cao thường đồng nghĩa phải chấp nhận bán ít hơn.
+# econ/elasticity
+Khách quen bỏ quán nước mía ngay khi giá nhích lên vì bên cạnh có nhiều quán giống hệt. Điều đó gợi ý gì về cầu mà riêng quán đối mặt?|Khách dễ thay thế ly nước ở quán này bằng ly ở quán khác. Lượng mua tại riêng quán có thể nhạy với giá dù nhu cầu uống nước của cả phố ít đổi.
+# econ/sunk_cost
+Vé xem hát đã trả tiền, không bán lại được. Đang mệt mà cố đi chỉ vì tiếc tiền vé thì em đã bỏ sót điều gì?|Tiền vé đã chi trong cả hai lựa chọn. Điều còn thay đổi được là niềm vui từ buổi hát so với lợi ích của việc ở nhà nghỉ.
+# econ/gdp
+Nhà máy mua thóc làm gạo rồi bán hết gạo cho người ăn trong cùng kì. Vì sao cộng cả tiền thóc lẫn toàn bộ tiền gạo dễ đếm trùng?|Giá gạo thành phẩm đã chứa giá trị thóc mua vào. Có thể tính giá trị cuối cùng hoặc cộng phần giá trị tăng thêm ở mỗi khâu.
+Hai gia đình bán lại cho nhau một chiếc xe cũ sản xuất từ nhiều năm trước. Giá xe có đi nguyên vào GDP năm nay không?|Chiếc xe đã được sản xuất ở kì trước. Nếu năm nay có dịch vụ môi giới mới phát sinh thì giá trị của dịch vụ đó mới thuộc sản xuất năm nay.
+# econ/price_index
+Một nhà chỉ mua gạo và rau, còn giỏ CPI chung có cả nhiều hàng khác. Sao họ thấy chi phí tăng khác mức công bố?|Tỉ trọng chi tiêu của gia đình khác tỉ trọng trong giỏ đại diện. Cùng một bảng giá mới có thể làm hai giỏ đắt lên với mức khác nhau.
+# econ/fiscal_policy
+Huyện chi ngân sách sửa cầu, còn ngân hàng trung ương điều chỉnh lãi suất điều hành. Khoản nào thuộc chính sách tài khóa?|Chi sửa cầu là quyết định chi tiêu từ ngân sách nên thuộc tài khóa. Lãi suất điều hành là công cụ của chính sách tiền tệ.
+Giảm thuế thu nhập thì chi tiêu ở chợ có nhất thiết tăng đúng bằng phần thuế giảm không?|Người dân có thêm thu nhập khả dụng. Họ có thể dành một phần để tiết kiệm hoặc trả nợ nên tiền chi ngay ở chợ có thể tăng ít hơn.
+# econ/monetary_policy
+Ngân hàng trung ương hạ lãi suất, chủ xưởng vẫn ngại vay vì không có đơn hàng. Điều đó có mâu thuẫn không?|Lãi vay thấp hơn có thể làm dự án bớt tốn kém. Chủ xưởng vẫn cần đủ đầu ra để kỳ vọng bán được hàng và trả được nợ.
+Tiệm phở định mua nồi mới bằng tiền vay. Lãi suất thị trường tăng có thể đổi quyết định thế nào?|Khoản trả lãi cao hơn làm phần lợi thu được từ việc thay nồi nhỏ đi. Tiệm có thể hoãn mua nếu tiền tiết kiệm nhiên liệu chưa bù được chi phí vốn.
+Khi nói thắt chặt tiền tệ để giảm sức ép giá, vì sao người ta nhắc đến chi tiêu của hộ gia đình?|Nếu tín dụng đắt hơn, một số hộ sẽ hoãn mua sắm bằng tiền vay. Tổng cầu yếu đi có thể làm sức ép tăng giá dịu bớt sau một thời gian.
+# computer/cpu
+Một lệnh cộng đã được đọc vào CPU. Bộ điều khiển và ALU mỗi bên làm gì?|Bộ điều khiển giải mã lệnh và phát tín hiệu chọn toán hạng, phép toán, nơi ghi. ALU nhận các toán hạng rồi thực hiện phép cộng.
+Vì sao lệnh có thể cộng hai số trong thanh ghi mà chưa cần đọc lại tệp trên SSD?|Các số đã hiện diện ngay trong CPU. Thanh ghi giữ toán hạng để đơn vị tính lấy trực tiếp khi thực hiện lệnh.
+Sau khi một lệnh nhảy được thực hiện, thành phần nào giúp CPU tìm lệnh kế tiếp ở đích mới?|Bộ đếm chương trình giữ địa chỉ cần lấy lệnh. Lệnh nhảy cập nhật địa chỉ ấy theo đích nhảy thay cho vị trí kế tiếp tuần tự.
+# computer/memory_hierarchy
+Máy mất điện trước khi em bấm lưu bản vẽ. Vì sao mở lại vẫn thấy tệp cũ dù lúc nãy đã thấy hình mới trên màn hình?|Thay đổi có thể mới nằm trong RAM. Bản trên SSD chỉ đổi khi ứng dụng ghi dữ liệu xuống nơi lưu trữ bền vững.
+CPU không thấy dữ liệu trong cache L1. Có phải lập tức đi đọc SSD không?|Yêu cầu đọc thường đi tiếp qua các mức cache như L2, L3 rồi đến RAM nếu vẫn trượt. SSD thuộc tầng lưu trữ và chỉ tham gia khi dữ liệu cần thiết chưa có sẵn trong bộ nhớ chính hoặc chương trình yêu cầu vào ra.
+Duyệt mảng theo thứ tự liền nhau thường dễ tận dụng cache hơn nhảy lung tung. Tại sao?|Cache thường nạp cả một khối quanh địa chỉ cần đọc. Dữ liệu kế bên vì thế có thể đã sẵn cho lượt đọc sau.
+Cache và thanh ghi đều nhanh, vì sao trong mã máy em thường gọi tên thanh ghi mà không chọn ô cache?|Tập lệnh cho phép chỉ định những thanh ghi mà chương trình nhìn thấy. Phần cứng thường tự quyết định khối dữ liệu nào nằm trong cache.
+# computer/process_threads
+Trình soạn thảo đang lưu tệp mà cửa sổ vẫn cuộn được. Hai luồng trong cùng tiến trình có thể hỗ trợ ra sao?|Một luồng lo phần giao diện, luồng khác xử lý việc lưu. Chúng có thể dùng chung dữ liệu của tiến trình nên phải phối hợp khi cùng sửa dữ liệu ấy.
+Hai luồng dùng chung một tiến trình có dùng cùng cả ngăn xếp lời gọi không?|Mỗi luồng thông thường có ngăn xếp và trạng thái thực thi riêng. Chúng vẫn cùng truy cập được nhiều vùng dữ liệu của tiến trình.
+Vì sao tách tác vụ dễ hỏng ra một tiến trình khác có thể giúp giao diện bền hơn?|Các tiến trình thường có không gian địa chỉ riêng. Lỗi ghi bộ nhớ ở tác vụ vì thế khó ghi đè trực tiếp dữ liệu của giao diện hơn.
+Cùng mở một phần mềm hai lần thì có nhất thiết chỉ có một tiến trình vì tệp chương trình giống nhau?|Tệp trên đĩa chứa mã lệnh, còn tiến trình là một lần thực thi có trạng thái riêng. Hệ điều hành có thể chạy nhiều tiến trình từ cùng một tệp.
+# computer/deadlock
+Luồng in giữ máy in và chờ máy quét. Luồng quét giữ máy quét và chờ máy in, cả hai chỉ nhả sau khi xong. Vì sao chúng đứng mãi?|Mỗi luồng cần đúng tài nguyên mà luồng kia đang giữ. Vòng chờ không tự đứt nếu không bên nào có thể nhả trước.|Thống nhất luôn lấy máy in trước máy quét có ích gì?|Các luồng phải xin tài nguyên theo cùng thứ tự. Khi ấy không thể có luồng giữ máy quét trong khi còn chờ lấy máy in theo thứ tự ngược.
+Một luồng xếp hàng chờ tệp, luồng đang giữ tệp vẫn chạy rồi sẽ nhả. Tình huống ấy có phải bế tắc không?|Đây có thể chỉ là chờ tạm thời. Luồng giữ tệp vẫn tiến được và có thể đánh thức luồng đang chờ khi nó nhả tệp.
+# computer/complexity
+Sắp xếp trộn chia danh sách làm đôi rồi trộn các nửa đã sắp. Vì sao thời gian thường ghi O(n log n)?|Cây chia đôi chỉ có số tầng cỡ log n. Ở mỗi tầng tổng số phần tử phải trộn cỡ n, nên nhân hai phần chi phí lại được O(n log n).
+# computer/network
+Em nhớ tên trang thư viện nhưng máy cần địa chỉ để gửi gói. DNS làm phần việc nào?|DNS tra các bản ghi ứng với tên miền, trong đó có bản ghi địa chỉ IP. Sau khi tìm được địa chỉ phù hợp, máy mới dùng nó để liên lạc với dịch vụ.
+Tra được IP của trang bán vé mà trang vẫn không mở. Vì sao kết quả DNS chưa bảo đảm trang đang hoạt động?|DNS cung cấp thông tin địa chỉ. Máy chủ ở địa chỉ đó vẫn có thể ngừng phục vụ, hoặc đường truyền đến nó có thể gặp sự cố.
+Khi em bấm một đường dẫn HTTPS, chữ S bảo vệ phần nào của cuộc trao đổi?|Trình duyệt dùng TLS để bảo vệ dữ liệu HTTP khi truyền và kiểm tra danh tính máy chủ qua chứng chỉ. Nội dung do chính trang đăng vẫn cần được đánh giá riêng.
+Đọc tài liệu qua HTTP, em thấy ứng dụng có mục yêu cầu và phản hồi. Chúng khác địa chỉ IP ở chỗ nào?|HTTP mô tả cách trình khách yêu cầu tài nguyên và máy chủ trả lời. IP giúp chuyển các gói đến địa chỉ đích trên mạng.
+Ứng dụng tải tệp muốn nhận các byte đúng thứ tự dù gói đi các đường khác nhau. TCP giúp gì?|TCP cung cấp luồng byte có thứ tự và truyền lại khi phát hiện mất dữ liệu. Chương trình đọc luồng đó mà không phải tự xếp lại từng gói IP.
+Trong buổi gọi thoại, vì sao ứng dụng đôi khi bỏ qua một gói âm thanh đã đến quá muộn?|Phát lại âm cũ có thể làm cuộc trò chuyện trễ thêm. Với UDP, ứng dụng tự chọn cách xử lý mất gói và thời điểm phát phù hợp.
+Hai máy trao đổi bằng UDP. Có nên hiểu rằng các gói chắc chắn sẽ đến lộn thứ tự?|UDP không bảo đảm thứ tự đến, nhưng gói vẫn có thể đến đúng thứ tự. Nếu thứ tự quan trọng, ứng dụng phải có cách nhận biết và xử lý.
+# computer/relational_keys
+Mấy bạn trong thư viện trùng cả họ lẫn tên. Tại sao lấy họ tên làm khóa chính sẽ vướng?|Khóa chính phải phân biệt được từng dòng và không được thiếu. Mã bạn đọc riêng cho mỗi người vẫn dùng được khi họ tên trùng nhau.
+Phiếu mượn có mã sách lạ, không khớp cuốn nào trong bảng sách. Ràng buộc nào nên bắt lỗi này?|Đặt khóa ngoại từ mã sách trên phiếu sang khóa được tham chiếu ở bảng sách. Với mã bắt buộc có giá trị, hệ quản trị sẽ từ chối tham chiếu không tồn tại.
+# computer/normalization
+Địa chỉ nhà xuất bản bị chép lại ở từng dòng sách. Khi chuyển trụ sở mà chỉ sửa vài dòng, dữ liệu hỏng theo cách nào?|Cùng một nhà xuất bản giờ có nhiều địa chỉ hiện hành mâu thuẫn. Tách nhà xuất bản thành bảng riêng và cho sách tham chiếu bằng mã giúp chỉ phải sửa ở một nơi.
+Một phiếu hàng có thể ghi nhiều mặt hàng, mỗi mặt hàng có số lượng riêng. Vì sao không nhét cả danh sách vào một ô văn bản?|Mỗi dòng chi tiết có thể nối một phiếu với một mặt hàng và giữ số lượng của chính cặp đó. Nhờ vậy dễ kiểm tra mã hàng và cộng số lượng mà không cần tách chuỗi.
+Mã lớp quyết định phòng sinh hoạt, còn mã sinh viên quyết định lớp. Để phòng sinh hoạt ở từng dòng sinh viên có bất tiện gì?|Khi một lớp chuyển phòng, phải sửa thông tin lặp lại ở nhiều sinh viên. Lưu phòng theo lớp rồi nối qua mã lớp sẽ tránh chỗ sửa sót.
+
+# math/progressions
+Mỗi tuần Hạnh bỏ vào ống heo nhiều hơn tuần trước cùng một khoản. Dãy số tiền bỏ vào từng tuần và dãy số dư trong ống có cùng là cấp số cộng không?|Tiền bỏ vào từng tuần tăng theo một hiệu cố định nên tạo cấp số cộng. Số dư thì mỗi tuần tăng đúng bằng món vừa bỏ vào, mà món ấy lại thay đổi.
+Em biết số ghế hàng đầu và hàng cuối của một rạp. Chỉ từ hai con số ấy em có thể khẳng định mỗi hàng sau tăng đều không?|Nhiều cách bố trí các hàng giữa vẫn cho cùng hai đầu mút. Phải biết chênh lệch giữa các hàng kế tiếp hoặc có quy tắc xếp ghế mới kết luận được.
+# math/pigeonhole
+Thầy nói trong lớp chắc có hai bạn cùng tháng sinh vì số bạn nhiều hơn số tháng. Có cần giả sử trẻ sinh đều vào các tháng không?|Lập luận này chỉ dùng số nhóm có thể xếp vào. Dù ngày sinh phân bố lệch đến đâu, mỗi tháng chỉ nhận một bạn thì vẫn còn bạn chưa có chỗ.
+Có người bảo chia bút vào các hộp thì hộp đầu tiên chắc chắn sẽ có nhiều bút nhất. Nguyên lý ngăn kéo có xác định được hộp ấy không?|Nó bảo đảm tồn tại hộp đạt một ngưỡng khi biết tổng số bút và số hộp. Đổi nhãn các hộp không đổi tổng số bút nhưng có thể đổi hộp mang nhãn đầu tiên.
+# chem/gas_volume
+Nén khí thật chậm trong bình có pít-tông. Chỉ thấy thể tích giảm, vì sao chưa thể lấy ngay định luật đẳng nhiệt để suy ra áp suất?|Nén chậm chưa đủ chứng minh nhiệt độ không đổi. Cần biết mẫu khí vẫn kín và đã trao đổi nhiệt đủ để giữ nhiệt độ ổn định.
+Hai quả bóng chứa lượng khí như nhau và ở cùng nhiệt độ. Một quả bị ép nhỏ hơn. Nếu coi khí là lí tưởng, khí trong quả nào có áp suất lớn hơn?|Quả bị ép nhỏ có áp suất lớn hơn. Cùng số hạt trong thể tích hẹp hơn làm các va chạm lên mỗi đơn vị diện tích thành bóng xảy ra thường xuyên hơn.
+# chem/isotope_average
+Sách cho nguyên tử khối trung bình của một nguyên tố là số lẻ. Em thắc mắc sao lại có một phần neutron trong nguyên tử?|Đó là giá trị trung bình tính trên hỗn hợp đồng vị. Từng hạt nhân vẫn có số neutron nguyên, còn trung bình có thể nằm giữa khối lượng các đồng vị.
+Một mẫu khoáng giàu đồng vị nhẹ hơn mẫu chuẩn của cùng nguyên tố. Nếu nguyên tố chỉ có hai đồng vị, khối lượng nguyên tử trung bình đổi theo hướng nào?|Giá trị trung bình dịch về phía đồng vị nhẹ. Khối lượng của mỗi nguyên tử nhẹ hay nặng vẫn vậy, chỉ tỉ lệ của chúng trong mẫu thay đổi.
+# bio/osmosis
+Màng ngăn cho nước qua nhưng giữ đường lại. Hai bên ban đầu có cùng áp suất và một bên có nhiều đường hòa tan hơn. Nước có xu hướng đi ròng về đâu?|Nước đi ròng về phía dung dịch đậm đặc hơn. Đường bị giữ lại nên sự chênh lệch thế nước giữa hai bên dẫn tới dòng nước qua màng.
+Túi màng hết thay đổi khối lượng khi ngâm trong cốc. Có phải các phân tử nước đã nằm im ở hai bên màng không?|Các phân tử nước vẫn chuyển động và có thể qua lại. Khối lượng ổn định phù hợp với lượng nước đi vào và đi ra cân bằng nhau.
+# bio/population_density
+Hai luống rau có cùng số cây nhưng luống thứ nhất hẹp hơn. Muốn so mức cây mọc chen nhau, vì sao phải đo cả diện tích?|Tổng số cây chỉ cho biết kích thước quần thể trong luống. Cùng số cây trên phần đất hẹp hơn thì mật độ trung bình cao hơn.
+Nhóm em chỉ đếm ốc ở đoạn bờ dễ bước xuống nhất rồi báo mật độ cho cả ao. Dù đếm không sót con nào, ước tính vẫn có thể sai ở đâu?|Đoạn bờ đó có thể khác phần còn lại về bùn, cỏ hay độ sâu. Đếm chính xác trong một chỗ chưa bảo đảm chỗ ấy đại diện cho cả ao.
+# econ/comparative_advantage
+Tổ chị Thắm làm cả mành tre lẫn rổ đều nhanh hơn tổ bên cạnh. Vì sao tổ bên vẫn có thể có lợi thế so sánh ở một món?|Cần xem khi làm một món thì từng tổ phải bỏ bớt bao nhiêu món kia. Tổ chậm hơn cả hai việc vẫn có thể hy sinh ít hơn ở một việc.
+Giá trao đổi giữa hai tổ nằm đúng bằng chi phí cơ hội của bên làm chiếu. Bên ấy có nhất thiết được lợi khi chở chiếu sang đổi không?|Trước cả chi phí chở, mức đổi mới vừa bù được thứ họ bỏ qua để làm chiếu. Nếu tốn thêm công vận chuyển mà không có lợi ích nào khác thì họ còn chịu thiệt.
+# econ/simple_interest
+Bà gửi tiền và nhận lãi ra tay sau từng kì, vốn gốc trong sổ giữ nguyên. Tiền lãi kì sau có tự sinh thêm lãi trong chính sổ ấy không?|Phần đã rút không còn nằm trong vốn tính lãi. Nếu lãi suất và độ dài các kì bằng nhau, số lãi mỗi kì sẽ bằng nhau.
+Hai sổ có cùng mức lãi suất ghi theo năm nhưng một sổ chỉ gửi được nửa kì. Vì sao so riêng con số lãi suất chưa đủ để biết sổ nào nhận nhiều lãi hơn?|Còn phải biết số vốn và thời gian thực được hưởng lãi. Khi tính lãi đơn, tiền lãi tỉ lệ với cả hai đại lượng ấy.
+# computer/sampling_audio
+Phòng thu giữ nguyên tần số lấy mẫu nhưng tăng số bit dành cho từng mẫu. Thay đổi nào xảy ra trong bản ghi âm thô?|Khoảng thời gian giữa các mẫu vẫn vậy. Có thêm mức biểu diễn biên độ và mỗi mẫu chiếm nhiều bit hơn.
+Bản ghi hai kênh có nhất thiết phát lâu gấp đôi bản ghi một kênh cùng tần số lấy mẫu và cùng số khung không?|Hai mẫu ứng với hai kênh trong một khung được phát cùng thời điểm. Có thêm kênh làm tăng dữ liệu mỗi khung nhưng không kéo dài quãng thời gian của bản ghi.
+# computer/compression
+Nén không mất dữ liệu một tệp bảng điểm rồi giải nén. Làm thế nào kiểm tra bản phục hồi có giữ nguyên từng byte không?|Đối chiếu hai dãy byte từ đầu tới cuối, kể cả độ dài. Chỉ so số dòng hay nhìn vài ô điểm chưa kiểm hết dữ liệu.
+Hai tệp ảnh thô cùng kích thước, một ảnh nền phẳng và một ảnh đầy nhiễu. Vì sao cùng một bộ nén có thể cho hai tệp nén dài khác nhau?|Ảnh nền phẳng có nhiều vùng lặp có thể mô tả gọn. Với ảnh nhiều nhiễu, bộ nén khó tìm được quy luật lặp tương tự.

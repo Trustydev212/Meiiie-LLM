@@ -1,0 +1,439 @@
+@mui_chi
+Thợ thêu đánh dấu khăn của bà Liên bằng mũi chỉ tím, khăn của bà Son bằng mũi chỉ nâu.
+Sổ giao hàng ghi khăn chỉ tím để trong tráp gỗ, khăn chỉ nâu nằm ở giỏ cói.
+Muốn lấy khăn của bà Liên thì mở vật đựng nào?|Khăn của bà Liên có chỉ tím nên phải mở tráp gỗ.
+Chiếc khăn trong giỏ cói sẽ giao cho ai?|Giỏ cói đựng khăn chỉ nâu, tức khăn của bà Son.
+Khăn của bà Liên được thay mũi chỉ tím bằng chỉ nâu trước khi thợ xếp đồ.|Khăn bà Liên mang dấu nâu lúc xếp đồ nên nằm ở giỏ cói.
+Sổ giao hàng chỉ ghi khăn chỉ nâu nằm ở giỏ cói; thợ còn dùng cả tráp và hòm mây.|Còn thiếu chỗ cất khăn chỉ tím, dấu dùng cho khăn của bà Liên.
+
+@ca_doc
+Theo lịch trên cửa lớp, nhóm Đom Đóm đọc truyện vào ngày sau buổi tập hát; nhóm Măng Non đọc ngay hôm tập.
+Giấy mời ghi buổi tập hát diễn ra thứ tư tuần này, giờ mở cửa là tám giờ.
+Tuần này Đom Đóm đọc truyện hôm nào?|Buổi tập hát vào thứ tư nên ngày kế tiếp dành cho Đom Đóm là thứ năm.
+Nhóm nào đọc truyện vào thứ tư?|Thứ tư là ngày tập hát nên nhóm đọc hôm ấy là Măng Non.
+Đom Đóm chuyển sang đọc truyện vào ngày liền trước buổi tập hát.|Buổi tập rơi vào thứ tư nên Đom Đóm đọc vào thứ ba.
+Giấy mời chỉ ghi tám giờ mở cửa phòng hát, còn ô thứ trong tuần để trống.|Phải biết buổi tập hát rơi vào thứ mấy mới xác định được ngày kế tiếp cho Đom Đóm.
+
+@dau_thuyen
+Bến gạch giao bao vôi cho thuyền có vạch son ở mũi; bao cát theo thuyền có vạch trắng.
+Sổ neo bến ghi thuyền vạch trắng ghé bờ tây, thuyền vạch son ghé bờ đông.
+Thợ nề chờ vôi ở bờ nào?|Bao vôi theo thuyền vạch son nên sẽ cập bờ đông.
+Thợ đứng bờ tây nhận thứ vật liệu gì?|Bờ tây đón thuyền vạch trắng, chiếc chở bao cát.
+Vôi đã chuyển sang thuyền vạch trắng vì thuyền vạch son vừa sửa sàn.|Bao vôi nay nằm trên thuyền vạch trắng nên thợ đón ở bờ tây.
+Sổ bến mới ghi thuyền vạch trắng đã ghé bờ tây; những thuyền khác chưa ghi nơi ghé.|Chưa có bờ ghé của thuyền vạch son đang chở vôi.
+
+@tay_quay
+Bộ chiếu bóng của lớp cần tay quay răng nhỏ. Tay quay răng to chỉ dùng với bộ tời rèm.
+Phiếu mượn ghi Mai giữ tay quay răng to, còn Huân giữ chiếc răng nhỏ.
+Trước giờ chiếu, lớp phải tìm ai để lấy tay quay?|Bộ chiếu dùng tay quay răng nhỏ mà Huân đang giữ nên lớp phải tìm Huân.
+Mai có thể trả phụ kiện cho bộ nào?|Mai giữ tay quay răng to dùng cho bộ tời rèm.
+Sau khi thay hộp số, bộ chiếu bóng chỉ lắp vừa tay quay răng to.|Bộ chiếu nay cần tay quay răng to nên lớp phải hỏi Mai.
+Phiếu mượn có chữ ký của cả Mai và Huân nhưng chỉ ghi Mai mượn tay quay răng to, còn mục của Huân ghi là phụ kiện.|Cần biết ai đang giữ tay quay răng nhỏ thì mới tìm đúng phụ kiện cho bộ chiếu.
+
+@vuon_uom
+Ở vườn ươm, cây sẽ đem lên đồi mang dây buộc màu nghệ; cây để trồng ven mương buộc dây màu chàm.
+Bác Đủ đã chuyển cây dây chàm xuống mái hiên; cây dây nghệ còn ở nhà lưới.
+Sáng mang cây lên đồi thì lấy cây ở đâu?|Cây lên đồi buộc dây nghệ nên phải lấy ở nhà lưới.
+Cây dưới mái hiên sẽ trồng ở chỗ nào?|Dưới mái hiên là cây dây chàm dành cho ven mương.
+Bảng phân lô mới ghi toàn bộ cây đem lên đồi buộc dây chàm, thay cho dây nghệ vụ trước.|Lô lên đồi đã mang dây chàm nên nằm dưới mái hiên.
+Bác Đủ đã chuyển cây dây chàm xuống mái hiên và kê thêm giàn trong nhà lưới.|Còn thiếu vị trí thực tế của cây dây nghệ, tức lô sắp đem lên đồi.
+
+@luu_kich
+Đạo diễn ghi cảnh bến nước vào cuộn có nhãn Cói, còn cảnh sân chợ vào cuộn có nhãn Nứa.
+Bàn dựng dành máy bên trái để đọc cuộn Nứa, máy bên phải để đọc cuộn Cói.
+Muốn xem cảnh bến nước phải ngồi máy bên nào?|Cảnh bến nước nằm trên cuộn Cói nên phải dùng máy bên phải.
+Ngồi máy bên trái thì xem được cảnh nào theo phân công?|Máy bên trái đọc cuộn Nứa, cuộn ghi cảnh sân chợ.
+Sau buổi quay lại, cảnh bến nước được ghi đè sang cuộn Nứa; cuộn Cói đã xóa.|Bản bến nước còn lại ở cuộn Nứa nên phải xem bên trái.
+Bàn dựng có hai máy; máy bên trái đọc cuộn Nứa, chiếc bên phải vừa mang đi bảo dưỡng, chưa có lịch phân máy cho cuộn Cói.|Chưa biết máy nào sẽ đọc cuộn Cói chứa cảnh bến nước.
+
+@xe_thu
+Sổ lộ trình ghi thư đi xóm Bãi theo chuyến sau chuyến chở báo đúng một giờ.
+Bảng ở quầy ghi chuyến báo rời kho lúc sáu giờ sáng; xe đón khách ghé cổng lúc bảy giờ rưỡi.
+Mấy giờ thư đi xóm Bãi rời kho?|Chuyến thư muộn hơn chuyến báo sáu giờ đúng một giờ nên rời kho lúc bảy giờ sáng.
+Xe đón khách đến trước hay sau giờ thư rời kho?|Thư đi lúc bảy giờ theo lịch chuyến báo, nên xe khách đến sau nửa giờ.
+Lịch mùa mưa dời thư xóm Bãi sang chuyến sau chuyến báo đúng hai giờ.|Chuyến báo đi lúc sáu giờ nên chuyến thư mới đi lúc tám giờ sáng.
+Bảng chỉ ghi chuyến báo rời kho buổi sáng và xe đón khách ghé cổng lúc bảy giờ rưỡi.|Thiếu giờ xuất phát của chuyến báo để cộng thêm một giờ cho chuyến thư.
+
+@khuon_banh
+Bà Chín dùng khuôn hoa khế cho bánh nhân sen, khuôn lá dâu cho bánh nhân đậu.
+Mâm cúng trước nhà nhận toàn bộ bánh hoa khế; bánh lá dâu được xếp lên mâm sau bếp.
+Muốn lấy bánh nhân sen phải tới mâm nào?|Nhân sen đi với khuôn hoa khế nên bánh nằm ở mâm trước nhà.
+Mâm sau bếp mang nhân gì?|Mâm sau bếp có bánh lá dâu, loại bà Chín làm nhân đậu.
+Mẻ hôm nay chỉ làm nhân sen và bà Chín dùng khuôn lá dâu cho cả mẻ.|Bánh nhân sen hôm nay đều mang hình lá dâu nên được xếp lên mâm sau bếp.
+Mâm sau bếp nhận bánh lá dâu, còn mâm trước nhà với mâm ngoài hiên đều đã lau sạch để nhận bánh.|Chưa biết bánh hoa khế nhân sen được xếp lên mâm nào.
+
+@lop_gom
+Học viên chuốt gốm nhận tạp dề vải thô; học viên vẽ men nhận tạp dề vải trơn.
+Thông báo đầu buổi mời người mặc tạp dề vải trơn vào gian sen, người mặc vải thô vào gian trúc.
+Học viên chuốt gốm tập ở gian nào?|Người chuốt gốm mặc vải thô nên vào gian trúc.
+Ai đang được mời vào gian sen?|Gian sen mời người mặc tạp dề trơn, tức nhóm vẽ men.
+Lớp chuốt gốm dùng tạp dề trơn trong buổi thử bộ đồ mới.|Trong buổi thử, nhóm chuốt gốm mặc tạp dề trơn nên vào gian sen.
+Thông báo mời người mặc tạp dề trơn vào gian sen; gian trúc và gian mai đều đã mở cửa.|Chưa có chỉ dẫn xếp người mặc tạp dề vải thô của lớp chuốt gốm vào gian nào.
+
+@phieu_ga
+Ga cấp phiếu hình đàn cho hành lý đi cùng đoàn hát. Hành lý của đội bóng nhận phiếu hình còi.
+Bảng chuyển hàng ghi phiếu hình còi lên toa giữa, phiếu hình đàn lên toa sát đầu máy.
+Va li của đoàn hát được xếp lên toa nào?|Va li đoàn hát mang phiếu hình đàn nên lên toa sát đầu máy.
+Lô hành lý ở toa giữa thuộc đoàn nào?|Toa giữa nhận phiếu hình còi, dấu dành cho đội bóng.
+Đoàn hát gửi va li ghép với lô của đội bóng; ga dán phiếu hình còi cho cả lô.|Va li đoàn hát nay đi theo phiếu hình còi nên lên toa giữa.
+Bảng chuyển hàng chỉ ghi phiếu hình còi lên toa giữa; đầu máy kéo theo hai toa khác còn trống.|Cần biết toa nhận phiếu hình đàn của đoàn hát.
+
+@tang_sach
+Dấu chiếc lá trên bìa lót là dấu sách của tủ làng Chằm, còn dấu mái chèo là dấu sách của tủ làng Vạn.
+Biên bản bàn giao ghi tập truyện về chim có dấu chiếc lá, tập truyện về cá có dấu mái chèo.
+Tập truyện về chim thuộc tủ sách làng nào?|Tập truyện về chim mang dấu chiếc lá nên thuộc tủ làng Chằm.
+Tủ sách làng Vạn nhận tập truyện viết về con gì?|Tủ làng Vạn dùng dấu mái chèo, dấu có trong tập truyện về cá.
+Làng Vạn nhận quản lý toàn bộ sách mang dấu chiếc lá kể từ đợt bàn giao này.|Tập truyện về chim hiện do làng nào quản lý?|Tập truyện về chim mang dấu chiếc lá nên nay do làng Vạn quản lý.
+Biên bản ghi tập truyện về cá có dấu mái chèo; phần miêu tả bìa lót của tập truyện về chim bị nhòe.|Thiếu hình con dấu trên tập truyện về chim để nối nó với một trong hai tủ làng.
+
+@muoi_hao
+Theo phiếu phiên bếp, người nấu cháo tự giữ chìa tủ gia vị tới khi hết ca; người rửa bát giữ chìa kho khăn.
+Hôm nay Lựu nhận nấu cháo thay Nhài, còn Tạo vẫn rửa bát.
+Muốn mở tủ gia vị giữa ca thì hỏi ai?|Lựu đang nấu cháo nên giữ chìa tủ gia vị trong ca.
+Tạo có thể mở kho nào bằng chìa của ca mình?|Tạo rửa bát nên được giữ chìa kho khăn.
+Phiếu mới chuyển chìa tủ gia vị cho người rửa bát giữ đến cuối ca.|Tạo rửa bát nên theo phiếu mới Tạo giữ chìa tủ gia vị.
+Hôm nay Nhài xin nghỉ, Tạo vẫn rửa bát, người trông bếp đã gọi người khác đến thay.|Chưa có tên người thực sự nấu cháo thay Nhài, cũng là người giữ chìa tủ gia vị.
+
+@ban_hoa
+Sạp nào dùng cân mặt tròn thì cuối buổi nộp phiếu cân cho bà Cúc. Sạp dùng cân mặt vuông nộp cho bác Lài.
+Chợ ghi sạp hoa huệ dùng cân mặt vuông, sạp bán hạt sen dùng cân mặt tròn.
+Chủ sạp hoa huệ mang phiếu cân tới ai?|Sạp hoa huệ dùng cân mặt vuông nên nộp phiếu cho bác Lài.
+Bà Cúc nhận phiếu từ sạp nào trong hai sạp?|Bà Cúc nhận phiếu cân tròn, loại sạp hạt sen đang dùng.
+Bà Cúc nhận cả phiếu cân mặt vuông trong tuần bác Lài nghỉ.|Sạp hoa huệ dùng cân vuông nên tuần này chuyển phiếu cho bà Cúc.
+Chợ ghi sạp hạt sen dùng cân mặt tròn, còn sạp hoa huệ vừa thay cân sau phiên trước.|Chưa rõ mặt chiếc cân mới ở sạp hoa huệ là tròn hay vuông để biết người nhận phiếu.
+
+@keo_co
+Đội kéo co bốc được thẻ con gì thì đứng ở đầu dây mang hình con ấy.
+Trọng tài đã đặt đầu dây hình trâu cạnh gốc sấu và đầu dây hình dê cạnh cột cờ; đội Lúa mang thẻ hình dê.
+Đội Lúa tập hợp ở đâu?|Thẻ đội Lúa mang hình dê nên đội ra đầu dây cạnh cột cờ.
+Nếu đổi cho đội Lúa thẻ hình trâu, họ phải dời về đâu?|Theo lệ đứng đúng hình trên thẻ, đội sẽ chuyển về gốc sấu ứng với đầu dây hình trâu.
+Đợt tập mới quy định đội đứng ở đầu dây đối diện với hình ghi trên thẻ của mình.|Đội Lúa mang thẻ dê nên phải đứng đối diện đầu dê, tức đầu trâu cạnh gốc sấu.
+Trọng tài đặt đầu dây hình trâu cạnh gốc sấu và đầu dây hình dê cạnh cột cờ; hai thẻ đội vẫn úp trên bàn.|Chưa biết thẻ của đội Lúa mang hình dê hay hình trâu để chọn đầu dây.
+
+@thuoc_det
+Chị Vui đặt hàng theo mẫu vải có sọc ngang; chị Mão chọn loại có sọc dọc.
+Sổ dệt ghi vải sọc dọc dùng con thoi gỗ mít, vải sọc ngang dùng con thoi gỗ dâu.
+Chuẩn bị dệt hàng cho chị Vui thì lấy con thoi nào?|Mẫu của chị Vui có sọc ngang nên cần con thoi gỗ dâu.
+Con thoi gỗ mít dùng cho đơn của ai?|Thoi gỗ mít ứng với sọc dọc mà chị Mão đã chọn.
+Chị Vui gửi lại mẫu và chốt vải sọc dọc cho đơn cuối cùng.|Đơn cuối của chị Vui dùng sọc dọc nên thợ lấy con thoi gỗ mít.
+Sổ dệt chỉ ghi thoi gỗ mít dùng cho sọc dọc; ngăn kéo còn hai con thoi gỗ dâu và gỗ xoan.|Cần biết thoi nào được dùng cho sọc ngang, mẫu chị Vui đã đặt.
+
+@ga_nuoc
+Gà con lông mơ được thả ở ô sát bể; gà con lông vàng được thả ở ô sát hàng rào.
+Sơ đồ cấp nước nối ô sát bể với vòi số bốn, ô sát hàng rào với vòi số sáu.
+Muốn cấp nước cho gà lông mơ thì mở vòi nào?|Gà lông mơ ở ô sát bể nên mở vòi số bốn.
+Mở vòi số sáu sẽ cấp nước cho đàn nào?|Vòi số sáu dẫn tới ô sát hàng rào, nơi đang thả gà lông vàng.
+Vì phải sửa nền ô sát bể, bác chuyển hết gà lông mơ sang ô sát hàng rào.|Đàn lông mơ nay ở sát hàng rào nên cần mở vòi số sáu.
+Bảng chỉ ghi vòi số sáu dẫn tới ô sát hàng rào; hai ống khác vừa thay và chưa đánh số lại.|Thiếu số vòi nối với ô sát bể nơi gà lông mơ đang ở.
+
+@cam_co
+Theo lệ chạy tiếp sức của lớp, người nhận gậy sau Tường phải đem cờ về bàn trọng tài.
+Phiếu thứ tự hôm nay ghi Hà chạy ngay sau Tường, rồi mới tới Mùi và Sinh.
+Ai đem cờ về bàn trọng tài?|Hà nhận gậy ngay sau Tường nên Hà phải đem cờ về bàn.
+Mùi có được giao việc đem cờ theo lệ ấy không?|Mùi chạy sau Hà chứ không nhận gậy trực tiếp từ Tường nên việc đem cờ không thuộc lượt Mùi.
+Lớp đổi lệ, việc đem cờ giao cho người nhận gậy ngay sau Hà.|Theo thứ tự trên phiếu, Mùi chạy ngay sau Hà nên Mùi đem cờ về bàn.
+Phiếu thứ tự chỉ còn đọc được hai lượt cuối là Mùi và Sinh; tên ở ô sau Tường đã bị mực che.|Thiếu tên người nhận gậy trực tiếp từ Tường để giao việc đem cờ.
+
+@om_ruou
+Chum ủ trong hốc đá được đánh dấu bằng vòng dây đay; chum để dưới sàn mang vòng dây gai.
+Người coi kho ghi mẻ tháng giêng có vòng dây gai, mẻ tháng hai có vòng dây đay.
+Mẻ tháng hai được ủ ở đâu?|Mẻ tháng hai mang vòng đay nên được ủ trong hốc đá.
+Muốn lấy chum dưới sàn thì nhìn tìm mẻ tháng nào?|Chum dưới sàn mang vòng gai, dấu của mẻ tháng giêng trong sổ.
+Đợt này chum mang vòng dây đay được ủ dưới mái hiên vì hốc đá ngấm nước.|Mẻ tháng hai có vòng đay nên được ủ dưới mái hiên theo cách xếp mới.
+Người coi kho ghi mẻ tháng giêng có vòng dây gai, còn mẻ tháng hai được chuyển đến lúc chưa kịp ghi dấu dây.|Chưa biết vòng dây trên mẻ tháng hai để suy ra nơi ủ chum.
+
+@gio_luyen
+Đội trống nghỉ tay đúng lúc đội sáo bắt đầu tập và trở lại tập sau đó nửa giờ.
+Trên lịch, đội sáo vào tập lúc ba giờ chiều; đội đàn bầu vào lúc bốn giờ.
+Đội trống tập lại vào lúc nào?|Đội sáo bắt đầu lúc ba giờ nên sau nửa giờ nghỉ đội trống tập lại lúc ba giờ rưỡi.
+Khi đội đàn bầu vào tập, đội trống đã hết giờ nghỉ chưa?|Đội trống đã tập lại từ ba giờ rưỡi, sớm hơn giờ vào của đàn bầu nửa giờ.
+Đội trống kéo giờ nghỉ lên một giờ rưỡi tính từ lúc đội sáo bắt đầu.|Tính từ ba giờ chiều lúc sáo vào, đội trống sẽ trở lại lúc bốn giờ rưỡi.
+Lịch ghi đội sáo tập trong một giờ, đội đàn bầu bắt đầu lúc bốn giờ nhưng không ghi lúc sáo vào.|Chưa biết giờ bắt đầu của đội sáo để tính thêm nửa giờ nghỉ của đội trống.
+
+@hop_kinh
+Thợ ảnh dành kính lọc màu hổ phách cho buổi chụp đồi cát, kính lọc xám cho buổi chụp mặt hồ.
+Bảng đồ nghề ghi kính xám nằm trong hộp da bò còn kính hổ phách ở hộp nhôm.
+Đem hộp nào đi chụp đồi cát?|Buổi chụp đồi cát cần kính hổ phách nên phải mang hộp nhôm.
+Hộp da bò dành cho buổi chụp ở đâu?|Hộp da bò đựng kính xám dành cho người chụp mặt hồ.
+Buổi chụp đồi cát đổi sang dùng kính xám theo yêu cầu mới của thợ ảnh.|Đồi cát nay dùng kính xám nên cần mang hộp da bò.
+Thợ ghi kính xám nằm trong hộp da bò và hai hộp cứng vừa được đưa sang bàn xếp đồ.|Chưa biết hộp nào đang đựng kính hổ phách để chuẩn bị cho buổi chụp đồi cát.
+
+@bong_cot
+Trong nhật ký sân trường, lớp ghi chiều dài bóng cột cờ vào đúng lúc chuông ra chơi vang lên, rồi đo lại sau mười phút.
+Chuông ra chơi hôm ấy vang lúc chín giờ hai mươi; cô tổng phụ trách ra sân lúc chín giờ hai mươi lăm.
+Lần đo thứ hai diễn ra lúc mấy giờ?|Chuông vang lúc chín giờ hai mươi nên lần đo sau mười phút rơi vào chín giờ ba mươi.
+Khi cô tổng phụ trách ra sân, lớp đã đến giờ đo lần hai chưa?|Giờ đo lần hai là chín giờ ba mươi, muộn hơn lúc cô ra sân năm phút.
+Lớp rút khoảng cách giữa hai lần đo xuống còn ba phút và vẫn bắt đầu lúc có chuông.|Ba phút sau chuông chín giờ hai mươi là chín giờ hai mươi ba.
+Cô tổng phụ trách ra sân lúc chín giờ hai mươi lăm; chuông hôm ấy do bác trực đánh, không theo giờ thường lệ.|Cần biết lúc chuông thực sự vang để xác định mốc cách đó mười phút.
+
+@vien_da
+Nhóm quan sát chỉ gọi một viên đá là mẫu đạt khi nó lọt vòng đồng nhưng bị giữ lại trên sàng.
+Trong lần thử, đá Xám lọt vòng rồi nằm lại trên sàng; đá Nâu lọt cả vòng lẫn sàng.
+Viên nào đạt tiêu chí của nhóm?|Đá Xám vừa lọt vòng vừa nằm lại trên sàng nên đáp ứng đủ hai điều kiện.
+Vì sao chỉ nhìn kết quả ở vòng đồng chưa tách được hai viên?|Cả hai đều lọt vòng, trong khi tiêu chí còn đòi viên đá phải bị sàng giữ lại.
+Nhóm đổi sang chọn mẫu lọt qua cả vòng đồng lẫn sàng.|Đá Nâu lọt qua cả hai dụng cụ nên là mẫu đạt theo tiêu chí mới.
+Cả hai viên đều lọt vòng; đá Nâu đã lọt sàng, còn dòng kết quả thử sàng của đá Xám bị nhòe.|Chưa biết đá Xám có bị sàng giữ lại không, trong khi đá Nâu đã lọt qua nên không đạt.
+
+@den_bong
+Trong trò bóng tường, thắng cuộc là chiếc đèn khiến bóng miếng bìa cao hơn hai gang tay.
+Khi giữ bìa đứng yên, đèn Cam cho bóng cao đúng hai gang, đèn Nâu cho bóng cao ba gang.
+Chiếc đèn nào thắng cuộc?|Đèn Nâu cho bóng ba gang nên vượt ngưỡng hai gang của trò chơi.
+Đèn Cam có được tính đồng giải vì bóng vừa chạm vạch không?|Bóng đèn Cam chỉ bằng hai gang trong khi luật yêu cầu cao hơn hai gang.
+Lượt mới dành giải cho chiếc đèn có bóng vừa chạm vạch hai gang.|Đèn Cam tạo đúng hai gang bóng nên thắng theo luật mới.
+Bóng do đèn Cam tạo ra vừa chạm vạch hai gang; bóng của đèn Nâu vượt một vạch phấn chưa ghi độ cao.|Thiếu độ cao bóng của đèn Nâu so với ngưỡng hai gang nên chưa biết có đèn nào thắng.
+
+@giay_tham
+Lớp chọn loại giấy hút hết vũng nước chậm nhất là lúc đồng hồ cát chảy hết. Loại nào còn nước dù chỉ một giọt cũng trượt.
+Đến lúc hạt cát cuối rơi, tờ Trúc còn một giọt, tờ Lau đã khô mặt bàn bên dưới.
+Tờ giấy nào được chọn?|Tờ Lau đã hút hết vũng nước khi hết giờ, còn giọt dưới tờ Trúc khiến tờ ấy trượt.
+Một giọt dưới tờ Trúc có thể bỏ qua khi chấm không?|Tờ Trúc còn nước và quy ước đã loại cả trường hợp sót một giọt.
+Lượt khác cần tìm tờ làm nước rút chậm hơn; lớp so hai tờ đến đúng lúc cát chảy hết.|Tờ Trúc vẫn còn giọt nước khi dưới tờ Lau đã khô nên nước rút chậm hơn ở tờ Trúc.
+Khi cát chảy hết, dưới tờ Trúc còn một giọt; mặt bàn dưới tờ Lau chưa được ai nhìn tới.|Biết tờ Trúc trượt nhưng còn thiếu tình trạng vũng nước dưới tờ Lau lúc hết cát.
+
+@can_cat
+Tổ cân để mẫu cát mịn trong cốc Sậy, mẫu cát thô trong cốc Nứa; cả hai được cân riêng từng cốc.
+Cốc Sậy nặng 90 g khi rỗng, 150 g khi đầy; cốc Nứa nặng 70 g khi rỗng, 140 g khi đầy.
+Mẫu cát mịn hay cát thô nặng hơn?|Sau khi trừ bì, cát mịn ở cốc Sậy nặng 60 g còn cát thô ở cốc Nứa nặng 70 g, nên mẫu thô nặng hơn.
+Cát mịn nhẹ hơn cát thô bao nhiêu nếu bỏ phần cốc?|Cát mịn trong Sậy nặng 60 g, cát thô trong Nứa nặng 70 g nên mẫu mịn nhẹ hơn 10 g.
+Lượt sau nhóm không so lượng cát mà chọn chiếc nặng hơn khi nhấc cả cốc đầy.|Nhóm chọn chiếc cốc nào trong lượt này?|So cả vỏ lẫn cát thì cốc Sậy nặng 150 g, hơn 140 g của cốc Nứa.
+Cốc Sậy nặng 90 g khi rỗng, 150 g khi đầy; cân cốc Nứa lúc đầy được 140 g.|Còn thiếu khối lượng cốc Nứa rỗng để trừ ra lượng cát và so với 60 g trong cốc Sậy.
+
+@tieng_go
+Nhóm thử tiếng vang chỉ giữ bản thu có tiếng gõ thứ hai cách tiếng đầu đúng bốn nhịp phách.
+Trong bản Suối, tiếng đầu ở nhịp ba và tiếng sau ở nhịp bảy; bản Đồi có hai tiếng ở nhịp hai và nhịp bảy.
+Bản thu nào được giữ?|Hai tiếng trong bản Suối cách nhau bốn nhịp nên bản Suối được giữ.
+Vì sao cùng có tiếng ở nhịp bảy mà bản Đồi không được chọn?|Bản Đồi bắt đầu ở nhịp hai nên khoảng cách là năm nhịp, dài hơn mức bốn nhịp.
+Nhóm cần tìm bản có hai tiếng gõ cách nhau đúng năm nhịp.|Hai tiếng trong bản Đồi nằm ở nhịp hai và nhịp bảy nên cách nhau đúng năm nhịp.
+Bản Đồi có tiếng ở nhịp hai và bảy; bản Suối có tiếng sau ở nhịp bảy nhưng mất dấu đặt tiếng đầu.|Thiếu nhịp của tiếng gõ đầu bản Suối để xét khoảng cách bốn nhịp; bản Đồi cách năm nhịp.
+
+@nuoc_len
+Cầu ván chỉ được mở khi nước thấp hơn vạch sơn trên cọc. Chạm đúng vạch vẫn phải đóng.
+Lúc sáu giờ nước chạm vạch, đến bảy giờ nước đã rút xuống dưới vạch một đốt tay.
+Trong hai lần quan sát, lần nào đủ điều kiện mở cầu?|Lần bảy giờ nước thấp hơn vạch nên đủ điều kiện mở cầu.
+Lúc sáu giờ người qua cầu bảo nước chưa vượt vạch thì được đi, họ thiếu ý nào?|Sáu giờ nước ngang vạch trong khi quy định đòi nước phải thấp hơn vạch mới mở.
+Ngày diễn tập chỉ chọn đúng thời điểm nước ngang vạch để đánh dấu mép nước.|Tổ diễn tập nên đánh dấu mép nước ở lần quan sát nào?|Sáu giờ nước chạm vạch nên đó là lúc phù hợp để đánh dấu.
+Lúc sáu giờ nước chạm vạch, bảy giờ người trực chỉ ghi trời đã tạnh.|Thiếu vị trí mực nước lúc bảy giờ so với vạch sơn nên chưa biết lần nào đủ điều kiện mở.
+
+@co_kho
+Tổ làm tiêu bản cất bó cỏ vào tủ ngay ngày kế sau khi hai lần cân liên tiếp cho cùng kết quả.
+Nhật ký bó cỏ may ghi thứ hai 54 g, thứ ba 50 g, thứ tư 50 g; tổ chỉ cân một lần mỗi ngày.
+Theo lịch đó, tổ cất bó cỏ may hôm nào?|Hai lần cân thứ ba và thứ tư cùng được 50 g nên bó cỏ được cất vào thứ năm.
+Tại sao chưa thể cất bó cỏ vào thứ tư dựa trên hai lần cân đầu?|Thứ hai cân được 54 g còn thứ ba 50 g nên hai lần đầu chưa bằng nhau.
+Quy trình mới yêu cầu cất bó cỏ ngay trong ngày ghi nhận lần cân bằng lần trước.|Thứ tư cân được 50 g như thứ ba nên tổ cất bó cỏ ngay thứ tư.
+Nhật ký ghi thứ hai 54 g và thứ ba 50 g, ô kết quả từ thứ tư trở đi chưa được điền.|Chưa có lần cân nào được ghi bằng lần ngay trước nên chưa xác định được ngày cất bó cỏ.
+
+@vuon_rong
+Sổ chăm rêu quy định khay nào đã tưới buổi sáng thì bỏ lượt tưới chiều cùng ngày.
+Sáng nay người trực đánh dấu đã tưới khay Vách; khay Hiên được ghi rõ là chưa tưới.
+Khay nào phải bỏ lượt tưới chiều theo sổ?|Khay Vách đã được tưới sáng nay nên phải bỏ lượt chiều cùng ngày.
+Có thể lấy quy định ấy làm lý do bỏ tưới chiều cho khay Hiên không?|Khay Hiên chưa tưới sáng nên không thuộc trường hợp phải bỏ lượt chiều theo quy định đó.
+Vì thay giá thể, hôm nay chỉ bỏ lượt chiều ở khay chưa tưới sáng để giữ nguyên mẫu khô.|Khay Hiên chưa tưới sáng nên theo quy định riêng hôm nay phải bỏ lượt chiều.
+Phiếu sáng ghi đã tưới một trong hai khay, nhưng nhãn khay dính vào phiếu đã bong mất.|Thiếu tên khay đã tưới buổi sáng để chọn đúng khay bỏ lượt chiều.
+
+@ong_am
+Lúc chỉnh đàn ống, thợ chọn ống có tiếng thấp hơn tiếng mẫu. Ống trùng đúng tiếng mẫu được giữ nguyên.
+Phiếu nghe thử ghi ống Đồng trùng tiếng mẫu, còn ống Thiếc thấp hơn mẫu.
+Người thợ phải chỉnh ống nào theo tiêu chí đó?|Ống Thiếc có tiếng thấp hơn mẫu nên là ống được chọn để chỉnh.
+Vì sao ống Đồng không nằm trong lượt chỉnh?|Ống Đồng trùng tiếng mẫu và thuộc trường hợp được giữ nguyên.
+Trong buổi dạy, thợ chọn đúng ống trùng tiếng mẫu để học trò nghe đối chiếu.|Thợ chọn ống nào cho học trò nghe?|Ống Đồng trùng tiếng mẫu nên được chọn cho học trò nghe.
+Phiếu nghe chỉ ghi ống Đồng trùng tiếng mẫu, ống Thiếc có tiếng khác mẫu nhưng chưa đánh dấu cao hay thấp.|Cần biết ống Thiếc cao hay thấp hơn mẫu mới quyết định có ống nào phải chỉnh.
+
+@ban_khac
+Danh mục lưu trữ xếp bản khắc theo năm khắc xong, dù năm in lần đầu có thể muộn hơn.
+Bản Khóm Tre khắc xong năm 1932 và in lần đầu năm 1935. Bản Bến Lau khắc xong năm 1934, in lần đầu ngay năm đó.
+Bản nào đứng trước nếu xếp từ cũ đến mới theo danh mục?|Tính theo năm khắc xong thì Khóm Tre năm 1932 đứng trước Bến Lau năm 1934.
+Nếu theo dõi lần đầu bạn đọc thấy bản in thì thứ tự có đảo không?|Bến Lau in năm 1934, trước lần in Khóm Tre năm 1935, nên thứ tự đảo so với năm khắc.
+Đợt trưng bày này xếp từ cũ đến mới theo năm in lần đầu.|Theo thứ tự trưng bày, bản nào đứng trước?|Theo năm in thì Bến Lau năm 1934 đứng trước Khóm Tre năm 1935.
+Sổ ghi Khóm Tre in lần đầu năm 1935, Bến Lau khắc xong năm 1934 rồi in ngay; riêng năm khắc Khóm Tre bị mất.|Thiếu năm khắc xong bản Khóm Tre để xếp nó trước hay sau bản Bến Lau.
+
+@ban_sao
+Bảo tàng chỉ đưa bản sao vào tủ kính nếu biết nó được chép trực tiếp từ bản gốc; chép qua một bản sao khác thì để ở kệ đọc.
+Phiếu ghi bản B do thợ chép từ bản A là bản gốc, còn bản C chép lại từ B.
+Trong hai bản sao, bản nào được đưa vào tủ kính?|B chép thẳng từ bản gốc A nên đủ điều kiện vào tủ kính.
+Tại sao bản C lại ở kệ đọc dù cuối cùng cũng lần về được A?|C được chép qua bản B nên có một bản sao trung gian, đúng trường hợp xếp ở kệ đọc.
+Tủ chuyên đề mới chỉ trưng bản đã qua đúng một bản sao trung gian tính từ bản gốc.|Bản nào được chọn cho tủ chuyên đề?|C chép từ B mà B chép từ A nên C là bản qua đúng một bản trung gian.
+A là bản gốc, C chép từ B; phiếu nguồn của B chỉ ghi tên người chép.|Chưa biết B có chép trực tiếp từ A không, còn C chắc chắn chép qua B.
+
+@thu_son
+Người lập mục lục ảnh xếp ảnh theo ngày bấm máy, không dùng ngày gửi ảnh.
+Ảnh Bãi Cạn gửi thứ sáu, chụp trước ngày gửi hai ngày; ảnh Bến Ngang chụp thứ năm cùng tuần.
+Nếu xếp đúng mục lục, ảnh nào đứng trước?|Bãi Cạn được chụp thứ tư nên đứng trước Bến Ngang chụp thứ năm.
+Nếu ghi thêm tháng ngày vào nhãn của ảnh đứng đầu mục lục tuần ấy, cần ghi thứ mấy?|Ảnh đứng đầu là Bãi Cạn vì mục lục lấy ngày bấm máy, tức thứ tư khi lùi hai ngày từ thứ sáu.
+Tập ảnh thử lần này xếp theo ngày chụp từ muộn đến sớm.|Ảnh nào đứng đầu tập thử?|Bến Ngang chụp thứ năm nên đứng trước Bãi Cạn chụp thứ tư khi xếp ngược thời gian.
+Ảnh Bãi Cạn gửi thứ sáu, không rõ gửi ngay hay gửi sau khi chụp; ảnh Bến Ngang chụp thứ năm.|Thiếu ngày bấm máy ảnh Bãi Cạn hoặc khoảng cách từ lúc chụp đến thứ sáu gửi ảnh.
+
+@tu_thu
+Gia đình cho biết lá thư có nhắc đám cưới được viết sau lễ cưới đúng một tuần.
+Sổ nhà ghi lễ cưới diễn ra ngày 12 tháng ba; buổi chụp ảnh cả nhà diễn ra ngày 15 tháng ba.
+Lá thư ấy được viết ngày nào?|Một tuần sau lễ cưới ngày 12 tháng ba là ngày 19 tháng ba.
+Khi lá thư được viết thì buổi chụp ảnh đã qua chưa?|Thư viết ngày 19 tháng ba theo mốc cưới nên buổi chụp ngày 15 đã qua.
+Gia đình đính chính rằng thư được viết trước đám cưới đúng một tuần để hẹn người về.|Một tuần trước lễ cưới ngày 12 tháng ba là ngày 5 tháng ba.
+Sổ nhà ghi ngày 15 tháng ba chụp ảnh cả nhà; dòng ghi ngày cưới bị rách mất.|Còn thiếu ngày cưới để tính ngày viết thư cách lễ cưới đúng một tuần.
+
+@hang_gach
+Thợ lát đánh số hàng gạch từ cổng vào. Theo bản vẽ, mạch thoát nước nằm ngay sau hàng có viên gạch chạm lá.
+Sổ nghiệm thu đặt viên chạm lá ở hàng thứ bảy, viên chạm cá ở hàng thứ chín.
+Mạch thoát nước nằm giữa hai hàng nào?|Viên chạm lá nằm ở hàng bảy nên mạch ngay sau nó nằm giữa hàng bảy và hàng tám.
+Đi từ cổng vào thì gặp mạch thoát nước hay viên chạm cá trước?|Mạch ở sau hàng bảy nên gặp trước viên chạm cá nằm ở hàng chín.
+Bản sửa đặt mạch thoát nước ngay trước hàng có viên gạch chạm cá.|Viên chạm cá ở hàng chín nên mạch mới nằm giữa hàng tám và hàng chín.
+Sổ nghiệm thu chỉ định được viên chạm cá ở hàng chín; không còn số hàng của viên chạm lá.|Thiếu số hàng chứa viên chạm lá để xác định hai hàng kề mạch thoát nước.
+
+@buc_rem
+Sân khấu dùng rèm có tua dài cho hồi kết, rèm không tua cho phần chào đầu.
+Sổ giặt cho biết rèm tua dài khô sau mười một giờ trưa, rèm không tua đã khô từ tám giờ sáng.
+Nếu chỉ được đem rèm đi khi đã khô, đạo cụ hồi kết có thể rời chỗ phơi từ lúc nào?|Hồi kết cần rèm tua dài nên phải chờ sau mười một giờ trưa.
+Tám giờ rưỡi sáng có thể lấy rèm cho phần nào?|Rèm không tua đã khô từ tám giờ nên có thể lấy cho phần chào đầu.
+Đạo diễn đổi sang dùng rèm không tua cho hồi kết buổi diễn này.|Rèm hồi kết nay là loại không tua nên có thể lấy từ tám giờ sáng.
+Rèm không tua đã khô từ tám giờ; rèm tua dài được chuyển sang sân khác mà sổ không ghi lúc khô.|Thiếu giờ khô của rèm tua dài, loại cần cho hồi kết.
+
+@phien_dich
+Buổi kể chuyện có hai lượt; người kể tiếng Tày ở lượt đầu, người kể tiếng Việt ở lượt sau.
+Theo lịch thu âm, chỉ lượt ngay sau giờ giải lao được thu; giải lao nằm giữa hai lượt kể.
+Phần kể bằng tiếng nào được thu âm?|Lượt sau giải lao là lượt thứ hai, tức phần kể bằng tiếng Việt.
+Phần tiếng Tày diễn ra trước hay sau khi máy bắt đầu thu lượt được chọn?|Tiếng Tày thuộc lượt đầu nên diễn ra trước giờ giải lao và trước lượt thu.
+Hai người kể đổi thứ tự, người kể tiếng Tày nhận lượt sau cùng.|Lượt sau giải lao nay là phần tiếng Tày nên máy sẽ thu tiếng Tày.
+Hai lượt kể cách nhau một giờ giải lao; người thu chỉ ghi rằng đã thu đúng một lượt.|Thiếu thông tin máy thu lượt trước hay lượt sau giải lao để suy ra ngôn ngữ được thu.
+
+@da_quyen
+Sổ buộc sách ghi tập bìa da có thêm tám trang phụ bản so với phần ruột thường.
+Người kiểm đếm được phần ruột thường của tập này có 64 trang, chưa tính bất kỳ phụ bản nào.
+Tập bìa da có tổng cộng bao nhiêu trang?|Cộng tám trang phụ bản vào 64 trang ruột được 72 trang.
+Nếu bản khác bỏ đúng phần phụ bản nhưng giữ nguyên ruột thì mỏng hơn tập hoàn chỉnh bao nhiêu phần tổng số trang? (Trả lời bằng phân số tối giản.)|Tập hoàn chỉnh có 64 cộng 8 bằng 72 trang, nên tám trang bị bỏ chiếm một phần chín tổng số trang.
+Lần đóng lại bỏ hai trong tám trang phụ bản, còn giữ nguyên phần ruột.|Phần ruột 64 trang cộng sáu trang phụ bản còn giữ lại thành 70 trang.
+Người kiểm mới đếm phần ruột đến trang 40 rồi tạm dừng và chưa ghi tổng số trang ruột.|Thiếu độ dài toàn bộ phần ruột để cộng với tám trang phụ bản.
+
+@nhan_cu
+Trong sổ kiểm kê, hiện vật mượn chỉ mang nhãn tạm đến ngày được chủ cũ tặng hẳn; từ ngày tặng mới mang nhãn chính.
+Phiếu chiếc lược ghi nhà bà Huệ cho mượn ngày 2 tháng tư rồi ký giấy tặng ngày 18 tháng tư.
+Chiếc lược bắt đầu mang nhãn chính ngày nào?|Giấy tặng có hiệu lực ngày 18 tháng tư nên từ ngày ấy chiếc lược mang nhãn chính.
+Ngày 10 tháng tư chiếc lược phải mang loại nhãn nào?|Ngày 10 nằm sau ngày mượn nhưng trước ngày tặng nên chiếc lược còn mang nhãn tạm.
+Quy định riêng của đợt này yêu cầu chờ đúng hai ngày sau ngày ký giấy tặng mới gắn nhãn chính.|Ký giấy ngày 18 tháng tư nên chờ hai ngày thì gắn nhãn chính ngày 20 tháng tư.
+Phiếu chiếc lược ghi ngày mượn là 2 tháng tư và có giấy tặng đi kèm nhưng ô ngày ký bị mất.|Cần ngày chủ cũ chính thức tặng chiếc lược để xác định lúc đổi sang nhãn chính.
+
+@nen_san
+Khi ghép hai tấm ván, thợ chỉ tính phần lộ ra của tấm sau vì đầu tấm sau chồng lên tấm trước đến đúng vạch.
+Tấm trước dài 80 cm, tấm sau dài 60 cm; đầu mỗi tấm có vạch cách mép 10 cm dùng làm mốc lắp.
+Ghép xong thì dải ván dài bao nhiêu?|Tấm sau chỉ thêm 50 cm sau khi trừ đoạn chồng, nên cả dải dài 130 cm.
+Thợ cộng hai chiều dài rồi chỉ trừ một khoảng từ mép tới vạch, có đúng không?|Đúng, cách ghép chỉ tạo một đoạn chồng dài 10 cm nên phải trừ một lần.
+Thợ đổi mối ghép thành giáp đầu, hai tấm không chồng lên nhau.|Khi giáp đầu không mất phần chồng nên dải ván dài 80 cộng 60 bằng 140 cm.
+Hai tấm dài 80 cm và 60 cm; cả hai đều có vạch lắp nhưng sổ không ghi vạch cách mép bao xa.|Cần biết hai tấm chồng lên nhau bao nhiêu để trừ khỏi tổng 140 cm.
+
+@xep_chu
+Cuộc thi xếp chữ dành giải cho đội ghép được nhiều tiếng khác nhau nhất; tiếng lặp chỉ tính lần đầu.
+Đội Gạo ghép “mưa, mưa, rào, rơi”; đội Khoai ghép “nắng, qua, bờ, tre”.
+Đội nào được giải theo cách đếm của cuộc thi?|Khoai có bốn tiếng khác nhau còn Gạo chỉ có ba vì tiếng “mưa” lặp lại, nên Khoai được giải.
+Có thể lấy việc mỗi đội đều xếp bốn thẻ để bảo hai đội hòa không?|Bốn thẻ của Gạo chứa một tiếng lặp nên chỉ được ba điểm theo luật đếm tiếng khác nhau.
+Ở lượt tìm tiếng được lặp lại, mỗi lần một tiếng xuất hiện thêm được một điểm và đội nhiều điểm nhất thắng.|Gạo có thêm một lần xuất hiện của “mưa” còn Khoai không có tiếng lặp nên Gạo thắng.
+Đội Gạo ghép “mưa, mưa, rào, rơi”; đội Khoai đã ghép xong bốn thẻ nhưng mặt chữ còn úp.|Chưa biết bốn tiếng đội Khoai ghép có trùng nhau không để so với ba tiếng khác nhau của đội Gạo.
+
+@tien_chi
+Thủ quỹ ghi tiền còn lại sau từng lần chi, và chỉ khoản đã trả mới được trừ khỏi quỹ.
+Sáng nay quỹ có 200 nghìn đồng, đã trả 70 nghìn tiền in; khoản 30 nghìn tiền cước mới nhận báo giá.
+Số dư hiện ghi là bao nhiêu?|Chỉ 70 nghìn tiền in đã trả nên số dư là 200 trừ 70, còn 130 nghìn đồng.
+Nếu chiều trả đúng khoản cước đã báo thì sau đó số dư còn bao nhiêu?|Sau tiền in còn 130 nghìn, trả tiếp 30 nghìn tiền cước thì còn 100 nghìn đồng.
+Ở cột tiền có thể dùng, thủ quỹ giữ lại cả khoản đã được báo giá dù chưa trả.|Cột tiền có thể dùng còn bao nhiêu?|Trừ cả 70 nghìn tiền in lẫn 30 nghìn giữ cho tiền cước thì còn 100 nghìn đồng có thể dùng.
+Sáng quỹ có 200 nghìn đồng, hóa đơn in ghi 70 nghìn và báo giá cước là 30 nghìn, nhưng hóa đơn in chưa ghi đã thanh toán hay chưa.|Cần biết 70 nghìn tiền in đã thực trả chưa mới xác định được số dư.
+
+@ma_hen
+Phòng thu gọi từng cặp theo thứ tự ghi trên phiếu, người thứ hai bắt đầu ngay sau phần của người thứ nhất.
+Phiếu chiều ghi Thu trước rồi tới Bội; đồng hồ đặt hai mươi phút cho lượt đầu, giờ mở phiếu là hai giờ.
+Bội bắt đầu đọc lúc mấy giờ?|Bội vào ngay sau phần hai mươi phút của Thu bắt đầu lúc hai giờ nên tới lượt lúc hai giờ hai mươi.
+Lúc hai giờ mười phần đọc thuộc về ai?|Hai giờ mười còn nằm trong lượt đầu dài hai mươi phút của Thu nên chưa tới lượt Bội.
+Phòng thu chèn mười phút thử tiếng giữa hai phần đọc trong phiếu chiều.|Thu đọc xong lúc hai giờ hai mươi nên sau mười phút thử tiếng Bội bắt đầu lúc hai giờ ba mươi.
+Phiếu ghi Thu trước Bội và bắt đầu lúc hai giờ, nhưng thời lượng Thu đọc chưa được điền.|Chưa có thời lượng phần của Thu để tính giờ đến lượt Bội.
+
+@thuyen_day
+Mỗi chuyến thuyền khảo sát dừng ở trạm ngay trước cửa sông để ghi số chim, còn tại cửa sông chỉ đo nước.
+Sổ tuyến ghi các trạm theo thứ tự Đầm Lau, Cồn Sỏi, Cửa Sông, Bãi Nồm.
+Số chim được ghi ở trạm nào?|Trạm nằm ngay trước Cửa Sông là Cồn Sỏi nên tổ ghi số chim ở Cồn Sỏi.
+Đầm Lau có phải nơi ghi chim theo chỉ dẫn ấy không?|Giữa Đầm Lau và Cửa Sông còn trạm Cồn Sỏi nên Đầm Lau không phải trạm ngay trước.
+Chuyến về đi ngược hẳn thứ tự trên sổ và vẫn ghi chim tại trạm ngay trước khi đến Cửa Sông.|Đi ngược tuyến thì Bãi Nồm nằm ngay trước Cửa Sông nên tổ ghi chim ở Bãi Nồm.
+Sổ kể tên Đầm Lau, Cồn Sỏi, Cửa Sông và Bãi Nồm theo bảng chữ cái, chưa ghi thứ tự thuyền ghé.|Thiếu thứ tự các trạm trên đường đi để biết nơi nào nằm ngay trước Cửa Sông.
+
+@muon_phong
+Hội đọc chỉ dùng được phòng có bàn dài nếu phòng ấy trống suốt buổi sáng, từ tám giờ đến mười giờ.
+Phòng Dừa có bàn dài nhưng chín giờ có người đặt; phòng Cau cũng có bàn dài và đến trưa mới có lịch.
+Hội đọc có thể chọn phòng nào?|Phòng Cau có bàn dài và trống suốt từ tám đến mười giờ nên đủ cả hai điều kiện.
+Vì sao thấy phòng Dừa trống lúc tám giờ vẫn chưa chọn được?|Lịch chín giờ của phòng Dừa cắt ngang hai giờ hội đọc cần dùng.
+Hội đọc rút buổi họp xuống chỉ còn từ tám giờ đến tám giờ rưỡi, cả hai phòng đều mở cửa từ tám giờ.|Cả Dừa lẫn Cau đều có bàn dài và chưa vướng lịch nào trước tám giờ rưỡi nên chọn được cả hai.
+Phòng Dừa có bàn dài nhưng đã đặt lúc chín giờ; phòng Cau trống đến trưa, còn danh mục bàn ghế phòng Cau bị thiếu.|Thiếu thông tin phòng Cau có bàn dài hay không, trong khi phòng Dừa đã vướng giờ.
+
+@bien_vai
+Áo của phường hát chỉ được gấp cất sau khi tháo hết ghim ở gấu áo.
+Phiếu kiểm ghi áo Mây đã tháo hết ghim, áo Sóng còn một ghim khuất dưới lớp lót gấu.
+Trong hai áo, chiếc nào đã qua bước cần thiết để gấp cất?|Áo Mây đã tháo hết ghim nên qua được bước kiểm gấu trước khi gấp.
+Chiếc ghim khuất có làm đổi quyết định với áo Sóng không?|Áo Sóng vẫn còn ghim ở gấu nên chưa đạt yêu cầu dù nhìn ngoài không thấy.
+Bàn sửa chỉ nhận áo còn ghim ở gấu để thợ tháo, áo sạch ghim chuyển đi ngay.|Áo nào được giữ lại ở bàn sửa?|Áo Sóng còn ghim dưới lớp lót nên chiếc cần giữ lại ở bàn sửa là áo Sóng.
+Phiếu chỉ ghi áo Sóng còn một ghim ở gấu, còn áo Mây được ghi đã kiểm cổ áo.|Chưa rõ ở gấu áo Mây còn ghim không, nên chỉ biết chắc áo Sóng chưa qua bước kiểm.
+
+@cho_muoi
+Theo hợp đồng, chuyến nào chở đủ từ mười bao muối trở lên mới được tính là chuyến đầy.
+Sổ bến Bàu ghi chuyến sớm chở chín bao rồi nhận thêm một bao trước lúc rời bến; chuyến trưa chỉ chở chín bao.
+Chuyến nào được tính là chuyến đầy?|Chuyến sớm rời bến với mười bao nên vừa đạt ngưỡng chuyến đầy.
+Vì sao đếm hàng lúc vừa chất chín bao có thể xếp sai chuyến sớm?|Sổ còn ghi một bao được thêm trước lúc đi, nâng chuyến sớm lên đúng mười bao.
+Hợp đồng đợt này đổi ngưỡng chuyến đầy thành phải chở nhiều hơn mười bao.|Chuyến sớm có mười bao và chuyến trưa có chín nên không chuyến nào vượt mười bao.
+Chuyến trưa chở chín bao; chuyến sớm ban đầu chất chín bao rồi xe đẩy chở thêm hàng ra cầu bến.|Chưa biết có bao muối nào từ xe đẩy thực sự được đưa lên chuyến sớm trước khi đi.
+
+@anh_mau
+Người phục chế phải dùng đúng tấm ảnh chụp trước lần sơn cửa đầu tiên để so màu cửa gốc.
+Nhật ký ghi cửa sơn lần đầu vào tháng sáu; tấm ảnh Rêu chụp tháng tư, tấm ảnh Vôi chụp tháng tám cùng năm.
+Tấm ảnh nào phù hợp để so màu cửa gốc?|Ảnh Rêu chụp tháng tư, trước lần sơn tháng sáu nên phù hợp để xem màu cửa gốc.
+Ảnh Vôi có thể dùng để tả màu cửa ở giai đoạn nào trong hai giai đoạn?|Ảnh Vôi chụp tháng tám sau lần sơn tháng sáu nên chỉ cho thấy cửa ở giai đoạn sau sơn.
+Người phục chế chuyển sang tìm ảnh chụp sau lần sơn đầu tiên để đối chiếu lớp sơn mới.|Người phục chế cần tấm ảnh nào cho lần đối chiếu này?|Ảnh Vôi chụp tháng tám, sau lần sơn tháng sáu nên phù hợp với yêu cầu mới.
+Ảnh Rêu chụp tháng tư và ảnh Vôi chụp tháng tám cùng năm; nhật ký chỉ ghi cửa được sơn lần đầu trong năm ấy.|Thiếu thời điểm sơn lần đầu so với hai buổi chụp để biết ảnh nào có trước lần sơn.
+
+@xuong_diem
+Ở xưởng đóng đàn, thùng đàn chỉ sang bàn lắp dây sau khi thợ sơn ký tên vào sổ hoàn thiện.
+Sổ chiều có chữ ký thợ sơn cạnh đàn Cầm; cạnh đàn Nguyệt chỉ có chữ ký của người vận chuyển.
+Chiếc đàn nào đã đủ điều kiện sang bàn lắp dây theo sổ?|Đàn Cầm có chữ ký thợ sơn nên được chuyển sang bàn lắp dây theo điều kiện đã nêu.
+Chữ ký cạnh đàn Nguyệt thiếu điều gì để dùng làm căn cứ?|Người ký cho đàn Nguyệt là người vận chuyển, trong khi xưởng đòi chữ ký của thợ sơn.
+Đợt kiểm hàng này chỉ gọi tên đàn có chữ ký người vận chuyển để đối chiếu sổ giao.|Đàn nào được gọi để đối chiếu sổ giao?|Đàn Nguyệt có chữ ký người vận chuyển nên được gọi đối chiếu.
+Sổ chiều có hai chữ ký cạnh hai đàn, nhưng phần ghi ai là thợ sơn và ai là người vận chuyển đã bị nước làm nhòe.|Chưa biết chữ ký nào thuộc thợ sơn nên không xác định được đàn đủ điều kiện lắp dây.
+
+@cho_ca
+Khách chọn mẻ cá trong rổ viền xanh; loại cá này bán theo cân đã trừ đúng bì của rổ.
+Rổ viền xanh cân cả bì được 6 kg, rổ viền đỏ cân cả bì được 7 kg; mỗi rổ rỗng đều nặng 1 kg.
+Người mua phải trả tiền cho bao nhiêu kg cá?|Trừ bì 1 kg khỏi 6 kg của rổ viền xanh thì còn 5 kg cá tính tiền.
+Nếu ai thu tiền đủ 6 kg thì họ đã tính nhầm phần nào?|Trong 6 kg có cả 1 kg của rổ rỗng mà quy ước đòi trừ ra.
+Khách lấy rổ viền xanh; chuyến hàng này bán trọn cả cá lẫn rổ và tính giá theo khối lượng nguyên kiện.|Người mua phải trả tiền cho bao nhiêu kg hàng?|Vì tính cả rổ nên khối lượng dùng tính tiền là đủ 6 kg của nguyên kiện.
+Cân cả rổ viền xanh được 6 kg; chiếc rổ mẫu bên cạnh nặng 1 kg nhưng khác cỡ với rổ dùng đựng cá.|Thiếu khối lượng rỗng của chính chiếc rổ chứa cá để trừ khỏi số cân cả bì.
+
+@duong_tuan
+Tổ tuần đê quay về khi đã đi được một nửa quãng đường từ nhà trực tới điếm cuối; đường về theo đúng lối cũ.
+Bản đồ đo đoạn từ nhà trực tới điếm cuối dài tám cây số, cọc gạo nằm cách nhà trực bốn cây số trên đường ấy.
+Tổ sẽ quay đầu ở đâu?|Nửa đoạn tám cây số là bốn cây số, vừa đúng vị trí cọc gạo.
+Khi về nhà trực, tổ đã đi tổng cộng bao xa?|Tổ đi bốn cây số tới cọc gạo rồi về bốn cây số theo lối cũ nên đi tám cây số.
+Tổ được giao tới tận điếm cuối rồi mới quay về theo lối cũ.|Qua cọc gạo còn phải đi mấy cây số mới được quay đầu?|Tổ phải tới điếm cuối cách nhà trực tám cây số nên sau cọc gạo ở cây số bốn còn phải đi bốn cây số.
+Bản đồ chỉ ghi cọc gạo cách nhà trực bốn cây số; đoạn từ nhà trực tới điếm cuối bị mất số đo.|Chưa biết tổng chiều dài đến điếm cuối nên không thể đặt điểm quay đầu ở nửa đường.
+
+@ve_muc
+Ban vẽ chỉ ký duyệt nét mực khi mực đã khô và đã qua ít nhất một giờ kể từ lúc kẻ xong.
+Trên phiếu tranh Sen ghi kẻ xong lúc tám giờ mười, tranh Sậy kẻ xong lúc tám giờ bốn mươi; cả hai tranh đều đã khô khi đem tới.
+Đến chín giờ rưỡi, tranh nào đã qua thời gian chờ ký?|Sen đã chờ tám mươi phút còn Sậy mới chờ năm mươi phút nên chỉ Sen đủ một giờ.
+Tranh Sậy sớm nhất mấy giờ mới đủ thời gian quy định?|Cộng một giờ vào lúc kẻ xong tám giờ bốn mươi thì Sậy đủ thời gian lúc chín giờ bốn mươi.
+Buổi ký thử cho phép duyệt khi mực đã khô và đã qua ít nhất bốn mươi phút từ lúc kẻ xong.|Đến chín giờ rưỡi Sen đã qua tám mươi phút và Sậy qua năm mươi phút nên cả hai đủ điều kiện.
+Cả hai tranh đã khô nhưng phiếu chỉ còn ghi Sậy kẻ xong lúc tám giờ bốn mươi; ô giờ của Sen bị lem.|Chưa biết giờ kẻ xong tranh Sen để xét nó có đủ một giờ, còn Sậy mới chờ năm mươi phút.
+
+@lich_go
+Sổ lò quy định mỗi tấm gỗ phải nằm ở giá hong đủ hai ngày tròn trước lúc đưa vào gian đánh bóng.
+Phiếu của tấm gỗ lim ghi đặt lên giá lúc trưa thứ ba; tấm gỗ dổi được đưa lên muộn hơn đúng một ngày.
+Tấm lim sớm nhất khi nào được đưa đi đánh bóng?|Hai ngày tròn sau trưa thứ ba là trưa thứ năm nên lúc đó tấm lim mới đủ thời gian hong.
+Tới trưa thứ năm tấm dổi đã đủ thời gian chưa?|Dổi lên giá trưa thứ tư nên đến trưa thứ năm mới hong được một ngày.
+Với lô này chỉ cần hong đủ một ngày tròn là đưa tấm gỗ sang đánh bóng.|Tấm lim lên giá trưa thứ ba nên sớm nhất trưa thứ tư có thể đem đánh bóng.
+Phiếu chỉ ghi tấm dổi lên giá muộn hơn tấm lim đúng một ngày, nhưng không còn ngày giờ vào giá của tấm nào.|Thiếu mốc đặt tấm lim lên giá để cộng đủ hai ngày tròn.
+
+@kim_la
+Đội khảo sát chỉ đóng cọc vào điểm nằm ở phía đông của giếng và gần giếng hơn gốc đa.
+Sơ đồ cho biết bờ sậy ở phía đông, cách giếng ba bước; gốc đa cách giếng năm bước và bờ dứa nằm về phía tây.
+Trong hai bờ cây, nơi nào thỏa điều kiện đóng cọc?|Bờ sậy vừa ở phía đông vừa cách giếng ba bước, ít hơn năm bước tới gốc đa.
+Có cần đo khoảng cách đến bờ dứa mới loại được bờ ấy không?|Bờ dứa đã nằm phía tây trong khi điều kiện bắt buộc là phía đông nên có thể loại ngay.
+Lượt sau đội chỉ chọn một trong hai bờ nằm phía tây giếng, bỏ điều kiện về khoảng cách.|Bờ dứa nằm phía tây giếng nên đội chọn bờ dứa.
+Bờ sậy nằm phía đông, bờ dứa nằm phía tây, gốc đa cách giếng năm bước; sơ đồ chưa đo từ giếng tới bờ sậy.|Cần khoảng cách từ giếng tới bờ sậy để so với năm bước tới gốc đa.
+
+@hao_mau
+Quy ước của hội vẽ là lấy tên màu trên tuýp dùng sau cùng làm tên ô thử, không lấy theo màu nhìn thấy sau khi trộn.
+Nhật ký ô thử ghi rót vàng trước, thêm lam sau cùng; màu nhìn thấy khi trộn là xanh lá.
+Theo quy ước, ô thử phải mang tên màu nào?|Lam được thêm sau cùng nên tên ô thử là lam dù hỗn hợp nhìn xanh lá.
+Tại sao ghi tên xanh lá lại sai sổ của hội?|Xanh lá là màu quan sát sau khi trộn, còn sổ lấy tên từ tuýp thêm cuối là lam.
+Triển lãm cho trẻ em đổi cách dán nhãn, lấy màu nhìn thấy sau khi trộn làm tên ô thử.|Hỗn hợp nhìn xanh lá nên theo nhãn triển lãm ô thử mang tên xanh lá.
+Nhật ký ghi ô thử dùng vàng và lam, sau khi trộn nhìn xanh lá, nhưng không ghi thứ tự rót hai màu.|Thiếu tên tuýp màu rót sau cùng để đặt tên theo quy ước của hội.

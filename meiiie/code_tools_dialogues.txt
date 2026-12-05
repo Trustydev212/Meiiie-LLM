@@ -1,0 +1,190 @@
+# key_error
+Tra giá theo mã SP07 thì gặp KeyError. Có cần đổi giá sang số nguyên không?|Hãy xem SP07 có đúng là khóa trong bảng giá lúc tra hay không. Lỗi phát sinh ở bước tìm khóa, trước khi dùng đến giá.|Mã này có thể chưa được niêm yết, lấy giá bằng 0 cho nhanh nhé?|Giá 0 có thể bị hiểu là hàng miễn phí. Nên trả trạng thái chưa niêm yết và tách nó khỏi phép tính tiền.
+Sổ lớp có khóa tên là 7A nhưng tra 7a lại văng KeyError. Python có tự viết hoa không?|Khóa chuỗi phân biệt hoa thường. Thống nhất cách ghi mã lớp ở cả lúc nhập sổ lẫn lúc tra.|Nếu tên lớp phải giữ đúng như trên học bạ?|Giữ tên gốc để hiển thị và tạo riêng khóa tra theo quy ước của sổ.
+Mắt nhìn thấy mã vé giống hệt trong từ điển mà vẫn báo thiếu khóa. Kiểm tra dấu cách cuối bằng cách nào?|Xem biểu diễn chuỗi bằng repr để thấy ranh giới của mã. So cả độ dài của mã nhập với mã đã lưu.|Có nên xóa mọi khoảng trắng trong mã không?|Nếu khoảng trắng giữa mã có nghĩa, xóa hết sẽ nhập nhằng hai mã. Chỉ bỏ phần thừa theo quy ước của vé.
+Trong phiếu nhập, khóa ghi chú có thể vắng. Có phải bọc toàn bộ khâu nhập phiếu bằng một lệnh bắt KeyError?|Chỉ xử lý khả năng vắng ghi chú ở bước đọc trường ấy. Các trường bắt buộc vẫn cần báo rõ khi thiếu.
+Cột năm sinh mang tên nam_sinh, chương trình tra namsinh. Vì sao điền thêm năm vào hàng cuối vẫn lỗi?|Tên khóa bị lệch ở dấu gạch dưới. Sửa chỗ tra hoặc thống nhất tên cột khi đọc bảng.
+Bảng giá dùng mã số nguyên, mã máy quét gửi về dạng chữ số. Vì sao tra mã bị KeyError?|Khóa dạng chuỗi và khóa dạng số nguyên là hai giá trị khác kiểu. Chuẩn hóa mã theo kiểu đã chọn trước khi tra.|Mã hàng của em có số 0 ở đầu thì chọn kiểu nào?|Giữ mã dưới dạng chuỗi ở cả hai bên để bảo toàn số 0 đầu mã.
+Bản ghi có khóa người nhận với giá trị rỗng. Trường hợp này có gây KeyError khi đọc đúng khóa không?|Đọc đúng khóa sẽ lấy ra giá trị rỗng đã lưu. KeyError báo thao tác tra một khóa vắng mặt.|Làm sao phân biệt ghi chú bỏ trống và bản ghi thiếu trường?|Kiểm tra sự có mặt của tên trường trước, sau đó mới xét nội dung ghi chú.
+Sau khi đổi tên nhãn quầy trong danh mục, màn tính tiền vẫn tra nhãn cũ. Sửa lỗi ở đâu?|Đồng bộ chỗ tạo khóa và chỗ tra khóa. Nếu tên quầy thường đổi, dùng mã quầy ổn định làm khóa.
+
+# index_error
+Danh sách có bốn ảnh, bấm xem ảnh số 4 thì IndexError. Nút đang gửi thẳng số thứ tự của khách. Sai ở đâu?|Ảnh thứ tư có chỉ số 3. Đổi số thứ tự trên nút sang chỉ số bắt đầu từ 0 trước khi truy cập.|Nếu khách gõ số 0 thì trừ một vẫn được mà?|Chỉ số âm có thể lấy ảnh cuối ngoài ý muốn. Kiểm tra số khách nhập nằm từ 1 đến 4 trước khi trừ.
+Vừa lọc đơn chưa giao xong thì lấy đơn đầu tiên bị IndexError. Nên xem gì trước?|Xem danh sách sau lọc còn đơn nào hay không. Nếu rỗng, hiển thị trạng thái đã giao hết.|Nếu ban đầu quầy có 20 đơn thì vẫn cần kiểm tra à?|Có. Cả 20 đơn ban đầu đều có thể đã giao, khiến kết quả lọc rỗng.
+Sau khi rút tờ cuối khỏi xấp, lệnh xem tờ kế tiếp lỗi chỉ số. Đổi kích cỡ xấp ban đầu có chữa được không?|Sau thao tác rút, cần xét lại xấp có còn tờ hay đã rỗng. Kích cỡ ban đầu đã cũ.
+Em lặp đến đúng độ dài danh sách rồi lấy phần tử ở vị trí đó. Tại sao toàn lỗi ở lượt chót?|Độ dài lớn hơn chỉ số cuối một đơn vị. Nếu chỉ cần nội dung, duyệt từng phần tử sẽ tránh phải tự tính cận.
+Danh sách hai số có lấy được phần tử thứ ba tính từ cuối không?|Không. Với hai phần tử, đếm lùi chỉ có hai vị trí hợp lệ; lùi thêm sẽ gặp IndexError.
+Tệp điểm có dòng thiếu môn cuối, lúc đọc cột thứ năm mới lỗi. Bỏ luôn mọi dòng có lỗi được chứ?|Kiểm tra số cột ngay lúc tách từng dòng. Ghi lại số dòng và trường còn thiếu để người nhập có thể sửa.|Dòng nào cũng được yêu cầu đủ năm cột thì sao?|Báo lỗi định dạng ngay với dòng sai và giữ nguyên tệp nguồn để đối chiếu.
+Cùng một danh sách trống, lấy lát cắt đầu có làm văng IndexError như đọc phần tử đầu không?|Lát cắt trên danh sách trống trả lại danh sách trống. Truy cập thẳng phần tử đầu mới đòi hỏi vị trí đó tồn tại.|Vậy lấy lát cắt thay phần tử để chữa lỗi được chứ?|Lát cắt trả một danh sách, kể cả khi có đúng một phần tử. Chọn cách xử lý phù hợp với kiểu dữ liệu bước sau cần.
+Hai danh sách tên và điểm dài khác nhau; dựa vào số tên để đọc điểm bị lỗi giữa chừng. Xử lý lúc nào?|Đối chiếu số tên và số điểm trước khi ghép. Báo rõ phần lệch để tránh gán điểm cho nhầm người.
+
+# zero_division
+Hôm nay quầy chưa có khách, bảng tính tiền trung bình mỗi khách báo ZeroDivisionError. Nên hiển thị gì?|Số khách bằng 0 nên chưa có mức trung bình. Hiển thị “chưa có khách” và chỉ chia khi đã có khách.|Hiện 0 đồng mỗi khách có gì bất tiện?|Người đọc dễ hiểu là có khách và họ mua với giá 0 đồng.
+Tính tỉ lệ hàng hỏng trong lô rỗng bị lỗi. Cộng một vào số hàng mọi lô cho an toàn được không?|Làm vậy sẽ đổi tỉ lệ của cả lô có hàng. Xử lý riêng lô rỗng rồi chia cho số hàng thực của các lô còn lại.
+Tổng thu bằng 0, số vé bán là 12. Phép tính trung bình có lỗi chia cho 0 không?|Mẫu số là 12 nên phép chia vẫn thực hiện được. Doanh thu trung bình của mỗi vé bằng 0.|Nếu cả 12 vé đều là vé mời thì trình bày sao?|Giữ con số 0 đồng mỗi vé và ghi rõ 12 vé mời để người xem hiểu mẫu số.
+Cuối tháng tính tiến độ theo chỉ tiêu nhưng có tổ chưa được giao chỉ tiêu. Chặn lỗi chia ở đâu?|Trước khi chia, phân biệt chỉ tiêu chưa nhập với chỉ tiêu bằng 0. Cả hai đều cần trạng thái riêng trên báo cáo.
+Số lượt ban đầu bằng 0, tháng sau có thêm lượt. Báo tăng bao nhiêu phần trăm mới đúng?|Tỉ lệ tăng so với mốc 0 không xác định. Có thể báo số lượt tăng thêm và ghi rõ mốc ban đầu.|Kỳ sau quay lại tính phần trăm được không?|Được nếu mốc dùng để so kỳ sau đã có lượt và hai kỳ dùng cùng cách đếm.
+Em đổi cả tử và mẫu sang số thực mà vẫn gặp ZeroDivisionError. Tại sao?|Đổi kiểu vẫn giữ mẫu bằng 0. Kiểm tra giá trị thực của mẫu ngay trước phép chia.
+Điểm trung bình lớp tính từ tổng điểm chia số bài đã chấm. Chưa chấm bài nào mà báo 0 điểm có ổn không?|Chưa có điểm để lấy trung bình. Hiển thị số bài đã chấm là 0 và để trống mức điểm.
+Chia số hộp theo số xe đăng ký thì lỗi ở ngày nghỉ. Có nên bắt lỗi rồi ngầm bỏ ngày đó khỏi báo cáo?|Giữ dòng ngày nghỉ với số xe bằng 0 và trạng thái chưa phân bổ. Bỏ cả ngày sẽ khiến người xem khó đối chiếu tổng.
+
+# http_missing
+Trang chủ mở được, riêng đường dẫn phiếu cũ trả 404. Kiểm tra gì trước?|Đối chiếu đường dẫn và mã phiếu với liên kết đang dùng. Máy chủ đã trả lời nhưng chưa tìm thấy tài nguyên ở địa chỉ ấy.|Chỉ gõ lại tên miền mà được trang chủ thì đã sửa phiếu chưa?|Mới xác nhận được trang chủ. Hãy mở lại chính liên kết phiếu cần kiểm tra.
+Tôi đổi tên tệp ảnh bìa, bài giới thiệu vẫn gọi tên cũ và ảnh trả 404. Sửa bài hay nén ảnh lại?|Cập nhật đường dẫn ảnh trong bài cho khớp tên mới, kể cả chữ hoa và chữ thường.|Sao trong thư mục máy em vẫn nhìn thấy ảnh?|Trình duyệt yêu cầu địa chỉ trên máy phục vụ. Tệp nằm trên máy cá nhân chưa chứng minh nó có ở đúng địa chỉ đó.
+Nút xem lịch mở đường dẫn tháng trước, nhận 404. Làm sao biết lỗi nằm ở nút?|So địa chỉ nút tạo ra với địa chỉ lịch đang mở được. Nếu khác tháng hoặc sai đoạn đường dẫn, sửa chỗ tạo liên kết.
+Cùng trang thư viện, một cuốn mở được còn cuốn vừa xóa trả 404. Có phải cả thư viện ngừng hoạt động?|Yêu cầu đến cuốn vừa xóa vẫn nhận được phản hồi. Kiểm tra cuốn còn được công bố và cập nhật liên kết tới nó.
+Dán địa chỉ có thêm dấu chấm cuối câu khiến trang báo 404. Thử lại thế nào?|Sao chép đúng phần liên kết, bỏ dấu chấm thuộc câu văn rồi mở lại cùng tài nguyên.
+Tệp PDF tải được từ mục mới nhưng dấu trang cũ trả 404. Nên lưu lại địa chỉ nào?|Lưu địa chỉ đang được mục mới trỏ tới. Nếu quản lý trang, có thể chuyển hướng đường dẫn cũ sang vị trí mới.|Nếu còn nhiều bạn đọc dùng dấu trang cũ?|Người quản lý có thể đặt chuyển hướng từ liên kết cũ tới tài liệu mới.
+Máy ở văn phòng cùng báo 404 cho ảnh đại diện mới đăng. Có cần cài lại trình duyệt từng máy?|Kiểm tra tên và vị trí ảnh trên máy phục vụ, rồi so với đường dẫn mà trang sinh ra. Cùng một liên kết sai sẽ hỏng trên nhiều máy.
+Đổi phần sau tên miền thành mã đơn khác thì nhận 404. Mình có thể kết luận đơn chưa từng tồn tại chứ?|Chỉ kết luận được máy chủ không cung cấp đơn ở địa chỉ đang hỏi. Đơn có thể đã chuyển chỗ hoặc dịch vụ có thể ẩn sự tồn tại của nó.
+
+# http_forbidden
+Tài khoản đọc được bản tin nhưng trang sửa tin trả 403. Nên kiểm tra vai trò nào?|Kiểm tra tài khoản đang dùng có quyền biên tập bản tin ấy hay chỉ có quyền đọc. Máy chủ đã từ chối yêu cầu sửa.|Đồng nghiệp sửa được trên cùng đường dẫn thì sao?|Đối chiếu quyền được cấp cho hai tài khoản trên cùng bản tin.
+Tải phiếu lương của mình được, nhấn vào phiếu của tháng bị khóa trả 403. Có nên đổi đuôi tệp?|Đuôi tệp không cấp quyền xem. Kiểm tra quy định truy cập của kỳ lương và liên hệ người quản lý nếu cần mở quyền.
+Thư mục nhóm trả 403 ngay cả sau khi đăng nhập. Đăng nhập thành công nói lên điều gì?|Dịch vụ đã nhận diện tài khoản. Quyền vào thư mục nhóm còn phụ thuộc tư cách thành viên và thiết lập chia sẻ.|Nếu tên tôi có trong danh sách nhóm rồi?|Kiểm tra quyền gán cho chính thư mục và tài khoản đang mở nó.
+Tôi vừa được mời xem tài liệu, trình duyệt dùng tài khoản cơ quan khác nên báo 403. Sửa thế nào?|Chuyển sang đúng tài khoản nhận lời mời rồi mở lại tài liệu.
+Trang xem báo cáo được, nút xuất tệp bị 403. Cần kiểm tra cả trang hay riêng thao tác?|Kiểm tra quyền xuất tệp cho chính báo cáo đó. Quyền xem trên màn hình và quyền xuất có thể được cấp riêng.|Muốn báo cho người quản trị thì ghi sao cho rõ?|Ghi tài khoản, tên báo cáo và việc nút xuất tệp trả 403 trong khi trang xem vẫn mở được.
+Hai người cùng ca trực, một người bị 403 tại lịch phân công. Gửi mật khẩu của người mở được cho họ nhé?|Nhờ quản trị viên kiểm tra quyền của tài khoản bị từ chối. Mỗi người nên truy cập bằng tài khoản được cấp riêng.
+Một liên kết 403, một liên kết 404. Có thể xử lý cả hai bằng cách đổi mật khẩu không?|Với 403, xem lại quyền thao tác; với 404, đối chiếu địa chỉ và tài nguyên. Đổi mật khẩu không tự xử lý hai nguyên nhân ấy.
+Khách chưa được duyệt vào nhóm, bấm lịch nội bộ thấy 403. Nên viết thông báo trên màn hình thế nào?|Nêu rõ lịch chỉ mở cho thành viên đã duyệt, kèm nơi khách có thể gửi yêu cầu tham gia.
+
+# http_server
+Lưu phiếu gặp HTTP 500. Cần ghi gì để người trực hệ thống lần đúng yêu cầu?|Ghi thời điểm, thao tác, mã phản hồi và mã yêu cầu nếu có. Người trực có thể đối chiếu các chi tiết ấy với nhật ký máy chủ.|Có cần dán toàn bộ phiếu chứa địa chỉ nhà lên nhóm hỗ trợ không?|Chỉ gửi thông tin cần để tìm sự cố qua kênh hỗ trợ phù hợp; che dữ liệu cá nhân trong ảnh minh họa.
+Bấm thanh toán nhận 500, có nên bấm liên tục cho tới khi thấy hóa đơn?|Kiểm tra lịch sử giao dịch hoặc trạng thái đơn trước khi gửi lại. Máy chủ có thể đã ghi nhận giao dịch rồi mới gặp lỗi.|Đã thấy đúng số tiền bị trừ nhưng chưa thấy hóa đơn thì sao?|Giữ mã giao dịch và liên hệ nơi thu tiền để đối soát trước khi trả lại lần nữa.
+Báo cáo tháng trả 500 nhưng báo cáo tuần vẫn chạy. Có thể khoanh vùng ra sao?|Ghi lại kỳ báo cáo và bộ lọc của lần lỗi. So nhật ký phần tạo báo cáo tháng với một yêu cầu tuần thành công.|Trong phiếu báo lỗi có nên chỉ ghi “không chạy” không?|Ghi kỳ tháng nào, bộ lọc nào và thời điểm bấm tạo để người trực tìm đúng lần lỗi.
+Trang đăng ký trả 500. Mã này cho biết chắc người nhập gõ sai họ tên không?|500 báo máy chủ gặp lỗi khi xử lý. Phải xem chi tiết lần xử lý mới biết dữ liệu nhập có liên quan hay không.
+Gửi tệp lên xong nhận 500; trang danh sách lại có tên tệp. Có nên gửi bản thứ hai ngay?|Mở mục vừa xuất hiện và kiểm tra trạng thái, kích thước tệp. Gửi lại ngay có thể tạo hai bản.
+Mở một trang trả 404, bấm lưu trên trang khác trả 500. Hai phiếu hỗ trợ cần ghi khác nhau thế nào?|Với 404, ghi địa chỉ không tìm thấy. Với 500, ghi thao tác lưu, thời điểm và mã yêu cầu để tra lỗi xử lý.
+Muốn xác nhận lỗi 500 đã hết sau bản vá thì chỉ mở trang chủ được chưa?|Lặp lại đúng thao tác từng phát sinh lỗi trên dữ liệu thử, kiểm tra cả phản hồi lẫn kết quả đã lưu.
+Sau khi nhập bảng có cột trống, dịch vụ trả 500. Có đủ căn cứ nói cơ sở dữ liệu đã mất không?|Mã 500 chỉ cho thấy yêu cầu thất bại ở phía máy chủ. Cần đối chiếu nhật ký và trạng thái bản ghi trước khi kết luận về dữ liệu.
+
+# git_status
+Vừa sửa lời dẫn và thêm ảnh bìa. Lệnh nào cho biết tệp nào đã được đưa vào vùng chuẩn bị của Git?|Dùng `git status`. Xem riêng mục đã chuẩn bị cho commit và mục còn ở thư mục làm việc.|Muốn xem nội dung sửa đã chuẩn bị thay vì chỉ tên tệp?|Chạy `git diff --cached` để đọc phần chênh lệch đang chờ commit.
+Đã thêm bài thơ vào vùng chuẩn bị rồi sửa thêm một câu. Vì sao git status liệt kê cùng tệp ở hai chỗ?|Một phiên bản đã nằm trong vùng chuẩn bị, còn câu sửa sau đó chỉ có ở thư mục làm việc.|Muốn ghi luôn câu vừa sửa vào cùng commit?|Chạy git add với đúng tệp ấy lần nữa, rồi kiểm tra phần đã chuẩn bị.
+Git báo untracked cho tệp ghi chú mới. Điều này có nghĩa là tệp đã hỏng không?|Git đang thấy một tệp mà kho chưa theo dõi. Mở tệp như thường và quyết định có đưa nó vào phiên bản hay không.
+Tôi đổi nội dung bài tập mà git status báo sạch. Trước tiên nên đối chiếu vị trí nào?|Đối chiếu đường dẫn của tệp vừa lưu với thư mục kho đang kiểm tra. Có thể bạn đang sửa một bản sao ở chỗ khác.
+Tôi muốn xem nhanh những tệp đang sửa trước khi đổi việc. Lệnh git status có tự ghi phiên bản mới không?|Lệnh này chỉ báo trạng thái nhánh, vùng chuẩn bị và thư mục làm việc. Bạn vẫn cần tạo commit nếu muốn lưu một mốc.|Tôi cần biết dòng nào thay đổi mà chưa chuẩn bị thì xem đâu?|Dùng git diff để đọc phần chênh lệch giữa thư mục làm việc và vùng chuẩn bị.
+Git status sạch sau commit nhưng đồng nghiệp vẫn chưa thấy bài sửa. Hai thông tin này có mâu thuẫn không?|Trạng thái sạch nói về bản làm việc cục bộ. Kiểm tra commit đã được đẩy lên đúng nhánh dùng chung chưa.
+Tệp nháp xuất hiện là untracked. Tôi chỉ muốn xem nó có gì mới, git status đủ không?|Status cho biết đường dẫn và trạng thái. Với tệp mới chưa được theo dõi, mở tệp để đọc nội dung.
+Xóa một hình khỏi thư mục rồi thấy chữ deleted khi xem status. Lần commit tới có ghi việc xóa ngay không?|Xem chữ deleted nằm ở mục nào. Nếu thay đổi còn ngoài vùng chuẩn bị thì commit thông thường chưa ghi việc xóa.
+
+# git_commit
+Tôi chỉnh ba tệp nhưng chỉ muốn ghi lại phần sửa lịch học. Chuẩn bị commit thế nào?|Đưa đúng thay đổi về lịch học vào vùng chuẩn bị. Xem lại bằng git diff --cached rồi mới commit.|Hai việc nằm chung một tệp thì sao?|Dùng git add -p để chọn từng phần thay đổi, sau đó kiểm tra lại phần đã chọn.
+Một commit đã tạo trên máy cá nhân. Khi tắt mạng, còn xem được lịch sử đó không?|Có. Commit đã nằm trong kho cục bộ, nên có thể xem lại bằng git log khi máy đang ngoại tuyến.|Đổi sang máy mới khi chưa đẩy commit thì có thấy mốc ấy không?|Máy mới chỉ thấy commit nếu nhận được nó từ kho kia, bản sao lưu hoặc một kho trung gian.
+Gõ git commit xong thấy trình soạn thảo trống mở ra. Máy đang đợi điều gì?|Git đang đợi thông điệp commit. Viết ngắn gọn việc vừa sửa, lưu và đóng trình soạn thảo để tiếp tục.
+Vừa commit mà còn một tệp báo modified. Vì sao tệp ấy không đi theo?|Commit thông thường ghi phần đã chuẩn bị. Xem git diff để biết phần nào của tệp vẫn chỉ nằm trong thư mục làm việc.
+Muốn xem lại nội dung của mốc vừa lưu, có cần sửa tệp về bản cũ không?|Dùng git show HEAD để đọc thông tin và phần thay đổi của commit hiện tại ngay tại chỗ.|Tôi chỉ cần biết tên tệp đã sửa ở mốc vừa rồi?|Dùng git show --name-only HEAD để xem danh sách đường dẫn trong commit.
+Nên ghi thông điệp commit “đã sửa” hay “sửa ngày hết hạn trên phiếu mượn”?|Dùng “sửa ngày hết hạn trên phiếu mượn”. Người dò lịch sử có thể tìm đúng thay đổi mà chưa cần mở bản so sánh.
+Tạo commit lúc tàu mất sóng có phải đợi về nhà làm lại không?|Git có thể tạo commit trong kho cục bộ khi mất mạng. Khi có kết nối, kiểm tra nhánh rồi đẩy mốc ấy lên kho chung.
+Đã chuẩn bị nhầm bảng điểm thật cùng với bài mẫu nhưng chưa commit. Bỏ nó khỏi lần ghi mà vẫn giữ tệp thế nào?|Với kho đã có commit, dùng git restore --staged kèm đường dẫn bảng điểm. Kiểm tra lại vùng chuẩn bị trước khi ghi mốc.
+
+# git_pull
+Máy báo nhánh đang chậm hơn kho chung. Git pull làm những việc gì trên nhánh hiện tại?|Git lấy các commit mới từ kho xa rồi tích hợp nhánh đã cấu hình vào nhánh đang đứng.|Chỉ muốn tải thông tin mới để xem trước thì dùng gì?|Dùng git fetch, sau đó so nhánh cục bộ với nhánh theo dõi từ xa trước khi tích hợp.
+Pull có tự đưa bài sửa chưa đẩy của tôi lên kho chung không?|Pull đưa thay đổi từ xa về. Muốn chia sẻ commit của mình, kiểm tra nhánh đích rồi dùng push.|Nếu bài của tôi mới lưu trong trình soạn thảo?|Lưu xuống tệp, chuẩn bị đúng thay đổi và commit trước. Push chuyển commit sang kho xa.
+Đang sửa dở, Git từ chối pull vì có nguy cơ ghi đè thay đổi cục bộ. Bước nào giữ được bài đang viết?|Xem git status, lưu phần làm dở bằng commit phù hợp hoặc stash, rồi mới tích hợp thay đổi từ xa.
+Đã pull mà không thấy đề cương ở nhánh của bạn cùng nhóm. Nên kiểm tra gì?|Kiểm tra tên nhánh hiện tại và nhánh từ xa nó theo dõi. Pull trên một nhánh không tự chuyển bạn sang nhánh của đồng đội.
+Khi pull, Git yêu cầu giải quyết xung đột trong mục lục. Có cần chọn nguyên một bản không?|Đọc các phần xung đột và ghép mục lục theo nội dung cần giữ. Đánh dấu tệp đã giải quyết rồi tiếp tục thao tác tích hợp đang diễn ra.
+Pull báo đã cập nhật nhưng bạn vừa chỉnh một bài trên máy khác. Vì sao máy này chưa có?|Xem phía máy kia đã commit và push lên đúng nhánh chưa. Pull chỉ lấy được phần thay đổi đã có trên kho xa.
+Muốn biết nhánh theo dõi của nhánh hiện tại trước khi pull, xem lệnh nào?|Dùng git branch -vv. Dòng có dấu sao cho biết nhánh hiện tại và nhánh theo dõi nếu đã thiết lập.
+Pull về có nhất thiết tạo thêm một merge commit không?|Tùy lịch sử và chiến lược tích hợp. Nếu nhánh chỉ chậm hơn, Git có thể tiến thẳng tới commit mới.|Muốn dừng khi hai nhánh đã phân kỳ thì chọn gì?|Dùng git pull --ff-only để chỉ chấp nhận trường hợp có thể tiến thẳng.
+
+# git_branch
+Muốn thử cách xếp lịch mới mà vẫn giữ mốc hiện tại. Tạo nhánh rồi chuyển sang đó bằng gì?|Dùng git switch -c xep-lich tại commit muốn bắt đầu. Các commit thử nghiệm tiếp theo sẽ thuộc nhánh mới.|Làm sao biết mình đã đứng đúng nhánh?|Chạy git branch --show-current và đọc tên nhánh hiện tại.
+Gõ git branch thu-bia xong vẫn thấy tên nhánh cũ. Có phải tạo thất bại?|Lệnh đó tạo nhánh thu-bia tại mốc hiện tại và giữ bạn ở nhánh cũ. Dùng git switch thu-bia khi muốn chuyển sang.|Tên nhánh đã tồn tại thì còn cần tạo lại không?|Chỉ cần chuyển sang nhánh thu-bia hiện có nếu đó đúng là nhánh muốn dùng.
+Nhánh nào đang được chọn trong danh sách của git branch?|Tìm dấu sao ở đầu dòng tên nhánh. Có thể dùng git branch --show-current nếu chỉ cần in tên.
+Tạo nhánh mới có sao chép thêm toàn bộ thư mục bài giảng sang một chỗ khác trên ổ cứng không?|Nhánh là một tên tham chiếu đến commit. Việc tạo nhánh ở mốc hiện tại không nhân đôi thư mục làm việc.
+Hai nhánh đang trỏ cùng một mốc mà có tên khác nhau. Commit thêm ở một nhánh thì nhánh kia có đi theo không?|Chỉ nhánh hiện tại tiến tới commit mới. Nhánh còn lại vẫn trỏ mốc cũ cho đến khi được cập nhật.|Có thể xem hai mốc sau đó cùng lúc không?|Dùng git log --oneline --decorate --all để xem các commit và nhãn nhánh đang trỏ tới.
+Đổi nhánh bị chặn vì tệp đề cương đang sửa. Có nên bỏ bài sửa để chuyển cho nhanh?|Lưu phần cần giữ vào commit hoặc stash, kiểm tra lại trạng thái rồi chuyển nhánh.
+Đồng nghiệp bảo đã tạo nhánh sửa danh mục nhưng tôi chỉ thấy các nhánh cục bộ. Xem các nhánh theo dõi từ xa thế nào?|Lấy thông tin mới bằng git fetch rồi xem git branch -r. Nhánh của đồng nghiệp phải được đẩy lên kho chung thì bạn mới thấy.
+Tên nhánh hiện tại là ban-in nhưng thư mục dự án vẫn tên giao-trinh. Có bất thường không?|Tên thư mục và tên nhánh độc lập. Đổi nhánh cập nhật trạng thái làm việc trong cùng thư mục kho.
+
+# json_syntax
+Tệp cấu hình đặt dấu phẩy ngay trước ngoặc đóng cuối danh sách. Trình đọc JSON chuẩn báo lỗi, sửa gì?|Bỏ dấu phẩy cuối. Dấu phẩy chỉ dùng để ngăn hai phần tử kề nhau.|Nếu danh sách có đúng một phần tử?|Viết phần tử giữa hai ngoặc vuông, không cần dấu phẩy.
+Tôi dùng nháy đơn bao quanh tên quầy trong JSON, vì sao trình đọc từ chối?|Chuỗi trong JSON phải dùng dấu nháy kép, cả ở tên trường lẫn giá trị chuỗi.
+Chép ghi chú bắt đầu bằng hai dấu gạch chéo vào tệp JSON thì ứng dụng ngừng đọc. Có cách ghi chú chuẩn nào?|JSON chuẩn không có cú pháp chú thích. Đưa lời giải thích ra tài liệu đi kèm, hoặc dùng một trường riêng nếu ứng dụng chấp nhận.
+Giá trị đúng sai trong tệp JSON có viết hoa chữ cái đầu như trong Python được không?|JSON viết true và false toàn chữ thường, không đặt trong dấu nháy.|Nếu bao true trong nháy kép thì sao?|Giá trị trở thành chuỗi văn bản. Bộ đọc sẽ phân biệt nó với giá trị logic.
+Tên bài có dấu nháy kép bên trong. Làm sao ghi vào JSON mà vẫn đọc lại đúng tên?|Dùng bộ tuần tự hóa JSON để thoát dấu nháy bên trong chuỗi. Khi đọc lại, tên vẫn chứa dấu nháy gốc.|Tôi thấy thêm dấu gạch chéo ngược trong tệp, tên thật có bị thêm ký tự không?|Hãy so giá trị sau khi giải mã. Dấu dùng để thoát nháy thuộc cách ghi JSON trên đĩa.
+Trường ghế ngồi lưu mã 007. Bộ đọc báo sai khi tôi để mã ấy như một số. Ghi kiểu gì?|Ghi mã ghế thành chuỗi. Số nguyên JSON không cho thêm số 0 đầu kiểu ấy, còn mã ghế cần giữ đủ ba ký tự.
+Hai đối tượng JSON nằm liền nhau trong một tệp, đọc cả tệp như một giá trị thì báo dư dữ liệu. Chọn cấu trúc nào?|Nếu muốn một tài liệu JSON duy nhất, đặt hai đối tượng vào một mảng. Nếu mỗi dòng là một bản ghi độc lập, đọc theo quy ước JSONL.
+Tôi xuống dòng ngay giữa cặp nháy của lời nhắn JSON và thấy lỗi. Lưu đoạn nhiều dòng thế nào?|Dùng bộ ghi JSON để mã hóa ký tự xuống dòng trong chuỗi. Khi giải mã, lời nhắn vẫn có chỗ ngắt dòng.
+
+# utf8
+Bảng tên mở trong một ứng dụng thì hiện sai dấu, ứng dụng khác lại đúng. Nên kiểm tra gì trước khi lưu đè?|Giữ bản byte gốc và kiểm tra ứng dụng đang giải mã bằng bảng mã nào. Thử mở lại bằng đúng bảng mã nguồn.|Nếu thấy chữ đúng sau khi chọn UTF-8?|Xác nhận vài tên có dấu rồi mới lưu bản làm việc với thiết lập UTF-8 rõ ràng.
+Số byte của tệp danh sách tên lớn hơn số ký tự. Có phải dữ liệu bị lặp không?|Trong UTF-8, một ký tự có thể cần nhiều byte. Chênh lệch giữa số byte và số ký tự chưa cho thấy bản ghi bị lặp.|Muốn kiểm tra một người có bị ghi hai lần thì đếm byte đủ không?|So mã hồ sơ hoặc các trường định danh trên từng bản ghi sau khi đã đọc đúng tệp.
+Cắt thư theo số byte, đôi khi chữ cuối không giải mã được. Vì sao?|Vị trí cắt có thể nằm giữa các byte của một ký tự UTF-8. Giải mã rồi cắt ở ranh giới văn bản phù hợp.
+Chọn bỏ qua mọi lỗi giải mã để nhập sổ tên có rủi ro gì?|Một số byte có thể bị bỏ mất mà sổ vẫn nhập xong. Tên người khi đó có thể sai và khó lần lại nếu mất tệp gốc.|Đã còn bản gốc, bước kế tiếp nên làm gì?|Tìm bảng mã ở nơi xuất tệp và đọc thử lại đúng các tên từng bị lỗi.
+Ứng dụng xuất UTF-8 nhưng mẫu nhập lại dùng bảng mã cũ. Cần thống nhất ở đâu?|Thống nhất mã hóa tại hai đầu đọc và ghi. Kiểm tra một tên nhiều dấu sau khi xuất rồi nhập lại.
+Ảnh chụp màn hình có chữ vỡ dấu. Chỉ từ ảnh có xác định chắc tệp dùng bảng mã nào không?|Ảnh cho thấy biểu hiện sau khi hiển thị. Cần tệp byte gốc hoặc thông tin lúc xuất để kiểm tra bảng mã.
+Trong JSON, chữ ế hiện dưới dạng mã thoát Unicode. Có nhất thiết sửa tay tệp không?|Đọc bằng bộ giải mã JSON rồi xem giá trị chuỗi. Mã thoát hợp lệ có thể biểu diễn cùng một chữ ế.
+Tệp CSV nhìn đúng tên cột đầu nhưng chương trình báo khác ngay từ ký tự đầu tiên. Tệp xuất có BOM. Kiểm tra gì?|Xem trình đọc đã xử lý dấu BOM đầu tệp chưa. Chọn chế độ đọc UTF-8 có xử lý BOM khi biết nguồn tệp dùng dấu này.
+
+# normalization
+Hai tên “Hòa” trông như nhau nhưng tra khóa lại trượt. Ngoài khoảng trắng còn kiểm tra gì?|So chuỗi mã Unicode và thử chuẩn hóa cả hai tên về NFC trước khi so. Một chữ có dấu có thể được biểu diễn bằng các chuỗi mã khác nhau.|Có phải bỏ dấu của tên luôn không?|NFC giữ dấu tiếng Việt. Bỏ dấu có thể làm hai tên khác nhau nhập thành một.
+Ứng dụng đã đọc tệp bằng UTF-8, vậy mọi tên đương nhiên cùng dạng NFC chưa?|UTF-8 quy định cách mã hóa thành byte. Sau khi giải mã vẫn có thể cần chuẩn hóa NFC để so chuỗi.|Muốn so hai lần nhập mà vẫn giữ cách gõ gốc thì làm sao?|Giữ chuỗi gốc để hiển thị và chuẩn hóa bản dùng làm khóa so sánh.
+Đếm độ dài hai bản của chữ ế cho hai số khác nhau dù hiển thị giống hệt. Nguyên nhân nào nên thử?|Một bản có thể dùng chữ dựng sẵn, bản kia dùng chữ cái kèm dấu kết hợp. Kiểm tra các mã Unicode rồi đối chiếu sau khi chuẩn hóa.
+Nên chuẩn hóa tên hàng ở lúc thêm vào chỉ mục hay chỉ lúc tìm kiếm?|Dùng cùng quy tắc ở cả khi tạo khóa chỉ mục và khi tạo khóa tra. Chuẩn hóa một phía vẫn có thể tìm hụt.
+Sau khi đưa toàn bộ tên về NFC, “Lan” và “lan” có thành một khóa hay chưa?|NFC giữ nguyên hoa thường. Việc coi hai cách viết hoa là cùng khóa cần quy định so sánh riêng.|Nếu vẫn cần phân biệt tên riêng viết hoa?|Giữ phép so có phân biệt hoa thường và chỉ chuẩn hóa dạng Unicode.
+Tên có hai dấu cách giữa họ và tên. Chuyển sang NFC có gộp chúng lại không?|NFC xử lý dạng biểu diễn Unicode. Nếu cần gộp khoảng trắng thừa, làm riêng theo quy ước nhập tên.
+Hai họ khác dấu bị gộp chung sau bước tìm gần đúng. Có nên dùng khóa bỏ dấu làm mã định danh không?|Khóa bỏ dấu chỉ phù hợp cho gợi ý tìm kiếm. Giữ một mã định danh riêng để hai người khác nhau vẫn có hồ sơ riêng.
+Khi chuẩn hóa tiêu đề để tìm kiếm, có cần thay luôn tiêu đề gốc đã nhập không?|Có thể lưu tiêu đề gốc để hiển thị và tạo một khóa NFC để tra. Như vậy vẫn đối chiếu được với bản nhập ban đầu.
+
+# csv_fields
+Tên cửa hàng có dấu phẩy làm cả dòng CSV lệch cột. Tại sao tách thẳng theo dấu phẩy bị sai?|Dấu phẩy có thể nằm trong một trường được bao nháy. Dùng bộ đọc CSV theo đúng quy ước của tệp để giữ nguyên tên cửa hàng.|Tệp bên kế toán dùng chấm phẩy thì sao?|Chọn chấm phẩy làm dấu phân cách khi đọc tệp đó, vẫn giữ xử lý trường bao nháy.
+Địa chỉ giao hàng có xuống dòng trong cặp nháy. Đếm dòng vật lý để tính số đơn có đúng không?|Một bản ghi CSV có thể chiếm nhiều dòng vật lý. Đếm bản ghi mà bộ đọc CSV trả về.|Muốn ghi lại vị trí lỗi thì nên ghi số dòng hay số đơn?|Ghi số thứ tự bản ghi; nếu bộ đọc cung cấp vị trí dòng vật lý, có thể ghi thêm để tìm trong tệp.
+CSV có tiêu đề, khi tính trung bình cột tiền lại báo chữ không đổi sang số được. Cần xem bản ghi nào?|Kiểm tra xem hàng tiêu đề đã bị tính như hàng dữ liệu chưa. Dùng tiêu đề để đặt tên trường rồi đọc phần thân.
+Mở CSV thấy mã bưu gửi mất số 0 đầu, dù xem tệp bằng trình soạn thảo vẫn đủ. Lỗi ở bước nào?|Ứng dụng nhập có thể đã tự đổi mã thành số. Chọn kiểu văn bản cho cột mã ngay khi nhập.
+Số tiền dùng dấu phẩy thập phân, tệp CSV lại cũng ngăn cột bằng dấu phẩy. Đọc thế nào cho đúng?|Kiểm tra quy ước bao nháy và dấu phân cách của tệp. Tách trường bằng bộ đọc CSV trước, rồi đổi giá trị tiền theo quy ước thập phân.
+Tệp CSV có cột ghi chú rỗng ở cuối dòng. Có nên bỏ mọi trường trống lúc đọc không?|Giữ trường trống ở đúng vị trí của cột ghi chú. Xóa các trường rỗng có thể làm số cột không còn khớp tiêu đề.
+Xuất danh sách có tên chứa nháy kép sang CSV. Tự nối các ô bằng dấu phẩy có đủ không?|Dùng bộ ghi CSV để xử lý cả dấu nháy và dấu phân cách bên trong ô. Đọc thử lại một tên có nháy để kiểm tra.
+Hai tệp CSV cùng tên cột nhưng thứ tự cột khác nhau. Ghép theo số thứ tự có đáng tin không?|Ánh xạ cột theo tiêu đề trước khi ghép, rồi kiểm tra các trường bắt buộc trên từng tệp.|Một tệp không có cột tổng tiền thì để 0 được không?|Báo thiếu cột nếu tổng tiền là bắt buộc. Tự điền 0 sẽ biến thiếu dữ liệu thành một khoản tiền có vẻ hợp lệ.
+
+# relative_path
+Chạy chương trình từ cửa sổ khác thì báo không tìm thấy mau.txt, dù tệp vẫn ở cạnh mã nguồn. Vì sao?|Đường dẫn tương đối thường được tính từ thư mục làm việc hiện tại. Kiểm tra thư mục ấy ở lần chạy bị lỗi.|Tệp mẫu luôn đi kèm mã nguồn. Nên lấy mốc đường dẫn ở đâu?|Lấy thư mục chứa mô-đun hoặc cơ chế tài nguyên của gói làm mốc để tìm tệp mẫu.
+Chương trình mở nhầm bản danh mục cùng tên ở thư mục khác. Kiểm tra thông tin nào ngay trước lúc đọc?|Xem đường dẫn tuyệt đối mà chương trình sắp mở và so với vị trí bản danh mục cần dùng.|Nếu hai tệp có cùng kích thước?|Kích thước bằng nhau chưa xác định được tệp đã đọc. Đối chiếu đường dẫn đã mở hoặc so nội dung hai bản.
+Giao diện báo lưu thành công nhưng tôi tìm cạnh tệp nhập lại không thấy bản xuất. Bắt đầu tìm từ đâu?|Xem đường dẫn đích đã dùng khi ghi. Nếu đích là đường dẫn tương đối, đối chiếu với thư mục làm việc của lần chạy.|Sửa thông báo sau khi lưu thế nào cho dễ tìm?|Hiện đường dẫn đích đã phân giải, hoặc cho người dùng mở thư mục chứa bản xuất.
+Một người mở được tệp theo đường dẫn tuyệt đối trên máy mình, người khác dùng y hệt thì lỗi. Có gì phụ thuộc máy?|Tên ổ, thư mục người dùng và cấu trúc cài đặt có thể khác. Chọn tệp qua cấu hình của từng máy hoặc đường dẫn tương đối với mốc chung.
+Tôi nhập đường dẫn thư mục thay cho tệp bảng giá. Vì sao quyền đọc thư mục vẫn chưa đủ để chương trình chạy?|Chương trình cần mở một tệp dữ liệu cụ thể. Kiểm tra loại của đường dẫn và chọn đúng tệp bảng giá bên trong.
+Tệp nguồn tên gồm hai từ, dòng lệnh nhận thành hai đối số. Giữ nguyên tên thế nào?|Bao đường dẫn trong dấu nháy theo cú pháp của trình lệnh để nó được truyền thành một đối số.
+Chuyển cả thư mục dự án đi nơi khác thì ảnh dùng đường dẫn tương đối còn mở được khi nào?|Mốc phân giải đường dẫn và vị trí ảnh phải giữ cùng quan hệ như trước. Kiểm tra cả thư mục làm việc khi khởi chạy.
+Ghi sổ mới vào thư mục con chưa tồn tại thì báo thiếu đường dẫn. Tạo tệp rỗng ở thư mục cha có giúp không?|Cần tạo đúng thư mục con hoặc chọn đích đã tồn tại. Một tệp rỗng ở thư mục cha không tạo ra đường dẫn đích.
+
+# newline
+Đọc sổ theo dòng thấy tên cuối cùng mất một chữ. Mã đang bỏ ký tự cuối của mọi dòng. Vì sao?|Dòng cuối có thể không kết thúc bằng ký tự xuống dòng. Chỉ loại bỏ dấu kết dòng nếu thực sự có.|Nếu dòng cuối có dấu cách thuộc nội dung tên gọi?|Giữ dấu cách ấy khi chỉ có yêu cầu bỏ ký tự kết dòng.
+Tệp ghi trên Windows, đem sang máy khác thấy ký tự lạ ở cuối mã lớp. Kiểm tra gì?|Kiểm tra cách bộ đọc xử lý cặp CRLF ở cuối dòng. Nếu chỉ bỏ LF, ký tự CR có thể vẫn nằm trong mã.
+Gộp hai tệp danh sách thì tên đầu tệp sau dính vào tên cuối tệp trước. Sai ở ranh giới nào?|Tệp đầu có thể thiếu dấu xuống dòng cuối. Khi nối, bảo đảm có đúng chỗ ngắt giữa hai bản ghi.|Có nên luôn chèn thêm một dòng trống giữa hai tệp?|Kiểm tra ranh giới trước; khi tệp đầu đã kết thúc dòng, chèn thêm sẽ tạo một bản ghi trống.
+Đếm ký tự xuống dòng cho ra ít hơn số tên một đơn vị. Có cần bỏ tên cuối không?|Kiểm tra dòng cuối có nội dung nhưng thiếu dấu kết dòng hay không. Dòng ấy vẫn có thể là một bản ghi đầy đủ.
+Muốn bỏ cuối dòng mà vẫn giữ khoảng trắng căn lề trong thơ. Có nên cắt trắng cả hai đầu?|Chỉ bỏ ký tự kết dòng cần xử lý. Cắt trắng cả hai đầu có thể làm mất phần thụt vào có chủ ý.
+Trình soạn thảo tự ngắt một câu dài thành hai hàng trên màn hình. Tệp đã có thêm dấu xuống dòng chưa?|Ngắt theo chiều rộng màn hình có thể chỉ là cách hiển thị. Bật hiển thị ký tự kết dòng để kiểm tra.
+
+# json_lines
+Đọc nhật ký JSONL từng dòng, dòng thứ chín sai cú pháp. Nên báo lỗi ở mức nào để người ghi sửa được?|Ghi số dòng và vị trí mà bộ đọc báo lỗi. Giữ nguyên dòng nguồn để đối chiếu.|Có nên ghi toàn bộ dòng chứa số điện thoại vào nhật ký lỗi?|Chỉ ghi thông tin đủ để tìm bản ghi, che dữ liệu cá nhân khi cần chia sẻ.
+Tôi định in đẹp mỗi bản ghi JSONL thành nhiều dòng cho dễ đọc. Bộ nhập từng dòng sẽ ra sao?|Bộ nhập sẽ gặp các mảnh JSON chưa hoàn chỉnh. Giữ mỗi bản ghi trên một dòng vật lý khi xuất JSONL.
+Một lời nhắn có ngắt đoạn. Lưu vào một dòng JSONL có làm mất chỗ ngắt khi đọc lại không?|Bộ ghi JSON mã hóa dấu xuống dòng bên trong chuỗi. Sau khi đọc bản ghi, lời nhắn vẫn giữ chỗ ngắt.|Nếu đếm số lời nhắn bằng số đoạn sau giải mã?|Một lời nhắn có thể chứa nhiều đoạn. Đếm bản ghi để biết số lời nhắn đã xuất.
+Ghép hai tệp JSONL có cần chèn dấu phẩy giữa hai bản ghi ở điểm nối không?|Mỗi dòng là một giá trị riêng. Bảo đảm ranh giới có dấu xuống dòng và giữ nguyên cú pháp từng bản ghi.
+Tệp nhật ký rất lớn, chỉ muốn lấy bản ghi đầu tiên. JSONL cho phép dừng đọc sớm thế nào?|Đọc và giải mã dòng bản ghi đầu tiên rồi dừng. Không cần nạp toàn bộ tệp vào một danh sách.|Bản ghi đầu đọc được có chứng minh cả tệp hợp lệ không?|Chỉ bản ghi đã đọc được kiểm tra. Muốn xác nhận toàn tệp phải giải mã hết các dòng.
+Gửi một mảng JSON nhiều đối tượng cho bộ nhập yêu cầu mỗi dòng là một đối tượng thì sao?|Một mảng là một giá trị khác kiểu đối tượng mà bộ nhập đòi hỏi. Xuất từng đối tượng thành một dòng JSONL.
+
+# text_numbers
+Sắp mã chương theo chữ, chương 10 lại đứng trước chương 2. Phải đổi nội dung tiêu đề sao cho đúng?|Tách phần số làm khóa sắp xếp kiểu số. Giữ nguyên tiêu đề để hiển thị.|Hai chương cùng số nhưng một tên có thêm số 0 đầu thì sao?|Khóa số của chúng bằng nhau; đặt thêm tiêu chí phụ nếu cần thứ tự cố định giữa hai tiêu đề.
+Đọc số lượng từ tệp văn bản, ghép hai ô lại ra chuỗi dài. Muốn cộng số phải xử lý bước nào?|Chuyển từng giá trị hợp lệ sang kiểu số trước phép cộng. Báo rõ ô nào không đọc được thành số.|Ô trống có luôn được tính là số 0 không?|Chỉ dùng 0 nếu quy ước nhập liệu nói vậy. Ô trống cũng có thể có nghĩa là chưa kiểm kê.
+Tính trung bình mã lớp vì cột ấy toàn chữ số. Cách kiểm tra ý nghĩa cột là gì?|Xem mô tả trường. Mã lớp dùng để nhận diện, nên trung bình các mã không diễn tả đặc điểm của lớp.
+Nhập “1.250” từ bảng kê mà chưa biết người lập dùng dấu nào cho hàng nghìn. Chuyển thành số ngay được không?|Cần biết quy ước số của bảng kê. Cùng một chuỗi có thể mang giá trị khác nhau theo cách viết.
+Một cột điểm có lẫn chữ “vắng”. Có nên đổi mọi ô không phải số thành điểm 0?|Xác định quy chế tính điểm vắng. Lưu trạng thái vắng riêng để còn phân biệt với bài làm thực sự được 0 điểm.|Khi in số bài đã nộp thì có tính ô vắng không?|Đếm theo trạng thái đã nộp, tránh tính cả ô ghi vắng chỉ vì ô đó có nội dung.
+So hai số hóa đơn bằng phép so số làm mất phân biệt giữa mã có số 0 đầu và mã ngắn. Lưu kiểu gì?|Lưu mã hóa đơn dưới dạng chuỗi và so theo quy ước của hệ thống cấp mã.
+
+# git_conflict
+Git báo xung đột khi ghép hai bản thời khóa biểu. Dấu bằng ở giữa khối xung đột dùng làm gì?|Dòng dấu bằng phân cách hai phiên bản của phần văn bản đang tranh chấp. Đọc cả hai phía rồi soạn lại lịch cần giữ.|Xóa mỗi dòng dấu bằng là xong chưa?|Còn phải xử lý hai phần nội dung và các dấu đánh mốc còn lại. Kiểm tra bản lịch hoàn chỉnh rồi mới đánh dấu tệp đã giải quyết.
+Đã sửa xong nội dung xung đột nhưng git status vẫn liệt kê tệp chưa hợp nhất. Thiếu bước nào?|Đọc lại bản vừa sửa rồi dùng git add cho đúng tệp để báo đã giải quyết xung đột.
+Hai giáo viên cùng sửa tiêu đề một buổi học theo hai cách. Có nên luôn chọn toàn bộ phiên bản mới hơn khi Git báo xung đột?|Xác nhận tiêu đề chính thức của buổi đó. Thời điểm sửa sau chưa chứng minh phiên bản ấy chứa đủ thông tin cần giữ.
+Khi ghép nhánh, một phía xóa ảnh còn phía kia thay ảnh. Cần quyết định điều gì trước?|Xác nhận bộ tài liệu cuối có cần ảnh ấy hay không. Giữ phiên bản ảnh phù hợp hoặc ghi nhận việc bỏ ảnh theo quyết định đó.
+Vừa giải quyết xung đột danh mục xong. Có cách nào kiểm lại phần sẽ ghi trước khi kết thúc việc ghép?|Xem git diff --cached sau khi đưa bản sửa vào vùng chuẩn bị, rồi đọc lại mục lục theo thứ tự hiển thị.|Nếu hai tiêu đề đều còn nhưng số trang mới bị mất?|Sửa lại số trang trên bản đã ghép, chuẩn bị tệp lần nữa rồi kiểm lại phần chênh lệch.
+Git ghép hai tệp lịch thành công mà một lớp lại có hai buổi trùng giờ. Vì sao không thấy cảnh báo xung đột?|Git có thể ghép các thay đổi ở những dòng khác nhau. Cần kiểm tra ràng buộc lịch học trên bản đã ghép để phát hiện trùng giờ.
+
+# http_cache
+Ảnh bìa trên trang vẫn là bản cũ dù máy chủ đã thay ảnh cùng tên. Nên kiểm tra phần nào của lần tải?|Xem yêu cầu ảnh trong mục mạng của trình duyệt để biết ảnh đến từ bộ nhớ đệm hay được tải lại.|Nếu URL ảnh luôn giữ nguyên sau mỗi lần đổi bìa?|Có thể gắn phiên bản vào URL ảnh khi xuất bản bìa mới để trình duyệt nhận ra tài nguyên đã đổi.
+Mở lại lịch trực nhận HTTP 304, phần thân phản hồi trống. Trình duyệt lấy nội dung ở đâu?|Phản hồi 304 cho biết bản đã lưu có thể dùng lại cho yêu cầu có điều kiện ấy. Trình duyệt hiển thị nội dung từ bộ nhớ đệm.
+Máy ở quầy đã thấy giá mới, máy trong phòng vẫn hiện giá cũ. Trước khi sửa bảng giá lần nữa nên thử gì?|Đối chiếu cùng mặt hàng và thời điểm, rồi yêu cầu máy trong phòng tải lại để kiểm tra khả năng đang dùng bản lưu.
+Khi trả kết quả chấm riêng cho từng học sinh, dùng chung một bản lưu cho mọi tài khoản có ổn không?|Kết quả gắn với từng học sinh. Cần thiết lập việc lưu đệm và kiểm tra quyền sao cho bản của người này không được trả cho người khác.
+Tôi chỉ muốn trình duyệt dùng bản đề cương cũ sau khi đã hỏi lại máy chủ. Có thể yêu cầu xác nhận lại bản lưu không?|Có. Chỉ thị no-cache yêu cầu kiểm tra lại trước khi tái sử dụng bản đã lưu.|Vậy no-cache có đồng nghĩa với cấm lưu không?|Không. Chỉ thị no-store mới yêu cầu bộ đệm không lưu phản hồi.
+Hai phiên bản tệp âm thanh có cùng tên, học viên mở liên kết cũ nghe nhầm bài. Chỉ đổi nhãn hiển thị của nút đủ chưa?|Kiểm tra URL mà nút yêu cầu. Đổi tên hiển thị không làm bộ đệm phân biệt hai tệp có cùng URL.
+

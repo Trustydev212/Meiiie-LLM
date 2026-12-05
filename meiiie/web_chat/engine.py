@@ -1,0 +1,702 @@
+"""Multi-model registry, exact BPE token counting, and KV-cache streaming engine for Meiiie Web Chat."""
+
+from __future__ import annotations
+
+from collections import OrderedDict
+from dataclasses import asdict, dataclass
+from pathlib import Path
+import threading
+import time
+from typing import Iterator, Sequence
+
+import torch
+import torch.nn.functional as F
+from tokenizers import Tokenizer
+
+from meiiie.chat_format import (
+    format_messages_prompt,
+    get_stop_token_ids,
+    trim_messages_for_budget,
+)
+from meiiie.config import MeiiieConfig
+from meiiie.eval_suite_v2 import DEFAULT_TOKENIZER
+from meiiie.fact_edit_layer import FactBank, last_user_text, prefill as fact_prefill
+from meiiie.model import MeiiieV2
+from meiiie.prosody import check_luc_bat
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DEFAULT_FACT_BANK = ROOT_DIR / "assets" / "fact_banks" / "vn_geo_2026_sft_v5.pt"
+
+
+@dataclass(frozen=True)
+class ModelSpec:
+    id: str
+    name: str
+    short_name: str
+    tier: str                 # "free" | "plus" | "local"
+    tier_label: str
+    tagline: str
+    params_label: str
+    speed_label: str
+    checkpoint_path: str | None
+    fact_bank_path: str | None = None
+    available: bool = True
+    is_default: bool = False
+    status_label: str = "Sẵn sàng"
+    size_mb: float = 0.0
+
+    def to_public_dict(self) -> dict:
+        d = asdict(self)
+        d["has_fact_bank"] = bool(self.fact_bank_path)
+        d.pop("checkpoint_path", None)
+        d.pop("fact_bank_path", None)
+        return d
+
+
+@dataclass(frozen=True)
+class WritingModeSpec:
+    id: str
+    label: str
+    short_label: str
+    description: str
+    temperature: float
+    top_p: float
+    repetition_penalty: float
+    max_new_tokens: int
+    raw_domain_tag: str | None = None   # None = multi-turn <|hoithoai|> chat
+
+
+WRITING_MODES: dict[str, WritingModeSpec] = {
+    "chat": WritingModeSpec(
+        id="chat",
+        label="Trò chuyện",
+        short_label="Trò chuyện",
+        description="Hỏi đáp tự nhiên, tâm sự, giải thích dễ hiểu hằng ngày.",
+        temperature=0.50,
+        top_p=0.90,
+        repetition_penalty=1.15,
+        max_new_tokens=160,
+    ),
+    "poem": WritingModeSpec(
+        id="poem",
+        label="Làm thơ lục bát",
+        short_label="Thơ lục bát",
+        description="Sáng tác và tự động kiểm tra niêm luật, vần điệu lục bát.",
+        temperature=0.65,
+        top_p=0.90,
+        repetition_penalty=1.12,
+        max_new_tokens=128,
+    ),
+    "essay": WritingModeSpec(
+        id="essay",
+        label="Viết tản văn",
+        short_label="Tản văn",
+        description="Gợi cảm xúc, lời chúc, thư tay và đoạn văn giàu hình ảnh Việt.",
+        temperature=0.68,
+        top_p=0.92,
+        repetition_penalty=1.15,
+        max_new_tokens=192,
+    ),
+    "continue": WritingModeSpec(
+        id="continue",
+        label="Viết tiếp đoạn văn",
+        short_label="Viết tiếp",
+        description="Viết nối tiếp trực tiếp từ câu mở đầu của bạn theo văn phong tản văn.",
+        temperature=0.70,
+        top_p=0.92,
+        repetition_penalty=1.15,
+        max_new_tokens=176,
+        raw_domain_tag="<|tanvan|>",
+    ),
+}
+
+
+STARTER_PROMPTS: list[dict[str, str]] = [
+    {
+        "title": "Trò chuyện & giải thích",
+        "prompt": "Giải thích dễ hiểu vì sao trời mưa mùa hạ thường có mùi đất rất đặc trưng.",
+        "mode": "chat",
+        "hint": "Gần gũi · Dễ hiểu",
+    },
+    {
+        "title": "Làm thơ lục bát",
+        "prompt": "Viết giúp mình 4 câu thơ lục bát về buổi chiều mưa nhỏ bên hiên nhà.",
+        "mode": "poem",
+        "hint": "Tự kiểm tra vần luật",
+    },
+    {
+        "title": "Lời chúc & tản văn",
+        "prompt": "Viết một lời chúc sinh nhật ấm áp, chân thành gửi tặng người bạn thân lâu ngày chưa gặp.",
+        "mode": "essay",
+        "hint": "Ấm áp · Tự nhiên",
+    },
+    {
+        "title": "Viết tiếp văn xuôi",
+        "prompt": "Chiều cuối thu, cơn mưa vừa dứt trên con ngõ nhỏ, mùi hoa sữa thoang thoảng qua khung cửa gỗ,",
+        "mode": "continue",
+        "hint": "Đồng sáng tác",
+    },
+]
+
+
+def _first_existing(candidates: Sequence[Path]) -> Path | None:
+    for p in candidates:
+        if p.exists() and p.is_file():
+            return p
+    return None
+
+
+def _size_mb(path: Path | None) -> float:
+    if path is None or not path.exists():
+        return 0.0
+    return round(path.stat().st_size / (1024 * 1024), 1)
+
+
+def discover_models(
+    root_dir: Path = ROOT_DIR,
+    extra_checkpoint: Path | None = None,
+    fact_bank_path: Path | None = DEFAULT_FACT_BANK,
+) -> list[ModelSpec]:
+    """Auto-discover local Meiiie checkpoints and assemble a consumer-friendly catalog."""
+    runs = root_dir / "runs"
+    fb_path = str(fact_bank_path) if (fact_bank_path and fact_bank_path.exists()) else None
+    models: list[ModelSpec] = []
+
+    if extra_checkpoint and extra_checkpoint.exists():
+        models.append(
+            ModelSpec(
+                id="meiiie-custom",
+                name="Meiiie Tùy Chọn",
+                short_name="Tùy chọn",
+                tier="free",
+                tier_label="Miễn phí",
+                tagline=f"Checkpoint chỉ định trực tiếp: {extra_checkpoint.name}",
+                params_label="Local",
+                speed_label="Cục bộ",
+                checkpoint_path=str(extra_checkpoint),
+                fact_bank_path=fb_path,
+                available=True,
+                is_default=True,
+                size_mb=_size_mb(extra_checkpoint),
+            )
+        )
+
+    # Incoming Stage 5 (1.96B tokens + SFT v6.5 + RLVR v2) — auto-unlocks once local!
+    stage5_ckpt = _first_existing(
+        [
+            runs / "meiiie_160m_v2_stage5" / "meiiie_stage5_sft_v65_compact_fp16.pt",
+            runs / "meiiie_160m_v2_stage5" / "meiiie_stage5_sft_v65.pt",
+            runs / "meiiie_160m_v2_stage5" / "meiiie_stage5_rlvr.pt",
+            runs / "meiiie_160m_v2_stage5" / "meiiie_stage5_simpo.pt",
+            runs / "meiiie_160m_v2_stage5" / "meiiie_sft_v65_compact_fp16.pt",
+        ]
+    )
+    if stage5_ckpt is not None:
+        models.append(
+            ModelSpec(
+                id="meiiie-160m-v2-5",
+                name="Meiiie 160M v2.5",
+                short_name="160M v2.5",
+                tier="free",
+                tier_label="Mới · Miễn phí",
+                tagline="Thế hệ 1,96 tỷ token giàu sách văn học, tính toán từng bước và thơ lục bát.",
+                params_label="147M",
+                speed_label="Cân bằng",
+                checkpoint_path=str(stage5_ckpt),
+                available=True,
+                is_default=(len(models) == 0),
+                size_mb=_size_mb(stage5_ckpt),
+            )
+        )
+
+    # Primary Free consumer model: Compact FP16 (280 MB, lossless vs FP32 on CPU!)
+    ckpt_160m_fp16 = _first_existing(
+        [
+            runs / "meiiie_160m_v2_a100" / "meiiie_sft_v5_compact_fp16.pt",
+            runs / "meiiie_160m_v2_a100" / "meiiie_sft_v5.pt",
+            runs / "meiiie_160m_v2_a100" / "meiiie_simpo.pt",
+        ]
+    )
+    if ckpt_160m_fp16 is not None:
+        models.append(
+            ModelSpec(
+                id="meiiie-160m-free",
+                name="Meiiie 160M",
+                short_name="160M",
+                tier="free",
+                tier_label="Miễn phí",
+                tagline="Cân bằng nhất cho trò chuyện tự nhiên, viết lách và thơ ca tiếng Việt.",
+                params_label="147M",
+                speed_label="Cân bằng",
+                checkpoint_path=str(ckpt_160m_fp16),
+                available=True,
+                is_default=(len(models) == 0),
+                size_mb=_size_mb(ckpt_160m_fp16),
+            )
+        )
+
+    # Full FP32 SFT v5 paired with verified 2026 Vietnamese Fact Bank
+    ckpt_160m_full = runs / "meiiie_160m_v2_a100" / "meiiie_sft_v5.pt"
+    if ckpt_160m_full.exists() and fb_path:
+        models.append(
+            ModelSpec(
+                id="meiiie-160m-fact",
+                name="Meiiie 160M · Tra Cứu 2026",
+                short_name="160M · 2026",
+                tier="free",
+                tier_label="Miễn phí · Có nguồn",
+                tagline="Tích hợp sổ dữ kiện Việt Nam 2026 (sáp nhập tỉnh thành, địa lý) kèm nguồn đối chiếu.",
+                params_label="147M",
+                speed_label="Chuẩn xác",
+                checkpoint_path=str(ckpt_160m_full),
+                fact_bank_path=fb_path,
+                available=True,
+                is_default=(len(models) == 0),
+                size_mb=_size_mb(ckpt_160m_full),
+            )
+        )
+
+    # Lightweight INT8 model (141 MB)
+    ckpt_160m_int8 = runs / "meiiie_160m_v2_a100" / "meiiie_sft_v5_compact_int8.pt"
+    if ckpt_160m_int8.exists():
+        models.append(
+            ModelSpec(
+                id="meiiie-160m-lite",
+                name="Meiiie 160M Gọn",
+                short_name="160M Gọn",
+                tier="free",
+                tier_label="Miễn phí · Nhẹ RAM",
+                tagline="Bản nén INT8 chỉ 141 MB, nhẹ máy và phù hợp thiết bị cấu hình vừa.",
+                params_label="147M · INT8",
+                speed_label="Nhẹ máy",
+                checkpoint_path=str(ckpt_160m_int8),
+                available=True,
+                is_default=(len(models) == 0),
+                size_mb=_size_mb(ckpt_160m_int8),
+            )
+        )
+
+    # Fast 60M model
+    ckpt_60m = _first_existing(
+        [
+            runs / "meiiie_60m_v2_a100" / "meiiie_simpo.pt",
+            runs / "meiiie_60m_v2_a100" / "meiiie_sft.pt",
+        ]
+    )
+    if ckpt_60m is not None:
+        models.append(
+            ModelSpec(
+                id="meiiie-60m-fast",
+                name="Meiiie 60M Nhanh",
+                short_name="60M Nhanh",
+                tier="free",
+                tier_label="Miễn phí · Nhanh",
+                tagline="Phản hồi nhanh gấp đôi cho các câu hỏi ngắn và trò chuyện nhẹ nhàng.",
+                params_label="60M",
+                speed_label="Rất nhanh",
+                checkpoint_path=str(ckpt_60m),
+                available=True,
+                is_default=(len(models) == 0),
+                size_mb=_size_mb(ckpt_60m),
+            )
+        )
+
+    # Next-generation 350M v3 (auto-unlocks once trained & saved locally)
+    ckpt_350m = _first_existing(
+        [
+            runs / "meiiie_350m_v3" / "meiiie_350m_v3_stage6a_sft_v8_compact_fp16.pt",
+            runs / "meiiie_350m_v3" / "meiiie_350m_v3_sft_v7_compact_fp16.pt",
+            runs / "meiiie_350m_v3" / "meiiie_350m_v3_sft_v65_compact_fp16.pt",
+            runs / "meiiie_350m_v3" / "meiiie_sft.pt",
+            runs / "meiiie_350m_v3" / "latest.pt",
+        ]
+    )
+    is_stage6a = ckpt_350m is not None and "stage6a" in ckpt_350m.name
+    spec_350m = ModelSpec(
+        id="meiiie-350m-v3",
+        name="Meiiie 350M v3 · Chặng 6A (SFT v8.2)" if is_stage6a else "Meiiie 350M v3 (SFT v7)",
+        short_name="350M v3 · 6A" if is_stage6a else "350M v3",
+        tier="free" if ckpt_350m else "plus",
+        tier_label="Mới nhất · 4B tok" if is_stage6a else ("Mới nhất · Miễn phí" if ckpt_350m else "Sắp ra mắt"),
+        tagline=(
+            "Bản Chặng 6A mới nhất (3,96B token sạch + SFT v8.2 gỡ nút tắt, tăng 5x đa lượt đáp ngắn)."
+            if is_stage6a
+            else "Mô hình 48 tầng + Engram-65k kèm SFT v7 chống khóa lặp (0/30 echo) và kỷ lục Held-Out 7/25."
+        ),
+        params_label="351M · FP16",
+        speed_label="Chuyên sâu",
+        checkpoint_path=str(ckpt_350m) if ckpt_350m else None,
+        available=ckpt_350m is not None,
+        is_default=ckpt_350m is not None,
+        status_label="Sẵn sàng" if ckpt_350m else "Đang huấn luyện",
+        size_mb=_size_mb(ckpt_350m),
+    )
+    # If 350M v3 is locally available, place it first and promote it to the single default model
+    if ckpt_350m is not None:
+        models = [spec_350m] + [
+            ModelSpec(**{**asdict(m), "is_default": False})
+            for m in models
+        ]
+    else:
+        models.append(spec_350m)
+
+    if models and not any(m.is_default and m.available for m in models):
+        for idx, m in enumerate(models):
+            if m.available:
+                models[idx] = ModelSpec(**{**asdict(m), "is_default": True})
+                break
+    return models
+
+
+def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, int]:
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    if "compact" in ckpt:
+        from meiiie.quant_bench import load_compact_payload
+
+        model = load_compact_payload(ckpt)
+        if device.type != "cpu" and ckpt["kind"] in {"dynamic", "int8", "int4-native"}:
+            model = model.to("cpu")
+        else:
+            model = model.to(device)
+        return model.eval(), int(ckpt.get("step", 0))
+
+    step = int(ckpt.get("step", 0))
+    if device.type == "cpu" and all(w.dtype == torch.float32 for w in ckpt["model"].values()):
+        from meiiie.quant_bench import load_fp32_payload
+
+        return load_fp32_payload(ckpt).eval(), step
+
+    cfg = MeiiieConfig(**ckpt["config"])
+    model = MeiiieV2(cfg).to(device)
+    model.load_state_dict(ckpt["model"])
+    return model.eval(), step
+
+
+class _LoadedModel:
+    def __init__(self, spec: ModelSpec, model: MeiiieV2, step: int, fact_bank: FactBank | None) -> None:
+        self.spec = spec
+        self.model = model
+        self.step = step
+        self.fact_bank = fact_bank
+
+
+class MeiiieChatEngine:
+    """Thread-safe lazy-loaded inference engine supporting real KV-cache streaming."""
+
+    def __init__(
+        self,
+        *,
+        models: Sequence[ModelSpec] | None = None,
+        tokenizer_path: Path = DEFAULT_TOKENIZER,
+        max_loaded_models: int = 2,
+        cpu_threads: int = 4,
+        device: torch.device | None = None,
+    ) -> None:
+        self.device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if self.device.type == "cpu" and cpu_threads > 0:
+            try:
+                torch.set_num_threads(cpu_threads)
+            except RuntimeError:
+                pass
+        self.tokenizer_path = Path(tokenizer_path)
+        self.tok = Tokenizer.from_file(str(self.tokenizer_path))
+        self.eos_id = int(self.tok.token_to_id("<eos>") or 3)
+        self.stop_ids = set(get_stop_token_ids(self.tok))
+        self.models_list: list[ModelSpec] = list(models) if models is not None else discover_models()
+        self.models_by_id: dict[str, ModelSpec] = {m.id: m for m in self.models_list}
+        self.max_loaded_models = max(1, max_loaded_models)
+        self._cache: OrderedDict[str, _LoadedModel] = OrderedDict()
+        self._load_lock = threading.RLock()
+        self._infer_lock = threading.Lock()
+
+    def default_model_id(self) -> str:
+        for m in self.models_list:
+            if m.is_default and m.available:
+                return m.id
+        for m in self.models_list:
+            if m.available:
+                return m.id
+        return self.models_list[0].id if self.models_list else ""
+
+    def list_models(self) -> list[dict]:
+        out = []
+        with self._load_lock:
+            loaded_ids = set(self._cache.keys())
+        for m in self.models_list:
+            d = m.to_public_dict()
+            d["loaded"] = m.id in loaded_ids
+            out.append(d)
+        return out
+
+    def list_modes(self) -> list[dict]:
+        return [asdict(mode) for mode in WRITING_MODES.values()]
+
+    def get_model_spec(self, model_id: str | None) -> ModelSpec:
+        if model_id and model_id in self.models_by_id:
+            return self.models_by_id[model_id]
+        fallback = self.default_model_id()
+        if fallback in self.models_by_id:
+            return self.models_by_id[fallback]
+        raise ValueError("Không tìm thấy mô hình Meiiie khả dụng trên máy.")
+
+    def count_tokens(self, text: str) -> int:
+        if not text:
+            return 0
+        return len(self.tok.encode(text, add_special_tokens=False).ids)
+
+    def _get_loaded(self, spec: ModelSpec) -> _LoadedModel:
+        if not spec.available or not spec.checkpoint_path:
+            raise ValueError(f"Mô hình {spec.name} chưa sẵn sàng trên máy cục bộ.")
+        with self._load_lock:
+            if spec.id in self._cache:
+                self._cache.move_to_end(spec.id)
+                return self._cache[spec.id]
+            path = Path(spec.checkpoint_path)
+            if not path.exists():
+                raise FileNotFoundError(f"Không tìm thấy checkpoint: {path}")
+            model, step = _load_checkpoint_model(path, self.device)
+            fact_bank: FactBank | None = None
+            if spec.fact_bank_path and Path(spec.fact_bank_path).exists():
+                try:
+                    fact_bank = FactBank.load(Path(spec.fact_bank_path), path, self.tokenizer_path)
+                except ValueError:
+                    fact_bank = None
+            loaded = _LoadedModel(spec=spec, model=model, step=step, fact_bank=fact_bank)
+            self._cache[spec.id] = loaded
+            while len(self._cache) > self.max_loaded_models:
+                self._cache.popitem(last=False)
+            return loaded
+
+    def build_prompt(
+        self,
+        messages: Sequence[dict[str, str]],
+        mode_id: str,
+        max_seq_len: int,
+        max_new_tokens: int,
+    ) -> str:
+        mode = WRITING_MODES.get(mode_id, WRITING_MODES["chat"])
+        if mode.raw_domain_tag:
+            latest = ""
+            for m in reversed(messages):
+                if m.get("role") == "user" and m.get("content", "").strip():
+                    latest = m["content"].strip()
+                    break
+            return f"{mode.raw_domain_tag}{latest}"
+        budget = max(64, max_seq_len - max(16, min(max_new_tokens, 512)) - 4)
+        trimmed = trim_messages_for_budget(messages, self.tok, max_prompt_tokens=budget)
+        return format_messages_prompt(trimmed, add_generation_prompt=True)
+
+    @staticmethod
+    def _sample_next_token(
+        logits: torch.Tensor,
+        *,
+        generated_ids: list[int],
+        temperature: float,
+        top_p: float,
+        repetition_penalty: float,
+        prev_assistant_ids: Sequence[int] = (),
+    ) -> int:
+        scores = logits[0, -1, :].float().clone()
+        if repetition_penalty != 1.0 and generated_ids:
+            seen = torch.tensor(sorted(set(generated_ids)), dtype=torch.long, device=scores.device)
+            vals = scores[seen]
+            scores[seen] = torch.where(vals > 0, vals / repetition_penalty, vals * repetition_penalty)
+        # Anti-echo-lock guard: if current reply matches the exact start of the previous
+        # assistant turn (for >= 2 tokens), strongly penalize continuing the verbatim copy.
+        if prev_assistant_ids:
+            pos = len(generated_ids)
+            if pos == 0 and len(prev_assistant_ids) >= 4:
+                tid = int(prev_assistant_ids[0])
+                scores[tid] = scores[tid] / 1.35 if scores[tid] > 0 else scores[tid] * 1.35
+            elif 1 <= pos < len(prev_assistant_ids) and list(generated_ids) == list(prev_assistant_ids[:pos]):
+                tid = int(prev_assistant_ids[pos])
+                scores[tid] = scores[tid] / 2.5 if scores[tid] > 0 else scores[tid] * 2.5
+        if temperature <= 0.0:
+            return int(torch.argmax(scores).item())
+        probs = F.softmax(scores / temperature, dim=-1)
+        if 0.0 < top_p < 1.0:
+            sorted_probs, sorted_idx = torch.sort(probs, descending=True)
+            cum = torch.cumsum(sorted_probs, dim=-1)
+            remove = (cum - sorted_probs) > top_p
+            sorted_probs = sorted_probs.masked_fill(remove, 0.0)
+            total = sorted_probs.sum()
+            if total > 0:
+                sorted_probs = sorted_probs / total
+                picked = int(torch.multinomial(sorted_probs, num_samples=1).item())
+                return int(sorted_idx[picked].item())
+        return int(torch.multinomial(probs, num_samples=1).item())
+
+    @staticmethod
+    def _inspect_prosody(text: str, mode_id: str) -> dict | None:
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        if mode_id != "poem" and len(lines) < 2:
+            return None
+        if len(lines) < 2:
+            return None
+        try:
+            res = check_luc_bat(text)
+        except Exception:
+            return None
+        if res.lines < 2:
+            return None
+        return {
+            "lines": res.lines,
+            "couplets": res.couplets,
+            "compliant": bool(res.compliant),
+            "violations": len(res.violations),
+            "rhymes_chinh": res.rhymes_chinh,
+            "rhymes_thong": res.rhymes_thong,
+        }
+
+    def stream_reply(
+        self,
+        *,
+        messages: Sequence[dict[str, str]],
+        model_id: str,
+        mode_id: str = "chat",
+        max_new_tokens: int | None = None,
+        fact_bank_enabled: bool = True,
+        cancel_event: threading.Event | None = None,
+    ) -> Iterator[dict]:
+        """Yield incremental {'type': 'delta'|'done', ...} dicts using KV-cache decoding."""
+        spec = self.get_model_spec(model_id)
+        mode = WRITING_MODES.get(mode_id, WRITING_MODES["chat"])
+        loaded = self._get_loaded(spec)
+        model = loaded.model
+        model_device = next(model.parameters(), torch.empty(0)).device
+
+        limit = mode.max_new_tokens if max_new_tokens is None else max(16, min(int(max_new_tokens), 512))
+        prompt_text = self.build_prompt(messages, mode.id, model.cfg.max_seq_len, limit)
+        prompt_ids = self.tok.encode(prompt_text, add_special_tokens=False).ids or [self.eos_id]
+        if len(prompt_ids) >= model.cfg.max_seq_len:
+            prompt_ids = prompt_ids[-(model.cfg.max_seq_len - 16) :]
+        prompt_tokens = len(prompt_ids)
+
+        t0 = time.perf_counter()
+        generated_ids: list[int] = []
+        emitted_text = ""
+        stop_reason = "length"
+        fact_trace: dict = {"triggered": False}
+
+        with self._infer_lock, torch.inference_mode():
+            x = torch.tensor([prompt_ids], dtype=torch.long, device=model_device)
+            past_kv = None
+            logits = None
+
+            # Optional zero-overhead Fact-Bank check (reuses exact prefill cache when not triggered!)
+            if (
+                fact_bank_enabled
+                and loaded.fact_bank is not None
+                and mode.raw_domain_tag is None
+                and model.cfg.num_loops == 1
+                and x.size(1) < model.cfg.max_seq_len
+            ):
+                user_turn = last_user_text(prompt_ids, self.tok)
+                candidates = loaded.fact_bank.candidates(user_turn) if user_turn else []
+                if candidates:
+                    logits, past_kv, hidden = fact_prefill(model, x)
+                    record, fact_trace = loaded.fact_bank.select(loaded.fact_bank.rank(hidden[0], candidates))
+                    if record is not None:
+                        ans_ids = list(record.answer_ids[:limit])
+                        for tid in ans_ids:
+                            if cancel_event is not None and cancel_event.is_set():
+                                stop_reason = "cancelled"
+                                break
+                            if int(tid) in self.stop_ids:
+                                stop_reason = "stop"
+                                break
+                            generated_ids.append(int(tid))
+                            decoded = self.tok.decode(generated_ids).rstrip("\ufffd")
+                            if len(decoded) > len(emitted_text):
+                                delta = decoded[len(emitted_text) :]
+                                emitted_text = decoded
+                                yield {"type": "delta", "text": delta}
+                        final_text = self.tok.decode(generated_ids).strip()
+                        if len(final_text) > len(emitted_text):
+                            yield {"type": "delta", "text": final_text[len(emitted_text) :]}
+                        dt = max(time.perf_counter() - t0, 1e-6)
+                        fact_trace["complete"] = True
+                        yield {
+                            "type": "done",
+                            "content": final_text,
+                            "prompt_tokens": prompt_tokens,
+                            "completion_tokens": len(generated_ids),
+                            "latency_ms": int(dt * 1000),
+                            "tokens_per_sec": round(len(generated_ids) / dt, 1),
+                            "stop_reason": stop_reason,
+                            "metadata": {
+                                "fact_edit": fact_trace,
+                                "luc_bat": self._inspect_prosody(final_text, mode.id),
+                            },
+                        }
+                        return
+
+            prev_asst_text = ""
+            for m in reversed(messages):
+                if m.get("role") == "assistant" and m.get("content", "").strip():
+                    prev_asst_text = m["content"].strip()
+                    break
+            prev_assistant_ids = (
+                self.tok.encode(prev_asst_text, add_special_tokens=False).ids if prev_asst_text else []
+            )
+
+            seq = x
+            for step in range(limit):
+                if cancel_event is not None and cancel_event.is_set():
+                    stop_reason = "cancelled"
+                    break
+
+                if model.cfg.num_loops == 1 and seq.size(1) < model.cfg.max_seq_len:
+                    if step == 0 and logits is not None and past_kv is not None:
+                        step_logits = logits
+                    else:
+                        chunk = seq if past_kv is None else seq[:, -1:]
+                        step_logits, past_kv = model.forward_step(
+                            chunk, past_kv, respect_doc_boundaries=False, last_token_only=True
+                        )
+                else:
+                    past_kv = None
+                    ctx = seq[:, -model.cfg.max_seq_len :]
+                    step_logits = model(ctx, respect_doc_boundaries=False, last_token_only=True)["logits"]
+
+                next_id = self._sample_next_token(
+                    step_logits,
+                    generated_ids=generated_ids,
+                    temperature=mode.temperature,
+                    top_p=mode.top_p,
+                    repetition_penalty=mode.repetition_penalty,
+                    prev_assistant_ids=prev_assistant_ids,
+                )
+                if next_id in self.stop_ids:
+                    stop_reason = "stop"
+                    break
+
+                generated_ids.append(next_id)
+                next_tensor = torch.tensor([[next_id]], dtype=torch.long, device=model_device)
+                seq = torch.cat([seq, next_tensor], dim=1)
+
+                # UTF-8 safe incremental emit (holds incomplete multi-byte trailing chars)
+                decoded = self.tok.decode(generated_ids)
+                safe_decoded = decoded.rstrip("\ufffd")
+                if len(safe_decoded) > len(emitted_text):
+                    delta = safe_decoded[len(emitted_text) :]
+                    emitted_text = safe_decoded
+                    yield {"type": "delta", "text": delta}
+
+        final_text = self.tok.decode(generated_ids).strip()
+        if not emitted_text and final_text:
+            yield {"type": "delta", "text": final_text}
+        dt = max(time.perf_counter() - t0, 1e-6)
+        yield {
+            "type": "done",
+            "content": final_text,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": len(generated_ids),
+            "latency_ms": int(dt * 1000),
+            "tokens_per_sec": round(len(generated_ids) / dt, 1),
+            "stop_reason": stop_reason,
+            "metadata": {
+                "fact_edit": fact_trace if fact_trace.get("triggered") else None,
+                "luc_bat": self._inspect_prosody(final_text, mode.id),
+            },
+        }

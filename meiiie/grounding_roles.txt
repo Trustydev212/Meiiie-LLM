@@ -1,0 +1,116 @@
+@A khuon_banh custody
+x=khuôn bánh cá|khuôn bánh sò|khuôn bánh ong|khuôn bánh hoa mai
+{g} đem {x} của mình sang cho {r} mượn. Khuôn của ai nhỉ? ~ {r} sang mượn {x} của {g}. Khuôn của ai nhỉ?
+Khuôn của {g}.
+Thế ai đang dùng khuôn? ~ Mình muốn lấy khuôn về thì hỏi bên nào?
+{r} đang mượn khuôn.
+{r} vừa đem trả tận tay rồi. Khuôn về tay ai?
+{g} đã nhận lại khuôn.
+
+@A ban_giao custody
+x=sổ phối màu|tập mẫu men|bảng mã chỉ|bìa kẹp rập
+{r} ký nhận {x} từ {g} lúc đổi ca. Ai vừa hết ca và bàn giao? ~ Lúc đổi ca, {g} giao {x} cho {r} ký nhận. Ai bàn giao?
+{g} bàn giao.
+Sang ca mới ai phải giữ thứ đó? ~ Lỡ cần đối chiếu thì tìm người nào vừa ký nhận?
+{r} giữ {x}.
+
+@A giu_ho custody
+x=túi hạt dẻ|hộp phấn may|giỏ len sợi|cuộn dây gai
+{r} nhận giữ hộ {g} một {x} ở quầy. Đồ của ai vậy? ~ {g} có một {x}, nhờ {r} giữ hộ ở quầy. Đồ của ai vậy?
+Đó là {x} của {g}.
+Muốn lấy ra ngay thì nhờ ai? ~ Còn người trông đồ ở quầy là ai?
+{r} đang trông đồ.
+Chủ đồ vừa quay lại nhận tận tay. Ai đang cầm?
+{g} đã cầm lại {x}.
+
+@A nhan_ho custody
+x=ống sáo trúc|dây đàn đáy|miếng gảy sừng|cầu đàn gỗ
+{g} đặt mua {x} nhưng vắng nhà, {r} vừa nhận hộ. Món đó ai đặt? ~ Kiện {x} do {g} đặt được giao tận tay {r} để giữ hộ. Ai đặt hàng?
+{g} đặt mua {x}.
+Thế ai đang giữ hàng để mình qua lấy? ~ Hàng giao vào tay ai rồi nhỉ?
+Hàng đang ở chỗ {r}.
+
+@A trao_giai custody
+x=huy hiệu men|bức khắc gỗ|tranh chỉ màu|tượng chim gốm
+{g} thay mặt tổ chấm trao {x} cho {r}. Ai lên nhận giải? ~ {r} được {g} trao {x} sau buổi thi. Ai nhận giải?
+{r} nhận {x}.
+Còn ai đại diện tổ chấm lúc trao?
+{g} là người trao giải.
+
+@A tien_thua balance
+x=đóng khung|căng mặt trống|bọc ghế|dán đế dép
+{g} đưa {r} {n} nghìn để {x}, tiền công là {k} nghìn. Ai trả công? ~ {r} nhận của {g} {n} nghìn cho việc {x}, công chỉ {k} nghìn. Tiền của ai đưa?
+{g} trả công cho {r}.
+Vậy bên nào phải thối lại, cho ai và bao nhiêu? ~ Tính hộ tiền thừa rồi nhắc xem ai đưa lại cho ai.
+{r} trả lại {g} {left} nghìn.
+
+@A no_hang balance
+x=cuộn ruy băng|gói kim băng|tấm bìa bồi|cặp nút áo
+{r} lấy chịu {n} {x} của {g}, hẹn trả đúng loại. Chủ nợ là ai? ~ {g} cho {r} lấy chịu {n} {x}, sau trả bằng hàng. Ai là chủ nợ?
+{g} là chủ nợ.
+Bên lấy chịu đã trả {k} rồi. Ai còn nợ ai mấy {x}?
+{r} còn nợ {g} {left} {x}.
+
+@A gui_tien balance
+x=thêu khăn|kết cườm|vẽ quạt|xâu hạt
+{g} chuyển trước {k} nghìn cho {r} làm mẫu {x}. Ai đã nhận tiền? ~ {r} nhận trước {k} nghìn từ {g} để làm mẫu {x}. Ai nhận khoản này?
+{r} nhận tiền làm mẫu.
+Người đặt mẫu chuyển nốt {n} nghìn nữa. Ai đã gửi tổng cộng bao nhiêu?
+{g} đã gửi {total} nghìn.
+
+@A cat_nep balance
+x=nẹp mây|nẹp đồng|nẹp trúc|nẹp viền
+{g} cắt cho {r} {n} thanh {x} để lắp khung. Ai cắt nẹp? ~ {r} nhận {n} thanh {x} do {g} cắt sẵn để lắp khung. Nẹp do ai cắt?
+{g} cắt nẹp.
+Người nhận đã lắp {k} thanh vào khung. Ai còn giữ bao nhiêu thanh rời?
+{r} còn {left} thanh rời.
+
+@A tra_ho balance
+x=gò thùng|sơn cửa chớp|thay đệm ghế|vá dù
+{r} quên ví nên {g} trả hộ {n} nghìn tiền {x}. Ai ứng tiền? ~ {g} ứng hộ {r} {n} nghìn cho việc {x}. Tiền ứng của ai?
+{g} đã ứng tiền.
+Người quên ví vừa hoàn {k} nghìn. Ai còn phải gửi ai bao nhiêu?
+{r} còn phải gửi {g} {left} nghìn.
+
+@A do_xe service
+x=bến phà cũ|sân phơi cói|trạm cân dừa|chòi canh nước
+{r} ngồi sau xe {g} đến {x}. Ai cầm lái? ~ {g} đèo {r} ra {x}. Ai lái xe?
+{g} lái xe.
+Người ngồi sau là ai, xuống ở đâu? ~ Ai được chở và được đưa tới đâu?
+{r} xuống ở {x}.
+
+@A nau_rieng service
+x=chè củ năng|xôi hạt sen|canh khoai sọ|bún cá rô
+{g} nấu riêng {x} cho {r} ăn thử. Ai đứng bếp? ~ Phần {x} của {r} do {g} nấu riêng. Ai đứng bếp?
+{g} nấu {x}.
+Phần nấu riêng ấy để dành cho ai?
+Phần đó dành cho {r}.
+
+@A sua_khoa service
+x=hòm gỗ|tủ chè|rương mây|hộp đàn
+{g} mang {x} của mình tới nhờ {r} thay khóa. Ai là thợ? ~ {r} nhận thay khóa {x} cho chủ đồ là {g}. Ai thay khóa?
+{r} thay khóa.
+Xong việc thì thợ phải trả đồ cho ai? ~ Ai sẽ đến lấy món đã sửa?
+{g} sẽ nhận lại {x}.
+
+@A doc_loi service
+x=đoạn dẫn múa rối|lời chào cuối buổi|đoạn giới thiệu tiết mục|lời mời ra sân
+{g} viết {x}, nhờ {r} đọc trên loa. Giọng trên loa là của ai? ~ {r} đọc trên loa {x} do {g} soạn. Giọng đọc của ai?
+{r} đọc trên loa.
+Nếu ghi tên người soạn thì ghi ai? ~ Còn phần lời do ai viết?
+{g} viết phần lời.
+
+@A chi_nghe service
+x=bện quai giỏ|luồn nan đáy|vặn sợi đay|se tua cói
+{r} mới học {x} với {g}. Ai chỉ nghề cho ai? ~ {g} đang dạy {r} cách {x}. Ai kèm ai?
+{g} kèm {r}.
+Đến lượt tự tay làm thử thì người học là ai?
+{r} sẽ làm thử.
+
+@A xuong_dua service
+x=chòi cất lờ|doi cát nhỏ|bãi cắm đăng|cầu ván
+{g} chèo xuồng đưa {r} sang {x}. Ai ngồi nhờ xuồng? ~ Muốn sang {x}, {r} đi nhờ xuồng do {g} chèo. Ai đi nhờ?
+{r} đi nhờ xuồng.
+Ai chèo và chở khách sang đâu?
+{g} chèo xuồng sang {x}.
+

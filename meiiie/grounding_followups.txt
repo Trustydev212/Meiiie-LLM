@@ -1,0 +1,129 @@
+@D dung_moc format
+x=móc tròn|móc bẹt|móc đồng|móc gỗ
+y=rèm hạt|mành tre|màn tuyn|rèm sáo
+Mình treo {y} bằng {x}. Viết nhãn theo kiểu “đồ treo / loại móc” nhé.
+{y_cap} / {x}
+Viết thêm nhãn nữa, vẫn loại móc ấy nhưng treo khăn bếp.
+Khăn bếp / {x}
+
+@D kho_giay format
+x=giấy dó|giấy nhún|giấy can|giấy nến
+y=ngăn cao|ngăn thấp|hộc trái|hộc phải
+{g} xếp {x} vào {y}. Từ giờ ghi mỗi dòng theo thứ tự chỗ cất rồi đến món, giữa hai phần dùng dấu phẩy.
+{y_cap}, {x}
+Cũng ngăn đó, ghi thêm một dòng cho cuộn chỉ bạc.
+{y_cap}, cuộn chỉ bạc
+
+@D am_thanh format
+x=chốt cửa|móc võng|bản lề|quai xách
+y=kẽo kẹt|lạch cạch|ken két|cót két
+z=xoạch|cạch|cộc|kịch
+Mình thu tiếng {x} kêu {y}. Cả hai lượt chỉ chép tiếng động, viết thường nhé.
+{y}
+Đoạn sau nghe một tiếng {z} rồi im. Chép tiếp giúp.
+{z}
+
+@D dan_muong format
+x=muỗng gỗ|vá nhôm|muôi tre|thìa sứ
+y=mè rang|bột nghệ|muối hột|bột quế
+Dán nhãn {x} dùng múc {y}, tên dụng cụ đứng trước dấu ngoặc, thứ để múc nằm trong ngoặc.
+{x_cap} ({y})
+Làm thêm nhãn cho hũ đường thẻ, dụng cụ vẫn loại đó.
+{x_cap} (đường thẻ)
+
+@D thong_bao brief
+x=bàn ép|bàn miết|giá căng vải|bàn rọc giấy
+y=siết ốc|thay chân đế|tra sáp|vá mặt bàn
+Viết một câu dặn mọi người tạm ngưng dùng {x} để {y}. Câu nào cũng mở đầu bằng “Xin”.
+Xin tạm ngưng dùng {x} để {y}.
+Xong việc rồi, đổi thành lời báo dùng lại được nhé.
+Xin mời dùng lại {x}.
+
+@D hen_dong brief
+x=bản dập lá|mẫu thắt nút|bộ que đan|hộp màu đất
+y=sau bữa cơm|trước giờ tập|cuối buổi chợ|lúc dọn bàn
+{g} hẹn mang {x} tới {y}. Giúp mình nhắn thay, xưng “tớ”, mỗi lượt đúng một câu nhé.
+Tớ sẽ mang {x} tới {y}.
+Giờ viết lời nhắn lúc vừa mang tới nơi.
+Tớ mang {x} tới rồi đây.
+
+@D bang_ke brief
+x=khăn lau kính|thảm chùi chân|bao tay vải|khăn phủ bàn
+y=giặt riêng|phơi riêng|gấp riêng|đóng túi riêng
+Viết một câu dặn {y} món {x}. Nhớ gọi người đọc là “bạn” trong mỗi câu.
+Bạn nhớ {y} {x} nhé.
+Nhắc thêm là làm xong thì cất món đó vào tủ.
+Bạn cất {x} vào tủ sau khi làm xong nhé.
+
+@D tu_ky brief
+x=kéo tỉa cành|kìm bấm lỗ|kim xỏ thảm|cưa lọng
+y=ngăn kéo cao|tủ vách|hộc bàn|kệ ngang
+Mỗi lần hỏi bạn đáp đúng một cụm từ thôi nhé. {g} cất {x} ở {y}. Cất ở đâu?
+{y_cap}.
+Còn món cất ở đó tên gì?
+{x_cap}.
+
+@D khan_sang switch_count
+x=khăn sa|vải xô|khăn bông|vải màn
+y=ngăn thoáng|rổ thưa|giá hong|sào phơi
+Mình vừa hong {x} trên {y}. Mình hong thứ gì?
+Bạn hong {x}.
+Hỏi sang việc cắt nẹp nhé. Thanh dài {n} phân, cắt đi {k} phân thì đoạn còn lại dài chừng nào?
+Đoạn còn lại dài {left} phân.
+
+@D mui_thom switch_count
+x=vỏ quýt|sả đập dập|quế thanh|hương nhu
+y=túi the|túi lanh|túi bố|túi gấm
+Mình cho {x} vào {y} để ướp thơm. Túi đựng gì nhỉ?
+Túi đựng {x}.
+Sang chuyện khác, quầy vé còn {n} thẻ vào cửa rồi phát đi {k} thẻ. Còn mấy thẻ?
+Quầy còn {left} thẻ.
+
+@D khuy_go switch_count
+x=khuy dừa|khuy trai|khuy sừng|khuy bọc vải
+y=áo cánh|áo gile|cổ tay áo|túi áo khoác
+Người thợ đính {x} lên {y}. Thợ dùng loại khuy gì?
+Thợ dùng {x}.
+Chuyển qua lịch tập nhé. Sáng tập {k} nhịp, chiều thêm {n} nhịp. Cả ngày tập mấy nhịp?
+Cả ngày tập {total} nhịp.
+
+@D quai_am switch_count
+x=dây cói|dây chuối|dây gai bện|dây vải
+y=ấm đất|ấm nhôm|ấm men|ấm đồng
+Mình bọc quai {y} bằng {x}. Quai được bọc bằng gì?
+Quai bọc bằng {x}.
+Mình hỏi chuyện bán tranh nhé. Có {n} bức, khách giữ chỗ {k} bức thì còn mấy bức chưa ai đặt?
+Còn {left} bức chưa ai đặt.
+
+@D doi_viec switch_field
+x=đệm ghế|vỏ gối|tấm lót|ruột chăn
+y=sân gạch|giàn phơi|ghế dài|chiếu tre
+Mình trải {x} trên {y} để hong. Mình đang hong gì vậy?
+Bạn đang hong {x}.
+Tiện hỏi chuyện chép nhạc. {g} chép phần sáo, {r} chép phần đàn. Phần sáo ai chép?
+{g} chép phần sáo.
+
+@D bep_ban switch_field
+x=tắc ngâm|mơ muối|sấu ngâm|chanh đào
+y=bình thủy tinh|hũ sành|lọ cổ cao|vại nhỏ
+Mình chiết {x} sang {y}. Mình dùng thứ gì để đựng?
+Bạn dùng {y}.
+Giờ nói chuyện tập múa. {g} ra sân trước, {r} vào sau. Ai ra sân sau?
+{r} ra sân sau.
+
+@D so_gom switch_field
+x=vân sóng|vân rạn|hoa dây|mắt võng
+y=chum nhỏ|hũ mắm|bát hương|lọ cắm bút
+Mình chép mẫu {x} trên {y} vào sổ. Mẫu vẽ là gì?
+Mẫu {x}.
+Đổi sang một lời nhắn nhé. {r} nhờ {g} gọi thợ đệm. Người nào cần gọi điện?
+{g} cần gọi thợ đệm.
+
+@D doi_den switch_field
+x=bóng mờ|bóng tròn|bóng quả nhót|bóng đũa
+y=phòng bồi tranh|gác hong giấy|hiên lợp lá|gian thử vải
+Mình vừa lắp {x} cho {y}. Dùng loại bóng nào vậy?
+Bạn dùng {x}.
+Sang chuyện chuyến đò, {r} xuống bến trước còn {g} xuống sau. Ai tới bến trước?
+{r} tới bến trước.
+

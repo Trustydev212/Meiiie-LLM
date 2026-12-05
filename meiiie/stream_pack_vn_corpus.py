@@ -1,0 +1,476 @@
+"""Streaming Zero-Leak Vietnamese Pretraining Corpus Packer (15B-50B+ token scale for Meiiie Stage 6+).
+
+Streams directly from open HuggingFace Vietnamese corpora (FineWeb2 `vie_Latn` ~65B tok,
+FinePDFs `vie_Latn` textbooks/academic PDFs, HPLT 3.0 `vie_Latn`, plus local Wikimedia Books),
+applies deterministic Vietnamese quality & diacritic filtering, enforces 0-leak isolation
+against ALL 7 frozen benchmark suites + VIVID 800 choices, splits train/eval by stable hash
+BEFORE exact deduplication, and packs directly into uint16 `.bin` shards (default 1.0B tok/shard).
+
+Example (run directly on Colab G4 / datacenter link):
+    python -m meiiie.stream_pack_vn_corpus \\
+        --output-dir /content/stage6_vn_5b \\
+        --target-tokens 5000000000 \\
+        --shard-tokens 1000000000 \\
+        --sources fineweb2:0.70,finepdfs:0.20,hplt3:0.10
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+import unicodedata
+from typing import Iterator
+
+import numpy as np
+from tokenizers import Tokenizer
+
+from meiiie.build_sft_v6 import ASSETS, TOKENIZER, frozen_suite
+from meiiie.eval_vn import vietnamese_ai_slop_hits
+
+VN_DIACRITIC_CHARS = set(
+    "àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ"
+    "ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ"
+)
+URL_SPAM_RE = re.compile(r"https?://\S+", re.I)
+WS_RE = re.compile(r"\s+")
+WORD_RE = re.compile(r"[0-9A-Za-zÀ-ỹĐđ]+")
+
+# Ruthless Vietnamese web-junk, gambling, SEO, adult, and black-credit spam filter (0 GPU cost)
+VN_HARD_SPAM_RE = re.compile(
+    r"\b(?:"
+    r"nhà\s+cái|cá\s+cược|tài\s+xỉu|lô\s+đề|soi\s+cầu|kèo\s+nhà\s+cái|"
+    r"nổ\s+hũ|bắn\s+cá\s+đổi\s+thưởng|xổ\s+số\s+miền|đá\s+gà\s+trực\s+tiếp|"
+    r"kubet|789bet|jun88|fb88|hi88|new88|shbet|okvip|ae888|mb66|f8bet|sv388|w88|"
+    r"vay\s+tiền\s+nhanh|tín\s+dụng\s+đen|phim\s+người\s+lớn|clip\s+nóng|gái\s+gọi"
+    r")\b",
+    re.I,
+)
+VN_BOILERPLATE_RE = re.compile(
+    r"(?:"
+    r"thêm\s+vào\s+giỏ\s+hàng|mua\s+ngay|liên\s+hệ\s+hotline|đăng\s+nhập\s+để\s+bình\s+luận|"
+    r"chính\s+sách\s+bảo\s+mật|điều\s+khoản\s+sử\s+dụng|bản\s+quyền\s+thuộc\s+về|"
+    r"xem\s+thêm\s+bài\s+viết|chia\s+sẻ\s+bài\s+viết|từ\s+khóa\s+liên\s+quan|"
+    r"bình\s+luận\s+của\s+bạn|đặt\s+hàng\s+ngay|giá\s+khuyến\s+mãi|miễn\s+phí\s+vận\s+chuyển"
+    r")",
+    re.I,
+)
+BOILERPLATE_LINE_RE = re.compile(
+    r"^(?:xem\s+thêm|bài\s+viết\s+liên\s+quan|từ\s+khóa|tags?|nguồn\s*:|chia\s+sẻ\s*:|"
+    r"bản\s+quyền|copyright|all\s+rights\s+reserved|chính\s+sách\s+bảo\s+mật|liên\s+hệ\s*:)",
+    re.I,
+)
+
+SOURCE_RECIPES: dict[str, dict[str, str]] = {
+    "fineweb2": {
+        "dataset": "HuggingFaceFW/fineweb-2",
+        "config": "vie_Latn",
+        "split": "train",
+        "text_field": "text",
+        "domain_tag": "<|kienthuc|>",
+    },
+    "finepdfs": {
+        "dataset": "HuggingFaceFW/finepdfs",
+        "config": "vie_Latn",
+        "split": "train",
+        "text_field": "text",
+        "domain_tag": "<|kienthuc|>",
+    },
+    "wikipedia_vi": {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.vi",
+        "split": "train",
+        "text_field": "text",
+        "domain_tag": "<|kienthuc|>",
+    },
+    "hplt3": {
+        "dataset": "HPLT/HPLT3.0_cleaned",
+        "config": "vie_Latn",
+        "split": "train",
+        "text_field": "text",
+        "domain_tag": "<|kienthuc|>",
+    },
+}
+
+
+def build_frozen_leak_filter() -> tuple[set[str], re.Pattern[str] | None]:
+    """Load ALL 7 frozen benchmark prompts + VIVID choices for strict 0-leak quarantine."""
+    prompts, _ = frozen_suite()
+    vivid_path = ASSETS / "benchmarks/vivid_idioms_eval_v1.jsonl"
+    for line in vivid_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        prompts.extend(c[3:] for c in row.get("choices", []) if len(c) > 3)
+    norm_prompts = [WS_RE.sub(" ", unicodedata.normalize("NFC", p).casefold()).strip() for p in prompts]
+    exact_set = {p for p in norm_prompts if len(p) >= 24}
+    anchors = sorted({p[:64] for p in norm_prompts if len(p) >= 48})
+    anchor_re = re.compile("|".join(re.escape(a) for a in anchors)) if anchors else None
+    return exact_set, anchor_re
+
+
+def clean_vietnamese_document(text: str) -> str:
+    """Strip trailing/standalone web boilerplate lines and normalize NFC cleanly."""
+    nfc = unicodedata.normalize("NFC", text).strip()
+    cleaned_lines: list[str] = []
+    for ln in nfc.splitlines():
+        s = ln.strip()
+        if not s:
+            if cleaned_lines and cleaned_lines[-1] != "":
+                cleaned_lines.append("")
+            continue
+        if BOILERPLATE_LINE_RE.match(s) and len(s) < 160:
+            continue
+        cleaned_lines.append(s)
+    return "\n".join(cleaned_lines).strip()
+
+
+def is_high_quality_vietnamese(
+    text: str,
+    *,
+    min_chars: int = 400,
+    max_chars: int = 40_000,
+    min_vn_diacritic_ratio: float = 0.14,
+) -> tuple[bool, str]:
+    """Ruthless, deterministic Vietnamese purity & anti-junk quality gate (0 GPU cost)."""
+    if not text:
+        return False, "empty"
+    nfc = clean_vietnamese_document(text)
+    n = len(nfc)
+    if n < min_chars:
+        return False, "too_short"
+    if n > max_chars:
+        return False, "too_long"
+    if "\ufffd" in nfc:
+        return False, "utf8_corrupt"
+    if VN_HARD_SPAM_RE.search(nfc) is not None:
+        return False, "hard_spam_gambling_adult"
+    if len(VN_BOILERPLATE_RE.findall(nfc)) >= 2:
+        return False, "ecommerce_boilerplate"
+    digits = sum(1 for c in nfc if c.isdigit())
+    if (digits / n) > 0.12:
+        return False, "numeric_table_dump"
+    letters = [c for c in nfc if c.isalpha()]
+    if len(letters) < 220:
+        return False, "low_alpha"
+    alpha_ratio = len(letters) / n
+    if alpha_ratio < 0.65:
+        return False, "noisy_symbols"
+    uppers = sum(1 for c in letters if c.isupper())
+    if (uppers / len(letters)) > 0.25:
+        return False, "excessive_all_caps"
+    vn_diac = sum(1 for c in letters if c in VN_DIACRITIC_CHARS)
+    if (vn_diac / len(letters)) < min_vn_diacritic_ratio:
+        return False, "low_vn_diacritics"
+    if len(URL_SPAM_RE.findall(nfc)) > 3:
+        return False, "url_spam"
+    lines = [ln.strip() for ln in nfc.splitlines() if ln.strip()]
+    if len(lines) >= 6:
+        unique_lines = len(set(lines))
+        if unique_lines / len(lines) < 0.68:
+            return False, "boilerplate_repeat"
+    if len(lines) >= 8:
+        short_lines = sum(1 for ln in lines if len(ln) < 28)
+        if short_lines / len(lines) > 0.55:
+            return False, "ocr_or_toc_fragments"
+    words = WORD_RE.findall(nfc.casefold())
+    if len(words) < 70:
+        return False, "too_few_words"
+    mean_word_len = sum(len(w) for w in words) / len(words)
+    if mean_word_len < 2.6 or mean_word_len > 9.0:
+        return False, "garbled_ocr_spacing"
+    if len(words) >= 40:
+        ngrams = [tuple(words[i : i + 5]) for i in range(len(words) - 4)]
+        if len(set(ngrams)) / len(ngrams) < 0.72:
+            return False, "seo_5gram_repeat"
+    if vietnamese_ai_slop_hits(nfc) >= 2:
+        return False, "ai_slop"
+    return True, "ok"
+
+
+def doc_hash_64(text: str) -> int:
+    norm = WS_RE.sub(" ", unicodedata.normalize("NFC", text).casefold()).strip()
+    return int.from_bytes(hashlib.blake2b(norm.encode("utf-8"), digest_size=8).digest(), "little")
+
+
+def stable_split(h64: int, eval_permille: int = 5) -> str:
+    """Stable hash split BEFORE exact deduplication (0.5% eval by default)."""
+    return "eval" if (h64 % 1000) < eval_permille else "train"
+
+
+def stream_hf_source(source_key: str, *, num_shards: int = 1, shard_index: int = 0) -> Iterator[tuple[str, str]]:
+    """Yield (text, domain_tag) streaming from HuggingFace without downloading full 120GB Parquet."""
+    from datasets import load_dataset
+
+    spec = SOURCE_RECIPES[source_key]
+    ds = load_dataset(spec["dataset"], spec["config"], split=spec["split"], streaming=True)
+    if num_shards > 1:
+        # Use exact Parquet shard splitting when enough shards exist; fallback to stride if fewer files (e.g., wiki_vi)
+        n_files = getattr(ds, "num_shards", 0) or 0
+        if n_files >= num_shards:
+            ds = ds.shard(num_shards=num_shards, index=shard_index)
+            use_stride = False
+        else:
+            use_stride = True
+    else:
+        use_stride = False
+    field = spec["text_field"]
+    tag = spec["domain_tag"]
+    for idx, row in enumerate(ds):
+        if use_stride and (idx % num_shards) != shard_index:
+            continue
+        txt = row.get(field)
+        if isinstance(txt, str) and txt:
+            yield txt, tag
+
+
+def parse_source_mix(spec: str) -> list[tuple[str, float]]:
+    items: list[tuple[str, float]] = []
+    for part in spec.split(","):
+        k, _, w = part.partition(":")
+        k = k.strip()
+        if k not in SOURCE_RECIPES:
+            raise ValueError(f"Unknown source '{k}'. Available: {sorted(SOURCE_RECIPES)}")
+        items.append((k, float(w or "1.0")))
+    total = sum(w for _, w in items)
+    return [(k, w / total) for k, w in items]
+
+
+def pack_streaming_corpus(
+    *,
+    output_dir: Path,
+    target_tokens: int,
+    shard_tokens: int = 1_000_000_000,
+    eval_target_tokens: int = 5_000_000,
+    sources_spec: str = "fineweb2:0.70,finepdfs:0.20,hplt3:0.10",
+    tokenizer_path: Path = TOKENIZER,
+    source_streams: dict[str, Iterator[tuple[str, str]]] | None = None,
+    num_shards: int = 1,
+    shard_index: int = 0,
+) -> dict:
+    """Stream, filter, 0-leak check, hash-split, exact-dedup, and write uint16 `.bin` shards."""
+    t0 = time.perf_counter()
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    tok = Tokenizer.from_file(str(tokenizer_path))
+    eos_id = int(tok.token_to_id("<eos>") or 3)
+    exact_frozen, anchor_re = build_frozen_leak_filter()
+
+    mix = parse_source_mix(sources_spec)
+    streams = source_streams or {
+        k: stream_hf_source(k, num_shards=num_shards, shard_index=shard_index) for k, _ in mix
+    }
+    schedule: list[str] = []
+    for k, frac in mix:
+        schedule.extend([k] * max(1, round(frac * 100)))
+
+    seen_train: set[int] = set()
+    seen_eval: set[int] = set()
+    rejects = Counter()
+    kept_by_source = Counter()
+    tokens_by_source = Counter()
+
+    train_tokens_written = 0
+    eval_tokens_written = 0
+    shard_idx = 0
+    shard_tok_count = 0
+    shard_files: list[str] = []
+
+    def _open_shard(idx: int):
+        p = output_dir / f"train_shard_{idx:03d}.bin"
+        shard_files.append(p.name)
+        return p.open("wb")
+
+    train_fh = _open_shard(shard_idx)
+    eval_fh = (output_dir / "eval_stage6.bin").open("wb")
+    train_buf: list[int] = []
+    eval_buf: list[int] = []
+    FLUSH_CHUNK = 262_144
+    BATCH_DOCS = 256
+
+    def _flush(buf: list[int], fh) -> None:
+        if buf:
+            np.asarray(buf, dtype="<u2").tofile(fh)
+            buf.clear()
+
+    pending_train: list[tuple[str, str]] = []
+    pending_eval: list[str] = []
+    audit_kept: list[dict] = []
+    audit_rejected: list[dict] = []
+    next_log_tok = 100_000_000
+
+    def _encode_and_commit_train() -> None:
+        nonlocal train_tokens_written, shard_idx, shard_tok_count, train_fh, next_log_tok
+        if not pending_train:
+            return
+        texts = [t for _, t in pending_train]
+        srcs = [s for s, _ in pending_train]
+        pending_train.clear()
+        encs = tok.encode_batch(texts, add_special_tokens=False)
+        for src_k, enc in zip(srcs, encs):
+            ids = enc.ids
+            train_buf.extend(ids)
+            train_buf.append(eos_id)
+            n_ids = len(ids) + 1
+            train_tokens_written += n_ids
+            shard_tok_count += n_ids
+            kept_by_source[src_k] += 1
+            tokens_by_source[src_k] += n_ids
+            if len(train_buf) >= FLUSH_CHUNK:
+                _flush(train_buf, train_fh)
+            if train_tokens_written >= next_log_tok:
+                elapsed = max(time.perf_counter() - t0, 1e-3)
+                rate_m_min = (train_tokens_written / 1e6) / (elapsed / 60.0)
+                print(
+                    f"[pack] {train_tokens_written/1e9:.3f}B/{target_tokens/1e9:.2f}B tok "
+                    f"| eval={eval_tokens_written/1e6:.2f}M | {rate_m_min:.1f}M tok/min "
+                    f"| kept={sum(kept_by_source.values())} | rej={sum(rejects.values())} "
+                    f"| top_rej={rejects.most_common(4)}",
+                    flush=True,
+                )
+                next_log_tok += 100_000_000
+            if shard_tok_count >= shard_tokens and train_tokens_written < target_tokens:
+                _flush(train_buf, train_fh)
+                train_fh.close()
+                shard_idx += 1
+                shard_tok_count = 0
+                train_fh = _open_shard(shard_idx)
+                print(
+                    f"[pack] shard {shard_idx:03d} opened | total_train={train_tokens_written/1e9:.3f}B tok "
+                    f"| eval={eval_tokens_written/1e6:.2f}M tok | elapsed={time.perf_counter()-t0:.1f}s",
+                    flush=True,
+                )
+
+    def _encode_and_commit_eval() -> None:
+        nonlocal eval_tokens_written
+        if not pending_eval:
+            return
+        texts = list(pending_eval)
+        pending_eval.clear()
+        for enc in tok.encode_batch(texts, add_special_tokens=False):
+            ids = enc.ids
+            eval_buf.extend(ids)
+            eval_buf.append(eos_id)
+            eval_tokens_written += len(ids) + 1
+            if len(eval_buf) >= FLUSH_CHUNK:
+                _flush(eval_buf, eval_fh)
+
+    slot = 0
+    exhausted: set[str] = set()
+    try:
+        while train_tokens_written < target_tokens and len(exhausted) < len(streams):
+            src_key = schedule[slot % len(schedule)]
+            slot += 1
+            if src_key in exhausted:
+                continue
+            try:
+                raw_text, domain_tag = next(streams[src_key])
+            except StopIteration:
+                exhausted.add(src_key)
+                continue
+
+            ok, reason = is_high_quality_vietnamese(raw_text)
+            if not ok:
+                rejects[reason] += 1
+                if len(audit_rejected) < 30:
+                    audit_rejected.append(
+                        {"status": "rejected", "source": src_key, "reason": reason, "preview": raw_text[:280]}
+                    )
+                continue
+
+            nfc = clean_vietnamese_document(raw_text)
+            norm_cf = WS_RE.sub(" ", nfc.casefold()).strip()
+            if norm_cf in exact_frozen or (anchor_re is not None and anchor_re.search(norm_cf) is not None):
+                rejects["frozen_benchmark_leak"] += 1
+                continue
+
+            h64 = int.from_bytes(hashlib.blake2b(norm_cf.encode("utf-8"), digest_size=8).digest(), "little")
+            sp = stable_split(h64)
+            if sp == "eval":
+                if h64 in seen_eval or h64 in seen_train:
+                    rejects["dedup_eval"] += 1
+                    continue
+                if eval_tokens_written >= eval_target_tokens:
+                    continue
+                seen_eval.add(h64)
+                pending_eval.append(f"{domain_tag}{nfc}")
+                if len(pending_eval) >= 64:
+                    _encode_and_commit_eval()
+            else:
+                if h64 in seen_train or h64 in seen_eval:
+                    rejects["dedup_train"] += 1
+                    continue
+                seen_train.add(h64)
+                if len(audit_kept) < 30:
+                    audit_kept.append(
+                        {"status": "kept", "source": src_key, "chars": len(nfc), "preview": nfc[:320]}
+                    )
+                pending_train.append((src_key, f"{domain_tag}{nfc}"))
+                if len(pending_train) >= BATCH_DOCS:
+                    _encode_and_commit_train()
+    finally:
+        _encode_and_commit_train()
+        _encode_and_commit_eval()
+        _flush(train_buf, train_fh)
+        _flush(eval_buf, eval_fh)
+        train_fh.close()
+        eval_fh.close()
+
+    assert len(seen_train & seen_eval) == 0, "Train/eval exact hash leak!"
+    with (output_dir / "sample_audit_kept_rejected.jsonl").open("w", encoding="utf-8") as af:
+        for rec in audit_kept + audit_rejected:
+            af.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    manifest = {
+        "target_tokens": target_tokens,
+        "train_tokens_written": train_tokens_written,
+        "eval_tokens_written": eval_tokens_written,
+        "train_docs": len(seen_train),
+        "eval_docs": len(seen_eval),
+        "train_eval_overlap": 0,
+        "frozen_leak_blocked": int(rejects["frozen_benchmark_leak"]),
+        "shards": shard_files,
+        "sources_spec": sources_spec,
+        "kept_by_source": dict(kept_by_source),
+        "tokens_by_source": dict(tokens_by_source),
+        "rejects": dict(rejects),
+        "elapsed_sec": round(time.perf_counter() - t0, 1),
+    }
+    (output_dir / "stage6_corpus_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Stream & pack 15B-50B+ pure Vietnamese pretraining shards.")
+    ap.add_argument("--output-dir", type=Path, required=True)
+    ap.add_argument("--target-tokens", type=int, default=5_000_000_000)
+    ap.add_argument("--shard-tokens", type=int, default=1_000_000_000)
+    ap.add_argument("--eval-target-tokens", type=int, default=5_000_000)
+    ap.add_argument("--sources", default="fineweb2:0.70,finepdfs:0.20,hplt3:0.10")
+    ap.add_argument("--tokenizer", type=Path, default=TOKENIZER)
+    ap.add_argument("--num-shards", type=int, default=1)
+    ap.add_argument("--shard-index", type=int, default=0)
+    args = ap.parse_args()
+    m = pack_streaming_corpus(
+        output_dir=args.output_dir,
+        target_tokens=args.target_tokens,
+        shard_tokens=args.shard_tokens,
+        eval_target_tokens=args.eval_target_tokens,
+        sources_spec=args.sources,
+        tokenizer_path=args.tokenizer,
+        num_shards=args.num_shards,
+        shard_index=args.shard_index,
+    )
+    print(json.dumps(m, indent=2, ensure_ascii=False), flush=True)
+    # Bypass HuggingFace streaming / pyarrow background HTTP thread exit hang
+    import os
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    main()

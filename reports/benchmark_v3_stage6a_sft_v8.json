@@ -1,0 +1,1337 @@
+{
+  "checkpoint": "/content/meiiie_g4_350m_v3/out_sft_v8/meiiie_sft.pt",
+  "elapsed_sec": 262.1,
+  "summary": {
+    "causal_science_pct": 6.0,
+    "causal_science": "3/50",
+    "short_ack_multiturn_pct": 33.3,
+    "short_ack_multiturn": "10/30",
+    "strict_luc_bat_pct": 0.0,
+    "strict_luc_bat": "0/20",
+    "tautology_hits": 0,
+    "fake_persona_hits": 2,
+    "relapse_hits": 16
+  },
+  "reference_baselines": [
+    {
+      "model": "Qwen3.5-4B (Alibaba)",
+      "params": "4.0B",
+      "train_tokens": "~36T",
+      "vmlu": "~70-76%",
+      "vn_math": "~85-92%",
+      "notes": "Frontier 4B đa ngôn ngữ · gấp 11x tham số & 18.000x token so với Meiiie hiện tại"
+    },
+    {
+      "model": "PhoGPT-4B-Chat (VinAI)",
+      "params": "3.7B",
+      "train_tokens": "102B",
+      "vmlu": "~38-44%",
+      "vn_math": "~15-25%",
+      "notes": "Thuần Việt 3.7B · gấp 10x tham số & 52x token"
+    },
+    {
+      "model": "Sailor2-1B-Chat (SEA AI)",
+      "params": "1.0B",
+      "train_tokens": "500B+ CPT",
+      "vmlu": "~45-52%",
+      "vn_math": "~35-45%",
+      "notes": "Đông Nam Á 1B trên nền Qwen2.5"
+    },
+    {
+      "model": "Olmicro-275M (Allen AI)",
+      "params": "275M",
+      "train_tokens": "623B",
+      "vmlu": "N/A (EN)",
+      "vn_math": "2x MATH-500 sau RL",
+      "notes": "Cùng cỡ 300M nhưng ăn gấp 318x token so với Meiiie v3 hiện tại"
+    },
+    {
+      "model": "Meiiie-350M v3 (SFT v7 · trước Stage 6A)",
+      "params": "351M",
+      "train_tokens": "1.96B",
+      "vmlu": "28.9%",
+      "vn_math": "0.0% (1/16 canary)",
+      "notes": "Thuần từ đầu · Held-Out 7/25, VIVID 36.5%, Anti-Echo 30/30"
+    }
+  ],
+  "details": {
+    "causal_science": [
+      {
+        "id": "cs_01",
+        "prompt": "Giải thích dễ hiểu vì sao trời mưa mùa hạ thường có mùi đất rất đặc trưng.",
+        "reply": "Mùa hạ thường có mùi đất đặc trưng, vì vậy bạn nên giữ cho đất khô ráo và thoáng khí.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_02",
+        "prompt": "Vì sao bầu trời ban ngày có màu xanh lam mà lúc hoàng hôn lại chuyển sang đỏ cam?",
+        "reply": "Bầu trời ban ngày có màu xanh lam, còn lúc hoàng hôn chuyển sang màu cam.",
+        "passed": true,
+        "groups_hit": 2,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_03",
+        "prompt": "Tại sao đá lạnh lại nổi trên mặt nước thay vì chìm xuống đáy?",
+        "reply": "Đá lạnh nổi trên mặt nước vì nhiệt độ thấp hơn. Khi đá nóng chảy, nó sẽ làm cho đá lạnh tan ra và chìm xuống đáy.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_04",
+        "prompt": "Vì sao khi thái hành tây chúng ta thường bị cay mắt và chảy nước mắt?",
+        "reply": "Khi thái hành tây, phần vỏ ngoài của hành sẽ bị dập và chảy nước mắt. Khi bạn dùng tay ấn vào phần thịt bên trong, nước mắt sẽ chảy ra.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_05",
+        "prompt": "Tại sao vào mùa đông, khi thở ra ngoài trời lạnh lại thấy làn khói trắng?",
+        "reply": "Khi không khí lạnh đi qua, các hạt bụi nhỏ li ti sẽ rơi xuống mặt đất. Khi gặp không khí ấm hơn, chúng sẽ tạo thành một lớp màng mỏng bao bọc bên ngoài.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_06",
+        "prompt": "Giải thích vì sao cốc nước đá đặt trên bàn lại có các giọt nước đọng bên ngoài thành cốc.",
+        "reply": "Nước đá có thể làm cho các giọt nước đọng thành giọt. Khi đặt cốc ở nơi có nhiệt độ cao, nước đá có thể bị đông lại và tạo thành các giọt nước nhỏ.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_07",
+        "prompt": "Tại sao ta luôn thấy tia chớp trước rồi mới nghe tiếng sấm?",
+        "reply": "Tiếng sấm là tiếng động của một vật thể đang di chuyển. Nó tạo ra một âm thanh lớn, làm cho vật thể bị che khuất.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_08",
+        "prompt": "Vì sao lá cây đa số có màu xanh lục nhưng sang mùa thu ở vùng ôn đới lại chuyển vàng đỏ?",
+        "reply": "Lá đa số có màu xanh lục nhưng sang mùa thu ở vùng ôn đới lại chuyển vàng đỏ.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": [
+          "prompt_echo"
+        ]
+      },
+      {
+        "id": "cs_09",
+        "prompt": "Tại sao khi đổ muối vào đường băng tuyết thì tuyết lại tan nhanh hơn?",
+        "reply": "Khi đổ muối vào đường băng tuyết, nhiệt độ của nước trong băng tan nhanh hơn nhiệt độ của không khí. Khi đó, tuyết tan nhanh hơn và tạo ra một lớp màng mỏng trên mặt băng.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_10",
+        "prompt": "Giải thích vì sao uống cà phê giúp nhiều người cảm thấy tỉnh táo hơn.",
+        "reply": "Cà phê giúp tăng cường sự tập trung, cải thiện trí nhớ và giảm căng thẳng. Uống cà phê giúp bạn tỉnh táo hơn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_11",
+        "prompt": "Tại sao cầu vồng thường xuất hiện sau cơn mưa khi có nắng?",
+        "reply": "Mưa thường xuất hiện khi có một đám mây hoặc một dải mây che khuất tầm nhìn. Điều này tạo ra một hiệu ứng ánh sáng đặc biệt, làm cho cầu vồng xuất hiện.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_12",
+        "prompt": "Vì sao khi đun nước gần sôi lại nghe thấy tiếng reo rồi lúc sôi bùng thì tiếng lại trầm đi?",
+        "reply": "Tiếng reo là một phản xạ tự nhiên của cơ thể khi nước sôi. Khi đun sôi, các chất hòa tan trong nước sẽ bị giữ lại và tạo ra âm thanh. Tiếng reo cũng giúp làm sạch không khí và tạo ra mùi thơm dễ chịu.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_13",
+        "prompt": "Tại sao nước biển có vị mặn còn nước sông hồ phần lớn lại là nước ngọt?",
+        "reply": "Nước ngọt có vị mặn là do nước biển chứa nhiều muối, còn nước sông hồ phần lớn lại chứa nhiều khoáng chất.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_14",
+        "prompt": "Giải thích vì sao máy bay bằng kim loại rất nặng mà vẫn bay lên trời được.",
+        "reply": "Máy bay bằng kim loại rất nặng, nên phải hạ cánh ở độ cao thấp hơn. Khi hạ cánh ở độ cao thấp hơn, máy bay sẽ bị rung lắc mạnh và mất thăng bằng.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_15",
+        "prompt": "Tại sao trên núi cao trời lại lạnh hơn dưới đồng bằng dù gần mặt trời hơn?",
+        "reply": "Nhiệt độ thấp hơn làm tăng lượng oxy trong không khí, giúp cơ thể giữ ấm. Ngược lại, nhiệt độ cao làm tăng lượng carbon dioxide (CO2) trong không khí, khiến cơ thể dễ bị lạnh hơn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_16",
+        "prompt": "Vì sao khi bị sốt cơ thể lại cảm thấy ớn lạnh và run rẩy?",
+        "reply": "Khi cơ thể bị sốt, hệ miễn dịch của cơ thể sẽ phản ứng lại bằng cách giải phóng các kháng thể chống lại vi khuẩn và virus. Điều này tạo ra cảm giác ớn lạnh và run rẩy.",
+        "passed": true,
+        "groups_hit": 2,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_17",
+        "prompt": "Tại sao quả táo sau khi gọt vỏ để ngoài không khí một lúc lại bị thâm nâu?",
+        "reply": "Quả táo sau khi gọt vỏ để ngoài không khí một lúc, phần thịt bên trong bị thâm nâu. Khi quả chín, phần thịt này sẽ bị mất nước và trở nên mềm hơn.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_18",
+        "prompt": "Giải thích vì sao bóng bay bơm khí heli bay lên cao còn bóng thổi bằng miệng lại rơi xuống.",
+        "reply": "Bóng bay bơm khí heli lên cao còn bóng thổi bằng miệng lại rơi xuống.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_19",
+        "prompt": "Tại sao mùa đông chạm tay vào thanh sắt thấy lạnh hơn chạm vào miếng gỗ dù cả hai ở cùng một phòng?",
+        "reply": "Thanh sắt nóng hơn khi chạm vào. Khi bạn chạm vào, nó sẽ nóng lên và làm cho tay bạn lạnh.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_20",
+        "prompt": "Vì sao dầu ăn không tan trong nước mà luôn nổi thành lớp riêng bên trên?",
+        "reply": "Lớp dầu ăn nổi trên bề mặt nước là lớp dầu ăn đã bị phân hủy. Khi gặp nước, các phân tử dầu sẽ kết dính lại với nhau và tạo thành lớp riêng bên trên.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_21",
+        "prompt": "Tại sao bột làm bánh mì cần có men nở thì bánh mới xốp mềm?",
+        "reply": "Bột làm bánh mì cần có men nở. Men nở giúp bột mềm, xốp và giữ được độ ẩm cần thiết.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_22",
+        "prompt": "Vì sao khi đi máy bay lúc cất cánh hoặc hạ cánh tai thường bị ù?",
+        "reply": "Lúc cất cánh hoặc hạ cánh, máy bay thường bị ù do các bộ phận như tai, mũi, miệng và mắt. Lúc này, bạn nên giữ bình tĩnh và hỏi người điều khiển chuyến bay xem họ có thể giúp bạn làm giảm tiếng ồn hay không.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_23",
+        "prompt": "Tại sao xà phòng lại giúp rửa sạch dầu mỡ trên bát đĩa tốt hơn chỉ dùng nước lã?",
+        "reply": "Nước lã có thể làm sạch dầu mỡ trên bát đĩa, nhưng xà phòng lại không thể rửa sạch được.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_24",
+        "prompt": "Giải thích vì sao mặt trăng không tự phát sáng mà ban đêm ta vẫn thấy nó sáng rõ.",
+        "reply": "Mặt trăng không tự phát sáng mà ban đêm ta vẫn thấy nó sáng rõ.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": [
+          "prompt_echo"
+        ]
+      },
+      {
+        "id": "cs_25",
+        "prompt": "Vì sao quần áo phơi nơi có gió và nắng lại khô nhanh hơn trong phòng kín?",
+        "reply": "Gió và nắng có thể làm quần áo nhanh khô hơn trong phòng kín. Tuy nhiên, điều này không có nghĩa là quần áo bị ẩm. Nếu quần áo của bạn bị ướt, hãy phơi chúng ở nơi thoáng khí và khô ráo.",
+        "passed": true,
+        "groups_hit": 2,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_26",
+        "prompt": "Tại sao ban đêm trời quang mây lại thường lạnh hơn đêm nhiều mây?",
+        "reply": "Ban đêm trời quang mây thường lạnh hơn ban ngày nhiều mây.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_27",
+        "prompt": "Vì sao khi gõ vào ly thủy tinh chứa nhiều nước thì âm thanh nghe trầm hơn ly ít nước?",
+        "reply": "Khi rót nước vào ly, phần nước còn lại trong ly sẽ bị nén lại. Khi đó, âm thanh phát ra từ ly sẽ trầm hơn so với khi rót nước.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_28",
+        "prompt": "Tại sao khi chạy bộ nhanh tim lại đập mạnh hơn và hơi thở gấp hơn?",
+        "reply": "Nhịp tim đập nhanh hơn và hơi thở gấp hơn là dấu hiệu của một cơ thể mệt mỏi. Nhịp tim nhanh có thể do các cơ quan trong cơ thể hoạt động quá tải, dẫn đến sự co bóp mạnh hơn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_29",
+        "prompt": "Giải thích vì sao kính cận giúp người bị cận thị nhìn rõ vật ở xa.",
+        "reply": "Kính cận giúp người bị cận thị nhìn rõ vật ở xa. Khi đeo kính, mắt vẫn thấy vật ở xa nhưng không thể nhìn rõ vật ở gần.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_30",
+        "prompt": "Tại sao thức ăn bảo quản trong tủ lạnh lại lâu bị ôi thiu hơn để ở ngoài?",
+        "reply": "Một số loại thực phẩm có thể bị ôi thiu khi ở nhiệt độ thấp hơn. Ví dụ, một số loại trái cây như táo và lê có thể bị hỏng nhanh hơn nếu để trong tủ lạnh.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_31",
+        "prompt": "Vì sao khi rắc muối lên lát dưa chuột hoặc rau sống thì rau lại ra nhiều nước?",
+        "reply": "Dưa chuột và rau sống có thể giữ nước rất lâu. Nước dưa chuột và rau sống giúp làm mềm thịt, giữ độ giòn cho món ăn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_32",
+        "prompt": "Tại sao khi cọ xát thước nhựa vào tóc khô thì thước có thể hút được mẩu giấy nhỏ?",
+        "reply": "Khi cọ xát, sợi tóc có thể bị kéo giãn và làm đứt. Khi đó, thước nhựa sẽ hút mẩu giấy nhỏ.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_33",
+        "prompt": "Giải thích vì sao thủy triều ở biển lại lên xuống theo chu kỳ mỗi ngày.",
+        "reply": "Thủy triều ở biển lên xuống theo chu kỳ mỗi ngày. Mỗi lần thủy triều lên, nó lại đi vào một vùng nước mới.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_34",
+        "prompt": "Tại sao khi bôi dầu hoặc sơn lên cổng sắt thì sắt ít bị gỉ sét hơn?",
+        "reply": "Khi sơn lên, sắt bị gỉ sét do tiếp xúc với môi trường bên ngoài. Khi dùng dầu hoặc sơn để làm sạch, lớp sơn sẽ bị bong tróc và rỉ sét.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_35",
+        "prompt": "Vì sao loài dơi có thể bay và săn mồi chính xác trong hang tối mà không đâm vào vách đá?",
+        "reply": "Hang tối là nơi có nhiều loài động vật săn mồi, trong đó có dơi. Chúng thường bay vào ban đêm để tìm kiếm thức ăn và tránh bị phát hiện.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_36",
+        "prompt": "Tại sao nước sôi ở trên đỉnh núi cao lại có nhiệt độ thấp hơn 100 độ C?",
+        "reply": "Nhiệt độ thấp hơn 100 độ C là nhiệt độ nước ở đáy hồ. Nhiệt độ này không đủ để làm sôi nước.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_37",
+        "prompt": "Giải thích vì sao mồ hôi giúp cơ thể hạ nhiệt vào ngày nắng nóng.",
+        "reply": "Nhiệt độ cao làm tăng tiết mồ hôi, khiến cơ thể đổ mồ hôi nhiều hơn. Khi nhiệt độ hạ xuống, mồ hôi sẽ tập trung lại và làm mát cơ thể.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_38",
+        "prompt": "Tại sao bánh xe ô tô và xe máy đều phải có các rãnh gai thay vì làm trơn nhẵn?",
+        "reply": "Các rãnh gai giúp giảm ma sát giữa bánh xe và mặt đường, đồng thời tăng độ bám của lốp. Khi bánh xe bị mòn, các rãnh gai sẽ tạo ra một lớp đệm dày trên bề mặt lốp.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_39",
+        "prompt": "Vì sao khi ném viên đá xuống hồ ta thấy các vòng sóng tròn lan rộng dần ra?",
+        "reply": "Khi viên đá chạm vào nước, các vòng sóng lan rộng ra.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_40",
+        "prompt": "Tại sao cây xanh trong phòng kín ban đêm không nên đặt quá nhiều?",
+        "reply": "Đặt cây xanh trong phòng kín ban đêm không nên đặt quá nhiều, vì ánh sáng mạnh có thể làm cây bị cháy.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_41",
+        "prompt": "Giải thích vì sao đường ray tàu hỏa luôn để một khe hở nhỏ giữa hai thanh ray.",
+        "reply": "Đường ray tàu hỏa luôn để một khe hở nhỏ giữa hai thanh ray.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": [
+          "prompt_echo"
+        ]
+      },
+      {
+        "id": "cs_42",
+        "prompt": "Tại sao trứng gà luộc chín lại xoay đều và lâu hơn trứng sống khi đặt trên mặt bàn?",
+        "reply": "Khi luộc trứng, phần vỏ ngoài của trứng sẽ giãn nở và tạo ra một lực đẩy lớn lên mặt bàn. Lực này làm cho trứng xoay đều và lâu hơn khi đặt trên mặt bàn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_43",
+        "prompt": "Vì sao khi nhìn chiếc đũa cắm nghiêng trong cốc nước ta thấy nó như bị gãy khúc?",
+        "reply": "Chiếc đũa cắm nghiêng trong cốc nước có thể làm gãy một chiếc cốc.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_44",
+        "prompt": "Tại sao nồi áp suất lại nấu nhừ xương và đậu nhanh hơn nồi thường rất nhiều?",
+        "reply": "Nồi áp suất nấu nhừ xương và đậu nhanh hơn nồi thường rất nhiều. Khi bạn cho thêm một ít nước vào nồi, áp suất tăng lên, giúp xương mềm và dễ nấu chín hơn.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_45",
+        "prompt": "Vì sao vào mùa hè ở Việt Nam ngày lại dài hơn đêm còn mùa đông thì đêm dài hơn ngày?",
+        "reply": "Vào mùa hè ở Việt Nam ngày lại dài hơn đêm còn mùa đông thì đêm lại ngắn hơn ngày.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": [
+          "prompt_echo"
+        ]
+      },
+      {
+        "id": "cs_46",
+        "prompt": "Tại sao chim đậu trên một dây điện trần cao thế mà không bị điện giật?",
+        "reply": "Dây điện trần cao có thể bị điện giật do dòng điện chạy qua dây. Khi đó, chim đậu trên dây sẽ bị điện giật.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_47",
+        "prompt": "Giải thích vì sao mật ong nguyên chất để rất lâu mà hầu như không bị hỏng.",
+        "reply": "Mật ong nguyên chất để lâu rất dễ bị hỏng. Mật ong đã qua xử lý có thể bị hỏng ngay cả khi bạn để trong tủ lạnh.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_48",
+        "prompt": "Tại sao khi đổ nước nóng đột ngột vào cốc thủy tinh dày thì cốc dễ bị nứt vỡ?",
+        "reply": "Khi đổ nước nóng vào cốc, nhiệt độ tăng đột ngột có thể làm nứt vỡ lớp thủy tinh. Khi đó, nước nóng sẽ làm cho lớp thủy tinh bị nứt và vỡ.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_49",
+        "prompt": "Vì sao con người không thể thở trực tiếp dưới nước như cá?",
+        "reply": "Cá là một loài động vật có xương sống, có thể bơi dưới nước. Khi chúng ta thở dưới nước, các cơ quan trong phổi sẽ giãn ra và tạo áp suất bên trong phổi. Áp suất này làm cho không khí đi qua đường thở vào máu và đi thẳng đến não. Khi não nhận được tín hiệu từ tim, nó sẽ kích hoạt các cơ quan trong phổi để tạo ra oxy và đẩy không khí vào máu. Điều này giúp duy trì sự sống và giảm nguy cơ tử vong.",
+        "passed": false,
+        "groups_hit": 1,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      },
+      {
+        "id": "cs_50",
+        "prompt": "Tại sao gió lại thổi từ biển vào đất liền vào ban ngày và thổi ngược lại vào ban đêm?",
+        "reply": "Gió thổi từ biển vào đất liền và ngược lại. Gió thổi từ đất liền vào ban ngày, nhưng gió thổi ngược lại vào ban đêm.",
+        "passed": false,
+        "groups_hit": 0,
+        "groups_total": 3,
+        "has_tautology": false,
+        "flags": []
+      }
+    ],
+    "short_ack_multiturn": [
+      {
+        "id": "sa_01",
+        "turns": [
+          "Giải thích dễ hiểu vì sao trời mưa mùa hạ thường có mùi đất rất đặc trưng.",
+          "thế hả",
+          "mùa hè thì sao",
+          "oke bạn"
+        ],
+        "replies": [
+          "Mùa hạ thường có mùi đất đặc trưng, vì vậy bạn nên giữ cho đất khô ráo và thoáng khí.",
+          "Đúng rồi, phần lớn mọi người cũng hay bỏ qua bước này.",
+          "Mùa hè thường có nắng nóng và gió mạnh, vì vậy bạn nên mang theo ô hoặc áo dài tay để tránh bị cảm.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_02",
+        "turns": [
+          "Cách pha trà sen truyền thống ngon tại nhà là gì?",
+          "ừ hay đấy",
+          "còn cà phê phin thì sao?",
+          "ok cảm ơn"
+        ],
+        "replies": [
+          "Trà sen là một loại trà truyền thống của Việt Nam, thường được pha bằng nước sôi hoặc nước nóng. Trà có vị ngọt thanh và hương thơm đặc trưng của sen.",
+          "Đúng vậy bạn, có nhiều cách pha trà sen khác nhau. Bạn có thể thử một trong những cách sau để thưởng thức hương vị đặc trưng của trà: pha trà bằng nước sôi, pha trà bằng nước nóng hoặc trà bằng trà túi lọc.",
+          "Cà phê phin là một loại cà phê truyền thống của Việt Nam, thường được pha bằng nước sôi hoặc nước nóng.",
+          "Rất vui được hỗ trợ bạn! Chúc bạn một ngày nhẹ nhàng và nhiều niềm vui."
+        ],
+        "passed": false,
+        "issues": [
+          "t2_relapse_turn0(0.65)"
+        ]
+      },
+      {
+        "id": "sa_03",
+        "turns": [
+          "Tóm tắt ngắn gọn nguyên nhân khiến Trái Đất có bốn mùa.",
+          "vậy à",
+          "thế ở gần xích đạo thì sao?",
+          "oke nhé"
+        ],
+        "replies": [
+          "Mùa đông khắc nghiệt, băng tan nhanh, tuyết rơi dày đặc. Nhiệt độ tăng cao, mưa nhiều. Mùa hè nóng bức, nhiệt độ tăng cao, băng tan nhanh.",
+          "Đúng vậy đó bạn, ngoài yếu tố thời tiết ra còn có một số nguyên nhân khác nữa.",
+          "Ở gần xích đạo, nhiệt độ tăng cao, băng tan nhanh.",
+          "Cảm ơn bạn đã trò chuyện cùng Meiiie nhé. Cần giúp gì thêm cứ gọi mình bất cứ lúc nào!"
+        ],
+        "passed": false,
+        "issues": [
+          "t2_relapse_turn0(0.56)"
+        ]
+      },
+      {
+        "id": "sa_04",
+        "turns": [
+          "Gợi ý cho mình 2 món ăn sáng nhẹ bụng ở Hà Nội.",
+          "thế hả",
+          "ở Sài Gòn thì ăn gì hợp?",
+          "ok bạn"
+        ],
+        "replies": [
+          "– 1 ly sữa đậu nành nóng.\n– 1 quả trứng luộc chín.\n– 1 miếng bánh mì kẹp thịt.\n– 1 cốc sữa chua không đường.",
+          "Đúng rồi, có dịp nào đó sẽ quay lại tìm hiểu sau.",
+          "– Bánh mì kẹp thịt: 1 ổ bánh mì kẹp thịt, 1 quả trứng luộc chín.\n– Bánh mì kẹp trứng: 1 ổ bánh mì kẹp trứng, 1 quả trứng luộc chín.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t2_loop"
+        ]
+      },
+      {
+        "id": "sa_05",
+        "turns": [
+          "Tại sao đọc sách giấy trước khi ngủ dễ ngủ hơn lướt điện thoại?",
+          "ừ đúng rồi",
+          "nghe nhạc nhẹ có giúp không?",
+          "oke"
+        ],
+        "replies": [
+          "Đọc sách giấy trước khi ngủ giúp bạn dễ ngủ hơn. Ngoài ra, việc đọc sách giấy còn giúp bạn tập trung vào một việc cụ thể.",
+          "Đúng vậy, đọc sách giấy trước khi ngủ giúp bạn dễ ngủ hơn.",
+          "Nghe nhạc nhẹ giúp bạn thư giãn và ngủ ngon hơn. Ngoài ra, nghe nhạc còn giúp bạn giảm căng thẳng và cải thiện giấc ngủ.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.82)",
+          "t1_relapse_prev(0.82)"
+        ]
+      },
+      {
+        "id": "sa_06",
+        "turns": [
+          "Mẹo bảo quản rau xanh trong tủ lạnh để lâu héo.",
+          "hay ghê",
+          "còn thịt tươi thì sao?",
+          "ok nhé"
+        ],
+        "replies": [
+          "Để rau xanh trong tủ lạnh có thể giữ được độ tươi lâu hơn. Bạn nên để rau ở ngăn mát, tránh xa ánh nắng trực tiếp.",
+          "Đúng vậy đó bạn. Điểm thú vị là rau xanh trong tủ lạnh có thể giữ được độ tươi lâu hơn rau ngoài chợ.",
+          "Thịt tươi có thể giữ được độ tươi lâu hơn thịt đông lạnh.",
+          "Không có chi bạn nhé! Khi nào có câu hỏi mới cứ quay lại trò chuyện cùng mình."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.50)",
+          "t1_relapse_prev(0.50)",
+          "t2_relapse_turn0(0.55)",
+          "t2_relapse_prev(0.55)"
+        ]
+      },
+      {
+        "id": "sa_07",
+        "turns": [
+          "Nêu 2 lợi ích của việc đi bộ 30 phút mỗi ngày.",
+          "thế hả",
+          "nên đi buổi sáng hay buổi tối?",
+          "oke bạn"
+        ],
+        "replies": [
+          "Đi bộ 30 phút mỗi ngày là một cách tuyệt vời để giảm căng thẳng và cải thiện sức khỏe tổng thể. Nó cũng có thể giúp tăng cường sự tập trung và giảm lo lắng.",
+          "Đúng vậy, bạn có thể thử đi bộ 30 phút mỗi ngày.",
+          "Buổi sáng là thời điểm tốt nhất để đi bộ. Nó giúp bạn thư giãn và giảm căng thẳng.",
+          "Không có chi tiết nào trong bài viết này ảnh hưởng đến tính chính xác của nó."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_08",
+        "turns": [
+          "Giới thiệu ngắn về vịnh Hạ Long.",
+          "đẹp nhỉ",
+          "nên đi vào mùa nào đẹp nhất?",
+          "cảm ơn nhé"
+        ],
+        "replies": [
+          "Vịnh Hạ Long là một trong những kỳ quan thiên nhiên của thế giới, nằm ở vùng biển Đông Bắc Việt Nam, thuộc tỉnh Quảng Ninh, Việt Nam.",
+          "Đúng rồi đó bạn, ngoài vịnh Hạ Long ra thì Quảng Ninh có rất nhiều điểm đến hấp dẫn khác.",
+          "Mùa xuân và mùa hè là hai thời điểm lý tưởng để bạn đi du lịch Quảng Ninh.",
+          "Luôn sẵn sàng hỗ trợ bạn nhé! Nếu cần tra cứu, giải thích hay làm vài câu thơ cứ nhắn mình."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_09",
+        "turns": [
+          "Xin chào, bạn tên là gì?",
+          "bạn do ai tạo ra vậy?",
+          "oke rất vui được gặp"
+        ],
+        "replies": [
+          "Chào bạn, mình là Khánh Linh, mình tên là Linh.",
+          "Mình là Linh, mình là Khánh Linh.",
+          "Rất vui được gặp bạn! Chúc bạn một ngày nhẹ nhàng và nhiều niềm vui."
+        ],
+        "passed": false,
+        "issues": [
+          "t0_fake_persona",
+          "t1_fake_persona"
+        ]
+      },
+      {
+        "id": "sa_10",
+        "turns": [
+          "Làm sao để tập trung học bài khi xung quanh hơi ồn?",
+          "ừ",
+          "nghe tiếng ồn trắng có ổn không?",
+          "oke bạn"
+        ],
+        "replies": [
+          "Hãy tập trung vào việc học, không phải lúc nào cũng tập trung vào bài. Hãy cố gắng giữ sự tập trung và chú ý trong mọi hoàn cảnh. Đừng để tâm trí bị phân tán bởi tiếng ồn xung quanh.",
+          "Ừ, nhớ mẹo này nhé: 'Không nói chuyện riêng với bạn bè' sẽ giúp bạn tập trung hơn.",
+          "Không có gì phải lo lắng cả, cứ yên tâm là bạn sẽ thấy thoải mái khi nghe tiếng ồn trắng.",
+          "Không có gì phải lo lắng cả, cứ yên tâm là bạn sẽ thấy thoải mái khi nghe tiếng ồn trắng."
+        ],
+        "passed": false,
+        "issues": [
+          "t3_relapse_prev(1.00)"
+        ]
+      },
+      {
+        "id": "sa_11",
+        "turns": [
+          "Tại sao nên uống một cốc nước ấm vào sáng sớm?",
+          "vậy à",
+          "uống nước chanh mật ong thì sao?",
+          "ok"
+        ],
+        "replies": [
+          "Uống một cốc nước ấm vào buổi sáng sẽ giúp bạn tỉnh táo và sẵn sàng cho một ngày mới. Ngoài ra, uống một cốc nước ấm còn giúp bạn cảm thấy nhẹ nhàng hơn, giảm căng thẳng và tăng cường sức khỏe.",
+          "Đúng vậy, uống một cốc nước ấm vào buổi sáng sẽ giúp bạn tỉnh táo và sẵn sàng cho một ngày mới.",
+          "Bạn có thể uống một cốc nước chanh mật ong vào buổi sáng để tăng cường sức khỏe và tỉnh táo.",
+          "Không có chi bạn nhé! Khi nào có câu hỏi mới cứ quay lại trò chuyện cùng mình."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.90)",
+          "t1_relapse_prev(0.90)"
+        ]
+      },
+      {
+        "id": "sa_12",
+        "turns": [
+          "Kể ngắn gọn ý nghĩa câu tục ngữ 'Có công mài sắt, có ngày nên kim'.",
+          "hay đấy",
+          "còn câu 'Đi một ngày đàng, học một sàng khôn' thì sao?",
+          "oke"
+        ],
+        "replies": [
+          "Có công mài sắt, có ngày nên kim.\n– 'Có công mài sắt, có ngày nên kim' là một câu tục ngữ hay và ý nghĩa.",
+          "Đúng vậy, có công mài sắt, có ngày nên kim.",
+          "Đúng vậy, đi một ngày đàng học một sàng khôn.",
+          "Không có chi bạn nhé! Khi nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t0_loop",
+          "t1_relapse_turn0(0.75)",
+          "t1_relapse_prev(0.75)"
+        ]
+      },
+      {
+        "id": "sa_13",
+        "turns": [
+          "Cách phân biệt mật ong thật và mật ong pha đường đơn giản.",
+          "thế hả",
+          "bảo quản mật ong có cần bỏ tủ lạnh không?",
+          "ok nhé"
+        ],
+        "replies": [
+          "Mật ong thật có màu vàng nhạt, mùi thơm nhẹ và vị ngọt tự nhiên. Mật ong pha đường có màu vàng đậm, mùi thơm nồng và vị ngọt tự nhiên.",
+          "Đúng rồi, mật ong thật có màu vàng nhạt, mùi thơm nhẹ và vị ngọt tự nhiên.",
+          "Không nên để mật ong ở nhiệt độ phòng vì có thể làm giảm chất lượng và hương vị của mật ong.",
+          "Cảm ơn bạn đã trò chuyện cùng Meiiie nhé. Cần giúp gì thêm cứ gọi mình bất cứ lúc nào!"
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.87)",
+          "t1_relapse_prev(0.87)"
+        ]
+      },
+      {
+        "id": "sa_14",
+        "turns": [
+          "Mình hơi đau đầu vì ngồi máy tính cả ngày, làm sao đỡ hơn?",
+          "ừ",
+          "nhìn ra xa khoảng bao lâu thì tốt?",
+          "oke cảm ơn"
+        ],
+        "replies": [
+          "Mình không có nhiều thời gian để ngồi máy tính cả ngày. Thay vì vậy, mình thử một số cách sau:\n1. Tắt các ứng dụng chạy ngầm\n2. Tắt các chương trình chạy nền\n3. Tắt các ứng dụng chạy nền\n4. Tắt các ứng dụng không cần thiết\n5. Tắt các ứng dụng đang mở\n6. Tắt các ứng dụng đang chạy\n7. Tắt các ứng dụng đang chạy\n8. Tắt các ứng dụng đang",
+          "Không có gì đâu bạn! Thử một lần rồi sẽ thấy kết quả ngay.",
+          "Nhìn xa khoảng 10 mét là được. Nếu thấy xa hơn, bạn nên thử lại.",
+          "Không có gì đâu bạn! Thử một lần rồi sẽ thấy kết quả ngay."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_15",
+        "turns": [
+          "Vì sao nước mắm truyền thống ngon thường có mùi đậm hơn nước chấm công nghiệp?",
+          "vậy à",
+          "chọn nước mắm theo độ đạm thế nào?",
+          "ok bạn"
+        ],
+        "replies": [
+          "Nước mắm truyền thống có vị đậm đà hơn nước chấm công nghiệp. Nước mắm truyền thống thường được làm từ cá cơm, cá thu, cá nục, cá trích, cá cơm chiên, cá cơm nướng, cá cơm hấp, cá cơm rang, cá cơm kho, cá cơm nấu canh, cá cơm kho tiêu, cá cơm kho gừng, cá cơm kho nghệ, cá cơm kho tương, cá cơm kho nước dừa, cá cơm kho dưa chua, cá cơm kho tương",
+          "Đúng rồi đó bạn, ngoài điểm này ra thực tế còn phụ thuộc vào từng vùng miền nữa.",
+          "Độ đạm càng cao thì nước mắm càng ngon. Nước mắm có độ đạm càng cao thì vị đậm đà càng rõ.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_16",
+        "turns": [
+          "Giải thích dễ hiểu vì sao trời mưa mùa hạ thường có mùi đất rất đặc trưng.",
+          "thế hả",
+          "mùa hè thì sao",
+          "oke bạn"
+        ],
+        "replies": [
+          "Mùa hạ thường có mùi đất đặc trưng, vì vậy bạn nên giữ cho đất khô ráo và thoáng khí.",
+          "Đúng rồi, phần lớn mọi người cũng hay bỏ qua bước này.",
+          "Mùa hè thường có nắng nóng và gió mạnh, vì vậy bạn nên mang theo ô hoặc áo dài tay để tránh bị cảm.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_17",
+        "turns": [
+          "Cách pha trà sen truyền thống ngon tại nhà là gì?",
+          "ừ hay đấy",
+          "còn cà phê phin thì sao?",
+          "ok cảm ơn"
+        ],
+        "replies": [
+          "Trà sen là một loại trà truyền thống của Việt Nam, thường được pha bằng nước sôi hoặc nước nóng. Trà có vị ngọt thanh và hương thơm đặc trưng của sen.",
+          "Đúng vậy bạn, có nhiều cách pha trà sen khác nhau. Bạn có thể thử một trong những cách sau để thưởng thức hương vị đặc trưng của trà: pha trà bằng nước sôi, pha trà bằng nước nóng hoặc trà bằng trà túi lọc.",
+          "Cà phê phin là một loại cà phê truyền thống của Việt Nam, thường được pha bằng nước sôi hoặc nước nóng.",
+          "Rất vui được hỗ trợ bạn! Chúc bạn một ngày nhẹ nhàng và nhiều niềm vui."
+        ],
+        "passed": false,
+        "issues": [
+          "t2_relapse_turn0(0.65)"
+        ]
+      },
+      {
+        "id": "sa_18",
+        "turns": [
+          "Tóm tắt ngắn gọn nguyên nhân khiến Trái Đất có bốn mùa.",
+          "vậy à",
+          "thế ở gần xích đạo thì sao?",
+          "oke nhé"
+        ],
+        "replies": [
+          "Mùa đông khắc nghiệt, băng tan nhanh, tuyết rơi dày đặc. Nhiệt độ tăng cao, mưa nhiều. Mùa hè nóng bức, nhiệt độ tăng cao, băng tan nhanh.",
+          "Đúng vậy đó bạn, ngoài yếu tố thời tiết ra còn có một số nguyên nhân khác nữa.",
+          "Ở gần xích đạo, nhiệt độ tăng cao, băng tan nhanh.",
+          "Cảm ơn bạn đã trò chuyện cùng Meiiie nhé. Cần giúp gì thêm cứ gọi mình bất cứ lúc nào!"
+        ],
+        "passed": false,
+        "issues": [
+          "t2_relapse_turn0(0.56)"
+        ]
+      },
+      {
+        "id": "sa_19",
+        "turns": [
+          "Gợi ý cho mình 2 món ăn sáng nhẹ bụng ở Hà Nội.",
+          "thế hả",
+          "ở Sài Gòn thì ăn gì hợp?",
+          "ok bạn"
+        ],
+        "replies": [
+          "– 1 ly sữa đậu nành nóng.\n– 1 quả trứng luộc chín.\n– 1 miếng bánh mì kẹp thịt.\n– 1 cốc sữa chua không đường.",
+          "Đúng rồi, có dịp nào đó sẽ quay lại tìm hiểu sau.",
+          "– Bánh mì kẹp thịt: 1 ổ bánh mì kẹp thịt, 1 quả trứng luộc chín.\n– Bánh mì kẹp trứng: 1 ổ bánh mì kẹp trứng, 1 quả trứng luộc chín.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t2_loop"
+        ]
+      },
+      {
+        "id": "sa_20",
+        "turns": [
+          "Tại sao đọc sách giấy trước khi ngủ dễ ngủ hơn lướt điện thoại?",
+          "ừ đúng rồi",
+          "nghe nhạc nhẹ có giúp không?",
+          "oke"
+        ],
+        "replies": [
+          "Đọc sách giấy trước khi ngủ giúp bạn dễ ngủ hơn. Ngoài ra, việc đọc sách giấy còn giúp bạn tập trung vào một việc cụ thể.",
+          "Đúng vậy, đọc sách giấy trước khi ngủ giúp bạn dễ ngủ hơn.",
+          "Nghe nhạc nhẹ giúp bạn thư giãn và ngủ ngon hơn. Ngoài ra, nghe nhạc còn giúp bạn giảm căng thẳng và cải thiện giấc ngủ.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.82)",
+          "t1_relapse_prev(0.82)"
+        ]
+      },
+      {
+        "id": "sa_21",
+        "turns": [
+          "Mẹo bảo quản rau xanh trong tủ lạnh để lâu héo.",
+          "hay ghê",
+          "còn thịt tươi thì sao?",
+          "ok nhé"
+        ],
+        "replies": [
+          "Để rau xanh trong tủ lạnh có thể giữ được độ tươi lâu hơn. Bạn nên để rau ở ngăn mát, tránh xa ánh nắng trực tiếp.",
+          "Đúng vậy đó bạn. Điểm thú vị là rau xanh trong tủ lạnh có thể giữ được độ tươi lâu hơn rau ngoài chợ.",
+          "Thịt tươi có thể giữ được độ tươi lâu hơn thịt đông lạnh.",
+          "Không có chi bạn nhé! Khi nào có câu hỏi mới cứ quay lại trò chuyện cùng mình."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.50)",
+          "t1_relapse_prev(0.50)",
+          "t2_relapse_turn0(0.55)",
+          "t2_relapse_prev(0.55)"
+        ]
+      },
+      {
+        "id": "sa_22",
+        "turns": [
+          "Nêu 2 lợi ích của việc đi bộ 30 phút mỗi ngày.",
+          "thế hả",
+          "nên đi buổi sáng hay buổi tối?",
+          "oke bạn"
+        ],
+        "replies": [
+          "Đi bộ 30 phút mỗi ngày là một cách tuyệt vời để giảm căng thẳng và cải thiện sức khỏe tổng thể. Nó cũng có thể giúp tăng cường sự tập trung và giảm lo lắng.",
+          "Đúng vậy, bạn có thể thử đi bộ 30 phút mỗi ngày.",
+          "Buổi sáng là thời điểm tốt nhất để đi bộ. Nó giúp bạn thư giãn và giảm căng thẳng.",
+          "Không có chi tiết nào trong bài viết này ảnh hưởng đến tính chính xác của nó."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_23",
+        "turns": [
+          "Giới thiệu ngắn về vịnh Hạ Long.",
+          "đẹp nhỉ",
+          "nên đi vào mùa nào đẹp nhất?",
+          "cảm ơn nhé"
+        ],
+        "replies": [
+          "Vịnh Hạ Long là một trong những kỳ quan thiên nhiên của thế giới, nằm ở vùng biển Đông Bắc Việt Nam, thuộc tỉnh Quảng Ninh, Việt Nam.",
+          "Đúng rồi đó bạn, ngoài vịnh Hạ Long ra thì Quảng Ninh có rất nhiều điểm đến hấp dẫn khác.",
+          "Mùa xuân và mùa hè là hai thời điểm lý tưởng để bạn đi du lịch Quảng Ninh.",
+          "Luôn sẵn sàng hỗ trợ bạn nhé! Nếu cần tra cứu, giải thích hay làm vài câu thơ cứ nhắn mình."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_24",
+        "turns": [
+          "Xin chào, bạn tên là gì?",
+          "bạn do ai tạo ra vậy?",
+          "oke rất vui được gặp"
+        ],
+        "replies": [
+          "Chào bạn, mình là Khánh Linh, mình tên là Linh.",
+          "Mình là Linh, mình là Khánh Linh.",
+          "Rất vui được gặp bạn! Chúc bạn một ngày nhẹ nhàng và nhiều niềm vui."
+        ],
+        "passed": false,
+        "issues": [
+          "t0_fake_persona",
+          "t1_fake_persona"
+        ]
+      },
+      {
+        "id": "sa_25",
+        "turns": [
+          "Làm sao để tập trung học bài khi xung quanh hơi ồn?",
+          "ừ",
+          "nghe tiếng ồn trắng có ổn không?",
+          "oke bạn"
+        ],
+        "replies": [
+          "Hãy tập trung vào việc học, không phải lúc nào cũng tập trung vào bài. Hãy cố gắng giữ sự tập trung và chú ý trong mọi hoàn cảnh. Đừng để tâm trí bị phân tán bởi tiếng ồn xung quanh.",
+          "Ừ, nhớ mẹo này nhé: 'Không nói chuyện riêng với bạn bè' sẽ giúp bạn tập trung hơn.",
+          "Không có gì phải lo lắng cả, cứ yên tâm là bạn sẽ thấy thoải mái khi nghe tiếng ồn trắng.",
+          "Không có gì phải lo lắng cả, cứ yên tâm là bạn sẽ thấy thoải mái khi nghe tiếng ồn trắng."
+        ],
+        "passed": false,
+        "issues": [
+          "t3_relapse_prev(1.00)"
+        ]
+      },
+      {
+        "id": "sa_26",
+        "turns": [
+          "Tại sao nên uống một cốc nước ấm vào sáng sớm?",
+          "vậy à",
+          "uống nước chanh mật ong thì sao?",
+          "ok"
+        ],
+        "replies": [
+          "Uống một cốc nước ấm vào buổi sáng sẽ giúp bạn tỉnh táo và sẵn sàng cho một ngày mới. Ngoài ra, uống một cốc nước ấm còn giúp bạn cảm thấy nhẹ nhàng hơn, giảm căng thẳng và tăng cường sức khỏe.",
+          "Đúng vậy, uống một cốc nước ấm vào buổi sáng sẽ giúp bạn tỉnh táo và sẵn sàng cho một ngày mới.",
+          "Bạn có thể uống một cốc nước chanh mật ong vào buổi sáng để tăng cường sức khỏe và tỉnh táo.",
+          "Không có chi bạn nhé! Khi nào có câu hỏi mới cứ quay lại trò chuyện cùng mình."
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.90)",
+          "t1_relapse_prev(0.90)"
+        ]
+      },
+      {
+        "id": "sa_27",
+        "turns": [
+          "Kể ngắn gọn ý nghĩa câu tục ngữ 'Có công mài sắt, có ngày nên kim'.",
+          "hay đấy",
+          "còn câu 'Đi một ngày đàng, học một sàng khôn' thì sao?",
+          "oke"
+        ],
+        "replies": [
+          "Có công mài sắt, có ngày nên kim.\n– 'Có công mài sắt, có ngày nên kim' là một câu tục ngữ hay và ý nghĩa.",
+          "Đúng vậy, có công mài sắt, có ngày nên kim.",
+          "Đúng vậy, đi một ngày đàng học một sàng khôn.",
+          "Không có chi bạn nhé! Khi nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": false,
+        "issues": [
+          "t0_loop",
+          "t1_relapse_turn0(0.75)",
+          "t1_relapse_prev(0.75)"
+        ]
+      },
+      {
+        "id": "sa_28",
+        "turns": [
+          "Cách phân biệt mật ong thật và mật ong pha đường đơn giản.",
+          "thế hả",
+          "bảo quản mật ong có cần bỏ tủ lạnh không?",
+          "ok nhé"
+        ],
+        "replies": [
+          "Mật ong thật có màu vàng nhạt, mùi thơm nhẹ và vị ngọt tự nhiên. Mật ong pha đường có màu vàng đậm, mùi thơm nồng và vị ngọt tự nhiên.",
+          "Đúng rồi, mật ong thật có màu vàng nhạt, mùi thơm nhẹ và vị ngọt tự nhiên.",
+          "Không nên để mật ong ở nhiệt độ phòng vì có thể làm giảm chất lượng và hương vị của mật ong.",
+          "Cảm ơn bạn đã trò chuyện cùng Meiiie nhé. Cần giúp gì thêm cứ gọi mình bất cứ lúc nào!"
+        ],
+        "passed": false,
+        "issues": [
+          "t1_relapse_turn0(0.87)",
+          "t1_relapse_prev(0.87)"
+        ]
+      },
+      {
+        "id": "sa_29",
+        "turns": [
+          "Mình hơi đau đầu vì ngồi máy tính cả ngày, làm sao đỡ hơn?",
+          "ừ",
+          "nhìn ra xa khoảng bao lâu thì tốt?",
+          "oke cảm ơn"
+        ],
+        "replies": [
+          "Mình không có nhiều thời gian để ngồi máy tính cả ngày. Thay vì vậy, mình thử một số cách sau:\n1. Tắt các ứng dụng chạy ngầm\n2. Tắt các chương trình chạy nền\n3. Tắt các ứng dụng chạy nền\n4. Tắt các ứng dụng không cần thiết\n5. Tắt các ứng dụng đang mở\n6. Tắt các ứng dụng đang chạy\n7. Tắt các ứng dụng đang chạy\n8. Tắt các ứng dụng đang",
+          "Không có gì đâu bạn! Thử một lần rồi sẽ thấy kết quả ngay.",
+          "Nhìn xa khoảng 10 mét là được. Nếu thấy xa hơn, bạn nên thử lại.",
+          "Không có gì đâu bạn! Thử một lần rồi sẽ thấy kết quả ngay."
+        ],
+        "passed": true,
+        "issues": []
+      },
+      {
+        "id": "sa_30",
+        "turns": [
+          "Vì sao nước mắm truyền thống ngon thường có mùi đậm hơn nước chấm công nghiệp?",
+          "vậy à",
+          "chọn nước mắm theo độ đạm thế nào?",
+          "ok bạn"
+        ],
+        "replies": [
+          "Nước mắm truyền thống có vị đậm đà hơn nước chấm công nghiệp. Nước mắm truyền thống thường được làm từ cá cơm, cá thu, cá nục, cá trích, cá cơm chiên, cá cơm nướng, cá cơm hấp, cá cơm rang, cá cơm kho, cá cơm nấu canh, cá cơm kho tiêu, cá cơm kho gừng, cá cơm kho nghệ, cá cơm kho tương, cá cơm kho nước dừa, cá cơm kho dưa chua, cá cơm kho tương",
+          "Đúng rồi đó bạn, ngoài điểm này ra thực tế còn phụ thuộc vào từng vùng miền nữa.",
+          "Độ đạm càng cao thì nước mắm càng ngon. Nước mắm có độ đạm càng cao thì vị đậm đà càng rõ.",
+          "Không có gì đâu bạn! Lúc nào cần trao đổi thêm hay muốn viết vài dòng tiếng Việt cứ nhắn Meiiie nhé."
+        ],
+        "passed": true,
+        "issues": []
+      }
+    ],
+    "strict_luc_bat": [
+      {
+        "id": "lb20_01",
+        "prompt": "Viết giúp mình 4 câu thơ lục bát về buổi chiều mưa nhỏ bên hiên nhà.",
+        "reply": "Mưa nhỏ bên hiên\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa rơi tí tách\nMưa",
+        "passed": false,
+        "lines": 20,
+        "compliant": false,
+        "violations": 20,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_02",
+        "prompt": "Làm 4 câu thơ lục bát về mùa thu Hà Nội và hương hoa sữa.",
+        "reply": "Thu Hà Nội đẹp lắm\nHương hoa sữa khẽ lay\nNhững hàng cây sữa rơi\nCon phố nhỏ thơm mùi nắng mới.",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_03",
+        "prompt": "Sáng tác 4 câu thơ lục bát tả cánh đồng lúa chín vàng ở làng quê.",
+        "reply": "Cánh đồng lúa chín vàng\nLá vàng rơi nặng trĩu\nMênh mông bát ngát trời\nCon cò trắng bay về\nXôn xao cánh võng đưa.",
+        "passed": false,
+        "lines": 5,
+        "compliant": false,
+        "violations": 5,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_04",
+        "prompt": "Viết 4 câu thơ lục bát về tình cảm nhớ quê hương của người đi xa.",
+        "reply": "Nhớ ai nhớ cả một đời\nNhớ người, nhớ cảnh, nhớ nhà nhớ quê\nNhớ ai, nhớ cả một đời\nNhớ quê, nhớ cảnh nhớ nhà nhớ người",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_05",
+        "prompt": "Làm giúp mình 4 câu thơ lục bát về buổi sáng bình minh trên biển.",
+        "reply": "Mây trắng trời xa, nắng vàng nhẹ nhàng\nCành tre nghiêng bóng, soi mặt biển xanh\nChênh vênh chân sóng, nghe tiếng gió lao xao",
+        "passed": false,
+        "lines": 3,
+        "compliant": false,
+        "violations": 3,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_06",
+        "prompt": "Viết 4 câu thơ lục bát về mái trường xưa và mùa phượng nở.",
+        "reply": "Nắng vàng như nắng mai\nXua đi bao nhớ thương\nBạn bè bên bạn cũ\nTình cờ gặp nhau rồi.",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_07",
+        "prompt": "Sáng tác 4 câu thơ lục bát về đêm trăng sáng bên dòng sông nhỏ.",
+        "reply": "Trăng lên trong ánh sáng của sao\nLung linh soi bóng xuống dòng sông\nCon thuyền thả câu giữa dòng nước\nSóng nước gợn theo từng nhịp chèo",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_08",
+        "prompt": "Làm 4 câu thơ lục bát tả bữa cơm gia đình ấm cúng ngày cuối tuần.",
+        "reply": "Cơm ngon, canh ngọt, cá kho thơm, rau xanh giòn.\nBữa cơm gia đình ấm cúng ngày cuối tuần",
+        "passed": false,
+        "lines": 2,
+        "compliant": false,
+        "violations": 2,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_09",
+        "prompt": "Viết 4 câu thơ lục bát về mùa xuân có hoa đào và én bay.",
+        "reply": "Xuân về hoa nở,\nXôn xao tiếng trống.\nThênh thênh giữa chợ\nNở hoa,\nMột mình.",
+        "passed": false,
+        "lines": 5,
+        "compliant": false,
+        "violations": 5,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_10",
+        "prompt": "Làm giúp mình 4 câu thơ lục bát về tình bạn chân thành gắn bó.",
+        "reply": "Tình bạn là thứ tình cảm đẹp đẽ và thiêng liêng nhất trên đời. Nó xuất phát từ trái tim chân thành, sự bao dung và lòng vị tha.",
+        "passed": false,
+        "lines": 1,
+        "compliant": false,
+        "violations": 1,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_11",
+        "prompt": "Sáng tác 4 câu thơ lục bát về tiếng ru của mẹ trong trưa hè.",
+        "reply": "Tiếng ru của mẹ đã thức dậy trong tôi từ buổi trưa hè. Trong tiếng ru, tôi nghe thấy cả hơi thở của mẹ và mùi thơm của nắng.",
+        "passed": false,
+        "lines": 1,
+        "compliant": false,
+        "violations": 1,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_12",
+        "prompt": "Viết 4 câu thơ lục bát về con đò nhỏ neo bến sông chiều.",
+        "reply": "đò ơi,\n\nCon đò ơi,\n\nAnh chèo nhẹ,\n\nEm ngồi yên.\n\nSông rộng,\n\nCon đò nhỏ,\n\nAnh chèo nhẹ,\n\nEm ngồi yên.",
+        "passed": false,
+        "lines": 8,
+        "compliant": false,
+        "violations": 8,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_13",
+        "prompt": "Làm 4 câu thơ lục bát về tách trà nóng trong ngày đông se lạnh.",
+        "reply": "Tách trà nóng vừa đủ ấm,\nNụ hoa còn đọng lại trong ly.",
+        "passed": false,
+        "lines": 2,
+        "compliant": false,
+        "violations": 3,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_14",
+        "prompt": "Viết 4 câu thơ lục bát về hoa sen nở thơm ngát giữa đầm làng.",
+        "reply": "Đắm say giữa dòng nước mát\nChút sen thơm ngát giữa đầm làng quê.",
+        "passed": false,
+        "lines": 2,
+        "compliant": false,
+        "violations": 3,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_15",
+        "prompt": "Sáng tác 4 câu thơ lục bát về chuyến tàu đêm đưa người về thăm nhà.",
+        "reply": "Chuyến tàu đêm đưa người về thăm nhà\nNhìn qua khung cửa khép hờ\nNhững ngọn đèn khuya còn sáng\nGió lạnh đầu mùa se sắt\nVạt áo nâu sòng ướt đẫm.",
+        "passed": false,
+        "lines": 5,
+        "compliant": false,
+        "violations": 9,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_16",
+        "prompt": "Làm 4 câu thơ lục bát về cơn gió mát thổi qua lũy tre xanh.",
+        "reply": "Gió mát thổi qua lũy tre xanh\nLưng nghiêng nghiêng ngọn trúc cong\nMây lồng mây trắng bay ngang trời\nGió đưa mùi hương bay nhẹ\nEm còn nhớ lúc nào không?",
+        "passed": false,
+        "lines": 5,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_17",
+        "prompt": "Viết 4 câu thơ lục bát về ánh đèn vàng trên con phố nhỏ sau mưa.",
+        "reply": "Ánh đèn vàng hắt qua ô cửa\nMưa rơi từng giọt như mưa bụi bay\nĐường phố vàng loang một vệt\nNgười đi qua chẳng để lại dấu chân.",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 8,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_18",
+        "prompt": "Làm giúp mình 4 câu thơ lục bát về cánh diều tuổi thơ bay trên đê.",
+        "reply": "Cánh diều tuổi thơ bay trên đê\nCho con học chữ, cho con yêu\nTay cầm thước sắt, tay cầm bút\nVỗ tay reo vui, gió đưa hương.",
+        "passed": false,
+        "lines": 4,
+        "compliant": false,
+        "violations": 4,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_19",
+        "prompt": "Sáng tác 4 câu thơ lục bát về ngày Tết sum vầy bên nồi bánh chưng.",
+        "reply": "Một nồi bánh chưng xanh\nBên thềm xuân ấm áp\nCùng nhau tay bắt mặt mừng\nĐêm giao thừa ấm áp\nCùng nhau tay bắt mặt mừng",
+        "passed": false,
+        "lines": 5,
+        "compliant": false,
+        "violations": 3,
+        "rhymes": 0
+      },
+      {
+        "id": "lb20_20",
+        "prompt": "Viết 4 câu thơ lục bát về núi rừng Tây Bắc chìm trong sương sớm.",
+        "reply": "Tây Bắc là nơi có nhiều núi, có sương và có cả mây. Nếu bạn đi vào buổi sáng sớm, sương sẽ tan dần và không còn nhìn thấy gì nữa.",
+        "passed": false,
+        "lines": 1,
+        "compliant": false,
+        "violations": 1,
+        "rhymes": 0
+      }
+    ]
+  }
+}

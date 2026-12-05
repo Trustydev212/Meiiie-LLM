@@ -1,0 +1,40 @@
+{
+  "workers": 8,
+  "train_tokens_written": 2001343243,
+  "eval_tokens_written": 5859035,
+  "train_docs": 1682944,
+  "eval_docs": 5056,
+  "train_eval_overlap": 0,
+  "frozen_leak_blocked": 77,
+  "kept_by_source": {
+    "fineweb2": 1294685,
+    "finepdfs": 308883,
+    "wikipedia_vi": 79376
+  },
+  "tokens_by_source": {
+    "fineweb2": 1293060906,
+    "finepdfs": 626986074,
+    "wikipedia_vi": 81296263
+  },
+  "rejects": {
+    "too_short": 470341,
+    "noisy_symbols": 148554,
+    "hard_spam_gambling_adult": 88626,
+    "too_long": 67705,
+    "ocr_or_toc_fragments": 52722,
+    "low_vn_diacritics": 42369,
+    "ai_slop": 34408,
+    "numeric_table_dump": 28786,
+    "excessive_all_caps": 23425,
+    "seo_5gram_repeat": 14704,
+    "url_spam": 13707,
+    "ecommerce_boilerplate": 4512,
+    "boilerplate_repeat": 3223,
+    "low_alpha": 754,
+    "utf8_corrupt": 585,
+    "garbled_ocr_spacing": 108,
+    "frozen_benchmark_leak": 77,
+    "too_few_words": 24
+  },
+  "merge_sec": 2.7
+}

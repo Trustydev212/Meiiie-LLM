@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F5EF" />
+  <title>Meiiie · Trò chuyện tiếng Việt</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div id="mobile-backdrop" class="mobile-backdrop hidden" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Lịch sử cuộc trò chuyện">
+      <div class="sidebar-top">
+        <a href="/" class="brand-lockup" id="btn-home" title="Cuộc trò chuyện mới">
+          <img src="/icon.svg" alt="" class="brand-seal" width="28" height="28" />
+          <span class="brand-name">Meiiie</span>
+          <span class="brand-beta">Việt</span>
+        </a>
+        <button id="btn-close-sidebar" class="icon-btn" title="Thu gọn thanh bên" aria-label="Thu gọn thanh bên">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="btn-new-chat" class="new-chat-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Cuộc trò chuyện mới</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search-input" type="search" placeholder="Tìm lại cuộc trò chuyện..." autocomplete="off" />
+        </div>
+      </div>
+
+      <nav id="conv-list" class="conv-list" aria-label="Danh sách hội thoại"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-open-plans" class="quota-card" type="button">
+          <div class="quota-card-head">
+            <div class="user-mini">
+              <span id="user-avatar" class="avatar-circle">B</span>
+              <div class="user-mini-meta">
+                <span id="user-name-label" class="user-mini-name">Bạn đọc</span>
+                <span id="plan-badge-label" class="plan-pill">Miễn phí</span>
+              </div>
+            </div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div class="quota-bar-wrap">
+            <div class="quota-bar-track"><div id="quota-bar-fill" class="quota-bar-fill" style="width:0%"></div></div>
+            <div class="quota-bar-meta">
+              <span id="quota-text">0 / 15.000 token hôm nay</span>
+              <span id="quota-msg-text">0/30 lượt</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn" title="Mở thanh bên" aria-label="Mở thanh bên">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+          </button>
+
+          <!-- Model selector -->
+          <div class="model-picker-wrap">
+            <button id="btn-model-picker" class="model-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="model-dot"></span>
+              <span id="active-model-name">Meiiie 160M</span>
+              <span id="active-model-tier" class="model-tier-tag">Miễn phí</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="model-popover" class="model-popover hidden" role="listbox" aria-label="Chọn mô hình Meiiie"></div>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <span id="active-conv-title" class="topbar-title"></span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-export" class="icon-btn hidden" title="Xuất cuộc trò chuyện (.md)" aria-label="Xuất cuộc trò chuyện">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button id="btn-theme" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+            <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="btn-settings" class="icon-btn" title="Cài đặt cá nhân" aria-label="Cài đặt cá nhân">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE THREAD -->
+      <main id="chat-scroll" class="chat-scroll">
+        <!-- Empty / Welcome Canvas -->
+        <section id="welcome-view" class="welcome-view">
+          <div class="welcome-emblem">
+            <img src="/icon.svg" alt="Meiiie" width="46" height="46" />
+          </div>
+          <h1 id="welcome-greeting" class="welcome-heading">Chào buổi sáng, Bạn đọc.</h1>
+          <p class="welcome-sub">
+            Trợ lý ngôn ngữ tiếng Việt được huấn luyện từ đầu bởi <strong>Neko Core</strong>.
+            Hôm nay bạn muốn trò chuyện, viết lách hay làm vài câu thơ cùng Meiiie?
+          </p>
+          <div id="starter-grid" class="starter-grid"></div>
+        </section>
+
+        <!-- Active Conversation Messages -->
+        <section id="message-list" class="message-list hidden" aria-live="polite"></section>
+      </main>
+
+      <!-- DOUBLE-DECK COMPOSER -->
+      <footer class="composer-dock">
+        <div class="composer-inner">
+          <div id="edit-banner" class="edit-banner hidden">
+            <span>Đang chỉnh sửa câu hỏi trước đó</span>
+            <button id="btn-cancel-edit" type="button">Hủy</button>
+          </div>
+          <div class="composer-card" id="composer-card">
+            <div class="composer-top">
+              <textarea
+                id="prompt-input"
+                rows="1"
+                placeholder="Nhắn gì đó với Meiiie bằng tiếng Việt..."
+                aria-label="Nhập câu hỏi cho Meiiie"
+              ></textarea>
+            </div>
+            <div class="composer-bottom">
+              <div class="composer-controls">
+                <div id="mode-pills" class="mode-pills" role="radiogroup" aria-label="Chế độ viết"></div>
+                <button id="btn-fact-toggle" class="fact-toggle hidden" type="button" title="Đối chiếu sổ dữ kiện Việt Nam 2026 kèm nguồn">
+                  <span class="fact-dot"></span>
+                  <span>Tra cứu 2026</span>
+                </button>
+              </div>
+              <div class="composer-submit">
+                <span id="draft-token-counter" class="token-counter" title="Số token BPE tiếng Việt của đoạn đang nhập">0 token</span>
+                <button id="btn-send" class="send-btn" type="button" title="Gửi tin nhắn (Enter)" aria-label="Gửi tin nhắn" disabled>
+                  <svg id="icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                  <svg id="icon-stop" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="composer-footnote">
+            Meiiie chạy trực tiếp trên máy của bạn và đang lớn lên từng ngày, đôi khi có thể nhầm lẫn. Đánh giá hữu ích giúp Meiiie học tốt hơn.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: PLANS & QUOTA -->
+  <div id="modal-plans" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-plans-title">
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-plans-title">Gói sử dụng &amp; Hạn mức Token</h2>
+          <p class="modal-sub">Theo dõi lượng token BPE tiếng Việt hôm nay và chọn gói phù hợp ngay trên bản cục bộ.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="modal-plans" aria-label="Đóng">✕</button>
+      </div>
+      <div id="modal-usage-summary" class="usage-summary-strip"></div>
+      <div id="plans-grid" class="plans-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-settings-title">Cài đặt cá nhân</h2>
+          <p class="modal-sub">Tùy chỉnh tên gọi và giao diện đọc chữ của bạn.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="modal-settings" aria-label="Đóng">✕</button>
+      </div>
+      <form id="settings-form" class="settings-form">
+        <label class="field-label">
+          <span>Tên hiển thị</span>
+          <input id="input-display-name" type="text" maxlength="48" placeholder="Bạn đọc" />
+        </label>
+        <label class="field-label">
+          <span>Giao diện</span>
+          <select id="select-theme">
+            <option value="light">Giấy Dó &amp; Mực Tàu (Sáng)</option>
+            <option value="dark">Trà Đêm (Tối)</option>
+          </select>
+        </label>
+        <label class="field-label">
+          <span>Chế độ mặc định</span>
+          <select id="select-default-mode">
+            <option value="chat">Trò chuyện</option>
+            <option value="poem">Làm thơ lục bát</option>
+            <option value="essay">Viết tản văn</option>
+            <option value="continue">Viết tiếp đoạn văn</option>
+          </select>
+        </label>
+        <div class="privacy-box">
+          <strong>Quyền riêng tư cục bộ:</strong> Toàn bộ hội thoại được lưu trực tiếp trong tệp SQLite trên máy bạn. Không gửi dữ liệu ra máy chủ bên ngoài.
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close-modal="modal-settings">Đóng</button>
+          <button type="submit" class="btn-primary">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

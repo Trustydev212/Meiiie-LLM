@@ -1,0 +1,726 @@
+# phoi_do
+P|Chỉ còn một sào trống, phơi chăn hay quần áo đi học trước nhỉ?|Mai đi học thì dành sào cho bộ đồng phục trước. Chăn chiếm cả sào mà tối chưa chắc đã khô.|Nhà còn đúng một cái mắc.|Treo áo lên mắc, vắt quần qua sào, kéo hai ống quần cách nhau một chút.|Chiều mình đi làm về mới thấy cái túi quần vẫn ướt.|Lộn túi ra ngoài cho thoáng. Thử sờ cả cạp quần nữa nhé, hai chỗ ấy thường khô sau cùng.
+P|Sào ngắn quá, mình treo chồng hai cái khăn lên nhau được chứ?|Tiết kiệm được chút chỗ, nhưng phần áp vào nhau lâu khô. Gấp lệch mỗi khăn một đoạn rồi treo cách nhau vẫn hơn.
+E|Sao thân áo đã khô mà cái nẹp cài cúc vẫn ẩm?|Nẹp có mấy lớp vải ép sát nhau. Nước ở lớp trong phải ra tới mặt vải mới bay hơi được.
+E|Má dặn giũ áo trước khi phơi. Làm vậy chỉ để áo đỡ nhăn thôi à?|Giũ một cái còn làm hai thân áo đang bết nước rời nhau. Khi treo lên, gió mới lùa được vào giữa.
+W|Nhắn chị trọ cùng cất giùm cái áo hoa ngoài hiên, trời sắp mưa.|Chị Hạnh ơi, chị ở nhà thì lấy giúp em cái áo hoa ngoài hiên với. Em đang trên xe, sợ về không kịp.
+W|Dòng “Đề nghị tuyệt đối không chiếm dụng toàn bộ dây phơi” nghe căng quá.|Dây phơi dùng chung, mỗi phòng chừa cho phòng bên một khoảng nhé.
+F|Đồ phơi trong phòng cứ có mùi ẩm, làm sao giờ?|Tách quần áo ra, nhất là mấy chỗ túi và lưng quần. Nếu phòng có cửa sổ thì mở cho hơi ẩm thoát ra.|Cửa sổ hắt mưa vào mất.|Chuyển giá ra gần cửa phòng, mở hé cửa cho thoáng và cho quạt thổi ngang qua đồ. Cái nào đã có mùi thì giặt lại.
+F|Áo len phơi lên mắc bị dài thượt, cứu với.|Lúc áo còn ẩm, đặt nằm lên khăn khô rồi vuốt nhẹ về dáng cũ. Mắc áo phải gánh cả sức nặng của phần len ngấm nước.|Khăn lót ướt sũng rồi.|Đổi khăn khô, đỡ cả thân áo khi nhấc lên để vai áo khỏi bị kéo giãn thêm.
+H|Nhìn trời thế này đồ phơi kịp khô trước trưa chứ?|Mình chưa biết chỗ bạn có nắng hay gió. Nếu cần mặc đúng trưa, cứ chuẩn bị thêm một bộ, nhất là khi quần còn ướt ở cạp.
+H|Áo trắng dính vệt nâu sau khi phơi, chắc chủ nhà dùng dây sắt gỉ?|Có thể dây bị gỉ, nhưng chỉ nhìn áo thì chưa rõ. Bạn thử lau đúng đoạn dây đó bằng giẻ trắng ẩm xem có dính màu không.
+# muon_sach
+P|Hai cuốn mượn thư viện cùng hạn, một cuốn đọc gần hết, cuốn kia chưa mở. Tối nay đọc gì?|Đọc nốt cuốn gần hết rồi trả trước. Với cuốn còn lại, hỏi xem gia hạn được không để khỏi phải đọc vội.|Cuốn chưa mở lại là sách cho buổi học mai.|Vậy xem trước chương thầy dặn. Cuốn gần xong đánh dấu trang lại, buổi học ngày mai mới cần chuẩn bị trước.|Mai đã phải trả cả hai cuốn rồi.|Ghi lại tên chương và mấy trang cần đọc tiếp. Mang cả hai cuốn đến thư viện đúng hẹn, hỏi gia hạn cuốn dùng cho môn học trước.
+P|Có nên mua cuốn sách chỉ cần tra hai bảng số liệu?|Thử hỏi thư viện xem có bản để tra tại chỗ không. Nếu chỉ dùng một buổi thì đỡ cả tiền mua lẫn chỗ cất sách.
+E|Sao thư viện nhắc đừng úp cuốn sách đang mở xuống bàn?|Hai bìa bị ép bẹt sẽ kéo căng gáy, nhất là sách đóng keo. Kẹp một mảnh giấy mỏng rồi khép sách lại là được.
+E|“Sách chỉ đọc tại chỗ” nghĩa là em được cầm ra ghế đá ngoài sân chứ?|Thường là em đọc trong khu vực thư viện quy định. Muốn ra sân thì hỏi cô thủ thư xem ghế đó có thuộc khu đọc không.
+W|Soạn cho em lời hỏi cô thủ thư có ai nộp lại thẻ mang tên Đào Thư chưa.|Cô ơi, chiều qua em để quên thẻ ở bàn đọc sát cửa sổ. Cô xem giúp em có ai gửi lại thẻ tên Đào Thư chưa ạ?
+W|Em lỡ ghi bút chì vào sách mượn của Duy. Nhắn sao cho đàng hoàng?|Duy ơi, tớ quên mất đây là sách của cậu nên lỡ gạch chì ở trang 38. Cậu muốn tớ tẩy trước khi trả hay để cậu xem qua đã?
+F|Bạn giữ sách của mình mấy tháng rồi, nhắc sao đỡ ngại?|Bạn cứ hẹn một dịp cụ thể. “Thứ sáu mình cần lại cuốn Mắt biếc. Mai gặp nhau cậu mang cho mình nhé?”|Tụi mình ở khác tỉnh từ tháng trước cơ.|Vậy bỏ câu hẹn gặp. Hỏi bạn ấy tiện gửi sách hôm nào rồi gửi địa chỉ nhận, nói luôn ai trả cước cho rõ.
+F|Sách mượn bị quăn góc bìa trong ba lô, giờ làm gì?|Vuốt nhẹ góc bìa, kẹp giữa hai tờ giấy sạch rồi để sách nằm phẳng. Khi trả nhớ chỉ cho chủ sách chỗ bị quăn.|Bìa rách một tí ở nếp gấp nữa.|Đừng dán vội, băng dính bóc ra dễ kéo mất lớp màu. Chụp chỗ rách gửi chủ sách và hỏi bạn ấy muốn xử lý thế nào.
+H|Thư viện quận hôm nay nghỉ kiểm kê thật à?|Mình chưa có thông báo của thư viện. Bạn xem bài mới nhất của đúng chi nhánh hoặc gọi quầy mượn trước khi đi.
+H|Sách cũ có chữ ký đầu trang, chắc tác giả ký thật hả?|Chữ ký ở đầu trang chưa đủ để biết ai ký. Hỏi người bán cuốn này từ đâu mà có, có ảnh buổi ký tặng hay lời đề tặng kèm theo không.
+# nau_com
+P|Còn nửa bát gạo, nấu cơm cho hai người có ít quá không?|Nếu hai người đều ăn cơm là chính thì hơi ít. Bạn có thể nấu cháo và thêm phần rau, trứng đang có.|Mình còn hai củ khoai lang.|Vậy thái khoai thành miếng nhỏ để nấu độn với gạo. Chia cả cơm lẫn khoai vào hai bát thì đỡ hụt phần.
+P|Nồi cơm nhỏ, nấu đầy tới miệng để đãi khách có ổn không?|Nên chia làm hai mẻ hoặc mượn thêm nồi. Gạo còn nở, nước cơm sôi lên dễ trào nếu đổ quá vạch của nồi.
+E|Sao xới cơm mà cứ nhão dưới đáy, trên mặt lại khô?|Có thể gạo dồn một phía hoặc cơm chưa kịp đều hơi. Lần sau dàn mặt gạo cho phẳng trước khi nấu và ủ thêm ít phút rồi mới xới.
+E|Mấy vạch số trong lòng nồi có phải số bát cơm chín không?|Thường đó là mực nước ứng với số cốc gạo sống đong bằng cốc kèm nồi. Xem đúng cột dành cho loại gạo mình đang nấu nhé.
+W|Dặn em trai vo gạo trước, đợi mình về mới bấm nồi vì chưa biết mấy người ăn.|Tú ơi, em vo giúp chị hai cốc gạo nhé. Khoan bấm nồi, chị về xem có cần nấu thêm phần của dì không.
+W|Viết mẩu giấy dán lên thùng gạo để cả nhà nhớ dùng gạo cũ trước.|Gạo cũ còn trong hộp nắp xanh. Cả nhà lấy ở hộp đó trước rồi hẵng mở bao mới nhé.
+F|Mình đang ăn thì mới thấy giữa hạt cơm còn sượng.|Xới tơi phần cơm sượng, rưới chút nước nóng rồi đậy nắp hấp thêm cho hạt mềm.|Chỉ sượng đúng phần trên mặt thôi.|Tách phần trên ra hấp riêng. Phần dưới đã vừa thì giữ lại, thêm nước vào cả nồi dễ thành nhão.
+F|Gạo mới mua thơm mà nấu lên dẻo quá, mẹ thích ăn khô.|Lần sau bớt một chút nước so với mẻ này. Dùng cùng một cốc đong thì dễ tìm được mức mẹ thích.|Nhưng nhà mình còn hai người thích cơm dẻo.|Cứ nấu vừa dẻo, rồi xới riêng phần mẹ ra bát rộng cho thoát hơi. Hỏi mẹ thử trước khi đổi nước cho cả nồi.
+H|Thợ bảo nồi không nhảy nút là phải thay cả ruột, nghe hợp lý không?|Chưa biết họ đã kiểm tra bộ phận nào. Hỏi rõ “ruột” là lòng nồi hay cụm gia nhiệt, xin giá từng phần rồi mới quyết.
+H|Bao gạo không còn nhãn, nhìn hạt dài đoán được đúng giống không?|Nhiều giống có hạt dài giống nhau. Muốn biết chính xác thì hỏi chỗ bán hoặc tìm lại nhãn bao gốc.
+# xe_buyt
+P|Đi xe buýt một tuyến xa nhà hay đổi hai chuyến ngay đầu ngõ?|Tính cả đoạn đi bộ và thời gian chờ chuyến sau. Nếu hai cách gần bằng nhau, một tuyến đỡ rủi ro lỡ chuyến sau.|Chiều về mình xách một túi đồ nặng.|Lúc về ưu tiên điểm xuống gần ngõ. Bạn vẫn có thể đi tuyến thẳng lúc sáng tay không.
+P|Đi cùng bà ra bến, nên ra sớm mười phút hay đợi xe sắp tới mới đi?|Ra sớm để bà đi thong thả. Nếu bến không có ghế, chọn chỗ ngồi gần đó mà vẫn nhìn thấy xe tới.
+E|Bảng xe ghi “lượt đi” với “lượt về”, em đứng cùng số tuyến mà vẫn nhầm là sao?|Cùng số tuyến nhưng hai xe chạy về hai đầu khác nhau. Em nhìn tên bến cuối trên đầu xe và đối chiếu với hướng mình cần đi.
+E|Xe ghi còn ba trạm, vậy có phải ba phút nữa tới?|Ba trạm là số điểm dừng còn lại. Đường đang đông hay vắng và mỗi trạm có bao nhiêu người lên xuống mới quyết định mất bao lâu.
+W|Báo bố là con xuống ở trạm chợ, đừng ra tận bến cuối.|Bố ơi, con xuống ở trạm chợ Mới nhé. Bố đón con bên quầy bán hoa, khỏi chạy ra bến cuối.
+W|Nhờ phụ xe nhắc mình xuống gần nhà văn hóa, nói sao cho gọn?|Chú ơi, đến trạm gần nhà văn hóa chú nhắc cháu xuống với ạ.
+F|Mình mang bánh kem lên xe buýt, cầm sao cho đỡ xô?|Giữ đáy hộp nằm ngang bằng hai tay. Có chỗ ngồi thì đặt hộp trên đùi, tránh để nghiêng theo lưng ghế.|Xe đông, phải đứng suốt.|Nếu đứng mà cả hai tay đều bận giữ bánh thì khó bám khi xe phanh. Cân nhắc chờ chuyến vắng hoặc nhờ người ngồi giữ hộ bánh một đoạn.
+F|Lỡ xuống quá một trạm khi đi buýt, giờ quay lại kiểu gì?|Xem khoảng cách đi bộ về trạm cũ. Nếu xa, tìm điểm đón tuyến chiều ngược lại và sang đường ở chỗ có lối qua.|Phía đối diện là dải phân cách dài.|Đi dọc vỉa hè đến chỗ qua đường hợp lệ gần nhất. Có khi đi tiếp bên này về điểm hẹn lại ngắn hơn cả vòng sang trạm đối diện.
+H|Chuyến cuối tối nay còn kịp lúc chín giờ không?|Mình cần biết tuyến, chiều đi và lịch chạy hôm nay. Giờ rời bến cuối tuyến cũng khác giờ xe qua chỗ bạn đứng.
+H|Nghe nói tháng này miễn vé cho mọi người đi buýt, đúng không nhỉ?|Bạn xem thông báo của đơn vị vận tải ở địa phương. Có chương trình chỉ áp dụng cho vài tuyến hoặc một số ngày, nên cứ mang theo tiền vé.
+# sua_ao
+P|Áo dài tay bị sờn đúng khuỷu, vá miếng trong hay đắp ngoài?|Nếu vải đã mỏng và lộ rõ thì đắp ngoài sẽ che được cả vùng sờn. Chọn miếng mềm để lúc gập tay không bị cộm.|Mình muốn mặc đi làm, sợ lộ.|Thử miếng vá cùng tông màu, đặt mặt trong rồi lược thử. Mặc lên soi dưới ánh sáng ban ngày trước khi khâu cố định.
+P|Quần còn nguyên mà cạp rộng, nên sửa luôn hay dùng thắt lưng?|Nếu thân quần vẫn vừa và cạp chỉ hơi rộng thì dùng thắt lưng tiện hơn. Khi thắt mà vải dồn thành nếp cộm, lúc đó hãy mang bóp cạp.
+E|Sao thợ may bắt mặc đúng đôi giày hay đi mới đo gấu quần?|Độ cao đế làm chỗ gấu chạm vào mu bàn chân thay đổi. Đo với đôi hay đi thì khi bước gấu ít bị quệt đất hoặc hụt quá.
+E|Chỉ còn một cái cúc dự phòng ở sườn áo, sao nó lại nằm chỗ khuất thế?|Nhà may đính nó ở đó để lúc mất cúc bạn có sẵn cái cùng màu, cùng cỡ. Bạn cắt chỉ giữ cúc dự phòng rồi dùng nó cho hàng cúc phía trước.
+W|Nhắn cô sửa đồ đừng cắt phần vải thừa ở gấu vì bé đang lớn.|Cô Mai ơi, gấu quần của bé cô gập lên giúp cháu thôi ạ. Cô chừa nguyên phần vải bên trong để sang năm cháu còn thả xuống.
+W|Rút gọn “Tôi muốn hỏi liệu tới thứ tư này tôi có thể tới lấy cái váy tôi đã gửi” cho tự nhiên.|Cô ơi, thứ tư cháu qua lấy chiếc váy đã gửi được chưa ạ?
+F|Cúc cổ tay cứ bung dù khâu mãi, có mẹo gì không?|Xem lỗ khuy có bị giãn không. Cúc còn dính chắc mà cứ tuột ra thì khâu thu miệng khuy sẽ đúng chỗ hơn.|Không, cúc rơi cả ra bàn ấy.|Vậy xem mép lỗ trên cúc có sắc làm đứt chỉ không. Thay chiếc cúc khác nếu cần rồi khâu qua phần vải còn chắc.
+F|Khóa kéo áo khoác cứ mắc vải lót, mình kéo mạnh được không?|Dừng tay, kéo con trượt ngược lại một chút rồi gỡ vải lót theo chiều nó chui vào. Kéo mạnh dễ xé lớp lót.|Gỡ ra được rồi nhưng mặc vào lại mắc.|Căng phẳng phần lót lúc kéo. Nếu vải luôn thừa ngay chỗ đó, nhờ thợ đính lớp lót cách xa răng khóa một chút.
+H|Cô tiệm bảo nhuộm áo sẽ ra đúng màu xanh trong ảnh, có chắc không?|Màu còn tùy chất vải và màu nền. Nếu áo có mảnh vải thừa, xin thử trên mảnh đó và xem sau khi khô.
+H|Có ảnh bộ com lê, đoán được phí bóp vai không?|Ảnh cho thấy dáng áo nhưng khó thấy kết cấu vai và lớp lót. Mang áo đến mặc thử rồi xin báo giá trước khi tháo đường may.
+# bo_hoa
+P|Mang hoa đi thăm cô bằng xe đạp, chọn bó cao hay bó thấp?|Lấy bó thấp vừa giỏ, cố định để cành khỏi lắc vào bánh. Bó cao che tầm nhìn thì đẹp mấy cũng bất tiện.|Giỏ mình hơi nông.|Nhờ tiệm bó ngang, thử đặt vào giỏ ngay ở tiệm xem có vướng tay lái không.
+P|Lọ miệng rộng mà chỉ có ba cành cúc, cắm sao cho khỏi đổ?|Đổi sang chai miệng hẹp. Ba cành đứng sát nhau sẽ trông đầy hơn và khỏi phải chèn thêm lá.
+E|Sao người bán tỉa sạch lá phần ngập nước?|Lá ngâm lâu dễ nát, làm nước nhanh đục. Giữ lá ở phía trên miệng bình vẫn đủ xanh.
+E|Cành xiên sang một bên, có cần uốn cho thẳng mới đẹp?|Bạn có thể xoay mặt hoa ra trước và để cành nghiêng tự nhiên. Cố bẻ thẳng dễ gãy ngay đoạn cong.
+W|Thiệp cắm vào bó sen tặng mẹ sáng nhận bằng nên viết gì?|Mẹ ơi, hồi con học tối mẹ hay để dành cho con bát chè sen. Hôm nay con mang sen về tặng mẹ.|Thiệp bé bằng hai ngón tay thôi.|Con nhận bằng rồi, bó sen này của mẹ!
+W|Tiệm hết giấy gói màu kem, nhắn khách đổi sang giấy nâu.|Chị Yến ơi, bên em vừa hết giấy màu kem. Em gửi chị ảnh giấy nâu đặt cạnh bó cúc, chị xem có ưng không nhé.
+F|Hoa đem tặng mà một bông gập cổ rồi.|Bỏ riêng bông gập, xoay mấy cành còn lại cho bó cân. Bông gập có thể cắt ngắn thả vào chén nước.|Đó lại là bông duy nhất màu vàng.|Bông vàng bạn cắm riêng vào chén. Nếu vẫn thích bó hoa có chút màu vàng, buộc một dải ruy băng vàng quanh bó nhé.
+F|Mang hoa đến diễn văn nghệ, tặng lúc nào thì tiện?|Đợi tiết mục kết thúc, nhìn người dẫn chương trình xem có mời lên sân khấu không.|Trường dặn khán giả ngồi yên đến hết buổi.|Vậy hẹn bạn ấy ở cửa phòng thay đồ sau buổi diễn, khỏi phải chen lên lúc mọi người còn ngồi xem.
+H|Chùm nụ này có nở kịp đúng sáng chủ nhật không?|Khó hẹn chính xác vì còn tùy độ già của nụ và nhiệt độ phòng. Nếu cần có hoa đẹp ngay, chọn xen vài cành đã hé.
+H|Người được tặng hắt hơi, có phải dị ứng đúng bó hoa của mình?|Chưa biết do hoa, mùi nước hoa hay bụi trong phòng. Cứ xin phép mang bó hoa ra xa để họ dễ chịu trước.
+# chuyen_tro
+P|Chuyển trọ có nên đóng sách vào vali to nhất?|Sách đầy vali rất nặng, nhất là khi phải bê lên cầu thang. Chia sách vào thùng nhỏ, dành vali to cho chăn áo.|Phòng mới tận tầng bốn.|Đóng thử một thùng rồi bê vài bậc xem vừa sức chưa. Ghi tầng và tên phòng lên nắp để ai phụ cũng đặt đúng chỗ.
+P|Một xe chở hết nhưng phải chờ đến tối, hai chuyến xe nhỏ đi được ngay. Chọn sao?|Hỏi giờ trả chìa khóa và giờ được chuyển đồ vào nhà mới. Nếu tối vẫn kịp cả hai đầu, hãy so tiền một xe lớn với tổng hai chuyến nhỏ.
+E|Sao phải ghi tên đồ ở cạnh thùng, trên nắp rõ hơn mà?|Khi thùng xếp chồng, bạn chỉ nhìn thấy mặt bên. Ghi thêm chữ “bếp” hoặc “phòng ngủ” ở đó sẽ khỏi phải nhấc từng thùng lên.
+E|Tại sao nên chụp số điện trước khi giao lại phòng?|Đó là mốc để hai bên tính phần điện đến ngày bạn dọn đi. Ảnh rõ cả số công tơ giúp tránh nhầm với phòng bên.
+W|Nhờ bạn qua phụ bê cái kệ, nói rõ chỉ nhờ nửa tiếng.|Khôi ơi, chiều thứ bảy cậu rảnh từ ba giờ đến ba rưỡi không? Tớ cần thêm một người khiêng cái kệ từ tầng hai xuống xe.|Bạn ấy vừa đau lưng tháng trước.|Đừng nhờ bê kệ. Nếu cần người trông đồ dưới xe, hỏi Khôi việc đó và nói rõ cậu ấy cứ từ chối nếu còn mệt.
+W|Ghi ngoài thùng có bát sứ và chai dầu ăn cho người khuân giúp.|Đồ bếp dễ vỡ. Xin đặt thùng thẳng đứng, đặt xuống nhẹ tay.
+F|Dọn đồ cả ngày rồi mà chỗ nào cũng dang dở.|Chọn việc giúp bạn ngủ được tối nay trước: kê chỗ nằm, lấy đồ tắm và bộ quần áo sạch. Các thùng trang trí cứ để nguyên.|Ga giường nằm đâu đó trong mười thùng.|Tìm thùng vải nhẹ trước. Nếu chưa ra, trải tạm tấm chăn sạch rồi đánh dấu những thùng đã mở để khỏi tìm hai lần.
+F|Bàn rộng hơn cửa phòng một chút, giờ sao?|Đo lại cạnh ngắn và chiều cao bàn, xem có thể xoay nghiêng qua cửa không. Chừa chỗ cho tay người khiêng.|Chân bàn tháo được bằng một con ốc mỗi bên.|Tháo chân sẽ dễ qua hơn. Gói ốc vào túi nhỏ buộc vào một chân bàn để đến nơi còn đủ bộ.
+H|Chủ nhà cũ nói mai chắc chắn trả cọc, vậy đặt mua tủ luôn được chưa?|Bạn chưa cầm tiền, nên đừng lấy khoản đó làm tiền chắc có cho đơn tủ. Hỏi lại số tiền và cách nhận để dễ thu xếp.
+H|Hình chụp vết xước này đủ chứng minh nó có từ trước lúc thuê chứ?|Chỉ bức ảnh ấy thì chưa biết chụp khi nào. Tìm tin nhắn hoặc biên bản ngày nhận phòng có nhắc đúng vết xước.
+# hen_nhom
+P|Bốn người chọn bốn quán, chốt chỗ gặp sao cho nhanh?|Chốt khu vực và mức tiền mỗi người chịu được trước. Giữ lại hai quán phù hợp rồi lấy ý kiến đến một giờ cụ thể.|Một bạn tan làm muộn hơn cả nhóm.|Ưu tiên quán gần đường bạn ấy đi làm về, hoặc hẹn mọi người ăn trước và để bạn ấy ghé sau nếu tiện.
+P|Ngồi quán đông nhưng rẻ hay thuê phòng riêng để bàn chuyện tiền quỹ?|Nếu phải mở sổ và đọc từng khoản thì chỗ yên, kín đáo đáng ưu tiên. Hỏi phòng trống ở trường trước khi bỏ tiền thuê.
+E|Tại sao hỏi “ai không đi được chiều thứ bảy?” lại dễ sót người?|Người im lặng có thể chưa đọc tin. Muốn đặt bàn sát số người, hãy xin từng bạn xác nhận có đi hay không.
+E|Nhóm ghi “sau bữa trưa”, thế là mấy giờ?|Mỗi nhà ăn trưa một giờ khác nhau. Để khỏi phải chờ, nhóm nên ghi hẳn giờ bắt đầu và chỗ gặp.
+W|Sửa câu “Ai đến trễ thì tự chịu” cho buổi đi xem kịch.|Cả nhóm gặp ở sảnh lúc bảy giờ kém mười nhé. Ai tới sau giờ mở màn thì nhắn Ly để hỏi lối vào.|Đừng để Ly phải ngồi canh điện thoại.|Cả nhóm gặp ở sảnh lúc bảy giờ kém mười. Bạn nào tới sau giờ mở màn hỏi nhân viên soát vé giúp nhé.
+W|Viết lời cảm ơn bạn đã đổi ca để đi họp lớp.|Thu ơi, biết cậu phải đổi ca mới đến được, tụi mình quý lắm. Nhớ chừa bụng ăn món chè cô chủ nhiệm hứa mang nha.
+F|Định hẹn cả nhà ăn mừng mà dì với cậu đang giận nhau.|Hỏi riêng từng người xem họ có thoải mái khi gặp nhau không. Đừng để hai người đến nơi mới biết người kia cũng có mặt.|Dì bảo cứ đi nhưng không muốn ngồi cạnh cậu.|Xếp chỗ trước, để dì ngồi cạnh người dì thân. Cũng đừng nhờ ai đứng lên hòa giải giữa bữa.
+F|Rủ bạn cũ mãi ai cũng bảo “bữa nào cũng được”.|Đưa hai mốc cụ thể, chẳng hạn sáng thứ bảy hoặc chiều chủ nhật, để mọi người chọn.|Chỉ có hai người trả lời mà mình phải đặt bàn rồi.|Đặt bàn theo số đã nhận lời nếu quán cho ghép thêm ghế. Báo nhóm giờ chốt để người đến sau tự hỏi quán còn chỗ không.
+H|Một người thả hình trái tim vào lời hẹn là đồng ý đi rồi nhỉ?|Có khi bạn ấy chỉ thích ý tưởng. Trước khi mua vé, hỏi một câu rõ ràng xem có giữ một suất cho bạn ấy không.
+H|Quán bảo “còn bàn” qua điện thoại, thế là đã giữ bàn cho nhóm mình?|Chưa rõ họ báo còn chỗ hay đã nhận đặt. Gọi lại xác nhận tên người đặt, giờ đến và số ghế.
+# tra_cu
+P|Mình có mười phút tra nghĩa một từ cổ, nên mở từ điển hay hỏi cả nhóm?|Tra từ điển trước rồi đọc lại cả câu xem nghĩa có khớp. Nếu vẫn vướng, gửi nhóm nguyên câu để mọi người có chỗ đối chiếu.|Sách ghi bằng chữ cũ khác chính tả bây giờ.|Thử tra thêm dạng viết hiện nay. Khi hỏi nhóm, chụp cả dòng gốc để mọi người thấy chính tả của bản in.
+P|Tìm câu trích trong cuốn sách giấy dày quá, bắt đầu ở đâu?|Nhớ tên người hay sự kiện nào gần câu đó thì xem mục lục hoặc bảng tra cuối sách. Khoanh được chương rồi hãy lật từng trang.
+E|Hai bản in cùng cuốn mà số trang khác nhau, có phải một bản thiếu chữ?|Khổ giấy, cỡ chữ và cách dàn trang đều làm số trang đổi. So tên chương và đoạn văn ở cùng vị trí trong câu chuyện sẽ rõ hơn.
+E|“Tái bản có bổ sung” là họ chỉ thay bìa à?|Cụm đó báo bản in có thêm nội dung. Xem lời nói đầu của lần tái bản thường biết họ đã thêm phần nào.
+W|Nhắn cho cô giáo hỏi bản nào có đoạn đọc thứ hai, sách em không thấy.|Cô ơi, sách của em in năm 2019, cuối bài chỉ có một đoạn đọc. Cô cho em xin tên đoạn thứ hai hoặc ảnh đầu trang để em tìm đúng bài với ạ.|Em vừa tìm được rồi, nhắn nối thế nào?|Cô ơi, em tìm thấy đoạn đó ở phần phụ lục rồi ạ. Cô khỏi phải chụp giúp em nữa nhé.
+W|Ghi chú rằng số trang em dẫn là theo bản in năm 2016 của nhà xuất bản Trẻ.|Số trang trong bài được dẫn theo bản in năm 2016 của Nhà xuất bản Trẻ.
+F|Tra chữ “đường” ra mấy nghĩa, chọn sao cho đúng?|Đọc cả câu, nhìn xem nó đi với từ nào. “Vá đường” gợi con đường, còn “thắng đường” trong bếp là nấu đường cho đổi màu.|Câu của mình là “có đường mà lui”.|Ở đây là lối hoặc cách rút lui. Thử thay bằng “có lối mà lui” thì ý cả câu vẫn giữ được.
+F|Mình nhớ mang máng một câu thơ, tìm nguyên câu không ra.|Thử tìm vài chữ bạn nhớ chắc nhất, bỏ phần còn lưỡng lự. Nếu nhớ tác giả thì thêm tên vào.|Mình chỉ nhớ nhịp, chữ đầu là “ngoài”.|Một chữ ấy rộng quá. Bạn nhớ ở sách lớp mấy, cảnh trong bài hay câu nào đứng cạnh không? Một trong những chi tiết đó sẽ thu hẹp được nhiều hơn.
+H|Trang bán sách đề tên tác giả khác bìa, mình tin bên nào?|Có thể trang bán nhập nhầm hoặc bìa ghi tên người dịch. Mở trang tên sách bên trong và xem vai trò ghi cạnh từng tên.
+H|Câu bà hay nói nghe như ca dao, ghi “ca dao Việt Nam” được chứ?|Nghe có vần chưa đủ để xác định nguồn. Nếu chưa tra ra, cứ ghi rõ “câu tôi nghe bà kể” là đúng với điều bạn biết.
+# hop_com
+P|Mang bún và nước dùng đi làm, đổ chung từ nhà có tiện không?|Tiện mang nhưng đến trưa bún dễ trương. Để nước dùng trong bình kín riêng, lúc ăn mới chan.|Túi chỉ vừa một hộp.|Chọn món trộn khô hôm nay, hoặc đem bún vào bữa khác khi có bình đựng riêng. Đừng cố nhét bình nằm ngang nếu nắp hay rỉ.
+P|Hộp cơm có ba ngăn mà món xào nhiều nước, để ngăn nhỏ được không?|Xem vách ngăn có kín đến nắp không. Nếu chỉ chia ngăn ở đáy, nước vẫn tràn khi nghiêng hộp, nên chắt bớt nước xào.
+E|Nắp hộp cơm nóng đóng xong nguội lại thì khó mở, vì sao?|Không khí trong hộp nguội đi và hơi nước ngưng lại, áp suất bên trong giảm. Áp suất bên ngoài ép nắp sát miệng hộp hơn.
+E|Hộp có gioăng cao su mà sao vẫn rỉ nước?|Chỉ cần gioăng lệch, dính hạt cơm hoặc bị nứt là nắp không ép kín. Thử với nước sạch ở bồn rửa trước khi đem canh đi.
+W|Nhắc anh lấy hộp cơm nắp đỏ, hộp xanh là phần bà.|Anh lấy hộp nắp đỏ trong tủ lạnh nhé. Hộp xanh em để phần bà, món trong đó nấu mềm hơn.|Nhắn ngắn vì anh đang vội.|Cơm anh nắp đỏ, nắp xanh của bà nhé!
+W|Viết lời để trong hộp cơm cho em gái buổi đầu đi học nghề, đừng sến.|Ngày đầu ở xưởng chắc lạ tay. Trưa nhớ rửa tay rồi ăn, có trứng kho em thích đấy.
+F|Canh trong túi cứ đổ dù mình đậy chặt rồi.|Kiểm tra nắp và dựng hộp thẳng trong túi vừa đáy. Lót khăn chỉ giúp thấm một ít, không thay được nắp kín.|Hóa ra hộp bị nứt một đường ở góc.|Đổi hộp khác để mang canh. Cái nứt đừng dùng đựng nước nóng nữa.
+F|Định mang hai suất cơm, một người ăn chay. Chia sao khỏi lẫn?|Chia phần chay trước bằng muỗng sạch, đậy nắp và đánh dấu rồi mới chia phần mặn.|Hai hộp đều màu trắng, mình chẳng có bút.|Buộc dây vải quanh hộp chay hoặc để hai hộp ở hai túi khác nhau. Báo người nhận dấu nào là phần chay.
+H|Cơm ở bàn từ sáng mà ngửi vẫn thơm thì ăn được chứ?|Mùi thơm không cho biết cơm đã được giữ ở nhiệt độ an toàn hay chưa. Nếu đã để lâu ở nhiệt độ phòng và không rõ bao lâu, bỏ phần đó sẽ an toàn hơn.
+H|Hộp nhựa có hình bông tuyết, vậy bỏ lò vi sóng được luôn?|Hình bông tuyết thường chỉ việc dùng trong ngăn đông. Muốn hâm, tìm ký hiệu dùng cho lò vi sóng hoặc hướng dẫn riêng của hộp.
+# may_anh
+P|Chụp cả nhà lúc trưa, đứng dưới bóng cây hay ngay ngoài nắng?|Chọn bóng râm đều để mọi người đỡ nheo mắt. Tránh chỗ nắng xuyên lá tạo từng vệt sáng trên mặt.|Ông ngồi xe lăn, dưới cây là nền đất gồ.|Ưu tiên nền phẳng cạnh hiên, cho mọi người đứng quanh ông. Xoay cả nhóm một chút nếu phía sau quá sáng.
+P|Muốn ảnh rõ mặt cả lớp, dùng máy ngang hay dọc?|Lớp đông xếp vài hàng thì khung ngang dễ chứa đủ hai mép nhóm. Nhìn kỹ hai đầu hàng trước lúc bấm.
+E|Sao ảnh chụp cửa sổ thì mặt người đứng trước cửa tối thui?|Ngoài cửa sáng hơn mặt người nhiều nên máy hạ sáng cả ảnh. Đổi góc để ánh cửa hắt vào mặt hoặc chạm vào mặt trên màn hình để chỉnh sáng.
+E|Phóng to tấm ảnh cũ mà mặt càng mờ, do màn hình à?|Ảnh ban đầu chỉ có ngần ấy chi tiết. Phóng lớn kéo các điểm ảnh ra to hơn, nên phần vốn mờ sẽ dễ thấy hơn.
+W|Xin phép chị họ trước khi đăng tấm ảnh có bé nhà chị.|Chị Ngọc ơi, tấm cả nhà chụp dưới giàn hoa có cả bé Mít. Em đăng lên trang của em được không, hay chị muốn giữ trong nhóm nhà mình thôi?|Chị bảo chỉ gửi riêng cho bà.|Vậy em gửi riêng bà tấm đó nhé chị. Em sẽ chọn tấm khác để đăng.
+W|Đặt lời chú thích cho ảnh cả nhà đứng cạnh gốc khế ông trồng.|Cây khế ông trồng hồi mẹ còn bé, giờ đủ bóng mát cho ba thế hệ đứng chung một khung hình.
+F|Mình chụp mèo cứ nhòe đuôi, còn cái ghế thì rõ.|Mèo chuyển động lúc máy đang ghi hình. Chụp ở chỗ sáng hơn và đợi lúc mèo dừng lại một nhịp.|Mình lại thích thấy cái đuôi đang quẫy.|Vậy thử giữ nét ở mắt và để đuôi hơi nhòe. Nhìn vào ảnh vẫn thấy mặt rõ mà còn có cảm giác nó đang động đậy.
+F|Ba ngại chụp hình, cứ giơ máy lên là mặt nghiêm lại.|Hỏi ba muốn chụp lúc đang làm gì quen tay, như tưới cây. Nói chuyện với ba trước khi bấm để ba đỡ phải tạo dáng.|Ba bảo thôi đừng chụp ba.|Cất máy đi nhé. Bạn có thể chụp luống cây ba chăm nếu ba thấy được, rồi ngồi nói chuyện với ba.
+H|Ảnh gửi qua nhóm bị nhỏ, chắc người chụp dùng máy dở?|Ứng dụng có thể đã nén ảnh lúc gửi. Xin tệp gốc rồi so độ rõ trước khi kết luận về máy.
+H|Ảnh mây đỏ rực này chắc chụp ngay chiều nay ở quê mình?|Màu trời không xác nhận được ngày hay địa điểm. Hỏi người đăng có phải ảnh họ vừa chụp không và nhìn xem có mốc cảnh quan nào nhận ra được.
+# chia_tien
+P|Ba người ăn hết 180 nghìn, mình gọi thêm ly 30 nghìn tính riêng. Mình trả bao nhiêu nếu 180 nghìn chưa gồm ly đó?|Tiền ăn mỗi người 60 nghìn. Bạn trả thêm ly của mình, tổng là 90 nghìn.|Nếu 180 nghìn đã gồm cả ly?|Trừ ly trước, còn 150 nghìn chia ba là 50 nghìn. Phần bạn thành 80 nghìn.|Mình đã đưa trước 100 nghìn cho quán, vậy còn thiếu không?|Bạn đã đưa dư 20 nghìn so với phần 80 nghìn của mình. Hai bạn kia mỗi người chịu 50 nghìn, gom lại trả nốt quán 80 nghìn và gửi lại bạn 20 nghìn.
+P|Ở ghép mà một người về quê cả tháng, chia tiền phòng sao cho xuôi?|Tiền phòng vẫn phát sinh vì chỗ đó được giữ cho bạn ấy. Điện nước có thể tính riêng theo thời gian ở, miễn mọi người thống nhất trước.
+E|Tiền đặt trước của mình sao lại trừ khỏi số tiền cả nhóm còn phải trả?|Quán đã nhận phần đó trong tổng hóa đơn. Khi chia nội bộ, nhớ ghi người ứng tiền để họ được tính là đã góp.
+E|Cả nhóm chuyển đủ mà túi tiền vẫn thiếu, mình cộng nhầm chỗ nào?|Đối từng khoản thực nhận với danh sách. Một ảnh báo chuyển chưa chắc đã là tiền vào, và cũng có thể bạn quên ghi một khoản đã chi.
+W|Nhắn nhắc tiền vé 85 nghìn, người kia là bạn thân hay quên.|Hà ơi, vé phim tối qua của cậu 85 nghìn nhé. Tớ nhắn luôn kẻo hai đứa lại quên.|Bạn vừa trả bằng tiền mặt, mình nhớ ra rồi.|Hà ơi, tớ nhớ ra cậu đưa tiền lúc lấy xe rồi. Bỏ qua tin vừa rồi nha.
+W|Tóm tắt cho nhóm: mua đá 20 nghìn, mua nước 75 nghìn, trả lại 5 nghìn từ tờ 100 nghìn.|Mình đã chi 95 nghìn tiền đá và nước. Còn 5 nghìn mình gửi lại quỹ.
+F|Mình giữ quỹ mà có hóa đơn mua chung lẫn đồ cá nhân.|Khoanh các món dùng chung rồi cộng riêng, giữ hóa đơn để mọi người đối chiếu.|Quán giảm 10% trên cả hóa đơn.|Tính tổng các món chung rồi giảm 10% trên chính phần đó. Phần giảm của đồ cá nhân vẫn thuộc người mua.
+F|Cả bàn gọi món chung, một bạn đến cuối chỉ ăn tráng miệng.|Hỏi cả nhóm chia phần món chính cho người đã ăn, tính món tráng miệng theo số người dùng nhé.|Món tráng miệng lại do quán tặng.|Vậy bạn đến muộn đâu có phát sinh tiền món ấy. Chỉ tính phần nào bạn ấy thực sự gọi thêm.
+H|Số dư quỹ ít hơn sổ, chắc người giữ trước lấy mất?|Chưa thể nói vậy. Đối số dư bàn giao, chứng từ và ngày chuyển tiền trước khi quy trách nhiệm cho ai.
+H|Nhìn ảnh chụp hóa đơn mờ, bạn đoán giùm tổng tiền được không?|Nếu chữ số đã nhòe thì đoán dễ làm cả nhóm chia sai. Xin ảnh rõ phần cuối hóa đơn hoặc cộng lại từ từng món còn đọc được.
+# on_thi
+P|Còn nửa tiếng, đọc lại chương hay làm thử bài?|Làm thử một bài khi chưa mở vở để biết mình vướng đâu. Dành thời gian còn lại xem đúng phần vừa sai.|Đề thi vấn đáp cơ.|Rút một câu rồi nói thành tiếng như đang trả lời thầy. Chỗ nào phải dừng tìm từ thì ghi ra tập lại.
+P|Nên chép bài sạch đẹp hay ngủ sớm trước buổi kiểm tra?|Nếu vở hiện tại đọc được thì khoanh chỗ hay quên để sáng xem lại rồi đi ngủ. Chép sạch cả chương dễ mất buổi tối mà vẫn vướng đúng chỗ cũ.
+E|Đọc đáp án thì thấy dễ mà tự làm cứ bí là sao?|Nhìn lời giải giúp bạn nhận ra từng bước. Tự làm còn đòi hỏi nhớ được bước đầu và chọn đường đi khi chưa có gợi ý.
+E|Vì sao cô bắt viết lại lỗi sai bằng lời của mình?|Khi tự giải thích được mình sai ở bước nào, bạn mới biết lần sau cần kiểm gì. Chép nguyên đáp án dễ bỏ qua đúng chỗ ấy.
+W|Xin bạn cho xem bài ghi hôm mình nghỉ, hứa trả trước tiết chiều.|Hân ơi, cho tớ mượn vở tiết Sử sáng nay chụp lại nhé. Tớ trả trước tiết đầu buổi chiều.|Mình chỉ cần đoạn cuối thôi.|Hân chụp giúp tớ đoạn cô tổng kết cuối tiết Sử sáng nay được không? Tớ thiếu đúng phần đó.
+W|Viết câu tự nhắc dán ngay góc bàn, mình hay nhảy qua câu khó rồi quên quay lại.|Bỏ qua câu nào, khoanh số câu ấy. Trước khi nộp, nhìn lại các vòng khoanh.
+F|Hai đứa ôn chung nhưng cứ ngồi kể chuyện.|Mỗi đứa chuẩn bị ba câu hỏi, thay nhau hỏi và trả lời. Hẹn giờ nghỉ để còn có lúc nói chuyện thoải mái.|Tụi mình học hai môn khác nhau.|Mỗi đứa làm việc riêng một quãng rồi báo cho nhau vừa xong phần nào. Khỏi phải nghĩ câu hỏi ngoài môn mình học.
+F|Sáng nào mình cũng dự tính học cả chương rồi bỏ giữa chừng.|Chọn một phần có điểm kết thúc rõ, như làm hai bài về cùng một dạng. Xong mới tính có học tiếp không.|Hôm nay mình chỉ có mười phút trên xe.|Chọn một câu hỏi ngắn, tự nhẩm đáp án rồi so với vở khi xuống xe. Đừng mang cả chương ra làm mục tiêu cho mười phút ấy.
+H|Đề năm nay chắc giống đề năm ngoái chứ?|Đề cũ cho biết kiểu câu từng xuất hiện. Phạm vi năm nay vẫn nên xem thông báo của giáo viên trước khi bỏ phần nào.
+H|Bạn cùng lớp bảo thầy sẽ cho điểm tối đa nếu viết đủ ba trang, tin được không?|Hỏi thầy về tiêu chí chấm hoặc xem hướng dẫn đã phát. Ba trang lạc đề vẫn chẳng cho thấy bạn đáp đúng yêu cầu.
+# lich_giat
+P|Ít đồ có nên bật máy giặt ngay để kịp đi công tác?|Nếu mai cần đúng mấy món ấy thì chọn chế độ phù hợp với mẻ nhỏ. Còn đủ đồ thay, gom thêm một mẻ sẽ đỡ tốn nước.|Chỉ cần đôi tất thôi.|Giặt tay đôi tất rồi ép nhẹ vào khăn để bớt nước. Những món còn lại cứ để gom sau.
+P|Khăn lau bếp nhiều dầu giặt chung với áo sáng màu được không?|Nên tách riêng để dầu và mùi thức ăn khỏi bám sang áo. Xử lý vết dầu trước khi giặt khăn.
+E|Cho nhiều bột giặt thì áo sạch nhanh hơn hả?|Quá nhiều bọt có thể làm áo khó xả sạch. Xem lượng ghi trên bao bì theo khối lượng đồ và độ bẩn.
+E|Túi giặt lưới có ích gì cho cái áo nhiều móc?|Túi giữ móc khỏi quặp vào đồ khác lúc lồng quay. Cài móc trước khi cho vào túi thì đỡ vướng hơn nữa.
+W|Nhắn hàng xóm hỏi chiều nay dùng máy giặt chung đến mấy giờ.|Chị Lệ ơi, chiều nay chị giặt đến khoảng mấy giờ ạ? Em tính canh mẻ sau để khỏi đụng lịch.|Em muốn xin đúng khung bốn đến năm giờ.|Chị Lệ ơi, từ bốn đến năm giờ chiều nay máy có trống không ạ? Em muốn giặt một mẻ lúc đó.
+W|Ghi nhãn chiếc giỏ chỉ để đồ đã giặt mà chưa kịp gấp.|Đồ sạch chờ gấp. Đồ mặc rồi bỏ vào giỏ cạnh cửa nhé.
+F|Áo trong máy vắt xong mà vẫn sũng nước.|Xem bạn có bật chế độ bỏ vắt hoặc để tốc độ quá thấp không. Nếu đồ dồn một bên thì dàn lại khi máy đã dừng.|Chỉ có một cái chăn nặng quấn tròn.|Kiểm tra mức tải cho phép của máy với chăn. Đừng cố vắt lại nếu chăn ướt đã quá tải.
+F|Mình quên tờ giấy trong túi quần, giờ áo đen đầy vụn trắng.|Đợi áo ráo, giũ ngoài sân rồi dùng cây lăn bụi lấy vụn còn sót.|Không có cây lăn.|Dùng tay hơi ẩm vuốt từng mảng nhỏ rồi rửa vụn khỏi tay. Đừng chà mạnh khiến giấy bết sâu vào vải.
+H|Máy đang rung, có chắc hỏng vòng bi không?|Chưa đủ để kết luận. Xem máy có kê cân và đồ có dồn một phía không, nếu vẫn rung bất thường thì ngừng dùng và gọi thợ.
+H|Nhãn áo mờ hết, giặt nước nóng liệu có co?|Khó biết chắc khi chưa rõ chất vải. Thận trọng nhất là giặt nhẹ bằng nước mát và phơi thử một lần trước.
+# mat_kinh
+P|Kính mới bị tuột xuống khi cúi, mua dây giữ hay quay lại tiệm?|Nếu gọng vừa mua đã tuột, quay lại nhờ chỉnh độ ôm trước. Dây giữ tiện khi vận động nhưng không sửa được gọng đeo sai cỡ.|Tiệm ở xa mà mai phải đeo cả ngày.|Dùng dây giữ tạm nếu có, rồi hẹn tiệm chỉnh sau. Đừng tự hơ nóng gọng để bẻ cho sát.
+P|Chọn hộp kính cứng cồng kềnh hay túi vải gọn để bỏ ba lô?|Nếu ba lô thường có sách nặng thì hộp cứng bảo vệ gọng tốt hơn. Túi vải chủ yếu chống trầy nhẹ.
+E|Tại sao lau kính bằng vạt áo lại hay xước?|Hạt bụi kẹt giữa áo và tròng có thể cạ thành vệt. Xả trôi bụi trước, rồi lau bằng khăn sạch dành cho kính.
+E|Đi từ phòng lạnh ra ngoài mà kính mờ trắng vì sao?|Tròng đang lạnh, hơi nước trong không khí ấm gặp tròng thì đọng thành giọt li ti. Khi tròng ấm lên, lớp mờ sẽ tan dần.
+W|Nhờ lễ tân giữ hộ cặp kính gọng nâu mình để ở sảnh.|Chị ơi, em vừa rời sảnh và hình như để quên kính gọng nâu ở ghế cạnh cửa. Nếu thấy chị cất giúp em, trưa em ghé nhận ạ.|Mình chưa chắc đúng cái ghế đó.|Chị xem giúp em quanh dãy ghế cạnh cửa sảnh với ạ. Em nhớ lần cuối tháo kính ở khu đó.
+W|Ghi câu nhắc bố bỏ kính lão vào ngăn kéo, cháu bé hay với tay.|Bố đọc báo xong cất kính vào ngăn kéo giúp con nhé, bé Bông dạo này với tới mặt bàn rồi.
+F|Ốc kính lỏng mà mai mới ra tiệm được.|Cất kính vào hộp mỗi khi tháo, đừng gập mở càng nhiều. Nếu ốc sắp rơi thì để riêng cả kính và ốc cho khỏi thất lạc.|Ốc vừa rơi trên khăn mặt rồi.|Gấp khăn chậm thôi, nhặt ốc cho vào túi nhỏ kín rồi đặt cùng hộp kính.
+F|Đeo khẩu trang cứ làm kính mờ, mình phải kéo xuống dưới mũi à?|Giữ khẩu trang che kín mũi. Chỉnh nẹp mũi cho sát để hơi thở bớt thoát lên tròng.|Khẩu trang mình không có nẹp.|Thử loại vừa mặt hơn và có nẹp ở sống mũi. Nếu kính đang mờ, dừng ở chỗ an toàn rồi mới chỉnh.
+H|Tròng có ánh tím thì chắc chắn chống được tia cực tím đúng không?|Màu phản chiếu không đủ để kết luận. Xem thông số của tròng hoặc nhờ cửa hàng kiểm tra.
+H|Bạn mình đeo kính cùng số, mình mua y vậy chắc được?|Số của bạn ấy không cho biết mắt bạn cần gì. Nếu nhìn mờ hoặc cần đổi kính, nên đi đo mắt riêng.
+# bap_rang
+P|Rang bắp ăn lúc xem phim, nổ sẵn cả nồi hay chia mẻ?|Nếu nồi nhỏ, chia vừa một lớp hạt dưới đáy. Để chỗ trống cho bắp nở sẽ dễ đảo đều hơn.|Mọi người đến lệch nhau cả tiếng.|Rang từng mẻ gần giờ ăn của mỗi nhóm. Bắp để lâu ngoài không khí dễ mềm.
+P|Nên rắc muối trước hay sau khi bắp nổ?|Rắc muối mịn khi bắp vừa nổ xong, lúc còn chút dầu bám mặt. Lắc trong tô rộng để gia vị không dồn một góc.
+E|Sao hạt bắp rang có thể nổ tung?|Bên trong hạt có chút nước. Khi nóng lên, hơi nước tạo áp lực đến lúc vỏ bung, phần tinh bột bên trong phồng ra.
+E|Bắp để trong tô đậy kín còn nóng mà sao lại mềm?|Hơi nóng gặp nắp đọng thành nước rồi làm ẩm bắp. Để nguội bớt trước khi cho vào hộp kín.
+W|Mời bạn sang coi phim tối nay, mình có bắp rang, bạn chỉ cần mang người.|Tối nay qua nhà tớ xem phim nha, bảy giờ bắt đầu. Bắp tớ rang rồi, cậu cứ qua tay không.|Bạn ấy hay dẫn em nhỏ theo.|Bảy giờ qua nhà tớ coi phim nhé. Nếu dẫn bé Na theo thì nhắn tớ trước để tụi mình chọn phim hợp cả bé.
+W|Viết tên hai tô bắp cho khỏi nhầm, một bơ mặn một không bơ.|Tô vàng: bắp bơ mặn. Tô trắng: bắp rang không bơ.
+F|Rang một lúc mà hạt dưới cháy, trên vẫn im.|Có thể đáy quá nóng hoặc hạt xếp quá dày. Tắt bếp nếu đã có mùi khét, mẻ sau giảm lửa và cho ít hạt hơn.|Có nên đổ chung mẻ cháy với mẻ mới để át mùi?|Tách mẻ cháy ra. Trộn chung dễ làm cả tô mới ám khét.
+F|Rắc đường hạt lên bắp mà nó rơi hết xuống đáy.|Hạt đường to khó bám vào bề mặt bắp khô. Thử dùng đường xay mịn với một chút bơ đã tan.|Nhà có người không ăn bơ.|Tách phần của người ấy trước. Bạn có thể để phần đó ăn nhạt thay vì cố làm đường bám lên.
+H|Gói bắp mất ngày in, nhìn màu hạt biết còn hạn không?|Màu hạt không cho biết hạn dùng. Nếu không còn bao bì và không rõ đã để bao lâu hay bảo quản thế nào thì đừng đoán hạn.
+H|Hạt nào không nổ có phải đều là hạt giả?|Hạt thật vẫn có thể không nổ nếu quá khô hoặc vỏ bị nứt. Một mẻ còn vài hạt dưới đáy chưa nói được nguồn gốc.
+# trao_qua
+P|Mang quà thăm nhà mới, chọn món trang trí hay ít trái cây?|Nếu chưa rõ gu chủ nhà, trái cây vừa đủ ăn dễ dùng hơn. Món trang trí đẹp nhưng có thể họ chưa có chỗ đặt.|Nhà chỉ có một người ở.|Chọn vài quả chín lệch ngày nhau, gói gọn để họ không phải ăn hết một lúc.
+P|Cả nhóm góp quà cưới, có người đang kẹt tiền. Chia đều hay để tùy lòng?|Báo trước khoảng ngân sách và cho góp riêng theo khả năng. Ghi thiệp chung thì mọi người vẫn chúc mừng được dù góp khác nhau.
+E|Sao có nhà nhận quà rồi chưa bóc ngay trước mặt khách?|Có người muốn tiếp chuyện khách trước, có người ngại để lộ giá trị món quà. Chỉ riêng việc chưa mở gói không nói lên họ nghĩ gì.
+E|Vì sao tặng cây cho người ở trọ nên hỏi trước?|Cây cần chỗ có ánh sáng và người chăm. Phòng ít nắng hoặc người thường đi xa thì món quà lại thành việc họ phải lo.
+W|Viết thiệp tặng cô chủ trọ cũ chậu húng quế, cô hay cho mình rau.|Cô Sáu ơi, hồi ở trọ cháu toàn qua xin cô nắm rau thơm. Nay cháu trồng được chậu húng, gửi cô để bên cửa bếp ạ.|Muốn ngắn và thân hơn.|Húng cháu trồng đấy cô Sáu. Lần này đến lượt cháu cho cô xin rau nha!
+W|Nhắn người bạn tặng áo rằng mình cần đổi cỡ, vẫn thích màu đó.|Mi ơi, tớ thích màu xanh cậu chọn lắm. Áo hơi chật vai, cậu còn phiếu đổi để tớ ra lấy cỡ rộng hơn không?
+F|Mua đúng món bạn đã có rồi, có nên giấu không?|Cứ nói bạn giữ hóa đơn và có thể đổi nếu họ thích. Như vậy người nhận khỏi phải giả vờ cần thêm một cái.|Món ấy khắc tên mất rồi.|Vậy nói thật chuyện trùng quà. Hỏi xem họ muốn dùng ở chỗ làm hay giữ làm kỷ niệm, đừng ép họ phải nghĩ ra công dụng ngay.
+F|Không đến sinh nhật được, gửi quà qua người quen ổn không?|Hỏi người quen có tiện mang giúp không và báo người nhận để khỏi lạc. Gửi kèm đôi dòng riêng của bạn.|Bạn mình muốn bất ngờ.|Giữ kín món quà, chỉ hỏi hôm đó bạn ấy có ở nhà nhận đồ không. Đỡ để người mang quà chờ ngoài cửa.
+H|Bạn trả lại quà chắc là giận mình lắm?|Có thể họ ngại nhận hoặc món quà không tiện giữ. Bạn hỏi nhẹ xem có điều gì khiến họ khó xử rồi nghe họ nói.
+H|Tặng đồng hồ có kiêng ở mọi nhà không?|Mỗi gia đình có quan niệm riêng. Nếu lo người nhận để ý chuyện đó, hỏi người thân của họ trước khi mua.
+# giu_cay
+P|Ban công hẹp, trồng bạc hà chung chậu húng được không?|Bạc hà lan khá nhanh, dễ lấn phần đất của húng. Hai chậu nhỏ riêng còn dễ chỉnh nước cho từng cây.|Chỉ đủ chỗ cho một chậu dài.|Bạn có thể để bạc hà trong một chậu con riêng đặt cạnh húng trong máng dài, nhớ để nước thoát được.
+P|Đi xa hai hôm, tưới thật đẫm cả đám cây cho chắc nhé?|Sờ đất từng chậu đã. Chậu còn ướt không cần thêm nước, còn chậu khô thì tưới vừa đủ cho nước thoát đáy.
+E|Cùng tưới một lượt sao chậu bé khô trước chậu to?|Chậu bé chứa ít đất và ít nước hơn. Nếu nó còn nằm sát mép nắng thì nước càng mất nhanh.
+E|Tại sao cứ nhắc chậu phải có lỗ dưới đáy?|Nước thừa cần đường thoát. Đất sũng lâu làm rễ thiếu không khí, cây có thể héo dù đất vẫn ướt.
+W|Dặn anh hàng xóm tưới đúng chậu ớt, còn sen đá thì thôi.|Anh Bình ghé qua thì tưới giúp em chậu ớt cạnh vòi nước nhé. Khay sen đá trên kệ anh cứ để nguyên giúp em.|Nếu mưa rồi thì sao?|Anh Bình ơi, nếu đất chậu ớt còn ẩm sau mưa thì anh khỏi tưới nhé. Khay sen đá cũng không cần tưới ạ.
+W|Đặt câu ghi cạnh cây quất nhà mình cho khách khỏi hái quả.|Quất nhà đang để ngắm. Cô chú ghé chơi xin để quả lại trên cành giúp nhà cháu nhé.
+F|Chậu cây cứ nghiêng về một phía cửa sổ.|Cây có thể đang vươn về chỗ sáng. Xoay chậu từng chút và xem phía khuất có thiếu sáng quá không.|Thân đã cong sát kính.|Dời chậu lùi ra một khoảng để lá khỏi tì kính. Đừng cố bẻ thẳng phần thân đã cứng.
+F|Lá có bụi, mình định lau cả chậu bằng khăn ướt.|Với lá trơn, đỡ mặt dưới rồi lau nhẹ từng lá bằng khăn mềm hơi ẩm.|Cây này lá có lớp lông mịn.|Tránh miết khăn làm dập lông lá. Dùng cọ thật mềm phủi nhẹ khi lá khô.
+H|Lá vàng một chiếc là thiếu phân phải không?|Một lá già vàng có thể chỉ là cây thay lá. Xem lá non, độ ẩm đất và mấy ngày gần đây cây có bị đổi chỗ không rồi hãy bón.
+H|Hạt bán trong túi trắng ghi “hoa tím”, đoán ra giống gì không?|Chỉ hai chữ ấy thì chưa đủ. Hỏi người bán tên cây hoặc xin ảnh hoa và quả của cây mẹ.
+# may_in
+P|Cần in thử bố cục tập san, in màu cả tập hơi tiếc.|In đen trắng những trang cần xem lề và cỡ chữ. Chọn riêng một trang nhiều ảnh để thử màu.|Chỗ in tính tiền mở tệp mỗi lượt.|Gộp các trang thử vào một tệp, ghi rõ số trang cần in màu trước khi họ bấm in.
+P|Sửa đúng một trang giữa xấp bài đã in hai mặt, in lại thế nào?|Xem mặt kia của tờ lỗi là trang mấy. In lại cả hai mặt trên một tờ rồi thay đúng vị trí.
+E|Ảnh nhìn trên điện thoại rõ mà in ra bị rạn ô vuông?|Màn hình nhỏ che bớt việc ảnh thiếu điểm ảnh. Khi in lớn, các ô màu bị kéo rộng nên dễ thấy.
+E|“Lật cạnh ngắn” lúc in nghĩa là sao?|Tưởng tượng tờ giấy đóng gáy ở cạnh ngắn. Bạn lật qua cạnh đó thì mặt sau đọc đúng chiều.
+W|Dặn tiệm in ba bản, chỉ đóng gáy hai bản để mình sửa bản còn lại.|Chị in giúp em ba bộ. Hai bộ đóng gáy xanh, bộ còn lại để rời cho em ghi sửa ạ.|Đổi gáy xanh thành đen.|Chị đổi giúp em hai gáy sang màu đen nhé. Bộ thứ ba vẫn để rời ạ.|Gộp cho em thành một tin để gửi luôn, quán chưa nhận tin nào cả.|Chị in giúp em ba bộ nhé. Hai bộ đóng gáy đen, bộ còn lại chị để rời cho em ghi sửa ạ.
+W|Viết nhãn cho ngăn giấy đã in một mặt, dành để nháp.|Giấy một mặt để viết nháp. Lật mặt trắng trước khi dùng nhé.
+F|Máy in báo hết giấy nhưng khay còn nguyên.|Xem giấy đã tì sát thanh chặn chưa và lệnh in có chọn đúng khay không.|Hóa ra nó đòi giấy cỡ khác.|Chỉnh cỡ giấy trong tệp và trong hộp thoại in cho trùng với giấy đang nạp rồi gửi lại một bản thử.
+F|In xong chữ cuối mỗi dòng bị mất vài nét.|Xem trước trang in, kiểm tra lề phải và khổ giấy. Thử một trang sau khi chỉnh.|Xem trước cũng mất y như thế.|Lỗi đã có trong bố cục tệp. Mở rộng khung chữ hoặc thu cỡ chữ một chút trước khi gửi in.
+H|Máy kéo hai tờ một lúc chắc phải thay máy rồi?|Chưa đến mức kết luận thế. Thử một xấp giấy khô phẳng đúng loại trước, rồi hãy nhờ kiểm tra bộ kéo giấy.
+H|Bản in màu đậm hơn màn hình, tiệm cố tình đổ mực rẻ à?|Màn hình phát sáng còn giấy phản chiếu ánh sáng, nên màu có thể khác. Xin in thử cùng ảnh trên loại giấy bạn định dùng để so.
+# lam_da
+P|Muốn bình trà lạnh mà không bị nhạt, cho ít đá hay pha đậm?|Ướp lạnh trà trước thì cần ít đá hơn. Nếu hay uống kiểu này, để dành ít trà làm đá riêng.|Khách đến trong mười phút.|Rót trà vào bình kín, ngâm bình trong thau nước đá rồi khuấy nhẹ trà. Nước đá ngoài thau sẽ không pha loãng trà.
+P|Khay đá đầy, trữ đá viên ở đâu để mai làm thêm mẻ?|Gỡ đá vào hộp sạch có nắp dùng được trong ngăn đông. Ghi ngày nếu bạn thường lẫn đá mới với đá cũ.
+E|Sao chai đầy nước bỏ ngăn đá lại phồng lên?|Nước nở ra khi đóng băng. Chai chật kín không còn chỗ cho phần thể tích tăng thêm.
+E|Vì sao đá nhỏ làm ly nước mát nhanh?|Cùng một lượng đá, chia thành nhiều viên nhỏ làm diện tích chạm nước lớn hơn. Nhiệt truyền sang đá nhanh hơn.
+W|Nhắc em lấy khay đá ra phải châm nước lại.|Huy lấy hết đá thì châm nước vào khay rồi đặt lại ngăn trên nhé.|Em chỉ lấy hai viên thôi.|Huy lấy hai viên ở khay bên trái nhé. Khay bên phải nước chưa đông đâu.
+W|Ghi phân biệt đá uống với túi đá dùng ướp cá.|Hộp nắp trắng: đá uống. Túi buộc dây xanh: đá ướp cá.
+F|Đá trong tủ có mùi thức ăn, dùng thế nào cho hết mùi?|Bỏ mẻ có mùi, rửa khay và đậy kín thức ăn trong tủ trước khi làm đá mới.|Mùi bám ngay ở khay nhựa.|Rửa khay rồi ngửi lại lúc đã khô. Nếu vẫn ám mùi nặng, đổi sang khay sạch khác có nắp.
+F|Khay đông cứng, vặn mạnh sợ gãy.|Để khay bên ngoài một lát hoặc cho ít nước mát chảy qua mặt dưới rồi ấn nhẹ từng ô.|Khay có vết nứt từ trước.|Đừng vặn thêm. Đặt khay trong bồn cho đá tự lỏng ra rồi thay khay khác.
+H|Đá trong veo có chắc làm từ nước sạch không?|Độ trong không chứng minh nước đã an toàn để uống. Cần biết nguồn nước và cách người ta làm, bảo quản đá.
+H|Tủ chạy một tiếng mà khay chưa đông, hỏng rồi sao?|Thời gian còn tùy lượng nước, nhiệt độ ban đầu và mức lạnh. Xem các món đã đông trong tủ có bị mềm ra không.
+# mua_giay
+P|Chân trái dài hơn chân phải chút xíu, thử giày theo bên nào?|Thử cả đôi và ưu tiên bên dài hơn không bị ép ngón. Đi vài vòng xem gót bên nhỏ có tuột không.|Bên nhỏ tuột dù buộc dây rồi.|Thử kiểu có gót ôm hơn. Đừng cố lấy đôi ngắn đến mức bên dài phải co ngón.
+P|Mua giày đi đám cưới trên sân cỏ, gót nhọn hay đế rộng?|Đế rộng đỡ lún xuống cỏ. Nếu phải đứng chụp ảnh lâu, mang thử một lúc xem lòng bàn chân có đau không.
+E|Cùng số 38 sao đôi này chật còn đôi kia rộng?|Mỗi hãng làm khuôn khác nhau. Độ rộng mũi và độ cao mu bàn chân cũng ảnh hưởng nên cùng số chưa chắc cùng độ ôm.
+E|Sao phải mang đúng loại tất lúc thử giày?|Tất dày chiếm thêm chỗ trong giày. Đôi vừa khi đi chân trần có thể ép ngón khi bạn mang tất đi bộ.
+W|Hỏi cửa hàng đổi đôi giày chưa đi ngoài đường nhưng đã tháo giấy nhồi.|Chị ơi, em thử giày trong nhà thấy hơi chật. Em còn hộp và hóa đơn nhưng đã lấy giấy nhồi ra, em đổi lên một cỡ được không ạ?|Mình muốn giữ nguyên màu nâu.|Chị xem giúp em màu nâu còn cỡ lớn hơn không nhé. Nếu còn em mang nguyên hộp qua đổi ạ.
+W|Dặn con mang dép lê riêng khi đến lớp bơi.|Con để dép lê trong ngăn ngoài túi bơi nhé. Đôi giày đi học cất trên kệ cho khô.
+F|Giày ướt sau mưa, mai lại cần đi.|Tháo lót nếu tháo được, thấm nước bằng khăn rồi để chỗ thoáng. Nhét giấy sạch vừa phải và thay khi giấy ướt.|Mình định hong sát bếp.|Để xa nguồn nóng, keo và da giày dễ hỏng. Nếu chưa khô thì mai dùng đôi khác.
+F|Dây giày bé cứ tuột giữa sân trường.|Buộc lại cho hai tai nơ ngắn vừa phải, thử thêm một nút nhẹ qua hai vòng.|Bé chưa biết tự tháo nút kép.|Chọn dây ngắn vừa hoặc giày quai dán cho hôm đi học. Đừng siết nút đến mức bé không tự mở được.
+H|Người bán bảo da thật, nhìn ảnh biết ngay được không?|Ảnh khó phân biệt hết vật liệu. Xin ảnh nhãn thành phần, điều kiện đổi trả và kiểm tra trực tiếp nếu có thể.
+H|Giày mới cọ gót, đi thêm vài hôm chắc tự hết chứ?|Có đôi mềm ra, cũng có đôi sai dáng chân từ đầu. Nếu đã đau hay phồng rộp, ngừng đi đôi ấy và hỏi đổi cỡ hoặc kiểu.
+# di_cho
+P|Một bó rau to rẻ hơn hai bó nhỏ mà nhà chỉ hai người, mua bên nào?|Tính phần ăn hết được. Bó to rẻ mỗi lạng nhưng bỏ héo nửa bó thì chưa chắc tiết kiệm.|Mai nhà có khách ăn bún.|Nếu rau hợp món bún, chia phần dùng hôm nay và phần để mai ngay khi về. Lúc đó bó to mới đáng mua.
+P|Ra chợ mua cá và ít đồ khô, đi hàng nào trước?|Lấy đồ khô trước, cá mua gần lúc về để bớt thời gian ngoài lạnh. Để riêng túi cá khỏi sách vở và đồ ăn sẵn.
+E|Giá ghi theo lạng, mẹ bảo nhân mười là ra giá ký nghĩa là gì?|Một ký bằng mười lạng. Nếu một lạng giá tám nghìn thì một ký cùng đơn giá là tám mươi nghìn.
+E|Vì sao cân cả rổ rồi lại bấm về số không?|Đó là trừ bì. Khi đặt hàng vào rổ, cân chỉ hiện khối lượng hàng bên trong.
+W|Nhắn bố mua hành lá, tuần trước bố lại mang hành tây về.|Bố mua giúp con một nắm hành lá để rắc cháo nhé, loại có lá dài xanh ấy ạ.|Bố đang đứng ngay quầy rau rồi.|Bố lấy một nắm hành lá cho con nấu cháo nhé bố.
+W|Ghi danh sách mua bữa canh chua, nhà đã có cá và me, chỉ thiếu cà chua với giá.|Ra chợ mua cà chua và một nắm giá. Cá với me đã có ở nhà.
+F|Mua dưa hấu nguyên trái hơi nặng mà còn phải ghé bưu điện.|Ghé bưu điện trước rồi quay ra mua dưa sau, đỡ ôm theo lúc xếp hàng.|Sạp sắp dọn mất.|Hỏi cô bán có giữ giúp được một trái đến lúc bạn quay lại không. Chốt rõ giờ ghé lấy.
+F|Cô bán đưa thiếu tiền thừa, mình ngại nói.|Đưa lại tiền vừa nhận cho cô cùng đếm, nhắc số tiền bạn đã đưa và giá món hàng.|Mình đi qua hai sạp mới nhớ.|Quay lại sớm, nói rõ bạn cũng muốn kiểm tra lại. Đừng khẳng định cô đưa thiếu khi hai bên chưa đối chiếu.
+H|Nấm ở chợ nhìn giống nấm dì hái, có ăn được không?|Đừng dựa vào dáng giống nhau để ăn nấm lạ. Chỉ mua loại có nguồn rõ và người bán xác định được.
+H|Sạp này ghi “rau nhà trồng” thì chắc không dùng thuốc?|Dòng chữ đó nói về nơi trồng theo lời người bán. Nó chưa cho biết họ dùng gì trong quá trình chăm rau.
+# ghi_am
+P|Ghi lời bà kể, nên để máy sát miệng hay giữa bàn ăn?|Để gần bà vừa đủ, tránh chạm bát đũa và ghi thử vài câu. Nghe lại bằng tai nghe xem giọng bà có bị tiếng bàn át không.|Bà nói khẽ lắm.|Chuyển sang góc yên hơn, đưa máy gần thêm chút rồi thử lại. Hét to để bà nói theo dễ mất giọng kể tự nhiên.
+P|Mình nên ngắt bà để hỏi đúng năm hay đợi bà kể hết?|Ghi nhanh chỗ chưa rõ vào giấy, đợi bà dừng rồi hỏi. Trừ khi thiếu chi tiết ấy khiến bạn không hiểu phần sau.
+E|Sao trong bản ghi tiếng quạt nghe to mà lúc ngồi nói chuyện mình chẳng để ý?|Lúc ngồi cạnh bà, bạn tập trung vào giọng người nói. Máy thu cả tiếng nền đều đều, nhất là khi đặt ngay luồng gió.
+E|“Chép nguyên lời” có phải tự sửa luôn cách gọi hồi xưa cho đúng bây giờ?|Chép nguyên lời thì giữ cách gọi của người kể. Nếu cần giải thích, ghi chú riêng để người đọc biết đâu là lời bà.
+W|Xin bà cho thu âm chuyện gánh nước ngày trước, đừng làm bà thấy như phỏng vấn.|Bà kể con nghe bữa bà đi gánh nước nha. Con bật máy ghi lại để mấy đứa nhỏ sau này nghe giọng bà, bà có thích không?|Bà cho thu mà không cho gửi ai.|Vậy con giữ riêng để nghe thôi bà. Bà muốn con tắt đoạn nào thì bà bảo con.
+W|Đặt tên tệp ghi âm cho khỏi lẫn, bà kể về chợ Tết chiều mùng hai.|Bà kể chuyện chợ Tết, chiều mùng hai.
+F|Đang ghi thì bà quên tên một người, nhắc đại có sao không?|Đừng mớm tên nếu bạn cũng không chắc. Hỏi bà nhớ người ấy ở xóm nào hay làm việc gì.|Bà bảo thôi để bữa khác nhớ ra.|Chuyển sang đoạn bà muốn kể. Đánh dấu chỗ trống để lần sau bà nhớ thì bổ sung.
+F|Mình có hai tiếng ghi âm, muốn giữ đoạn bà hát ru.|Nghe lướt và ghi thời điểm bắt đầu, kết thúc bài hát. Cắt trên một bản sao để còn nguyên buổi kể.|Bà hát rải ở ba chỗ.|Đánh dấu đủ ba đoạn và đặt tên theo câu mở đầu. Sau đó mới quyết giữ riêng hay ghép thành một bản.
+H|Nghe giọng giống chú Tâm, ghi vào hồ sơ là chú ấy được chưa?|Giống giọng chưa đủ để nhận người. Ghi tạm là chưa xác định rồi nhờ người có mặt hôm đó xác nhận.
+H|Bà kể chuyện xảy ra năm lụt, suy ra đúng năm dương lịch được không?|Nếu vùng ấy từng lụt nhiều lần thì chưa đủ. Hỏi thêm lúc đó ai bao nhiêu tuổi hoặc đối chiếu sổ sách gia đình.
+# goi_hang
+P|Gửi ly sứ chung với sách thì xếp ly ở giữa cho chắc nhé?|Bọc ly riêng, chèn kín chỗ trống và ngăn hẳn với cạnh sách. Sách nặng trượt vào ly vẫn có thể làm vỡ.|Hộp lắc nhẹ còn nghe cộp.|Mở ra tìm chỗ còn xê dịch rồi chèn thêm giấy vò. Đừng gửi khi vẫn nghe vật cứng va nhau.
+P|Dùng hộp cũ còn địa chỉ đơn trước hay mua hộp mới?|Hộp còn cứng thì dùng lại được. Bóc hoặc che nhãn cũ cho kín trước khi dán thông tin mới.
+E|Cân nặng có nửa ký sao bên gửi lại hỏi cả kích thước hộp?|Hộp nhẹ mà cồng kềnh vẫn chiếm nhiều chỗ trên xe. Một số dịch vụ tính theo cả kích thước kiện.
+E|Sao băng keo dán lên thùng bụi cứ bong?|Lớp keo bám vào bụi thay vì mặt bìa. Lau khô sạch đường dán và ép băng sát xuống.
+W|Nhắn người nhận mở kiện từ đáy vì mặt trên có tranh nằm sát nắp.|Phúc mở hộp từ đáy giúp mình nhé. Tranh nằm ngay dưới nắp trên, đừng rạch dao sâu kẻo xước.|Mình vừa lót thêm bìa ở cả hai mặt.|Phúc bóc băng keo ở đáy hộp nhé. Có bìa lót rồi nhưng tranh vẫn sát nắp, đừng thọc dao vào trong.|Phúc hay vứt hộp, nhắc giữ bìa lót để mang tranh đi đóng khung nữa.|Phúc bóc băng keo ở đáy hộp nhé, đừng rạch sâu kẻo trúng tranh. Giữ lại hai miếng bìa để kẹp tranh lúc mang ra tiệm khung nha.
+W|Viết giấy gửi kèm khăn mẹ đan cho dì.|Dì Út ơi, mẹ vừa đan xong chiếc khăn dì thích. Mẹ dặn đầu khăn có bông hoa là đầu để bên ngoài nhé.
+F|Mình ghi nhầm số nhà trên kiện vừa gửi.|Liên hệ điểm gửi với mã vận đơn và địa chỉ đúng càng sớm càng tốt. Nhờ họ xác nhận đã cập nhật.|Kiện đã tới kho phát.|Gọi bộ phận phát theo số chính thức, báo cả người nhận để họ nghe máy. Đừng tạo đơn mới khi kiện cũ vẫn đang đi.
+F|Người giao hàng gọi lúc mình đi học, hẹn để hàng ở cửa được không?|Nếu cửa nhìn ra đường hoặc hay có người lạ qua, nhờ hẹn giao lại sẽ đỡ thất lạc.|Có cô bảo vệ nhận giùm được.|Xin phép cô trước, báo người giao tên chỗ trực và nhắn cô khi bạn đến lấy.
+H|Trạng thái “đang luân chuyển” có chắc tối nay tới?|Trạng thái ấy chỉ cho biết kiện đang trên đường giữa các điểm. Xem thời gian dự kiến hoặc hỏi hãng nếu cần nhận gấp.
+H|Một số lạ xin thêm tiền để phát lại kiện, chuyển luôn cho tiện không?|Khoan chuyển. Mở thông tin đơn từ nơi bạn mua và hỏi hãng qua kênh chính thức xem có khoản phí đó thật không.
+# phong_tro_on
+P|Muốn tập đàn mà phòng sát nhà có em bé, tập ban ngày là đủ lịch sự chưa?|Ban ngày vẫn có giờ bé ngủ. Hỏi gia đình bên cạnh khung nào đỡ phiền và giới hạn buổi tập.|Họ bảo từ bốn đến năm giờ được.|Chọn một đoạn trong khung đó, báo trước hôm nào tập lâu hơn. Đến năm giờ thì dừng dù còn dang bài.
+P|Nên gõ cửa ngay lúc hàng xóm ồn hay đợi sáng nói chuyện?|Nếu thấy an toàn và họ còn tỉnh táo, nhắc ngắn ngay lúc đó có thể giải quyết sớm. Nếu đang cãi vã căng thẳng, nhờ người quản lý hỗ trợ.
+E|Vì sao tiếng kéo ghế ở trên tầng nghe rõ hơn tiếng nói?|Chân ghế truyền rung trực tiếp qua sàn. Dán đệm mềm dưới chân ghế thường giảm tiếng cọ tốt hơn chỉ đóng cửa.
+E|Phòng trống sao nói chuyện nghe vang hơn khi kê đồ?|Tường và sàn cứng phản âm mạnh. Rèm, nệm và đồ đạc làm một phần âm bị hấp thụ hoặc tản đi.
+W|Nhắc bạn cùng phòng đeo tai nghe sau mười một giờ, mai mình thi.|Tối nay sau mười một giờ cậu nghe bằng tai nghe giúp mình nhé. Mai mình thi sớm nên muốn ngủ một giấc.|Thi xong vẫn muốn giữ nếp này.|Tụi mình thống nhất sau mười một giờ dùng tai nghe nha. Hôm nào cần thức làm việc thì báo nhau trước.
+W|Viết lời báo nhà bên sáng thứ bảy khoan tường treo kệ khoảng hai mươi phút.|Cô chú ơi, khoảng chín giờ sáng thứ bảy nhà cháu khoan mấy lỗ treo kệ, dự kiến chừng hai mươi phút ạ. Cháu báo trước để cô chú tiện thu xếp.
+F|Mình nghe tiếng ù đều trong phòng, khó tập trung.|Thử đổi chỗ ngồi và để ý tiếng ù xuất hiện khi thiết bị nào chạy. Biết nguồn rồi mới tính cách giảm.|Tắt quạt bàn là hết ù.|Kiểm tra quạt có đặt lệch hoặc chạm vào mặt bàn rung không. Nếu quạt phát tiếng lạ dù đứng vững thì ngừng dùng để kiểm tra.
+F|Nhắc mấy lần mà nhà bên vẫn hát to lúc khuya.|Ghi lại giờ xảy ra, nhờ quản lý nhà trao đổi quy ước giờ nghỉ chung.|Mình ngại nêu tên phòng.|Bạn có thể xin quản lý nhắc chung trước. Nếu vẫn tiếp diễn, trao đổi riêng với họ về khung giờ cụ thể.
+H|Cứ nghe tiếng cộc là phòng ngay trên đầu gây ra nhỉ?|Âm có thể truyền qua tường và sàn từ phòng khác. Hỏi quản lý hoặc vài hàng xóm trước khi gõ cửa quy lỗi cho ai.
+H|Điện thoại đo được tiếng ồn, thế là đủ kết luận nhà bên vi phạm à?|Số hiện trên điện thoại chỉ để tham khảo. Muốn kết luận chính thức còn phải biết cách đo, thời điểm và quy định áp dụng ở nơi bạn ở.
+# banh_mi
+P|Làm bánh mì kẹp đem đi dã ngoại, cho cà chua vào từ sáng nhé?|Để cà chua riêng, khi ăn mới kẹp để ruột bánh khỏi sũng. Nhân cần giữ lạnh thì mang trong túi giữ lạnh.|Đến nơi không có dao.|Thái sẵn cà chua, để ráo rồi cho vào hộp riêng có nắp.
+P|Bánh mì mới ra lò, cột túi lại mang về cho nóng được không?|Để miệng túi giấy hơi thoáng nếu thích vỏ giòn. Buộc kín khi bánh còn bốc hơi sẽ làm vỏ mềm.
+E|Ổ hôm qua cứng mà nướng lại ăn giòn được là sao?|Nhiệt làm phần ruột mềm lại tạm thời và làm mặt vỏ khô giòn. Ăn sớm sau khi nướng sẽ ngon hơn.
+E|Sao dao răng cưa cắt bánh mì đỡ bẹp?|Răng dao cưa qua vỏ bằng động tác kéo nhẹ. Bạn ít phải ấn từ trên xuống nên ruột bánh giữ được dáng.
+W|Nhờ cô bán bánh để ớt riêng dùm ba ổ, có một ổ cho bé.|Cô làm giúp cháu ba ổ, cả ba đừng bỏ ớt nhé. Cô gói ớt riêng cho người lớn tự thêm ạ.|Có một ổ không hành nữa.|Trong ba ổ có một ổ cô bỏ cả hành lẫn ớt giúp cháu. Cô gấp góc giấy ổ đó để cháu đưa đúng cho bé.
+W|Ghi biển tiệm nghỉ bán một sáng thứ tư để sửa lò, chiều bán lại.|Sáng thứ tư tiệm nghỉ sửa lò. Chiều cùng ngày tiệm bán lại, cô chú ghé sau nhé.
+F|Ổ bánh dài hơn hộp, bẻ đôi thì nhân rơi hết.|Cắt bánh trước khi cho nhân vào, làm thành hai phần vừa hộp. Bọc giấy quanh từng phần.|Mình đã kẹp đầy rồi.|Quấn giấy quanh thân bánh, chừa một khe giữa rồi cắt ở khe đó. Giữ hai nửa thẳng lúc xếp vào hộp.
+F|Mua bánh về nhà ai cũng ăn khác vị, làm sao khỏi nhầm?|Xếp từng loại vào túi riêng, ghi tên nhân bên ngoài ngay lúc nhận.|Người bán chỉ có một túi lớn.|Nhờ cô đánh dấu từng gói giấy, chẳng hạn viết chữ “chay” lên đúng ổ chay. Gói nào chưa rõ thì hỏi ngay ở quầy.
+H|Ruột bánh có một chấm xanh, cắt chỗ đó đi ăn phần kia nhé?|Nếu nghi là mốc thì bỏ cả ổ. Với bánh mềm xốp, phần mốc có thể lan xa hơn chỗ mắt thấy.
+H|Tiệm viết bánh nguyên cám, nhìn nâu đậm là biết đúng hả?|Màu nâu chưa đủ. Muốn biết loại bột, hỏi thành phần hoặc xem nhãn nếu bánh có bao gói.
+# dat_cho
+P|Đặt bàn cho tám người mà hai người chưa chắc tới, mình báo mấy?|Báo sáu người chắc chắn và hỏi quán có chừa được hai ghế thêm không. Hẹn giờ xác nhận để quán xếp bàn.|Quán chỉ giữ đúng số đã chốt.|Hỏi hai bạn ấy trước giờ chốt. Nếu vẫn chưa biết, nói rõ cho họ khả năng phải ngồi ghép hoặc đợi bàn.
+P|Đặt phòng ăn riêng tính tối thiểu hai triệu, nhóm dự tính ăn hết triệu rưỡi.|Nếu hai triệu là mức chi tối thiểu, còn thiếu nửa triệu mới đủ mức phòng. Hỏi bàn thường có góc yên nào trước khi nhận phòng riêng.
+E|Quán nói “giữ bàn mười lăm phút” tính từ lúc gọi điện à?|Thường tính từ giờ bạn hẹn đến. Đọc lại tin xác nhận hoặc hỏi quán để khỏi hiểu lệch.
+E|Tiền cọc với tiền trả hết trước khác gì nhau?|Cọc là khoản giao trước để giữ chỗ theo thỏa thuận. Trả hết trước là đã thanh toán cả giá dịch vụ, điều kiện hủy vẫn cần hỏi riêng.
+W|Gọi đặt bàn gần cửa cho ông đi chống gậy, nói sao?|Cho em đặt bàn bốn người lúc sáu giờ tối thứ sáu. Nhà em có ông đi gậy, quán xếp giúp bàn tầng trệt, lối vào ít bậc được không ạ?|Gửi bằng tin nhắn và thêm tên Liên.|Em tên Liên, xin đặt bàn bốn người lúc sáu giờ tối thứ sáu. Ông em đi gậy, nhờ quán xác nhận giúp có bàn tầng trệt dễ vào ạ.
+W|Xin lỗi quán vì hủy bàn sáu người trước hai ngày, nói gọn.|Em xin hủy bàn sáu người đã đặt tối thứ bảy dưới tên Quỳnh. Nhà em đổi lịch, em báo sớm để quán nhận khách khác ạ.
+F|Quán đòi chọn món trước, mình chưa hỏi mọi người ăn gì.|Chọn trước món chắc dùng chung và hỏi quán có cho gọi thêm tại bàn không.|Có một người dị ứng hải sản.|Hỏi riêng bạn ấy cần tránh gì, rồi báo quán trước khi chốt món. Hỏi cả chuyện dùng chung dụng cụ nấu.
+F|Tới nơi mới thấy bàn ngoài trời, trời thì lâm râm.|Hỏi quán chỗ có mái che và bàn trong nhà sớm nhất khi nào trống.|Trong nhà phải đợi bốn mươi phút.|Báo cả nhóm đúng thời gian chờ. Nếu có người không chờ được, hỏi quán phương án hủy hoặc đổi lịch trước khi gọi món.
+H|Quán có hình thang máy trên mạng, chắc xe lăn vào được tận bàn?|Còn phải xem bậc ở cửa, độ rộng lối và tầng đặt bàn. Gọi hỏi trực tiếp theo kích thước xe nếu lối có vẻ hẹp.
+H|Đặt qua tin nhắn nhưng quán chỉ trả lời bằng hình ngón tay, đã xong chưa?|Xin họ nhắn xác nhận giờ, số khách và tên đặt bàn. Như vậy đến nơi hai bên cùng có thông tin để đối chiếu.
+# doc_hoa_don
+P|Giảm 20 nghìn cho đơn từ 200 nghìn, giỏ mình 185 nghìn. Có nên thêm món 25 nghìn?|Thêm món sẽ trả 190 nghìn sau giảm, hơn giỏ cũ 5 nghìn. Chỉ thêm nếu bạn thực sự dùng được món đó.|Mình tìm được món 15 nghìn đang cần.|Vậy đơn vừa đủ 200 nghìn, sau giảm còn 180 nghìn nếu món ấy được tính vào điều kiện ưu đãi.
+P|Mua ba chai tặng một hay mua từng chai giảm một phần tư, giá gốc như nhau?|Nếu cần bốn chai thì hai cách cùng tốn tiền ba chai. Nếu chỉ cần một chai, mua lẻ giảm giá đỡ phải tích hàng.
+E|“Đã bao gồm thuế” là còn cộng thêm thuế lúc tính tiền không?|Khoản thuế nói tới đã nằm trong giá ghi. Các khoản khác như phí giao hàng, nếu có, cần xem ở dòng riêng.
+E|Hóa đơn ghi số lượng 0,5 cho món cân ký là nhầm nửa món à?|Nếu đơn vị là ký thì 0,5 nghĩa là nửa ký. Lấy đơn giá mỗi ký nhân với 0,5 để đối thành tiền.
+W|Nhờ quán gửi lại hóa đơn có tên món cho bữa trưa hôm qua.|Chị ơi, trưa qua em thanh toán bàn số bảy lúc gần một giờ. Chị gửi lại giúp em hóa đơn có chi tiết từng món được không ạ?|Mình không nhớ số bàn chính xác.|Chị tìm giúp em hóa đơn bữa trưa hôm qua, khoảng một giờ, tổng 246 nghìn ạ. Em không nhớ chắc số bàn.
+W|Tóm tắt đơn: áo 250 nghìn, giảm 30 nghìn, giao 18 nghìn.|Áo còn 220 nghìn sau giảm. Tính cả 18 nghìn tiền giao, tổng phải trả là 238 nghìn.
+F|Mình nhận hóa đơn có hai phần chè trong khi bàn chỉ gọi một.|Giữ hóa đơn, hỏi nhân viên kiểm tra lại món chè trước khi thanh toán.|Mình đã quẹt thẻ rồi.|Xin quán xác nhận khoản tính dư và cách hoàn. Giữ cả hóa đơn lẫn chứng từ thẻ đến khi nhận lại tiền.
+F|Mã giảm hiện dùng được mà tới bước cuối lại mất.|Kiểm tra món vừa đổi, mức tối thiểu và cách thanh toán. Một trong các điều kiện có thể đã thay đổi.|Mình chỉ đổi từ lấy tại quầy sang giao tận nhà.|Xem mã có dành riêng cho đơn tự lấy không. So tổng sau phí giao trước khi quyết quay về cách cũ.
+H|Hóa đơn ghi “phí khác” mười nghìn, đoán là tiền khăn đúng không?|Chưa rõ họ tính khoản nào. Hỏi nhân viên chỉ cụ thể phí ứng với dịch vụ gì trước khi ký nhận.
+H|Giá trong ảnh chụp tuần trước vẫn áp dụng hôm nay nhỉ?|Ảnh cũ chỉ cho biết mức giá lúc chụp. Kiểm tra bảng giá hiện tại hoặc xin xác nhận khi đặt hàng.
+# lam_lich
+P|Cần nhớ ngày đóng tiền và ngày đi đón cháu, dùng một lịch hay hai lịch?|Để chung trên lịch bạn xem hằng ngày, phân biệt bằng chữ rõ như “đóng tiền” và “đón cháu”. Hai lịch dễ khiến bạn quên mở một cái.|Cháu cần xem lịch đón mà mình muốn giữ riêng tiền nong.|Tách lịch chia sẻ việc đón cháu. Khoản tiền để ở lịch cá nhân, bạn vẫn có thể xem cả hai trên máy mình.
+P|Hẹn nhắc đúng giờ tàu chạy hay nhắc trước lúc ra khỏi nhà?|Nhắc lúc cần bắt đầu đi, có tính đường ra ga và thời gian tìm sân ga. Giờ tàu chạy nên ghi trong nội dung lời nhắc.
+E|Cuộc hẹn lặp mỗi bốn tuần khác gì mỗi tháng?|Bốn tuần luôn là 28 ngày. Một tháng có thể dài hơn, nên sau vài lần hai lịch sẽ lệch nhau.
+E|Vì sao ghi “thứ sáu tuần sau” trên giấy để lâu dễ nhầm?|Cụm ấy phụ thuộc vào ngày người viết nói câu đó. Ghi thêm ngày tháng cụ thể thì đọc lại sau vẫn hiểu.
+W|Thông báo lớp đàn dời từ chiều thứ năm sang sáng chủ nhật, địa điểm cũ.|Buổi đàn chiều thứ năm chuyển sang sáng chủ nhật, vẫn ở phòng nhạc tầng hai. Cả lớp đừng đến vào chiều thứ năm nhé.|Giờ mới là chín rưỡi.|Lớp đàn học bù lúc 9 giờ 30 sáng chủ nhật tại phòng nhạc tầng hai. Chiều thứ năm nghỉ.
+W|Viết lời nhắc trước hạn nộp ảnh thẻ một ngày, mình phải ghé chụp đã.|Mai nộp ảnh thẻ. Chiều nay ghé tiệm chụp và hỏi giờ lấy ảnh.
+F|Mình đánh dấu lịch sinh nhật âm mà sang năm lại lệch.|Kiểm tra ứng dụng đang lặp theo dương lịch hay âm lịch. Lặp hằng năm theo ngày dương sẽ không giữ đúng ngày âm.|Ứng dụng chỉ cho chọn ngày dương.|Tra ngày dương tương ứng của từng năm rồi đặt từng sự kiện riêng, nhất là khi gia đình tính cả tháng nhuận.
+F|Lịch nhóm trùng buổi khám của mẹ, dời cái nào?|Xem buổi nào khó đặt lại hơn và ai bị ảnh hưởng. Nếu mẹ đã đợi lịch khám lâu, hỏi nhóm đổi giờ trước.|Mình chỉ cần có mặt mười phút đầu buổi nhóm.|Xin vào phần đầu từ xa hoặc gửi ý kiến trước. Như vậy vẫn đưa mẹ đi đúng giờ mà nhóm có phần của bạn.
+H|Thấy lịch trống nghĩa là thầy rảnh để em ghé văn phòng?|Lịch trống chỉ cho biết chưa có mục hiển thị. Nhắn hỏi thầy một khung cụ thể trước khi qua.
+H|Lịch điện thoại tự hiện ngày nghỉ, chắc trường em cũng nghỉ?|Trường có lịch học riêng. Đối chiếu thông báo của trường hoặc hỏi giáo vụ trước khi bỏ buổi.
+# viet_don
+P|Đơn xin nghỉ một buổi cần kể hết chuyện trong nhà không?|Ghi buổi xin nghỉ, lý do vừa đủ và cách bù phần việc. Chuyện riêng không cần kể lan man.|Cô yêu cầu chữ ký phụ huynh.|Chừa chỗ để phụ huynh ký sau khi đọc. Đừng ký hộ vì đang vội.
+P|Gửi đề nghị sửa mái lớp cho cô chủ nhiệm hay bác bảo vệ?|Báo ngay người phụ trách gần nhất nếu nước đang dột vào lớp. Với đề nghị sửa lâu dài, gửi cô chủ nhiệm để chuyển đúng bộ phận.
+E|Trong đơn, “kính gửi” với “người làm đơn” khác nhau thế nào?|Sau “kính gửi” là người hoặc đơn vị nhận đơn. Cuối đơn, người đề nghị ký và ghi tên mình.
+E|Sao đơn xin mượn phòng phải ghi cả giờ trả?|Người quản lý còn xếp phòng cho lượt sau. Biết giờ trả mới tránh được hai nhóm cùng cần chìa khóa.
+W|Viết giúp em phần đề nghị mượn sân trường tập múa chiều thứ ba.|Em xin phép mượn khoảng sân cạnh nhà đa năng từ 16 giờ đến 17 giờ chiều thứ ba để nhóm múa tập tiết mục. Tập xong, nhóm em sẽ thu dọn loa và đạo cụ.|Đổi địa điểm thành phòng sinh hoạt vì dự báo mưa.|Nhóm múa chúng em xin mượn phòng sinh hoạt từ 16 giờ đến 17 giờ chiều thứ ba để tập tiết mục. Chúng em sẽ xếp lại bàn ghế trước khi trả phòng.
+W|Rút câu “Do em có một việc mang tính chất riêng tư của gia đình nên em xin được vắng” cho gọn.|Em xin phép vắng buổi học vì gia đình có việc riêng.
+F|Em viết đơn xong mới thấy nhầm ngày ở dòng đầu.|Nếu chưa gửi, sửa trên bản gốc rồi đọc lại cả ngày ở phần nội dung. Với bản viết tay, chép lại nếu chỗ sửa khó đọc.|Em đã nộp cho văn phòng.|Liên hệ văn phòng, nêu đúng đơn đã nộp và ngày cần sửa. Hỏi họ cần bản thay thế hay ghi nhận bổ sung.
+F|Hai lớp cùng xin dùng hội trường, viết hai đơn có bị trùng không?|Nếu cùng tổ chức một buổi, có thể xin chung và ghi người liên hệ của cả hai lớp.|Hai lớp dùng hai buổi khác nhau.|Vậy tách theo khung giờ, mỗi đơn ghi rõ lớp, buổi sử dụng và người nhận bàn giao.
+H|Có phải đơn nào cũng phải công chứng mới có giá trị?|Tùy loại việc và nơi tiếp nhận. Xem danh mục giấy tờ của chính thủ tục bạn sắp làm trước khi đi công chứng.
+H|Thầy đọc đơn rồi mà chưa trả lời, coi như duyệt chưa?|Chưa có xác nhận thì bạn đừng mặc định đã duyệt. Hỏi lại thầy trước buổi cần nghỉ hoặc mượn phòng.
+# goi_dien
+P|Nhờ cô giáo việc dài, gọi ngay giờ cơm hay nhắn hỏi trước?|Nhắn trước xem cô tiện lúc nào. Tóm tắt việc cần hỏi để cô biết cuộc gọi sẽ mất khoảng bao lâu.|Mai đã phải nộp rồi.|Nói rõ hạn nộp trong tin nhắn, kèm câu hỏi cụ thể. Có khi cô trả lời được ngay bằng một dòng.
+P|Gọi cho ông nghe kém, nên nói to hết mức không?|Chọn chỗ yên, nói rõ từng ý và nghỉ để ông đáp. Hỏi ông nghe vừa chưa trước khi tăng âm lượng.
+E|Sao mở loa ngoài khi hai điện thoại ở cạnh nhau lại hú?|Âm từ loa lọt trở lại vào micro rồi được phát tiếp, tạo thành vòng lặp. Tắt micro hoặc loa ở một máy sẽ cắt vòng đó.
+E|Cuộc gọi nhỡ khác gì cuộc gọi bị từ chối?|Cuộc gọi nhỡ chỉ cho biết hai bên chưa nói chuyện được. Từ đó không thể biết chắc người kia cố ý bấm từ chối.
+W|Xin phép gọi lại cho khách sau giờ họp thay vì để họ chờ máy.|Chị Hòa ơi, em đang trong cuộc họp. Khoảng ba giờ em gọi lại trao đổi phần giao hàng với chị được không ạ?|Mình chưa biết họp xong lúc mấy giờ.|Chị Hòa ơi, em đang họp. Tan họp em nhắn hỏi chị còn tiện nghe máy rồi em gọi lại ạ.
+W|Viết lời nhắn thoại cho em trai: tới ga rồi, đứng yên ở cổng đông.|Tín ơi, chị tới ga rồi. Em cứ đứng ở cổng đông, ngay bảng tên ga nhé, chị đi ra chỗ em.
+F|Gọi cho tổng đài mà phải kể lại chuyện ba lần.|Ghi sẵn mã đơn, ngày xảy ra và việc bạn cần họ giải quyết. Xin mã tiếp nhận để lần sau họ tra đúng hồ sơ.|Họ chuyển máy liên tục, chưa cho mã.|Trước khi chuyển, hỏi tên bộ phận sắp nhận và nhờ họ chuyển kèm phần mô tả. Nếu rớt máy bạn còn biết gọi lại đâu.
+F|Mẹ gọi video nhìn toàn trần nhà, chỉ mẹ sao cho dễ?|Bảo mẹ nhìn vào ô nhỏ có hình của mẹ rồi nghiêng đầu máy xuống đến khi thấy cả mặt.|Mẹ không thấy ô nhỏ.|Nhờ mẹ dựng điện thoại ngang tầm mắt, lùi ra một gang tay. Bạn nhìn đầu bên này rồi chỉ từng chút.
+H|Số gọi đến hiện tên ngân hàng, chắc chắn là nhân viên ngân hàng?|Tên hiển thị chưa đủ xác thực. Nếu họ hỏi thông tin tài khoản, gác máy và tự gọi số in trên thẻ hoặc trong ứng dụng.
+H|Bạn tắt máy giữa chừng chắc bực mình vì mình nói nhiều?|Cũng có thể hết pin hoặc mất sóng. Nhắn “Nãy bị ngắt, khi nào tiện mình nói tiếp nhé” rồi đợi bạn trả lời.
+# di_bien
+P|Mang khăn to dùng chung hay mỗi người một khăn nhỏ ra biển?|Khăn riêng dễ lau và thay đồ mà không phải đợi. Chọn loại gọn cho mỗi người nếu hành lý ít chỗ.|Chỉ còn một khăn lớn và hai khăn tay.|Dành khăn lớn cho người cần thay đồ trước. Hai khăn tay chỉ lau mặt, đừng tính chúng thay được khăn lau cả người.
+P|Giữ chìa khóa xe khi cả nhà xuống nước thế nào?|Ưu tiên tủ gửi đồ có người quản lý hoặc cắt cử người ở lại. Vùi chìa dưới cát dễ quên chỗ và không an toàn.
+E|Vì sao cát khô dính ít hơn cát ẩm khi đắp thành?|Ít nước tạo cầu nối giữa các hạt cát, giữ chúng bám nhau. Quá nhiều nước thì đống cát lại chảy xệ.
+E|Đi trên cát lún thấy mệt hơn đi vỉa hè là vì đâu?|Mỗi bước làm cát dịch xuống và sang bên. Chân mất thêm sức để giữ thăng bằng và đẩy người tiến lên.
+W|Nhắn nhà mình hẹn gặp nhau ở chòi cứu hộ, tránh nói “chỗ cũ”.|Cả nhà tắm xong tập trung cạnh chòi cứu hộ có cờ đỏ, phía lối vào chính nhé.|Bãi có hai chòi, chỉ chòi bên bãi xe.|Cả nhà gặp nhau ở chân chòi cứu hộ sát bãi xe, cùng phía với lối vào chính nhé.
+W|Ghi nhãn túi đồ ướt để bé tự cất quần áo sau khi tắm biển.|Đồ bơi ướt bỏ vào túi xanh này. Quần áo khô để trong ba lô.
+F|Bé sợ sóng nhưng cứ đòi theo anh xuống mép nước.|Để người lớn ở sát bé, chơi cát ở khoảng khô trước và nghe chỉ dẫn của cứu hộ. Đừng nhờ anh nhỏ trông em ngoài mép nước.|Bé chỉ muốn nhặt vỏ sò.|Rủ bé tìm vỏ trên dải cát phía trong với người lớn. Không cần xuống nước để chơi trò ấy.
+F|Dép cứ đầy cát, bước lên xe bẩn hết.|Giũ dép và lau chân bằng khăn ở ngoài xe, để dép vào túi riêng.|Bãi không có vòi rửa.|Dùng khăn khô phủi phần cát đã ráo. Trải một tấm lót ở sàn xe, về nhà rửa dép sau.
+H|Nhìn biển phẳng là xuống bơi được rồi nhỉ?|Mặt nước trông êm chưa cho biết hết dòng chảy. Xem cờ báo, khu được phép tắm và hỏi cứu hộ ở bãi.
+H|Chiều nay bãi có đóng vì gió lớn không?|Mình chưa có thông báo hiện thời của bãi đó. Gọi ban quản lý hoặc xem bảng báo tại lối xuống trước khi thay đồ.
+# mat_khau
+P|Mẹ muốn dùng cùng một mật khẩu cho hai tài khoản vì sợ quên.|Tách mật khẩu, nhất là tài khoản thư dùng để lấy lại các tài khoản khác. Giúp mẹ chọn cách lưu riêng mà mẹ tự mở được.|Mẹ không quen dùng ứng dụng lưu mật khẩu.|Có thể ghi vào sổ cất ở chỗ riêng trong nhà, tránh để ngay cạnh máy ở quầy bán hàng. Tập cho mẹ tự tìm lại trước khi cần gấp.
+P|Đổi số điện thoại rồi, nên sửa số khôi phục trước hay bỏ sim cũ trước?|Cập nhật và thử nhận mã bằng số mới trước. Khi chắc còn vào được tài khoản hãy ngừng dùng số cũ.
+E|Vì sao mã nhận qua tin nhắn chỉ dùng một lần?|Mã chứng minh lúc ấy bạn đang giữ số điện thoại. Nếu dùng đi dùng lại được, người đã nhìn thấy mã cũ cũng có thể dùng nó sau này.
+E|Đăng xuất khác gì xóa tài khoản hả con?|Đăng xuất là rời tài khoản trên máy đó, sau này vẫn vào lại được. Xóa tài khoản có thể làm mất cả dữ liệu và quyền truy cập.
+W|Viết cho mẹ câu từ chối khi người tự xưng nhân viên hỏi mã vừa gửi về.|Tôi không đọc mã xác nhận qua điện thoại. Để tôi tự gọi lại số chính thức của bên mình.|Mẹ muốn kết thúc luôn, khỏi nói qua lại.|Tôi sẽ tự liên hệ lại. Tôi xin phép gác máy.
+W|Dặn em dùng máy thư viện khỏi lưu thông tin đăng nhập.|Em đăng nhập xong đừng bấm lưu mật khẩu nhé. Trước khi rời máy nhớ đăng xuất hẳn khỏi tài khoản.
+F|Quên mật khẩu nhưng máy cũ vẫn còn đăng nhập.|Giữ phiên đang dùng, kiểm tra thông tin khôi phục và dùng chức năng đổi mật khẩu chính thức.|Máy cũ là máy ở tiệm mình sắp trả.|Làm việc khôi phục trước khi bàn giao, kiểm tra đăng nhập trên máy riêng rồi đăng xuất và xóa thông tin đã lưu trên máy tiệm.
+F|Tự dưng nhận mã dù mình không đăng nhập.|Đừng cung cấp mã cho ai. Vào ứng dụng bằng lối quen để kiểm tra hoạt động tài khoản.|Có người nhắn họ nhập nhầm số, xin mình gửi lại.|Cứ để họ tự nhập lại đúng số của họ. Mã đã gửi tới số bạn thì giữ riêng.
+H|Không nhận được mã, chắc có người chiếm tài khoản rồi?|Có thể do sóng yếu, sai số hoặc hệ thống gửi chậm. Kiểm tra số nhận đã che một phần trên màn hình trước khi kết luận.
+H|Thư báo lộ mật khẩu có biểu trưng giống hệt trang thật. Có tin được không?|Biểu trưng có thể bị sao chép. Tự mở trang dịch vụ theo địa chỉ bạn vẫn dùng rồi xem thông báo bảo mật bên trong.
+# tien_tiet_kiem
+P|Mỗi tuần để dành 40 nghìn hay đợi cuối tháng còn bao nhiêu bỏ ống?|Nếu hay tiêu hết trước cuối tháng, tách 40 nghìn ngay khi có tiền sẽ dễ giữ hơn. Chọn mức vẫn đủ tiền xe và tiền ăn.|Tuần này mình chỉ dư 15 nghìn.|Cất 15 nghìn thôi. Ghi lại số thực để dành, đừng vay cho đủ con số đã đặt.
+P|Có 300 nghìn cho sáu ngày, mua trước vé xe 60 nghìn thì mỗi ngày còn bao nhiêu?|Còn 240 nghìn, chia sáu ngày là 40 nghìn mỗi ngày. Nếu muốn chừa khoản bất ngờ thì mức chi hằng ngày phải thấp hơn một chút.
+E|Sao giảm giá lại chưa chắc giúp mình tiết kiệm?|Bạn chỉ tiết kiệm so với khoản vốn định chi. Món không cần mà mua vì đang giảm vẫn lấy tiền ra khỏi túi.
+E|Tiền dự phòng khác tiền dành đi chơi chỗ nào?|Tiền đi chơi có mục đích và thời điểm mình chọn được. Khoản dự phòng để xoay xở khi phát sinh việc khó hẹn trước.
+W|Nhắn bạn từ chối chuyến đi vì tháng này phải lo học phí, đừng nghe than nghèo.|Đợt này tớ để tiền đóng học nên xin hẹn chuyến sau nha. Đi về nhớ gửi tớ tấm ảnh cả nhóm.|Mình muốn rủ bạn cà phê thay vì đi xa.|Tháng này tớ dành tiền đóng học nên chưa đi xa được. Chủ nhật tụi mình ra quán đầu hẻm ngồi một lát nhé?
+W|Ghi mục tiêu tiết kiệm tiền sửa xe cho rõ, cần 600 nghìn trong ba tháng.|Mỗi tháng để riêng 200 nghìn. Đủ ba tháng sẽ có 600 nghìn mang xe đi sửa.
+F|Mình ghi chi tiêu chi li được ba ngày là nản.|Thử chỉ ghi ba khoản lớn nhất cuối mỗi ngày. Mục đích đầu tiên là nhìn ra tiền thường đi đâu.|Khoản nhỏ trà sữa mới ngốn nhiều nhất.|Tách riêng một dòng cho đồ uống, mỗi lần mua ghi đúng số tiền. Cuối tuần cộng dòng ấy xem có muốn đổi thói quen không.
+F|Hai vợ chồng muốn bỏ ống chung nhưng thu nhập lệch nhau.|Bàn mức góp mỗi người thấy nhẹ sau các khoản thiết yếu, có thể theo tỷ lệ thu nhập. Ghi rõ ống dùng cho việc gì.|Thu nhập của mình lúc đều lúc không.|Chốt theo từng lần nhận tiền hoặc xem lại mức góp cuối tháng. Đừng hẹn một khoản cố định vượt cả thu nhập tháng thấp.
+H|Bạn đoán tháng tới vàng tăng để mình mua trước được không?|Mình không biết giá tháng tới. Nếu số tiền đó sắp phải dùng, hãy tính cả trường hợp cần bán đúng lúc giá xuống.
+H|Sáng nay vàng nhẫn bao nhiêu một chỉ?|Mình chưa có bảng giá cập nhật của cửa hàng bạn định giao dịch. Xem đúng loại vàng nhẫn, giờ niêm yết và hai cột mua vào, bán ra.
+# tap_noi
+P|Mai trình bày năm phút, học thuộc từng câu hay nhớ mấy ý chính?|Nhớ câu mở, ba ý chính và câu kết rồi nói thử có bấm giờ. Quên một chữ vẫn còn đường nối sang ý sau.|Mình hay quên ngay ví dụ ở giữa.|Ghi một từ gợi ví dụ lên thẻ, đặt nó cạnh ý thứ hai. Tập riêng đoạn chuyển từ ý đó sang ví dụ.
+P|Còn một phút mà chưa nói kết quả, bỏ ví dụ hay nói thật nhanh?|Bỏ bớt ví dụ, nói thẳng kết quả và ý nghĩa của nó. Nói nhanh quá người nghe sẽ lỡ cả phần quan trọng.
+E|Vì sao đọc nguyên chữ trên màn chiếu dễ làm người nghe lơ đãng?|Họ thường đọc nhanh hơn tốc độ bạn nói. Nếu cùng một câu xuất hiện hai lần, họ ít có lý do để tiếp tục nghe.
+E|Dừng vài giây khi nói có làm bài bị đứt không?|Một khoảng dừng sau ý chính giúp người nghe theo kịp. Nếu đang tìm lại mạch, nhìn vào dòng gợi ý rồi nói tiếp thường rõ hơn chèn tiếng đệm liên tục.
+W|Mở bài giới thiệu chiếc cân cũ của bà ở chợ cho lớp nghe, đừng chào dài.|Mỗi sáng đi chợ, bà mình mang theo chiếc cân này. Hôm nay mình muốn kể vì sao bà vẫn giữ nó dù đã nghỉ bán.|Cho mình một câu kết gọi lại hình ảnh đó.|Bà đã thôi ra chợ, nhưng nhìn quả cân nhỏ này mình vẫn nhớ bàn tay bà gạt từng lạng gạo.
+W|Thay “Bài thuyết trình của em xin được phép kết thúc tại đây” bằng câu gọn.|Em xin dừng ở đây. Em mời cô và các bạn đặt câu hỏi ạ.
+F|Đứng trước lớp mình hay nhìn chằm chằm xuống đất.|Chọn hai ba gương mặt ở các phía, mỗi câu nhìn về một phía. Thỉnh thoảng nhìn thẻ gợi ý vẫn được.|Lớp học từ xa, chỉ thấy ô máy quay.|Đặt thẻ gợi ý cạnh ống kính. Lúc nêu ý chính, nhìn vào ống kính một nhịp rồi mới nhìn lại màn hình.
+F|Trong nhóm có bạn nói dài hết phần của mình, cắt ngang sao cho khéo?|Hẹn trước tín hiệu còn một phút. Khi cần chuyển, nói một câu nối từ ý của bạn ấy sang phần mình.|Đang đứng trên sân khấu rồi.|Đợi cuối câu rồi nối luôn: “Từ kết quả Hà vừa nêu, mình xin nói tiếp phần chi phí.” Đừng dừng lại tranh luận về thời lượng.
+H|Thấy cô cau mày lúc em nói, có phải em rớt không?|Một nét mặt không cho biết điểm. Em có thể hỏi cô một chỗ cụ thể cần cải thiện sau khi kết thúc.
+H|Bạn hỏi số liệu mình quên nguồn, trả lời đại để khỏi đứng hình nhé?|Bạn có thể nói: “Phần này mình cần xem lại nguồn mới trả lời chính xác được.” Ghi câu hỏi xuống, sau buổi nói tìm lại tài liệu rồi gửi cho người hỏi.
+# lam_thiep
+P|Thiệp giấy mỏng, viết bút lông hay bút bi thì ít lem sang mặt sau?|Thử cả hai ở mẩu giấy cùng loại. Bút lông dễ thấm, bút bi ấn mạnh lại hằn nét.|Mình chỉ có đúng tấm thiệp.|Viết lời chúc trên tờ giấy nhỏ rồi dán vào trong. Nếu viết hỏng bạn vẫn giữ được thiệp.
+P|Làm thiệp tập thể có hai mặt trống, để lời chúc ở đâu?|Chừa một mặt cho lời chung và mặt kia cho chữ ký. Nếu đông người, kẻ thử bố cục bằng chì thật nhạt trước.
+E|Sao dán ảnh lên thiệp bằng hồ mà giấy cong lên?|Nước trong hồ làm mặt giấy nở không đều. Dùng lượng vừa đủ và thử trên giấy thừa trước.
+E|Giấy nhám viết bút nhỏ sao nét bị đứt?|Đầu bút nhỏ lướt qua chỗ gồ ghề nên mực không xuống đều. Đổi bút nét dày hơn hoặc viết lên miếng giấy mịn rồi đính vào.
+W|Lời chúc cô bán căn tin nghỉ hưu, tụi em nhớ món xôi bắp của cô.|Cô Ba nghỉ bán rồi, sáng thứ hai tụi em sẽ nhớ mùi xôi bắp từ đầu hành lang. Chúc cô có thật nhiều buổi sáng thong thả bên nhà mình.|Tụi nhỏ lớp ba ký chung, giản dị hơn nhé.|Tụi con cảm ơn cô Ba vì những gói xôi bắp nóng. Cô nghỉ ngơi vui vẻ, nhớ ghé thăm tụi con nha cô!
+W|Ghi vài chữ tặng người bạn vừa mở tiệm đóng khung tranh.|Chúc tiệm của Lâm ngày nào cũng có người mang một bức tranh quý tới gửi gắm.
+F|Viết nhầm tên trên tấm thiệp vẽ tay mất cả buổi.|Nếu còn chỗ, dán một mảnh giấy đẹp che trọn dòng tên rồi viết lại. Giữ phần tranh nguyên vẹn.|Tên viết đè lên nền hoa mất rồi.|Bạn có thể biến mảnh che thành một dải giấy ghi tên đặt trên bó hoa. Ướm thử trước khi dán.
+F|Thiệp sinh nhật tới trễ ba ngày, có nên bỏ ngày tháng đi?|Cứ gửi và nhắc nhẹ lời chúc đến muộn. Ghi ngày bạn thật sự viết để sau này người nhận còn nhớ.|Mình đã chúc trực tiếp hôm đó rồi.|Vậy viết rằng tấm thiệp là để bạn ấy giữ lại lời chúc hôm gặp nhau. Không cần làm chuyện đến trễ thành trọng tâm.
+H|Người ta bảo viết mực đỏ lên thiệp là xui, có đúng với ai cũng vậy?|Không phải nhà nào cũng có cùng kiêng cữ. Nếu người nhận lớn tuổi và bạn chưa biết ý, chọn màu mực họ thường dùng.
+H|Chữ ký dưới thiệp không rõ, đoán ai trong nhóm viết giúp mình.|Chỉ nhìn nét chữ khó xác nhận. Hỏi người đã gom thiệp hoặc nhắn cả nhóm xem ai nhận ra chữ ký đó.
+# rua_chen
+P|Rửa chảo dầu trước cho xong hay rửa ly nước trước?|Rửa ly trước để miếng rửa còn sạch dầu. Gạt phần dầu thừa ở chảo vào chỗ thu gom phù hợp rồi mới rửa chảo.|Chỉ còn một chậu nước rửa.|Càng nên đi từ món ít bẩn tới món nhiều dầu. Vẫn cần nước sạch để tráng lại.
+P|Bát úp kín trên bàn nhanh khô hay dựng nghiêng trên giá?|Dựng nghiêng có khe thoát nước và thoáng khí hơn. Úp sát bàn dễ giữ một vòng nước quanh miệng bát.
+E|Nước rửa chén làm dầu trôi đi kiểu gì?|Nó giúp dầu tách thành những giọt nhỏ phân tán trong nước. Khi tráng, nước mang các giọt dầu đó đi.
+E|Sao hai cái ly ướt lồng vào nhau lại khó rút?|Thành ly khít và lớp nước khiến chúng bám sát nhau. Tránh cố vặn bằng tay trần vì ly mỏng dễ vỡ.
+W|Dặn các em sinh hoạt hè để thìa vào rổ riêng, đừng thả dưới đáy chậu.|Ăn xong các em bỏ thìa vào rổ vàng cạnh bồn nhé. Để dưới đáy chậu khó thấy, lúc dọn dễ sót lắm.|Có thêm đũa nữa.|Thìa và đũa bỏ vào rổ vàng. Bát để riêng trên bàn cạnh bồn nhé các em.
+W|Nhắn cảm ơn người ở lại rửa bát sau đám giỗ.|Dì Năm ơi, nhờ dì ở lại rửa hết mấy mâm bát mà mẹ con được ngồi nghỉ sớm. Con cảm ơn dì nhiều ạ.
+F|Đáy nồi dính cơm khô, cạo mãi không ra.|Ngâm nước cho cơm mềm rồi dùng dụng cụ không làm xước đáy. Đừng cố cạy mạnh.|Đó là lòng nồi chống dính.|Dùng miếng rửa mềm sau khi ngâm. Tránh búi sắt và muỗng kim loại cọ lên lớp phủ.
+F|Rửa bát cả nhà xong bồn hay nghẹt vụn rau.|Gạt thức ăn thừa trước và dùng lưới chắn ở miệng thoát. Đổ lưới mỗi lần dọn.|Lưới kín quá, nước xuống chậm.|Nhấc lưới ra đổ cặn và rửa sạch. Nếu vẫn chậm kể cả khi bỏ lưới, kiểm tra đường thoát thay vì đổi lưới liên tục.
+H|Cốc rửa xong có mùi lạ, chắc nước máy có vấn đề?|Thử ngửi nước trong một cốc sạch khác và xem miếng rửa có ám mùi không. Một chiếc cốc chưa cho biết nguồn mùi.
+H|Cái bát nứt nhẹ dùng hấp nóng còn ổn chứ?|Khó biết vết nứt sâu tới đâu, gặp nóng có thể vỡ thêm. Đổi bát nguyên vẹn để hấp.
+# dat_bao_thuc
+P|Muốn dậy lúc sáu giờ, đặt năm chuông liền nhau cho chắc?|Thử đặt một chuông đúng giờ và để máy nơi phải ngồi dậy mới tắt được. Nhiều chuông dễ thành thói quen chờ chuông sau.|Mình ngủ chung với em bé.|Dùng chế độ rung trên thiết bị phù hợp nếu có. Thử trước lúc thức xem bạn cảm nhận được mà tiếng động vẫn nhỏ.
+P|Dậy đi xe sớm, nên soạn túi trước hay đặt chuông sớm thêm?|Soạn trước những thứ không còn dùng tối nay. Buổi sáng chỉ cần lấy đồ cuối cùng, đỡ phải tìm chìa khóa khi còn ngái ngủ.
+E|Bấm hoãn báo thức khác gì tắt hẳn?|Hoãn làm chuông reo lại sau một khoảng ngắn. Tắt hẳn sẽ kết thúc lượt chuông đó.
+E|Chuông ghi “ngày thường” mà thứ bảy phải đi làm lại không kêu?|Máy thường hiểu ngày thường là từ thứ hai đến thứ sáu. Chọn đích danh thứ bảy nếu lịch làm của bạn cần.
+W|Dặn em gọi mình lúc năm rưỡi để kịp xe đám cưới.|Linh ơi, mai năm rưỡi em gọi chị một cuộc nhé. Chị phải ra đầu ngõ đón xe đi cưới sớm.|Đừng để em phải thức chỉ vì mình.|Linh ơi, nếu mai em đã dậy lúc năm rưỡi thì gọi chị nhé. Chị cũng đặt chuông rồi, em cứ ngủ nếu còn buồn ngủ.
+W|Đặt tên báo thức sao cho mình thấy ngay phải mang bình nước.|Dậy đi tập, lấy bình nước trong ngăn mát.
+F|Đặt chuông mà cứ ngủ qua, không biết do mình hay do máy.|Đặt thử một chuông sau hai phút với đúng âm lượng và chế độ đang dùng. Nghe xem nó có reo thật không.|Thử rồi, chỉ thấy màn hình sáng.|Kiểm tra âm báo đã chọn và âm lượng riêng của báo thức. Thử lại đến khi nghe rõ trước khi dùng cho sáng mai.
+F|Mình thức trông nhà cuối tuần, giờ ngủ đổi hẳn mà chuông đi làm cứ kêu.|Tắt riêng lịch chuông ngày nghỉ hoặc bỏ chọn hai ngày cuối tuần. Giữ lịch ngày làm cho tuần sau.|Tuần này thứ hai cũng nghỉ bù.|Nếu máy cho bỏ qua một lần, dùng mục đó cho sáng thứ hai. Xem lại lần reo kế tiếp có đúng thứ ba không.
+H|Điện thoại tắt nguồn vẫn reo báo thức đúng không?|Tùy máy, nhiều máy tắt nguồn sẽ không reo. Thử trước hoặc dùng đồng hồ riêng cho việc cần dậy đúng giờ.
+H|Mình thức dậy mệt mấy hôm, chắc chắn do tiếng chuông chói tai?|Tiếng chuông có thể làm bạn giật mình, nhưng mệt còn liên quan nhiều việc khác. Theo dõi giờ ngủ và hỏi nhân viên y tế nếu tình trạng kéo dài.
+# gui_anh
+P|Gửi ảnh lớp cho cô để in, gửi qua khung trò chuyện hay gửi tệp?|Gửi dạng tệp gốc nếu ứng dụng thường nén ảnh trong khung trò chuyện. Để cô biết tấm nào là bản dùng in.|Tệp lớn quá cô tải không nổi.|Hỏi khổ in cần dùng rồi gửi bản vừa đủ, hoặc hẹn chép trực tiếp. Giữ lại bản gốc phòng khi cần in lớn.
+P|Ảnh có người đi ngang phía sau, cắt bớt hay che mặt?|Nếu cắt vẫn giữ được cảnh chính thì cắt gọn. Nếu người đó ở giữa khung, xem lại có cần dùng chính tấm ảnh này không.
+E|Sao ảnh xem trong nhóm nét hơn ảnh mình chụp lại màn hình?|Ảnh chụp màn hình chỉ ghi phần đang hiển thị và có thể đã bị thu nhỏ. Tệp gốc thường giữ được nhiều chi tiết hơn.
+E|Gửi đường dẫn album khác gì gửi từng ảnh?|Đường dẫn cho người nhận mở album theo quyền bạn đặt. Gửi tệp là họ đã có bản riêng, bạn xóa ở máy mình cũng không thu lại được.
+W|Hỏi cả nhóm xem ai muốn nhận ảnh bản lớn sau chuyến leo núi.|Mình đã chọn xong ảnh chuyến leo núi. Ai cần bản lớn để in thì nhắn mình số ảnh nhé.|Chỉ còn lưu bản lớn tới cuối tháng.|Bạn nào muốn lấy ảnh gốc chuyến leo núi thì gửi mình số ảnh trước cuối tháng nha. Sau đó mình dọn bớt bộ nhớ.
+W|Chú thích ảnh ông ngồi quạt bếp, mình muốn giữ giọng kể nhẹ thôi.|Ông ngồi bên cửa bếp, tay phe phẩy chiếc quạt nan cũ. Nồi ngô còn lâu mới chín.
+F|Muốn gửi ảnh giấy tờ cho chị làm hồ sơ, sợ lộ số riêng.|Hỏi chị cần thấy những trường nào và gửi qua kênh riêng đã xác nhận. Che phần không cần nếu thủ tục chấp nhận.|Bên nhận yêu cầu đủ hai mặt nguyên vẹn.|Kiểm tra lại đúng nơi tiếp nhận và cách nộp chính thức. Tránh gửi bản đầy đủ qua nhóm đông người chỉ vì tiện.
+F|Lỡ gửi nhầm ảnh vào nhóm họp, xóa ở máy là xong chưa?|Xem ứng dụng có mục thu hồi với mọi người không. Xóa ở máy thường chỉ làm bạn không thấy ảnh nữa.|Có người đã tải về.|Nhắn riêng nhờ họ xóa bản đã tải và đừng chuyển tiếp. Thu hồi trong nhóm không xóa được bản họ đã lưu riêng.
+H|Ảnh bạn gửi mất ngày chụp, có phải họ cố tình giấu?|Một số ứng dụng bỏ thông tin ngày hoặc vị trí khi gửi. Hỏi xin tệp gốc nếu ngày chụp quan trọng.
+H|Ảnh mạng cho tải về được thì mình in bán được luôn hả?|Nút tải chỉ cho phép lấy tệp về máy. Muốn in bán cần kiểm tra quyền sử dụng và xin phép chủ ảnh nếu chưa rõ.
+# be_doc
+P|Bé đọc còn chậm, bắt đọc hết truyện hay dừng ở đoạn bé thích?|Chọn một đoạn ngắn bé muốn đọc, còn lại bạn đọc nối. Dừng khi bé còn hứng để mai dễ quay lại.|Bé chỉ thích trang có con mèo.|Cứ bắt đầu ở trang mèo. Đọc xong hỏi bé muốn lật lên trước xem mèo từ đâu tới hay lật tiếp xem nó đi đâu.
+P|Mua bộ sách đủ mười cuốn hay mượn thử một cuốn cho con?|Mượn một cuốn xem chữ có vừa sức và con có muốn đọc tiếp không. Cả bộ chỉ đáng mua khi thật sự được dùng.
+E|Con thuộc làu câu chuyện mà chỉ vào chữ nào cũng đọc sai là sao?|Con có thể đang kể theo trí nhớ và tranh. Thử chỉ một từ quen ở trang khác xem con có nhận ra mặt chữ không.
+E|Sao cô đọc truyện hay ngừng giữa câu cho trẻ đoán?|Đoán xem chuyện sắp xảy ra khiến trẻ để ý manh mối trong tranh và lời kể. Sau đó trẻ còn có dịp so điều mình đoán với đoạn tiếp.
+W|Viết lời đề tặng cuốn truyện tranh đầu tiên cho bé Mận.|Tặng Mận cuốn truyện đầu tiên con tự chọn. Trang nào con chưa đọc được, cứ để dành tối về đọc với ba.|Người tặng là dì ở xa.|Tặng Mận cuốn truyện con tự chọn. Hôm nào gọi cho dì, con kể dì nghe trang con thích nhất nha.
+W|Nhờ cô giáo gợi ý truyện ít chữ cho bé lớp một thích tàu hỏa.|Cô ơi, bé Dũng nhà em mê tàu hỏa nhưng đọc câu dài còn đuối. Cô có biết cuốn truyện nào ít chữ, nhiều tranh hợp với con không ạ?
+F|Mỗi lần bé đọc sai mình sửa ngay thì bé im luôn.|Đợi bé đọc hết một cụm rồi cùng nhìn lại chữ làm câu đổi nghĩa. Mỗi lần chọn một chỗ sửa thôi.|Bé hỏi thẳng “con đọc đúng chưa?”.|Trả lời đúng chữ bé vừa hỏi, đọc mẫu một lần rồi cho bé thử lại. Khi bé đã đọc được thì để câu chuyện đi tiếp.
+F|Hai anh em tranh nhau chọn truyện tối nay.|Hẹn mỗi người chọn một tối, ghi tên người chọn ngày mai để khỏi cãi lại.|Đây là tối cuối hai đứa ngủ cùng trước khi anh đi học xa.|Cho mỗi đứa chọn một đoạn ngắn, rồi anh đọc đoạn em chọn và em kể lại tranh trong đoạn anh chọn.
+H|Bé chậm đọc hơn bạn cùng bàn, kết luận bé có vấn đề được chưa?|Chỉ so với một bạn thì chưa đủ. Hỏi cô con thường vướng ở âm, chữ hay việc tập trung để biết cách hỗ trợ.
+H|Sách bìa ghi dành cho trẻ sáu tuổi, con bốn tuổi xem có sớm quá?|Tuổi trên bìa là gợi ý. Bạn xem trước hình và nội dung, ngồi đọc cùng rồi để ý con có hiểu và thấy thoải mái không.
+# tap_dap
+P|Tập đạp xe cho em ở sân nhỏ hay đường vắng đầu ngõ?|Chọn nền phẳng, rộng, không có xe cộ qua lại. Đường tưởng vắng vẫn có người bất ngờ đi vào.|Sân bé quá không quay đầu được.|Tập từng đoạn thẳng ngắn rồi xuống dắt xe quay lại. Đừng ép em tập rẽ khi còn chưa tự dừng được.
+P|Mượn xe lớn cho bé đi tạm vài tháng được không?|Bé cần với tới phanh và chống chân được khi dừng. Nếu khung quá cao thì chờ xe vừa người sẽ dễ tập hơn.
+E|Sao tập nhìn về phía trước mà không nhìn chằm chằm bánh xe?|Nhìn xa vừa đủ giúp thấy đường và chỉnh hướng sớm. Cúi sát xuống bánh làm bé khó biết mình sắp đi lệch đâu.
+E|Chiếc chuông xe đạp dùng để xin đường có nghĩa ai cũng phải tránh mình à?|Chuông để báo có xe tới. Người đạp vẫn phải giảm tốc và nhường khi lối chưa an toàn.
+W|Nhắn chú mang mũ bảo hiểm nhỏ cho cháu buổi tập xe chiều nay.|Chú Tân ơi, chiều chú ghé sân nhớ mang giúp con cái mũ nhỏ của Bắp nhé. Mũ người lớn ở nhà đội cho bé bị lỏng.|Chú có hai cái mũ nhỏ.|Chú lấy cái màu cam có hình con cá giúp con nhé. Cái đó Bắp vừa thử quai hôm qua.
+W|Khen bé biết tự phanh lần đầu, đừng gọi bé là siêu nhân.|Hồi nãy con bóp phanh rồi chống chân rất vững. Ba thấy con đã biết tự dừng xe rồi đó.
+F|Mình giữ yên sau mà hễ buông tay bé lại hoảng.|Nói trước khi bạn định thả tay và chỉ thử lúc bé đồng ý. Tập vài lần dừng xe để bé biết mình kiểm soát được.|Bé muốn tự tập, không cho mình cầm yên.|Lùi ra cạnh sân để bé tự thử, vẫn ở gần và giữ lối tập trống. Thống nhất bé gọi thì bạn mới đỡ.
+F|Bé đạp được rồi nhưng cứ tới chỗ rẽ là nhảy xuống.|Đánh dấu một vòng cua rộng trong sân cho bé thử với tốc độ chậm vừa phải.|Sân hôm nay đông trẻ đá bóng.|Đổi giờ hoặc đổi chỗ. Đang học rẽ mà còn phải tránh bóng thì khó cho bé quá.
+H|Lốp nhìn hơi bẹt, bơm tới khi cứng tay là vừa chưa?|Xem khoảng áp suất ghi trên thành lốp và dùng đồng hồ nếu có. Cảm giác bóp tay không cho biết con số chính xác.
+H|Mũ cũ từng rơi mạnh, ngoài vỏ không nứt thì dùng tiếp chắc ổn?|Vỏ ngoài nguyên chưa cho thấy lớp bên trong còn bảo vệ được đầu. Kiểm tra hướng dẫn thay mũ sau va đập của hãng.
+# khau_phan
+P|Nấu bún cho tám người, nên trộn hết nước mắm vào tô lớn cho tiện?|Để nước chấm riêng để mỗi người tự nêm. Đỡ phải sửa cả tô nếu có người ăn nhạt.|Nhà chỉ đủ sáu cái chén.|Đặt vài chén dùng chung để rót bằng thìa sạch, tránh để mọi người chấm đũa trực tiếp vào phần chung.
+P|Mâm cỗ còn hai miếng đậu mà ba người muốn ăn, chia sao khỏi ngại?|Cắt mỗi miếng làm ba, mỗi người lấy hai phần nhỏ. Hỏi mọi người trước vì có khi một người chỉ muốn nếm.
+E|Công thức cho hai người nhân ba là món nào cũng phải nấu lâu gấp ba?|Lượng nguyên liệu có thể tăng theo số phần, nhưng thời gian còn tùy độ dày và kích thước nồi. Kiểm tra độ chín thay vì nhân máy móc số phút.
+E|Tại sao nêm gần cuối dễ canh độ mặn hơn?|Khi đun, nước bốc hơi làm vị mặn đậm lên. Gần cuối lượng nước đã sát với lúc ăn nên nếm sẽ đúng hơn.
+W|Nhắn nhóm ăn trưa nhớ báo ai không ăn cay trước lúc mình đặt.|Trước mười giờ cả nhà nhắn mình ai cần phần không cay nhé. Mình đặt một lượt để quán ghi từng hộp.|Có cả người không ăn hành.|Ai cần phần không cay hoặc bỏ hành thì báo mình trước mười giờ, ghi rõ từng phần giúp mình nha.
+W|Ghi trên hộp bánh: trong hộp có đậu phộng dù mặt bánh không rắc hạt.|Bánh có đậu phộng xay trong nhân. Người dị ứng đậu phộng xin đừng dùng.
+F|Canh còn ít nhìn không đủ sáu bát, thêm nước lã cho đầy nhé?|Thêm nước sẽ làm nhạt vị. Có thể dùng bát nhỏ, chia đều trước rồi mới tính nấu thêm.|Mình có nước luộc rau nóng.|Nếu vị hợp món canh thì thêm từng ít nước luộc, đun sôi lại và nếm. Đừng đổ hết một lượt.
+F|Nấu mì mà bạn đến muộn nửa tiếng.|Giữ nước dùng riêng, đợi bạn gần tới mới trụng mì. Để mì trong nước lâu sẽ nở mềm.|Mì đã trụng hết rồi.|Vớt ra chia tô, giữ nước dùng riêng. Khi bạn tới chan nước nóng, đừng ngâm mì suốt lúc chờ.
+H|Khách bảo “ăn gì cũng được”, vậy khỏi hỏi dị ứng nhỉ?|Câu ấy thường nói về sở thích. Hỏi thêm một câu xem họ có món nào phải kiêng hoặc dễ dị ứng trước khi nấu.
+H|Mâm này nhìn ảnh chắc đủ mười người ăn?|Chưa biết kích cỡ đĩa và còn món nào khác. Cho mình biết lượng món chính và có cơm, bún kèm không mới ước được.
+# thao_tac_bang
+P|Bảng điểm danh chỉ cần đếm người có mặt, nên điền tên lại hay đánh dấu cạnh tên có sẵn?|Giữ danh sách tên cố định rồi đánh dấu ở cột của ngày đó. Nhập lại tên dễ sót người hoặc đếm hai lần.|Hôm nay có khách dự thử.|Thêm hàng riêng ghi khách dự thử để khi tổng kết còn phân biệt được với thành viên chính.
+P|Bảng tiền chợ chia theo ngày hay theo loại đồ dễ nhìn?|Nếu cần biết hôm nào tiêu quá tay thì xem theo ngày. Ghi thêm cột loại đồ để cuối tháng còn cộng riêng rau, thịt và gia vị.
+E|Sắp xếp riêng cột tên thì sao tiền nợ lại chạy sang người khác?|Mỗi hàng gắn một tên với một khoản. Chỉ đổi thứ tự tên sẽ phá cặp đó, nên cần sắp xếp cả vùng bảng.
+E|Ô trống trong bảng có được hiểu là số không?|Ô trống có thể là chưa nhập, còn số không là đã biết giá trị bằng không. Nên thống nhất cách ghi để cộng hoặc đọc khỏi nhầm.
+W|Đặt tên cột phân biệt tiền đã hứa đóng với tiền đã chuyển thật.|Dùng hai cột “Số tiền đăng ký” và “Số tiền đã nhận”.|Thêm ngày để người giữ quỹ dễ so.|Đặt cột “Ngày nhận tiền” cạnh “Số tiền đã nhận”. Khoản mới hứa đóng thì để ngày nhận trống.
+W|Viết ghi chú cho bảng chấm công, ký hiệu N là nghỉ có báo trước.|N nghĩa là nghỉ đã báo trước. Ô chưa điền là chưa xác nhận tình trạng hôm đó.
+F|Cộng số người mà máy báo ít hơn danh sách hai người.|Kiểm tra hai tên có nằm ngoài vùng đang đếm hoặc bị lọc ẩn không. So cả hàng đầu lẫn hàng cuối của vùng đã chọn.|Hai người cuối mới thêm sau khi lập công thức.|Mở rộng vùng đếm tới hai hàng mới, rồi đối kết quả với danh sách trước khi gửi.
+F|Hai người cùng sửa bảng, mình muốn biết ai đổi ô tiền ăn.|Mở lịch sử thay đổi nếu công cụ có lưu. Đối theo thời điểm và ô cụ thể trước khi hỏi người sửa.|Hóa ra mình đang xem bản tải về.|Quay lại bản chia sẻ gốc để xem lịch sử. Tệp tải về thường không mang theo đầy đủ các lần sửa.
+H|Bảng hiện toàn dấu thăng, dữ liệu mất hết rồi hả?|Có thể cột quá hẹp để hiện số hoặc ngày. Thử kéo rộng một cột trước khi nghĩ đến mất dữ liệu.
+H|Số tổng lệch đúng một triệu, chắc ai đó nhập dư số không?|Đó chỉ là một khả năng. Lần từ các khoản vừa sửa và đối chứng từ, đừng sửa đại một dòng cho vừa tổng.
+# muon_o
+P|Mưa nhỏ, đem ô to cho hai người hay hai ô nhỏ?|Nếu đi cùng một lối rộng, ô to tiện hơn. Hẻm hẹp hoặc hai người sẽ tách đường thì mỗi người một ô nhỏ dễ xoay xở.|Mình phải xách thùng hai tay.|Nhờ người đi cùng cầm ô và đi chậm cùng nhịp. Nếu thùng nặng khó đi trong mưa, đợi mưa ngớt rồi chuyển.
+P|Gửi ô ở quầy đông người, làm sao dễ nhận?|Buộc một dải vải có màu quen ở cán và nhớ vị trí gửi. Giữ thẻ gửi nếu quầy có phát.
+E|Sao ô gập còn ướt mà cất lâu lại có mùi?|Nếp vải giữ ẩm và thiếu thoáng khí. Mở ra hong khô ở chỗ phù hợp trước khi cất lâu.
+E|Mưa xiên thì giơ ô thật cao có che tốt hơn không?|Ô càng xa vai, giọt mưa tạt ngang càng dễ lọt vào. Hạ vừa tầm nhìn và nghiêng về phía mưa tới.
+W|Xin mượn ô của cô lễ tân ra lấy xe rồi đem trả ngay.|Cô ơi, cho cháu mượn chiếc ô ra bãi lấy xe một lát nhé. Cháu quay vào trả cô ngay ạ.|Mình cần mang ô về thì nói lại sao?|Cô ơi, đường về vẫn mưa, cô có tiện cho cháu mượn ô tới sáng mai không ạ? Nếu cô cần dùng, cháu trả lại ngay.
+W|Báo ai cầm nhầm ô xanh ở cửa lớp có thể đổi lại.|Mình còn một chiếc ô xanh ở cửa lớp, cán gỗ, có vẻ hai bạn lấy nhầm của nhau. Ai đang giữ ô xanh cán đen thì nhắn mình đổi nhé.
+F|Ô bị gió lật ngược, mình đứng giữa vỉa hè sửa luôn à?|Tấp vào chỗ khuất gió và tránh chắn lối đi. Khép ô lại nhẹ nhàng trước khi xem nan có cong không.|Một nan đang chĩa ra ngoài.|Gập và buộc gọn, che đầu nan để khỏi quệt vào người khác. Chưa nên bung lại giữa chỗ đông.
+F|Hai bé chung ô cứ bước ra hai phía.|Cho một bé cầm giữa, bé kia đi sát cùng bên và tập vài bước lúc còn ở chỗ an toàn, chưa ra đường.|Đường cạnh trường có xe đông.|Người lớn cầm ô và dẫn các bé đi phía trong vỉa hè. Để ý ô đừng che mất tầm nhìn lúc sang đường.
+H|Có mây đen trên đầu, khoảng mấy phút nữa mưa?|Chỉ nhìn màu mây thì mình không đoán được số phút. Nếu sắp ra xa, mang ô nhỏ theo hoặc xem dự báo mưa tại chỗ.
+H|Ô ghi chống nắng vậy che được hết tia nắng không?|Cần xem thông số của vải, và ánh sáng vẫn có thể hắt từ bên cạnh. Chữ trên nhãn không bảo đảm che kín mọi hướng.
+# benh_vien_tham
+P|Thăm bạn mới mổ nên mang đồ ăn hay hỏi trước?|Hỏi bạn hoặc người chăm trước xem có được ăn món đó không. Một lời thăm ngắn cũng đủ nếu bạn ấy đang mệt.|Bạn chưa muốn ai tới.|Tôn trọng ý bạn ấy. Nhắn một câu hỏi có cần lấy đồ ở nhà giúp không rồi để bạn nghỉ.
+P|Cả nhóm tám người định vào thăm cùng lúc cho vui.|Hỏi giờ thăm và số người được vào. Cử một hai bạn vào trước để bạn mình đỡ mệt, các giường bên cạnh cũng được yên tĩnh.
+E|Vì sao bệnh viện có giờ thăm cố định?|Có những lúc bác sĩ cần khám, các phòng cũng cần yên tĩnh để mọi người ngủ. Chia giờ thăm giúp những việc đó ít bị gián đoạn.
+E|Tại sao vào thăm phải rửa tay dù nhìn tay sạch?|Nhìn bàn tay sạch vẫn có thể còn mầm bệnh. Rửa tay trước khi vào giúp bạn bớt mang mầm bệnh từ ngoài vào phòng.
+W|Nhắn cho bạn đang nằm viện là mình có thể đưa con bạn đi học chiều nay.|Nhung ơi, chiều nay tớ rảnh để đưa bé Dế tới lớp. Nếu cậu cần, nhắn tớ giờ đón và báo cô giáo tên tớ nhé.|Mình chỉ đón về được thôi.|Nhung ơi, chiều nay tớ đón bé Dế từ lớp về được. Nếu cần thì cậu báo cô giáo trước và nhắn tớ giờ tan học nha.
+W|Viết lời hỏi thăm chú sau ca mổ, đừng hỏi kỹ bệnh.|Chú Vinh ơi, cháu gửi lời thăm chú. Chú cứ nghỉ cho khỏe, lúc nào tiện cháu ghé mang mấy cuốn truyện chú thích ạ.
+F|Vào thăm bạn nằm viện, mình không biết bắt chuyện từ đâu.|Bắt đầu từ việc nhỏ như họ có muốn ngồi nói chuyện một lát không. Để họ tự chọn có kể về bệnh hay không.|Bạn chỉ gật đầu, có vẻ buồn ngủ.|Nói bạn cứ ngủ, mình về trước và sẽ nhắn sau. Không cần cố kéo dài cho đủ một buổi thăm.
+F|Mua hoa tới mới thấy buồng bệnh không cho để hoa.|Mang bó hoa ra ngoài, hỏi người nhà có muốn đem về không. Đừng để ở hành lang nếu cản lối.|Người nhà cũng ở lại qua đêm.|Chụp bó hoa gửi bạn làm lời thăm rồi mang về. Lúc bạn xuất viện hãy hỏi lại xem có muốn nhận hoa không.
+H|Bạn vừa có kết quả xét nghiệm, nhìn một chỉ số đoán có nặng không?|Một chỉ số riêng lẻ thiếu bối cảnh. Bạn ấy nên hỏi bác sĩ đang điều trị xem kết quả có ý nghĩa gì với tình trạng của mình.
+H|Nghe người cùng phòng nói mai bạn mình được ra viện, mình đến đón nhé?|Hỏi trực tiếp bạn hoặc người chăm xem bác sĩ đã xác nhận chưa. Giờ ra viện còn phụ thuộc giấy tờ và dặn dò cuối buổi.
+# hop_phu_huynh
+P|Buổi họp lớp chỉ có một tiếng, hỏi riêng chuyện con lúc nào?|Ghi câu hỏi trước và xin gặp cô sau phần chung. Chuyện riêng của con không nhất thiết đem ra trước cả lớp.|Mình phải về đúng giờ.|Nhắn cô xin một cuộc hẹn khác, kèm câu hỏi chính để cô tiện chuẩn bị.
+P|Có nên chụp hết bảng điểm của lớp gửi nhóm phụ huynh?|Chỉ lấy thông tin bạn cần về con mình theo hướng dẫn của trường. Bảng chung có dữ liệu của các bạn khác, không nên tự phát tán.
+E|Sao cô ghi “cần luyện thêm” mà con vẫn được điểm khá?|Nhận xét có thể nói riêng về một kỹ năng, còn điểm là kết quả của nhiều phần. Hỏi cô ví dụ cụ thể để biết con cần tập gì.
+E|Biên bản họp khác tin tóm tắt gửi nhóm thế nào?|Biên bản ghi nội dung và quyết định của buổi họp theo cách chính thức hơn. Tin nhóm có thể rút vào những việc phụ huynh cần làm và mốc thực hiện.
+W|Tóm tắt cuộc họp: thứ hai nộp ảnh, thứ năm lớp đi thư viện, chưa chốt tiền xe.|Thứ hai các con nộp ảnh. Thứ năm lớp đi thư viện, tiền xe sẽ báo sau khi chốt.|Thêm là ảnh cỡ ba nhân bốn.|Thứ hai các con nộp ảnh 3 × 4. Thứ năm lớp đi thư viện, tiền xe sẽ thông báo sau.
+W|Xin cô gửi lại phiếu đăng ký vì mình không dự họp được.|Cô Thủy ơi, hôm họp em trực ca nên chưa nhận phiếu đăng ký tham quan của bé Hạnh. Cô cho em xin lại phiếu hoặc chỉ em chỗ nhận với ạ.
+F|Nhóm phụ huynh bàn mãi chưa chốt áo đồng phục màu nào.|Chốt tiêu chí như giá và màu trường cho phép, rồi lấy ý kiến giữa vài màu còn lại. Báo rõ giờ dừng bình chọn.|Có gia đình không đủ tiền may thêm.|Khoan chốt màu. Hỏi lớp xem áo mới có thật sự cần và có phương án tự nguyện để bé nào cũng tham gia được không.
+F|Muốn góp ý về giờ giao bài nhưng sợ nghe như trách cô.|Nêu điều bạn quan sát được và hỏi cô cách phối hợp, chẳng hạn con hay thấy bài mới lúc đã chuẩn bị ngủ.|Chỉ xảy ra đúng một lần.|Nhắc đúng buổi tối hôm đó, đừng dùng “lúc nào cũng”. Hỏi cô có kênh nào xem bài sớm hơn không.
+H|Có người nói sắp đổi giáo viên chủ nhiệm, nói với con trước nhé?|Chưa có thông báo thì khoan kể như chuyện đã chốt. Hỏi nhà trường nếu sự việc ảnh hưởng kế hoạch của gia đình.
+H|Một phụ huynh bảo khoản thu bắt buộc, có nên chuyển ngay?|Xem thông báo chính thức ghi mục đích, mức thu, hạn và nơi nhận. Nếu chưa rõ tính bắt buộc, hỏi trực tiếp người phụ trách.
+# nau_tra
+P|Pha trà cho khách mà người thích đậm người thích nhạt, lấy một ấm sao vừa?|Pha một ấm vừa đậm, để bình nước nóng riêng cho người thích nhạt tự thêm. Rót thử ít một kẻo quá tay.|Ông chỉ thích nước ấm thôi.|Chừa riêng một cốc nước ấm cho ông trước khi pha trà. Đừng dùng cốc đã tráng bằng trà nếu ông không thích vị trà.
+P|Cho cả lá trà vào bình giữ nhiệt mang đi có tiện không?|Tiện nhưng lá ngâm lâu dễ làm trà chát. Lọc lá ra khi vừa vị rồi mới rót nước trà vào bình.
+E|Trà đã nguội, thêm đá sao tan chậm hơn lúc trà nóng?|Trà càng nóng so với viên đá thì nhiệt truyền sang đá càng nhanh. Khi trà đã nguội, chênh lệch nhiệt độ nhỏ hơn nên đá tan chậm hơn.
+E|Cùng loại trà mà bẻ vụn lá thì nước lên màu nhanh hơn?|Lá vỡ có nhiều mặt tiếp xúc với nước hơn. Vì vậy nên thử rút ngắn thời gian ngâm nếu dùng phần trà vụn.
+W|Viết nhãn cho hũ trà ướp sen của bà, bà hay lẫn với trà mạn.|Trà ướp sen của bà. Hũ trà mạn để ở ngăn dưới.|Bà nhìn chữ nhỏ không rõ.|Viết thật to hai chữ “TRÀ SEN” trên nắp. Đánh thêm vòng tròn nổi quanh nắp để bà sờ cũng phân biệt được.
+W|Mời cô hàng xóm qua uống ấm trà mới, không biến thành lời mời khách sáo.|Cô Tư ơi, nhà con mới khui gói trà sen. Chiều cô đi bộ về ghé hiên nhà con uống một chén nha cô.
+F|Ấm trà đầu bị chát, mình đổ đi pha lại à?|Rót phần nước ra khỏi lá để ngừng ngâm, thử pha loãng một chén bằng nước nóng trước. Nếu vừa miệng thì dùng tiếp.|Mình thêm nước mà vẫn đắng quá.|Pha ấm mới với ít lá hơn hoặc rút ngắn thời gian ngâm. Đừng trộn cả ấm đắng vào ấm mới.
+F|Chén trà có cặn li ti dưới đáy, lọc thế nào?|Dùng rây mịn lúc rót và tránh khuấy phần cặn ở đáy ấm.|Không có rây trong nhà.|Để ấm đứng yên một chút, rót nhẹ phần trên và chừa lại nước cuối lẫn vụn lá.
+H|Uống đúng loại trà này là ngủ ngon ngay hả?|Chưa có căn cứ để hứa như vậy. Trà có thể chứa chất làm tỉnh táo, nhất là khi uống sát giờ ngủ.|Mẹ mình bảo uống vào lại dễ ngủ.|Mẹ có thể thấy dễ chịu với thói quen ấy. Cảm nhận của mẹ chưa đủ để biết bạn cũng sẽ ngủ ngon sau khi uống.
+H|Người bán bảo trà hái sáng nay, ngửi thơm thế chắc đúng?|Mùi thơm không xác nhận được giờ hái. Nếu điều đó quan trọng, hỏi thêm ngày chế biến và nguồn trà.
+# may_mua
+P|Đi bộ mười phút ra chợ lúc mưa, mặc áo dài qua gối hay áo ngắn?|Chọn áo che được quần nhưng gấu không vướng chân. Thử bước lên bậc thềm trước khi ra đường.|Mình còn phải bế con.|Giữ mặt bé thoáng và nhìn được, đừng trùm kín cả hai trong áo. Nếu mưa nặng hạt, chờ ngớt sẽ dễ xoay xở hơn.
+P|Có một áo mưa khô và một áo còn ẩm, cất cả hai chung cốp được không?|Tách áo ẩm ra, về nhà mở hong ngay. Gập lâu chung túi sẽ làm cả áo khô bị ẩm theo.
+E|Áo mưa không thủng mà bên trong vẫn ướt lưng?|Có thể do mồ hôi đọng bên trong khi áo ít thoáng. Cũng nên xem nước có chảy từ cổ hoặc đường may xuống không.
+E|Vải chống nước khác gì cái túi kín nước?|Mặt vải có thể cản nước, nhưng nước vẫn có thể lọt qua khóa và đường may. Một chiếc túi chỉ kín khi cả những chỗ đó cũng kín.
+W|Ghi tên lên áo mưa của bé để cô dễ trả sau giờ học, bé tên Khuê lớp Lá.|Áo mưa của Khuê, lớp Lá.|Hai bạn Khuê cùng lớp cơ.|Thêm họ và tên đệm của Khuê phía trước chữ Khuê nhé. Cho bé vẽ thêm một hình bé thích, nhìn từ xa cũng nhận ra áo mình.
+W|Nhắn bạn giữ áo mưa mình để quên trong giỏ xe, không cần mang qua.|Cường ơi, áo mưa xanh trong giỏ xe cậu là của tớ. Cậu hong giúp tớ rồi để đó, mai tớ qua lấy nhé.
+F|Mặc áo mưa vào lại thấy vướng gấu lúc lên xe đạp.|Dừng hẳn rồi thu gọn phần gấu cho cách bánh và xích. Nếu áo quá dài thì đổi kiểu vừa người trước khi đi.|Gió thổi nó bung ra hai bên.|Đừng cố giữ áo bằng một tay khi đang đạp. Chờ gió dịu hoặc chọn áo mưa gọn có phần tay, chân riêng.
+F|Đường may vai áo bị rỉ từng giọt mà vải còn tốt.|Lau khô và xem có đoạn băng ép đường may nào bong không. Hỏi chỗ bán loại miếng dán hợp với vải áo.|Tối nay mình cần mặc ngay.|Mượn áo còn nguyên để dùng tối nay. Chỗ vá thường cần khô và có thời gian bám mới thử nước được.
+H|Cửa hàng ghi “đi mưa hai giờ”, có nghĩa mưa nào cũng khô ráo?|Còn tùy mức mưa, độ kín ở cổ tay và đường may. Hỏi điều kiện họ đã thử trước khi dựa vào lời ghi đó.
+H|Mây phía tây đen rồi, có phải sắp mưa ngay tại nhà mình?|Mây có thể trôi lệch hướng. Xem dự báo theo vị trí và cất trước những món dễ ướt nếu bạn sắp ra khỏi nhà.|Mình chỉ muốn biết có nên thu đệm ngoài sân.|Thu đệm vào trước nhé. Khiêng ra lại còn dễ hơn hong cả tấm đệm đã ướt.
+# trong_bep
+P|Kệ bếp chỉ vừa một tầng, xếp nồi hay gia vị lên đó?|Để gia vị hay lấy ở tầm tay nếu kệ chắc và xa hơi nóng. Nồi nặng nên đặt thấp để lấy xuống đỡ trượt.|Nhà có trẻ rất hay mở tủ thấp.|Đồ sắc, nặng dễ đổ cần ở ngăn có chốt an toàn. Sắp lại theo tầm với của bé trước rồi mới tính cho tiện tay người lớn.
+P|Mua một bộ sáu nồi hay mua riêng cái nồi còn thiếu?|Liệt kê món bạn hay nấu và cỡ nồi đang có. Nếu chỉ thiếu nồi nấu canh nhỏ, mua riêng đỡ chật bếp.
+E|Vì sao thớt cứ trượt trên mặt bàn đá?|Hai bề mặt nhẵn dễ xê dịch, nhất là khi có nước. Kê thớt trên tấm chống trượt sạch và thử độ vững trước khi cắt.
+E|Tại sao không để cán chảo chìa ra mép bếp?|Người đi ngang dễ quệt vào làm lật chảo. Xoay cán vào phía an toàn, tránh cả ngọn lửa ở bếp bên.
+W|Nhắc cả nhà đừng bỏ muối vào hũ đường nữa, hai hũ giống nhau.|Hũ nắp đỏ là muối, nắp vàng là đường nhé. Mình vừa dán chữ ngay thân hũ để cả nhà khỏi lấy nhầm.|Bà khó phân biệt hai màu.|Mình buộc dây quanh cổ hũ muối rồi. Bà sờ thấy dây là muối, hũ trơn là đường nhé bà.
+W|Ghi mẩu nhắn cho người sửa tủ: cánh trái xệ, ngăn kéo dưới bị kẹt.|Anh xem giúp em cánh tủ bên trái đang bị xệ và ngăn kéo dưới cùng kéo ra hay kẹt ạ.
+F|Dao để chung trong ngăn kéo, lúc tìm thìa mình hay chạm lưỡi.|Tách dao khỏi thìa và dùng bao lưỡi hoặc giá giữ chắc. Đừng phải thò tay mò trong ngăn lẫn đồ sắc.|Mình ở trọ không được khoan tường.|Dùng giá để bàn vững hoặc khay có rãnh cất dao trong ngăn riêng, không cần bắt vít lên tường.
+F|Nắp nồi dựng dựa tường cứ đổ.|Xếp đứng trong khay có vách ngăn, hoặc úp từng nắp vào nồi đi cùng nếu còn chỗ.|Tủ thấp, nắp có núm cao quá.|Lật ngược nắp vừa miệng nồi để núm nằm bên trong. Kiểm tra nắp có nằm vững trước khi xếp tiếp.
+H|Mình vừa ngửi thấy mùi khét quanh bếp mà chưa thấy khói. Kiểm tra sao bây giờ?|Chưa biết nguồn mùi thì ngừng nấu và tắt thiết bị nếu làm được an toàn. Nếu thấy khói hoặc có dấu hiệu cháy, ra chỗ an toàn và gọi hỗ trợ.
+H|Nhìn màu nồi biết có dùng được bếp từ không?|Màu nồi không cho biết đáy có hợp bếp từ. Tìm ký hiệu dùng cho bếp từ hoặc xem hướng dẫn của nhà sản xuất.
+# xep_hang
+P|Xếp hai hàng ở quầy khác nhau rồi hàng nào nhanh thì cả nhà chen qua được không?|Chọn một hàng chung hoặc hỏi nhân viên nếu cần hỗ trợ. Chuyển cả nhóm sang chỗ một người đang giữ dễ làm người phía sau khó chịu.|Nhà có bà không đứng lâu được.|Hỏi quầy có ghế chờ hoặc lượt ưu tiên cho bà không. Một người theo dõi số, bà ngồi nghỉ đến lượt.
+P|Bốc số rồi có nên đứng sát cửa phòng chờ nghe gọi?|Ngồi chỗ nhìn được bảng số hoặc nghe loa. Chừa lối cửa cho người vừa làm xong đi ra.
+E|Bảng đang gọi số 25 mà mình số 26, chắc ngay một phút nữa tới?|Số thứ tự chỉ cho biết thứ tự chờ. Mỗi người xử lý một việc khác nhau nên thời gian còn tùy quầy.
+E|Vì sao có người đến sau lại được gọi vào trước?|Có thể họ có lịch hẹn hoặc làm thủ tục ở quầy khác. Hỏi nhân viên cách phân lượt nếu bạn nghi mình bị bỏ sót.
+W|Nói sao để hỏi bác trước mặt xem đây có phải hàng trả sách?|Bác ơi, cháu hỏi chút, hàng này mình đang chờ trả sách phải không ạ?|Mình muốn hỏi người đứng cuối là ai.|Cho mình hỏi ai là người tới sau cùng ở hàng trả sách vậy? Mình đứng tiếp phía sau.
+W|Viết tấm bảng ở tiệm bánh, khách gọi món một bên và nhận bánh ở bên kia.|Gọi bánh tại quầy bên trái. Sau khi gọi, mời cô chú sang bên phải nhận bánh.
+F|Đang xếp hàng mà bé đòi đi vệ sinh gấp.|Ưu tiên đưa bé đi. Nếu có số thứ tự thì giữ phiếu, còn hàng thường thì báo người phía sau và hỏi nhân viên.|Chỉ có mình với bé, không ai giữ chỗ.|Đưa bé đi trước, quay lại hỏi quầy cách lấy lượt tiếp theo. Đừng để bé nhịn chỉ vì sợ mất chỗ.|Quầy đưa mình phiếu mới rồi mà lát nữa họ lại gọi số cũ thì sao?|Đưa phiếu cũ cho nhân viên và hỏi mình theo số nào. Khi đã chốt một số, hai mẹ con chỉ cần để ý lượt đó thôi.
+F|Loa nhỏ quá, mình cứ sợ qua lượt.|Đến gần bảng số hoặc báo nhân viên là bạn nghe loa không rõ. Hỏi có cách báo bằng màn hình không.|Bảng điện lại bị hỏng.|Xin ngồi ở chỗ nhân viên dễ ra hiệu và cho họ biết số phiếu của bạn.
+H|Mình ra ngoài năm phút, họ có giữ lượt không?|Mỗi nơi xử lý lượt vắng khác nhau. Hỏi quầy trước khi ra và xem còn bao nhiêu số phía trước.
+H|Người đeo thẻ nói mua phiếu riêng sẽ khỏi xếp hàng, đáng tin chứ?|Tấm thẻ chưa đủ chứng minh họ đại diện cho nơi đó. Hỏi trực tiếp tại quầy chính thức trước khi đưa tiền.|Họ bảo chỉ nhận tiền mặt ngoài cổng.|Càng nên quay vào quầy xác minh. Giữ tiền lại cho đến khi biết đó là dịch vụ được công khai.
+# hop_choi
+P|Bé có cả thùng đồ chơi, dọn hết ra mỗi tối hay chỉ lấy một ít?|Để vài món trong tầm tay, phần còn lại cất riêng rồi đổi dần. Lúc dọn bé sẽ dễ biết phải đem món nào về chỗ cũ.|Hai anh em thích hai bộ khác hẳn.|Cho mỗi bé một khay riêng, thêm một khay cho đồ chơi chung. Trước khi đổ bộ mới ra, cất bộ đang chơi.
+P|Mảnh ghép thiếu một miếng, nên bỏ cả bộ?|Đếm và tìm lại ở chỗ hay rơi trước. Nếu vẫn thiếu, đánh dấu mặt sau hộp để lần chơi tới không mất công tìm vô tận.
+E|Vì sao gom đồ chơi theo bộ dễ hơn gom theo màu?|Khi muốn chơi một bộ, các món cần đi cùng đã ở một chỗ. Chia theo màu có thể làm bốn bánh của một chiếc xe nằm ở mấy hộp.
+E|Bé chưa biết chữ thì nhãn tên trên hộp có ích gì?|Thêm ảnh món đồ bên cạnh chữ để bé nhìn hình mà cất. Chữ vẫn giúp người lớn trong nhà xếp đúng chỗ.
+W|Rủ các bé dọn góc chơi mà không quát “dọn ngay”.|Mỗi bạn đưa mấy chiếc xe về bãi trong hộp xanh nhé. Còn nhà gỗ, cô với Miu xếp vào khay bên cửa.|Chỉ còn đúng hai phút trước khi ra về.|Hai phút nữa mình về rồi. Các con gom xe vào hộp xanh giúp cô trước nhé, phần nhà gỗ cô cất sau.
+W|Nhắn mẹ bé hàng xóm rằng mình nhặt được bánh xe đồ chơi dưới bàn ăn.|Chị Vy ơi, em vừa thấy một bánh xe nhựa dưới bàn. Có phải chiếc xe tải của bé Bo đang thiếu bánh không chị?
+F|Bé không cho dỡ tòa tháp xếp suốt buổi chiều.|Nếu có góc an toàn thì giữ tháp đến mai và hẹn giờ dỡ. Chụp một tấm ảnh cũng giữ lại được công bé làm.|Tháp nằm chắn ngay cửa ra vào.|Phải chừa lối đi trước. Cho bé chọn chụp ảnh tại chỗ hay cùng bạn dời từng phần sang góc khác.
+F|Anh cứ bảo em làm mất quân cờ, em thì khóc.|Dừng ván lại, cùng đếm quân theo từng màu và tìm ở quanh bàn. Chưa thấy thì chưa vội quy cho ai.|Thì ra quân kẹt dưới nắp hộp.|Cho hai bé xem quân đã tìm thấy ở đâu. Nhắc anh nói lại với em rằng lúc nãy anh đoán nhầm.
+H|Đồ chơi ghi “bằng gỗ” thì cứ cho bé nhỏ gặm được hả?|Chất liệu gỗ chưa đủ. Xem độ tuổi phù hợp, lớp phủ và có bộ phận nhỏ dễ rời không trước khi đưa cho bé.
+H|Bộ này nghe nói đang bị thu hồi, nhìn hình hộp xác định được không?|Cần đối chiếu tên sản phẩm, mã lô và thông báo thu hồi chính thức. Tạm để ngoài tầm tay bé cho tới khi kiểm tra xong.
+# gao_nep
+P|Gói xôi đi làm, dùng lá chuối hay hộp nhựa sẵn có?|Lá sạch gói gọn thì tiện, hộp thực phẩm có nắp lại đỡ bung trong túi. Chọn cách nào cũng để riêng xôi khỏi đồ sống.|Xôi còn bốc khói, mình đi ngay.|Dùng hộp chịu nóng, giữ thẳng khi mang. Đừng gói kín trong túi nhựa mỏng không rõ có dùng cho đồ nóng được không.
+P|Đồ xôi lần đầu, thử nửa ký hay làm luôn hai ký cho tiệc?|Thử mẻ nhỏ trước để biết nếp và xửng của bạn cần bao lâu. Mẻ lớn có độ dày khác nên vẫn cần kiểm tra độ chín khi làm thật.
+E|Nếp với gạo tẻ đều là gạo, sao nấu xôi lại dính hơn?|Tinh bột trong nếp có thành phần khác gạo tẻ, giàu loại làm hạt chín dẻo và bám nhau. Vì thế bóp nhẹ đã thấy nếp kết thành nắm.
+E|Vì sao người đồ xôi chừa vài lỗ giữa lớp gạo?|Các khoảng trống cho hơi nóng đi lên giữa lớp nếp. Xếp nếp quá chặt thì ở giữa dễ chín không đều.
+W|Ghi lời nhắn cho má là phần xôi đậu không có hành phi ở gói buộc lạt.|Má lấy gói buộc lạt nha má. Con để riêng xôi đậu không hành phi cho má trong đó.|Gói nào cũng buộc lạt hết rồi.|Má lấy gói con vẽ bông hoa trên giấy ngoài nhé. Đó là phần xôi đậu không hành phi của má.
+W|Rao gọn món xôi sáng ở quán, chỉ có xôi đậu xanh và xôi bắp.|Sáng nay có xôi đậu xanh và xôi bắp. Cô chú ăn loại nào ghé chọn giúp con nhé.
+F|Xôi chín mép xửng nhưng giữa còn lõi, đảo luôn hay thêm nước lên mặt?|Kiểm tra nồi dưới còn nước, xới tơi phần giữa và tạo lối cho hơi lên rồi đồ tiếp. Rưới nhiều nước có thể làm mép nhão.|Giữa xửng gạo chất cao gấp đôi ngoài rìa.|San lớp nếp đều hơn, chuyển phần còn lõi ra chỗ hơi lên tốt. Kiểm tra lại một nhúm ở giữa trước khi bắc xuống.
+F|Mình nắm xôi mang đi mà nắm cứ tơi ra.|Thử nắm khi xôi còn ấm vừa tay và hạt đã chín dẻo. Lót lá sạch để ép nhẹ cho hạt bám nhau.|Có hạt còn cứng ở giữa.|Đồ thêm cho chín trước. Cố siết thật chặt không làm phần lõi mềm đi.
+H|Nhìn màu xôi tím biết họ nhuộm bằng lá cẩm hay phẩm không?|Nhìn hạt xôi thôi thì khó phân biệt. Muốn biết họ dùng lá gì hay phẩm màu nào, bạn hỏi chỗ nấu hoặc xem nhãn trên gói xôi.
+H|Cô bán bảo gạo nếp này vụ mới, hạt trắng tròn là đúng chứ?|Hình dáng hạt không chỉ ra được vụ thu hoạch. Hỏi ngày xay xát hoặc thông tin từ nơi đóng gói nếu bạn cần biết.
+# goi_ten
+P|Mới vào cơ quan, nên gọi người lớn tuổi hơn là cô hay chị?|Nghe cách họ tự xưng và cách đồng nghiệp gọi trong hoàn cảnh đó. Nếu còn lăn tăn, hỏi người ấy muốn bạn xưng hô thế nào.|Chị ấy tự xưng tên với tất cả mọi người.|Bạn vẫn có thể hỏi “Em gọi chị là chị An được không ạ?” rồi theo cách chị ấy thấy thoải mái.
+P|Viết thư cho hai anh chị cùng lúc, mở đầu nhắc từng người hay ghi cả nhóm?|Nếu đúng hai người thì gọi tên cả hai sẽ rõ thư gửi ai. Nếu là hòm thư chung của phòng, dùng tên bộ phận cũng hợp.
+E|Sao “con mời bà ăn cơm” có khi nói lúc bà đã cầm đũa rồi?|Trong nhiều gia đình đó là lời thưa gửi trước khi ăn. Nó vừa thể hiện sự để ý tới bà vừa báo mình bắt đầu bữa.
+E|Gọi “bạn” có luôn thân mật hơn “anh chị” không?|Còn tùy quan hệ và chỗ đang nói. Với người quen xưng chị em lâu năm, bỗng gọi “bạn” đôi khi lại nghe xa lạ.
+W|Sửa “Ê, gửi tài liệu qua đây” để nhờ chị khóa trên.|Chị Oanh ơi, chị gửi giúp em tài liệu buổi học sáng nay với ạ.|Chị đã gửi hôm qua, mình làm mất.|Chị Oanh ơi, em lỡ xóa mất tệp chị gửi hôm qua. Chị gửi lại giúp em một lần nữa được không ạ?
+W|Mình gọi nhầm tên cô giáo trước lớp, nhắn sửa sao cho vừa phải?|Cô Hồng ơi, sáng nay em lỡ gọi nhầm tên cô. Em xin lỗi cô ạ.
+F|Đón khách ở nhà mà quên mất phải gọi người họ hàng ấy là gì.|Chào trước, rồi hỏi nhỏ người nhà để biết vai vế. Đừng đoán theo tuổi bề ngoài.|Mình đang đứng một mình ở cửa.|Mỉm cười chào và mời vào nhà trước. Bạn có thể nói “Cháu lâu rồi mới gặp, xin nhắc cháu nên thưa thế nào cho phải ạ?”
+F|Bạn muốn đổi tên thường gọi, mình cứ quen miệng gọi tên cũ.|Hỏi rõ tên bạn ấy thích rồi dùng ngay trong những lần sau. Nếu lỡ miệng, sửa ngắn và nói tiếp.|Bạn chưa muốn cả nhóm biết.|Hỏi tên nào dùng khi có mặt người khác. Giữ cách gọi riêng trong phạm vi bạn ấy đã đồng ý.
+H|Nghe giọng người ta trẻ, mình gọi em cho tiện được chứ?|Giọng chưa nói chắc tuổi hay cách người ấy thích được gọi. Có thể mở đầu bằng lời chào và hỏi tên trước.
+H|Người kia xưng “tôi” thay vì “mình”, chắc họ đang giận?|Một đại từ chưa đủ để biết cảm xúc. Xem cả câu chuyện và hỏi thẳng việc cần làm rõ nếu bạn thấy có khoảng cách.
+# mat_do
+P|Lạc chìa khóa, lục hết nhà hay đi lại đường cũ?|Nhớ lần cuối chắc chắn đã dùng chìa, rồi lần theo các chỗ bạn phải rảnh tay như lúc thay áo hoặc mở túi. Tìm xong chỗ nào để riêng đồ đã kiểm.|Mình vừa từ tiệm tạp hóa về.|Gọi hỏi tiệm trước khi chạy ngược lại. Kiểm tra cả túi đựng hàng, có lúc trả tiền xong người ta bỏ chìa vào đó.
+P|Nhặt được ví ở sảnh, giao người tự nhận hay đưa quầy trực?|Giao quầy trực và ghi nhận thời gian, chỗ nhặt. Người nhận lại có thể mô tả ví và giấy tờ với quầy thay vì bạn phải tự phân xử.
+E|Tại sao lúc báo mất đồ nên giữ lại một chi tiết chưa công khai?|Chi tiết riêng giúp nhận ra người thực sự đang giữ đồ. Đăng hết mọi dấu hiệu khiến ai cũng có thể kể lại như đã nhặt được.
+E|Tìm theo khu vực có gì hơn cứ nhớ chỗ nào chạy ra chỗ đó?|Bạn biết khu nào đã xem kỹ và tránh lật cùng một ngăn nhiều lần. Cũng dễ nhờ người khác tìm phần còn lại.
+W|Viết tin tìm lại bình nước ở lớp yoga, bình xanh có vết móp ở đáy.|Chiều qua mình quên bình nước xanh ở phòng tập yoga. Bạn nào thấy cho mình xin lại với, mình có thể tả thêm dấu riêng dưới đáy bình.|Gửi cho lễ tân thay vì đăng nhóm.|Chị ơi, sau lớp yoga chiều qua có ai gửi lại bình nước xanh bị móp nhẹ dưới đáy không ạ? Nếu có em ghé nhận ở quầy.
+W|Cảm ơn bác lái xe đã quay lại trả túi đồ cho mẹ mình.|Bác Chính ơi, cảm ơn bác đã chạy ngược lại đưa túi cho mẹ cháu. Nhận lại cuốn sổ trong túi, mẹ cháu nhẹ cả người.
+F|Có người nhắn nhặt được thẻ của mình nhưng đòi gửi ảnh hai mặt giấy tờ.|Đừng gửi thêm giấy tờ riêng để đổi lại thẻ. Hẹn nhận ở quầy trực hoặc nơi công cộng có người phụ trách.|Đó là thẻ ngân hàng.|Khóa thẻ bằng kênh chính thức trước, rồi hỏi ngân hàng cách xử lý. Đừng cung cấp mã hay ảnh thẻ cho người nhắn.
+F|Hai bé đều nhận cùng một hộp bút nhặt được.|Hỏi riêng mỗi bé mô tả đồ bên trong trước khi cho xem. Nếu chưa phân biệt được, gửi cô giáo giữ tạm.|Một bé tả đúng chiếc tẩy có khắc tên.|Nhờ cô cùng kiểm tra tên khắc và những món còn lại, rồi trả hộp khi đã khớp. Nhắc hai bé ghi tên cả ngoài hộp lần sau.
+H|Thấy chiếc xe giống xe mất trên mạng, mình đăng ảnh người đang đi nó nhé?|Giống kiểu xe chưa chứng minh đó là xe bị mất. Gửi thông tin riêng cho chủ xe hoặc nơi tiếp nhận trình báo để đối chiếu dấu nhận dạng.
+H|Túi biến mất sau khi thợ tới sửa, chắc chú ấy lấy?|Thứ tự thời gian chưa đủ để buộc tội. Kiểm tra các chỗ đã dời đồ lúc sửa và hỏi trung tính xem chú có thấy túi không.
+# chia_viec
+P|Dọn sân cho buổi liên hoan, ba người đều muốn treo đèn, ai kê bàn?|Liệt kê việc phải xong trước, trong đó bàn ghế cần đủ người khiêng. Có thể hẹn hai người kê xong rồi cùng qua treo đồ trang trí.|Một bạn bị đau cổ tay.|Để bạn ấy kiểm danh sách bàn hoặc đánh dấu vị trí, đừng giao khiêng hay treo cao. Hai người còn lại chia phần nặng vừa sức.
+P|Một người giỏi ôm hết việc thì có nhanh hơn chia nhóm?|Việc ngắn có thể nhanh lúc đầu, nhưng cả nhóm sẽ phải chờ người đó. Tách phần có thể làm độc lập rồi ghép lại ở một mốc hẹn.
+E|Giao việc “lo âm thanh” sao lúc tới nơi lại thiếu dây?|Tên việc quá rộng nên mỗi người hiểu một phần. Ghi rõ ai mang loa, ai mang dây, ai thử trước giờ mở cửa.
+E|“Xong bản nháp” với “xong để gửi” khác nhau ở đâu?|Bản nháp còn chờ góp ý hoặc sửa. Bản để gửi cần đủ nội dung và đã qua người có trách nhiệm chốt.
+W|Tóm tắt phân công: Toàn mượn loa, My giữ chìa khóa, Hậu đến sớm mở cửa cùng My.|Toàn lo mượn loa. My giữ chìa khóa và hẹn Hậu đến sớm để cùng mở cửa.|Hậu tới sau, chuyển việc mở cửa cho Toàn.|My mang chìa khóa và cùng Toàn mở cửa sớm. Toàn vẫn phụ trách mượn loa, Hậu đến sau.
+W|Nhắc đồng đội giao ảnh đúng hẹn mà không bêu tên trong nhóm.|Tường ơi, mình cần ảnh trước bốn giờ để ghép vào bản gửi tối nay. Nếu có tấm nào còn thiếu, cậu nhắn mình để tụi mình tính tiếp nhé.
+F|Bạn nhận phần trang trí nhưng ngày nào cũng nói sắp xong.|Hỏi xem phần nào đã làm được và cần ai phụ, hẹn xem thử một phần cụ thể. Như vậy cả nhóm biết còn bao nhiêu việc.|Tới mai là diễn mà bạn ấy đang sốt.|Để bạn nghỉ, xin chỗ cất đồ đã làm rồi chia phần còn lại cho người khỏe. Bỏ bớt món trang trí nếu không đủ tay.
+F|Nhóm mình làm xong hết mà không ai biết ai có quyền chốt bản cuối.|Thống nhất một người duyệt và một giờ khóa nội dung. Để mọi người góp ý trước giờ ấy.|Cô giáo mới là người phải duyệt.|Chọn một bạn gom bản gửi cô, ghi rõ đây là bản chờ duyệt. Chừa thời gian sửa sau khi cô phản hồi.
+H|Bạn cùng nhóm ít nhắn chắc chẳng làm gì đâu nhỉ?|Số tin nhắn không đo được phần việc đã làm. Hỏi bạn ấy về sản phẩm hoặc mốc bàn giao cụ thể.
+H|Người phụ trách nghỉ đột xuất, mình ký thay tên họ cho kịp nhé?|Đừng tự ký tên họ. Hỏi nơi nhận ai có quyền duyệt thay và ghi đúng tên người thực sự chịu trách nhiệm.|Họ bảo cho mình ký qua điện thoại rồi.|Xin xác nhận cách ký được chấp nhận. Nếu bạn được ủy quyền, vẫn cần ký đúng tư cách của mình.
+# cuon_day
+P|Dây sạc dài rối trong túi, quấn chặt quanh củ sạc cho gọn nhé?|Cuộn thành vòng lỏng và buộc nhẹ ở giữa. Quấn căng ngay chỗ đầu cắm làm dây hay gập ở một điểm.|Túi mình nhỏ xíu.|Để dây trong ngăn riêng hoặc mang sợi ngắn hơn. Đừng ép đầu cắm cong để vừa ngăn.
+P|Bàn học chỉ có một ổ cắm, đặt bàn sát ổ hay dùng dây nối dài?|Nếu kê bàn gần ổ mà không chắn lối đi thì bớt được một đoạn dây trên sàn. Khi cần dùng dây nối, chọn loại phù hợp thiết bị và tránh chỗ ẩm.
+E|Sao rút dây bằng cách giật đoạn giữa dễ hỏng hơn cầm đầu cắm?|Lực kéo dồn vào chỗ lõi dây nối với đầu cắm. Cầm phần đầu cắm giúp bớt kéo căng mối nối đó.
+E|Dây sạc giống đầu nhau mà sạc nhanh chậm khác nhau là vì sao?|Cả dây, củ sạc và máy đều phải hỗ trợ mức sạc tương ứng. Cùng hình dạng đầu cắm chưa cho biết khả năng của cả bộ.
+W|Nhắn bạn trả nhầm sợi dây trắng ngắn, sợi của mình có buộc chỉ đỏ.|Thư ơi, tớ đang cầm sợi dây trắng ngắn. Cậu xem túi có sợi buộc chỉ đỏ của tớ không, mai tụi mình đổi lại nha.|Bạn ấy bảo cả hai sợi đều của bạn ấy.|Vậy mai tụi mình mang ra xem lại nhé. Tớ sẽ kiểm tra cả ngăn bàn của tớ trước.
+W|Ghi nhãn đầu dây loa để lúc dọn sân khấu đừng lẫn đồ nhà trường.|Dây loa của lớp 8B. Dùng xong cuộn lại, gửi Thịnh mang về lớp.
+F|Dây chạy ngang cửa phòng, hay vấp chân.|Đổi vị trí thiết bị để dây chạy dọc tường, tránh kẹp dưới cánh cửa. Đừng để một vòng dây thừa ở lối qua.|Phải dùng đúng chỗ đó cho buổi chiếu tối nay.|Hỏi người phụ trách mượn nẹp che dây dành cho lối đi hoặc đổi lối vào. Dọn dây ngay sau buổi chiếu.
+F|Cáp sạc lúc được lúc không, có nên bẻ đầu dây tới khi máy nhận sạc?|Ngừng bẻ, kiểm tra xem dây có nứt hay nóng lạ không. Thử sợi còn tốt tương thích để khoanh vùng.|Thấy lớp vỏ rách lộ lõi rồi.|Ngừng dùng sợi đó và thay dây nguyên vẹn. Đừng tiếp tục sạc bằng cách ghì dây ở một góc.
+H|Máy sạc chậm, đổi củ mới là chắc chắn hết à?|Chưa chắc do củ. So với bộ sạc tốt phù hợp và kiểm tra máy có đang dùng tác vụ nặng không trước khi mua.
+H|Dây bán ghi “dùng cho mọi máy”, tin được không?|Hỏi rõ đầu cắm, công suất và loại thiết bị đã hỗ trợ. Dòng chữ chung ấy chưa đủ để biết hợp với máy của bạn.
+# giu_mau
+P|Sơn thử màu tường thì quét một vệt nhỏ hay cả mảng?|Thử một mảng vừa đủ nhìn ở đúng bức tường định sơn. Chờ khô rồi xem cả dưới ánh sáng ban ngày lẫn đèn tối.|Nhà thuê không được quét thử lên tường.|Sơn lên miếng bìa cứng hoặc tấm mẫu, đặt áp vào tường. Nhớ là bề mặt khác nhau vẫn có thể cho màu hơi khác.
+P|Hai hộp sơn cùng tên màu nhưng khác lô, dùng sao để đỡ lệch?|Nếu hướng dẫn cho phép và cùng đúng loại, trộn đủ lượng cần cho một mảng liền. Tránh đổi hộp giữa chừng ngay giữa bức tường.
+E|Sao tấm rèm xanh ở cửa hàng về nhà nhìn như xám?|Ánh đèn, màu tường xung quanh và lượng sáng đều ảnh hưởng cảm nhận màu. Thử đặt rèm cạnh cửa sổ lúc trời sáng.
+E|Ốp điện thoại trong suốt dùng lâu cứ ngả vàng, lau mãi không hết?|Một số vật liệu đổi màu ngay trong lớp nhựa theo thời gian. Lau ngoài chỉ lấy được vết bẩn trên mặt.
+W|Nhờ tiệm vải cho xem màu dưới ánh sáng trời vì đèn trong tiệm vàng.|Cô ơi, cháu mang miếng vải ra gần cửa nhìn màu một chút được không ạ? Đèn vàng trong này cháu khó so với mẫu áo.|Cô không muốn đem cuộn ra ngoài.|Cô cho cháu xem miếng mẫu nhỏ gần cửa thôi cũng được, cuộn lớn mình cứ để trên kệ ạ.
+W|Ghi mô tả chiếc túi màu be cho bà không quen tên màu đó.|Túi màu nhạt như cát khô, quai nâu sẫm, để cạnh ghế mây của bà.
+F|Làm sơ đồ bằng đỏ và xanh mà bạn mình nhìn lẫn hai nhóm.|Thêm ký hiệu khác nhau như vòng tròn và tam giác, ghi tên nhóm trực tiếp. Người xem sẽ có thêm dấu để phân biệt.|Bản cuối chỉ được in đen trắng.|Dùng một nhóm tô đặc, một nhóm kẻ sọc và in thử. Xem hai nhóm còn phân biệt được khi bỏ hết màu không.
+F|Chọn màu áo nhóm qua ảnh mà ai cũng thấy một kiểu.|Chọn theo mã vải của cùng cửa hàng, mượn miếng mẫu nếu có. Đừng chốt chỉ bằng tên “xanh nhạt”.|Nhóm ở ba tỉnh không xem mẫu chung được.|Chụp cùng một miếng vải ở ánh sáng tự nhiên cạnh tờ giấy trắng, gửi kèm mã. Nói rõ ảnh chỉ để hình dung, mã mới là thứ dùng đặt hàng.
+H|Ảnh bầu trời tím lịm này chắc đã chỉnh màu đúng không?|Màu có thể do lúc chụp, cài đặt máy hoặc chỉnh sau. Chỉ nhìn ảnh gửi lại thì khó tách từng khả năng.
+H|Vết màu trên áo bé có phải thuốc nhuộm độc không?|Màu bám ra không cho biết thành phần hay mức độc. Ngừng dùng món đang lem màu và hỏi nơi bán về vật liệu nếu cần xác minh.
+# qua_mua
+P|Mua xoài ăn dần một tuần thì chọn cả túi chín vàng cho ngon không?|Lấy vài quả chín để ăn trước, phần còn lại chọn quả già nhưng chưa chín hẳn. Kiểm tra từng ngày để khỏi chín dồn.|Mình chỉ về nhà cuối tuần.|Mua ít đúng lúc về thôi. Mua cả tuần rồi để vắng nhà sẽ khó canh lúc quả vừa chín.
+P|Đi thăm bà răng yếu, mang ổi giòn hay đu đủ chín?|Hỏi bà thích và ăn được món nào. Nếu hai món đều hợp thì đu đủ chín mềm thường dễ ăn hơn ổi giòn.
+E|Sao chuối để gần trái chín khác lại nhanh chín thêm?|Một số trái chín tỏa khí thúc quá trình chín của trái bên cạnh. Tách nải ra nếu bạn muốn chúng chín chậm hơn.
+E|Cắt táo để một lúc thì mặt cắt chuyển nâu là sao?|Khi cắt, phần thịt quả tiếp xúc với không khí và xảy ra phản ứng làm đổi màu. Màu nâu nhẹ mới xuất hiện không tự nó cho biết táo đã hỏng.
+W|Nhắn người bán chọn bưởi vừa ăn cho tối mai, không cần hộp quà.|Chị lựa giúp em một quả bưởi ngon để tối mai nhà em ăn nhé. Em không cần hộp quà, chị để túi thường là được ạ.|Mình sẽ mang túi vải đến.|Chị để riêng giúp em quả bưởi cho tối mai nhé. Chiều em ghé lấy, em mang túi theo ạ.
+W|Ghi nhắc cả nhà ăn quả na nứt vỏ trước quả còn nguyên.|Quả na đã hé vỏ ở đĩa nhỏ, nhà mình kiểm tra và ăn trước nếu còn ngon nhé. Mấy quả nguyên để sau.
+F|Dưa mua về nhạt quá, làm gì đỡ phí?|Nếu quả vẫn tươi, thử ăn lạnh hoặc cắt nhỏ trộn cùng loại quả có vị đậm hơn. Nếm một phần trước khi trộn hết.|Nhà còn cam rất chua.|Thử vài miếng dưa với một ít múi cam tách màng. Hợp vị rồi mới làm cả tô.
+F|Giỏ quà có lê, nho và chuối, xếp sao không dập?|Đặt lê nặng ở dưới, lót mềm và để nho ở trên. Đừng chèn nải chuối ép lên chùm nho.|Mình phải mang đi bằng xe khách.|Dùng hộp cứng có chỗ thoáng, giữ từng phần khỏi lắc. Để bên mình nếu được, tránh gửi dưới đáy đống hành lý.
+H|Dưa hấu gõ kêu bộp là ngọt chắc luôn à?|Âm thanh chỉ là một dấu hiệu người bán hay dùng. Nó không đo được độ ngọt của từng quả.
+H|Trái cây cắt sẵn còn mát tay, chắc vừa cắt sáng nay?|Nhiệt độ hiện tại không cho biết lúc cắt. Xem nhãn thời gian chuẩn bị và hỏi cách bảo quản nếu mua về cho người nhà.
+# ve_tau
+P|Đặt vé tàu cho mẹ thích ngắm cảnh nhưng hay đi lại, chọn chỗ nào?|Hỏi mẹ ưu tiên cửa sổ hay dễ ra lối đi hơn. Nếu hai người đi cùng, đặt hai ghế cạnh nhau rồi đổi chỗ khi cần.|Mẹ đi có một mình.|Ưu tiên nhu cầu mẹ khó xoay xở nhất. Nếu hay phải đứng lên, ghế lối đi sẽ bớt phải nhờ người bên cạnh.
+P|Hai chuyến cách nhau hai mươi phút ở ga lạ, có nên mua liền không?|Tính thời gian xuống tàu, tìm sân ga và khả năng chuyến đầu trễ. Hai mươi phút khá sít nếu phải đổi ga hoặc đi cùng người di chuyển chậm.
+E|Giờ đến ghi ngày hôm sau dù mình đi tối nay, vé bị sai à?|Chuyến chạy qua nửa đêm thì ngày đến sang hôm sau. Đọc cả ngày lẫn giờ ở hai đầu hành trình.
+E|Tên ga có tên thành phố nghĩa là xuống ngay trung tâm thành phố hả?|Tên ga không đảm bảo sát nơi bạn cần tới. Xem địa chỉ ga và đoạn đường tiếp theo trước khi chọn điểm xuống.
+W|Nhắn cậu đón ở ga lúc sáu giờ mười sáng chủ nhật, mình có một vali.|Cậu ơi, tàu cháu dự kiến tới ga lúc 6 giờ 10 sáng chủ nhật. Cháu có một vali, xuống tàu cháu gọi cậu nhé.|Đừng để cậu đứng chờ nếu tàu trễ.|Cậu chưa cần ra ga sớm đâu ạ. Khi tàu gần tới cháu gọi báo giờ, rồi mình hẹn chỗ đón nhé cậu.
+W|Tóm gọn hành trình để dán lên túi: đi tối thứ sáu, xuống ga Huế sáng thứ bảy, dì Lệ đón.|Tối thứ sáu lên tàu. Sáng thứ bảy xuống ga Huế, gặp dì Lệ.
+F|Mua vé cho người nhà mà tên trên vé thiếu một chữ đệm.|Liên hệ nơi bán chính thức, đối chiếu giấy tờ và hỏi thủ tục sửa trước ngày đi. Đừng tự sửa trên ảnh chụp vé.|Chỉ còn vài giờ là xuất phát.|Gọi quầy ngay, mang giấy tờ và thông tin đơn đến ga sớm. Hỏi chính họ cách xử lý cho chuyến sắp chạy.
+F|Lên sân ga mới thấy hai đoàn tàu, nhìn màu toa để chọn được không?|So số hiệu chuyến, giờ và bảng chỉ dẫn, hỏi nhân viên nếu chưa rõ. Màu toa có thể giống nhau.|Mình đã đứng đúng tàu nhưng nhầm toa.|Nhìn số toa trên vé và hỏi nhân viên hướng di chuyển an toàn. Đừng vội chạy băng qua đường ray.
+H|Tàu đêm nay còn giường dưới không?|Mình chưa xem được số chỗ trống của chuyến đó. Bạn tra đúng ngày, chặng và loại khoang trên kênh bán vé chính thức.
+H|Người nhượng vé bảo ai cầm ảnh vé cũng đi được, đúng chứ?|Có vé gắn với giấy tờ người đi. Hỏi đơn vị vận chuyển xem vé đó có được đổi người dùng trước khi trả tiền.|Họ giục vì có người khác sắp mua.|Đừng để lời giục thay bước kiểm tra. Vé không dùng được thì dù rẻ vẫn mất cả tiền lẫn chuyến.
+# dat_ten_tep
+P|Ảnh chụp tiến độ sửa nhà, nên đặt theo ngày hay theo phòng?|Nếu muốn xem mỗi phòng thay đổi ra sao, chia thư mục theo phòng rồi đặt ngày ở đầu tên ảnh. Giữ một cách viết ngày thống nhất.|Thợ chỉ muốn mình gửi ảnh mới nhất.|Mỗi phòng chọn ảnh mới nhất, thêm tên phòng vào tên tệp trước khi gửi. Giữ các ảnh cũ trong thư mục riêng của bạn.
+P|Bản báo cáo nào cũng tên “cuối cùng”, mai gửi bản nào giờ?|Mở từng bản đối nội dung đã duyệt, chọn đúng một bản để gửi. Đổi tên có ngày và chữ “đã duyệt” sau khi xác nhận.
+E|Sao tên tệp bắt đầu bằng năm, tháng, ngày dễ xếp đúng thứ tự?|Khi tên được xếp theo chữ, phần năm được so trước rồi tới tháng, ngày. Viết tháng và ngày đủ hai chữ số giúp thứ tự ổn định.
+E|Đổi đuôi ảnh thành đuôi tài liệu có biến ảnh thành văn bản không?|Đổi tên không thay dữ liệu bên trong. Muốn lấy chữ trong ảnh cần chép lại hoặc dùng nhận dạng chữ rồi soát lỗi.
+W|Đặt tên cho bản dự toán sửa mái nhà văn hóa gửi ngày 12 tháng 3 năm 2026.|2026-03-12 Dự toán sửa mái nhà văn hóa.|Đây mới là bản xin góp ý.|2026-03-12 Dự toán sửa mái nhà văn hóa, bản xin góp ý.
+W|Nhắn đồng nghiệp bỏ bản cũ vì mình đã sửa nhầm lẫn tiền vận chuyển.|Anh Bảo dùng giúp em bản dự toán em vừa gửi lúc ba giờ nhé. Bản buổi sáng còn cộng tiền vận chuyển hai lần ạ.
+F|Hai tệp cùng tên, máy hỏi thay thế, mình bấm luôn được không?|Mở xem bản đang có và bản mới khác nhau ở đâu. Nếu chưa rõ, giữ hai bản với hai tên riêng trước.|Một bản từ máy cũ, một bản người khác đang sửa.|Giữ bản đang sửa, lưu bản máy cũ ở thư mục đối chiếu. Đừng ghi đè khi người kia còn làm việc.
+F|Mình tìm theo tên dự án mà không thấy tệp đính kèm đã tải.|Thử xem thư mục tải xuống và xếp theo thời gian vừa tải. Tên do người gửi đặt có thể không chứa tên dự án.|Tệp mở trong thư nhưng mình chưa bấm tải.|Quay lại thư có tệp, tải xuống và chọn chỗ lưu. Mở xem được trong thư chưa có nghĩa bạn đã lưu bản riêng.
+H|Tệp tên “hóa đơn” có chắc đúng hóa đơn của đơn hàng mình không?|Tên tệp ai cũng đặt được. Kiểm tra người gửi, mã đơn và số tiền qua kênh mua hàng trước khi tin nội dung.
+H|Có hai bản cùng giờ sửa, lấy bản dung lượng lớn hơn chắc mới hơn?|Dung lượng lớn có thể chỉ do thêm ảnh. So nội dung và lịch sử phiên bản để xác định bản cần dùng.
+# ve_que
+P|Về quê ăn giỗ lần đầu cùng nhà chồng, mua lễ gì cho phải?|Hỏi người nhà xem gia đình thường chuẩn bị thế nào và bạn có thể phụ món gì. Mang món vừa sức, đến đúng giờ để còn chào hỏi.|Mẹ chồng bảo đừng mua gì hết.|Cứ nghe mẹ. Đến nơi hỏi mẹ cần nhặt rau, bày bát hay trông cháu, làm một việc cụ thể cũng là góp tay.
+P|Đến chúc Tết thầy cũ, đi sớm cho vắng hay hẹn trước?|Hẹn trước vì thầy có thể đi chúc Tết họ hàng. Một lời hỏi giờ tiện sẽ giúp cả hai đỡ cập rập hơn việc đến thật sớm.
+E|Sao nhà mình hay để phần cơm cho người chưa về dù mâm còn nhiều?|Để riêng là cách giữ cho người về muộn còn đủ món. Nó cũng nhắn rằng cả nhà vẫn nhớ tới phần của họ.
+E|Vì sao khi dọn mâm giỗ người ta hay hỏi người lớn tuổi đặt món ở đâu?|Mỗi nhà quen một cách bày và có món mang ý nghĩa riêng. Hỏi trước giúp người phụ làm đúng nếp nhà mà không phải dọn đi dọn lại.
+W|Nhắn cậu cho cháu về góp tay gói bánh sáng hai tám, đừng khách sáo.|Cậu Bảy ơi, sáng hai tám nhà mình gói bánh lúc mấy giờ? Cậu chừa cho cháu chân lau lá nha, năm nay cháu về kịp.|Cháu muốn học gói luôn một cái.|Cậu chừa cho cháu ít lá với một phần nếp nhé. Lau lá xong cháu muốn ngồi cạnh cậu tập gói một cái.
+W|Viết lời chúc năm mới cho bà ngoại thích trồng mướp, đừng dùng câu chúc có sẵn.|Năm nay con chúc ngoại đủ khỏe để sáng nào cũng ra ngó giàn mướp. Hễ có trái đầu mùa, ngoại gọi con về nấu canh với ngoại nha.
+F|Họ hàng cứ hỏi lương lúc ăn Tết, mình muốn lảng mà không làm căng.|Bạn có thể nói “Dạ công việc con vẫn ổn, con xin giữ chuyện lương riêng ạ” rồi hỏi thăm chuyện khác.|Người ta cứ gặng hỏi con số.|Lặp lại ngắn thôi: “Dạ, chuyện đó con không tiện nói ạ.” Bạn không cần nghĩ ra một con số để kết thúc câu chuyện.
+F|Nhà đông người quá, bà muốn nghỉ mà ai cũng kéo bà chụp ảnh.|Hỏi bà có muốn chụp một tấm chung rồi nghỉ không. Nếu bà mệt, nhờ cả nhà để dịp khác.|Bà chỉ muốn chụp với mấy chắt.|Gom mấy bé lại một lượt, chụp nhanh ở chỗ bà đang ngồi. Xong đưa bà về nghỉ như đã hẹn.
+H|Hôm nay là ngày tốt để dọn nhà theo lịch của mọi gia đình à?|Mỗi nhà xem ngày theo nếp riêng. Nếu bạn cần thống nhất với người lớn, hỏi lịch của chính gia đình rồi đối với giờ xe và người phụ.
+H|Không về đúng ngày giỗ có bị coi là thất lễ không?|Chuyện này tùy hoàn cảnh và nếp nhà. Báo sớm lý do, hỏi có thể về trước hoặc sau một hôm để thắp hương và thăm người thân không.|Mình đang trực ca, chỉ gọi về được.|Hẹn người nhà một lúc rảnh sau khi dọn mâm để gọi hỏi thăm. Ca trực xong bạn có thể sắp một buổi về riêng.
+# ve_so
+P|Ba tặng tờ vé số, dò theo ngày mua hay ngày ghi trên vé?|Dò đúng đài và ngày mở thưởng in trên vé. Ngày ba mua có thể khác ngày xổ.|Trên vé có nhiều dãy số, mình dễ nhìn nhầm.|Đặt vé cạnh kết quả của đúng kỳ rồi đối từng chữ số theo thứ tự. Xem quy tắc đối số của từng giải trước khi kết luận.
+P|Bạn rủ góp tiền mua vé chung, mình chỉ muốn coi cho vui.|Nói rõ bạn xem cùng nhưng không góp tiền, không chia thưởng. Thống nhất từ đầu sẽ đỡ lời qua tiếng lại sau đó.
+E|Đuôi số lâu chưa ra thì kỳ sau dễ ra hơn không?|Nếu mỗi kỳ quay độc lập và công bằng, kết quả cũ không khiến đuôi đó đến lượt phải ra. Trí nhớ của mình có thể khiến một chuỗi trông đặc biệt hơn thực tế.
+E|Vì sao dò trùng mấy số mà vẫn cần kiểm tra thứ tự?|Nhiều giải yêu cầu các chữ số khớp đúng vị trí. Có cùng các số nhưng đảo thứ tự không đồng nghĩa trúng giải đó.
+W|Nhắn ba chụp lại vé vì ảnh bị cắt mất phần ngày mở thưởng.|Ba chụp lại cho con cả tờ vé nha, tấm vừa rồi mất góc ghi ngày xổ nên con chưa dò đúng kỳ được.|Ba không gửi ảnh được, đọc qua máy thôi.|Ba đọc giúp con tên đài, ngày xổ và dãy số từ trái sang phải nhé. Con đọc lại một lượt để ba nghe có sai số nào không.
+W|Viết lời từ chối khéo người quen mời mua thêm vé để gỡ tiền đã mất.|Bữa nay mình dừng ở đây nhé. Khoản đã mất mình tính là chi rồi, mình không mua thêm để gỡ.
+F|Vé của ba bị ướt góc, có nên dùng bàn là ép phẳng?|Đừng hơ nóng hay sửa nét in. Để vé khô tự nhiên trên mặt sạch, giữ nguyên hiện trạng.|Số vé vẫn rõ, chỉ rách sát mép.|Cất cả phần rách nếu còn, rồi hỏi công ty phát hành về điều kiện kiểm tra vé. Đừng tự dán kín chỗ cần đối chiếu.
+F|Mấy anh em mua chung một tờ, ai giữ bản gốc đây?|Thống nhất một người giữ, ghi lại ai góp bao nhiêu và chụp vé cho cả nhóm trước giờ xổ.|Có người mới bảo muốn góp sau khi đã có kết quả.|Tách chuyện đó khỏi thỏa thuận ban đầu. Cả nhóm chỉ tính phần góp đã thống nhất trước lúc biết kết quả.
+H|Cho mình kết quả xổ số chiều nay luôn đi, mình chưa biết dò chỗ nào.|Mình chưa có kết quả đã xác minh của kỳ chiều nay. Xem thông báo của công ty xổ số đúng đài và ngày in trên vé.
+H|Người lạ bảo biết trước số trúng rồi xin tiền công, có nên thử ít thôi?|Không có căn cứ để tin họ biết trước kết quả. Giữ tiền lại và đừng gửi ảnh giấy tờ hay tài khoản cho họ.|Họ gửi cả ảnh tin nhắn người trúng hôm qua.|Ảnh đó có thể chỉ chọn đúng lần khớp hoặc đã bị sửa. Nó không chứng minh họ dự đoán được kỳ tới.
+# muoi_dua
+P|Hũ dưa lớn quá so với phần cải mình có, dùng hũ nhỏ hơn chứ?|Dùng hũ sạch vừa lượng cải sẽ dễ giữ rau ngập trong nước muối theo công thức. Chừa khoảng trống phù hợp vì quá trình lên men có thể sinh khí.|Hũ nhỏ trước đây đựng cà phê nên còn mùi.|Chọn hũ sạch không ám mùi khác. Đừng đổi sang hũ vừa cỡ nếu nắp hay thân hũ không còn nguyên.
+P|Mua dưa muối ngoài chợ cho cả nhà, lấy nhiều cho rẻ hay mua từng bữa?|Nếu nhà ít người hoặc ít ăn thì mua vừa một bữa. Dưa tiếp tục đổi vị khi để lâu, mua nhiều có thể chua quá trước lúc dùng hết.
+E|Sao dưa muối chua dần dù mình không vắt chanh?|Trong điều kiện lên men thích hợp, vi khuẩn chuyển một phần đường có sẵn trong rau thành axit. Vì thế vị chua tăng dần.
+E|Tại sao gắp dưa ra bát rồi không đổ phần thừa ngược vào hũ?|Đũa ăn và thức ăn khác có thể đã chạm vào phần dưa trên bàn. Đổ lại sẽ mang những thứ ấy vào cả hũ.
+W|Dặn bố lấy dưa ở hũ cũ trước, hũ mới có dây buộc vàng.|Bố lấy dưa ở hũ không buộc dây nhé. Hũ dây vàng con mới làm, bố để con theo dõi thêm ạ.|Hũ cũ đang ở ngăn mát.|Bố lấy hũ dưa trong ngăn mát nhé. Hũ dây vàng ngoài bếp là mẻ mới của con ạ.
+W|Ghi ngày bắt đầu muối là mùng năm tháng ba lên nhãn, đừng ghi hạn ăn bừa.|Dưa cải, bắt đầu muối ngày 5 tháng 3.
+F|Mẻ dưa mua về chua hơn mình thích, làm món gì được?|Nếu dưa vẫn được bảo quản tốt, thử dùng một ít nấu canh thay vị chua. Nếm trước khi cho thêm gia vị.|Dưa vốn đã mặn nữa.|Cho từng ít dưa, dùng phần nước canh chưa nêm mặn rồi nếm lại. Đừng đổ hết nước dưa vào nồi.
+F|Mình muốn hỏi dì công thức dưa mà dì toàn nói “ước chừng”.|Lần sau ngồi làm cùng, đong lại lượng rau, nước và muối trước khi dì cho vào hũ. Ghi cả cỡ hũ dì dùng.|Dì đang ở quê xa.|Nhờ dì chụp cái muỗng, cái tô hay dùng và nói mỗi thứ mấy muỗng gạt. Nếu làm để lên men ở nhà, vẫn nên đối với công thức có tỷ lệ rõ.
+H|Dưa có mảng mốc lông trên mặt, vớt mảng đó ra dùng phần dưới được chứ?|Nên bỏ cả mẻ có mốc lông. Vớt phần nhìn thấy chưa đủ để xác nhận phần rau mềm bên dưới an toàn.
+H|Dưa của mình ngày thứ ba rồi, hôm nay ăn được chưa?|Chỉ đếm số ngày thì chưa biết, vì tỷ lệ muối, nhiệt độ và quy trình có thể khác nhau. Đối với hướng dẫn đáng tin cho đúng loại dưa, đừng nếm thử mẻ có dấu hiệu hỏng.
+# lop_nhay
+P|Buổi đầu học nhảy, nên đứng hàng đầu hay hàng cuối để đỡ ngượng?|Chọn chỗ nhìn rõ chân người hướng dẫn và có khoảng trống hai bên. Đứng lệch một chút ở hàng giữa có thể vừa dễ nhìn vừa đỡ ngại.|Mình thuận chân trái nên hay quay nhầm.|Đánh dấu trong đầu một phía của phòng như phía cửa. Hỏi cô đoạn đầu bước về phía nào rồi tập chậm trước khi theo nhạc.
+P|Tập cả bài từ đầu mỗi lần sai hay lặp đúng đoạn chuyển?|Tách vài nhịp trước và sau chỗ sai để tập nối. Khi đoạn ấy trôi rồi mới ráp lại từ đầu.
+E|Vì sao tập chậm đúng rồi mở nhạc nhanh lại vấp?|Ở tốc độ nhanh, bạn có ít thời gian hơn để chuyển trọng tâm. Tăng dần tốc độ giúp tìm đúng nhịp bắt đầu lỡ.
+E|Người hướng dẫn quay mặt về lớp, sao tay họ nhìn như ngược với mình?|Hai người đang đối diện nên bên phải của họ nằm về phía trái trong mắt bạn. Hỏi cô đang dạy đối xứng hay muốn lớp dùng đúng cùng tay.
+W|Nhắn cô xin đứng ngoài phần bật nhảy vì cổ chân mình chưa ổn.|Cô Dung ơi, cổ chân em vẫn còn đau. Buổi nay cô cho em ngồi xem phần bật nhảy và ghi lại nhịp được không ạ?|Mình muốn xin nghỉ cả buổi để đi khám.|Cô Dung ơi, hôm nay cổ chân em còn đau nên em xin nghỉ buổi tập để đi khám ạ. Em sẽ hỏi lại bạn phần bài mới sau.
+W|Ghi lời cảm ơn bạn tập cùng đã chịu đếm nhịp chậm cho mình.|Lý ơi, nhờ cậu đếm chậm đoạn xoay mà hôm nay tớ mới vào đúng nhịp. Cảm ơn cậu đã tập lại với tớ mấy lần nha.
+F|Tập ở nhà mà soi gương mãi vẫn không thấy mình lệch chỗ nào.|Thử quay một đoạn ngắn từ vị trí cố định rồi xem lại từng nhịp. Để máy ngoài khoảng bước chân.|Mình không thích lưu hình bản thân.|Nhờ bạn tập nhìn riêng đoạn khó hoặc dùng vạch trên sàn làm mốc. Bạn vẫn sửa được bước mà không cần ghi hình.
+F|Điệu nhóm có một bạn không theo kịp, mọi người sốt ruột.|Hỏi bạn ấy vướng đoạn nào và tách đôi để tập chậm. Nếu buổi diễn đã gần, cân nhắc giản lược cùng một đoạn cho cả nhóm.|Bạn ấy bảo nghe không rõ tiếng đếm.|Đổi vị trí gần người đếm và dùng thêm dấu tay rõ ở nhịp vào. Tập thử một lượt xem bạn ấy bắt được chưa.
+H|Tập thấy đầu gối đau nhói, chắc do chưa nóng người, cố tiếp chút nhỉ?|Dừng động tác gây đau. Nếu đau nhiều, sưng hoặc khó chịu lực, nên được nhân viên y tế đánh giá trước khi tập lại.
+H|Nhìn một đoạn tập có đoán chắc nhóm mình đoạt giải không?|Không thể biết trước điểm của giám khảo và phần thi các đội khác. Bạn có thể nhờ xem riêng độ đều ở đoạn vào nhạc để còn sửa trước hôm diễn.
+# gop_y_quan
+P|Món ở quán nguội, nói ngay hay về nhà mới đánh giá?|Nếu bạn muốn đổi món hoặc hâm lại, nói với nhân viên ngay khi phát hiện sẽ dễ giải quyết hơn. Kể đúng món và tình trạng bạn nhận được.|Mình ăn mất hai miếng mới thấy bên trong lạnh.|Nói rõ đã ăn thử và phần giữa còn lạnh. Hỏi quán xử lý thế nào thay vì im lặng ăn hết rồi mới báo.
+P|Quán đông, muốn góp ý bàn dính nước có cần gọi quản lý?|Nhờ nhân viên lau bàn trước, việc nhỏ có thể xử lý ngay. Nếu liên tục không được hỗ trợ thì mới xin gặp người phụ trách.
+E|Ghi “mình chờ bốn mươi phút” khác gì ghi “quán lúc nào cũng chậm”?|Câu đầu mô tả trải nghiệm bạn trực tiếp chứng kiến. Câu sau khái quát cả những lần bạn không có mặt.
+E|Tại sao quán hay hỏi giờ và số bàn khi nhận góp ý?|Hai chi tiết giúp họ tìm đúng ca làm và phiếu món. Nếu bạn không nhớ chính xác, nói khoảng giờ vẫn hơn đoán bừa.
+W|Viết lại “Quán tệ khỏi nói, mang nước mãi không ra” thành góp ý rõ ràng.|Tối thứ sáu bàn mình gọi hai ly nước và chờ khoảng nửa giờ mới được phục vụ. Mong quán báo trước khi món phải chờ lâu.|Bỏ chữ “tối thứ sáu”, mình không nhớ hôm nào.|Lần gần nhất ghé quán, bàn mình chờ khoảng nửa giờ cho hai ly nước. Mong quán báo trước nếu thời gian chờ lâu.
+W|Khen cô nhân viên đã chạy ra trả chiếc khăn bé bỏ quên, đừng tâng bốc.|Cảm ơn cô ở quầy chiều nay đã mang khăn của bé ra tận cửa. Nhà mình đi gần tới bãi xe rồi mới biết con bỏ quên.
+F|Muốn góp ý ẩn danh mà vẫn giúp quán tìm đúng đơn.|Gửi riêng mã đơn và thời gian qua kênh tiếp nhận của quán, hỏi họ có thể giữ kín tên bạn khi trao đổi nội bộ không.|Mình chỉ muốn đăng công khai.|Kể phần bạn đã trải qua, bỏ số điện thoại, mã thanh toán và tên người không cần nêu. Bạn vẫn có thể nói ngày và món đã gọi.
+F|Quán hoàn tiền rồi, mình có nên sửa bài đánh giá?|Bạn có thể thêm một dòng cập nhật quán đã xử lý ra sao. Người đọc sẽ thấy cả trải nghiệm ban đầu lẫn kết quả cuối cùng.|Mình vẫn không hài lòng vì đã lỡ giờ xe.|Ghi cả hai việc: quán đã hoàn tiền và việc chờ khiến bạn lỡ xe. Không cần xóa cảm nhận thật để ghi nhận họ đã xử lý.
+H|Đọc một bài tố quán cân thiếu, chia sẻ ngay để hàng xóm né nhé?|Chưa biết chiếc cân, cách cân và phản hồi của quán. Khoan truyền lời tố như sự thật khi bạn chỉ thấy một bài đăng.
+H|Trang đánh giá toàn năm sao, chắc chưa ai từng phàn nàn?|Có thể người từng phàn nàn chưa để lại đánh giá. Bạn lướt mấy nhận xét gần đây xem khách kể gì về món ăn và cách phục vụ.
+# moc_thoi_gian
+P|Buổi diễn bắt đầu bảy giờ, đi đường hai mươi phút, gửi xe mười phút. Sáu rưỡi đi kịp không?|Theo các mốc đó thì vừa đúng bảy giờ, chưa có phút nào dự phòng. Muốn ngồi ổn định sớm năm phút, nên đi muộn nhất sáu giờ hai mươi lăm.|Còn phải ghé lấy vé mất năm phút.|Vậy lùi thêm năm phút, đi lúc sáu giờ hai mươi để vẫn có năm phút ổn định chỗ ngồi.|Bạn mình vừa nhận lấy vé hộ rồi, vẫn nên đi lúc sáu giờ hai mươi chứ?|Đi giờ đó thì bạn có mười phút trước lúc diễn. Muốn giữ đúng năm phút như ban đầu thì sáu giờ hai mươi lăm đi cũng vừa, miễn đường không bị chậm.
+P|Hai việc cùng hạn trưa, một việc cần chị ký, một việc mình tự nộp được.|Làm phần cần chữ ký trước để chị còn có thời gian xem. Trong lúc đợi chị, hoàn thành phần bạn tự nộp.
+E|Hẹn “trước tám giờ” thì đúng tám giờ có tính không?|Theo nghĩa thông thường, việc phải xong sớm hơn tám giờ. Nếu được nộp tới đúng mốc đó, viết “chậm nhất lúc tám giờ” sẽ rõ hơn.
+E|Khoảng 23 giờ 50 đến 0 giờ 10 sao lại là hai mươi phút?|Từ 23 giờ 50 đến nửa đêm là mười phút. Từ nửa đêm đến 0 giờ 10 thêm mười phút nữa, dù lịch đã sang ngày mới.
+W|Rút đoạn này cho rõ: buổi sáng tập trung rồi ai có vé thì đi trước, mấy bạn chưa có vé ở lại lấy, bảy giờ có mặt nhé.|Cả nhóm có mặt lúc bảy giờ sáng. Ai có vé đi trước, ai chưa có vé ở lại nhận vé rồi đi.|Thêm nơi nhận vé là cổng phụ.|Bảy giờ sáng cả nhóm gặp ở cổng phụ. Ai có vé đi trước, các bạn còn lại nhận vé ngay tại cổng rồi đi sau.
+W|Nhắc em trả đàn trước lúc cô khóa phòng lúc năm giờ.|Em mang đàn về phòng nhạc trước năm giờ nhé. Đến năm giờ cô khóa cửa rồi.
+F|Hẹn giao bánh từ ba tới năm, mình phải ra ngoài lúc bốn rưỡi.|Báo nơi giao bạn chỉ có mặt tới bốn rưỡi và hỏi họ xác nhận được giờ hẹp hơn không. Đừng mặc định bánh sẽ tới đầu khung.|Họ chỉ hẹn được đúng khung cũ.|Đổi ngày, nhờ người nhận hộ có chỗ bảo quản bánh hoặc chọn tự đến lấy. Chọn cách bạn chắc có người ở đó.
+F|Đợi bạn trễ mười lăm phút mà sau đó mình có lịch khác.|Nhắn rõ giờ bạn phải rời đi và hỏi bạn ấy còn bao lâu nữa tới. Nếu chỉ còn vài phút gặp nhau, cân nhắc dời hẹn.|Bạn ấy nhắn đã tới nhưng đứng nhầm cổng.|Gửi tên cổng và một dấu hiệu dễ thấy, tính thời gian đi bộ sang. Nếu vẫn kịp, đợi ở một chỗ để khỏi đi tìm ngược nhau.
+H|Ứng dụng báo mười phút tới nơi, mình hứa đúng mười phút nhé?|Đó là ước tính và có thể đổi khi đường đông. Nói “khoảng mười phút nữa” và báo lại nếu phải dừng lâu.
+H|Nghe đồn mai cả khu mất điện từ sáng, mình dời hết việc luôn chứ?|Kiểm tra thông báo của đơn vị điện lực theo đúng khu vực và ngày. Nếu chưa xác nhận, ưu tiên chuẩn bị cho việc cần điện mà khó dời nhất.|Mình phải nộp hồ sơ qua mạng trước chín giờ.|Nếu hồ sơ đã sẵn, nộp sớm và lưu xác nhận. Như vậy dù tin cắt điện đúng hay sai bạn vẫn kịp hạn.

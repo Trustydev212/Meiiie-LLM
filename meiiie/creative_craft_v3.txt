@@ -1,0 +1,682 @@
+@do-gom
+A|Gửi sáu chén men bằng xe khách, chèn sao cho ổn?|Chọn hộp vừa đủ chỗ cho sáu chén với lớp đệm. Lót đáy hộp bằng bìa nhún gấp dày. Quấn từng chén, nhớ phủ cả vành miệng rồi xếp đứng. Chèn kín khe hở và nghiêng thử hộp, nghe lách cách ở đâu thì lót thêm ở đó.
+A|Tay cầm của ấm trà nhô hẳn ra, bọc chỗ nào trước?|Nhét giấy mềm vào khoảng trống dưới quai. Bọc cả thân lẫn quai thành một khối tròn, chừa lớp đệm dày phía vòi. Đặt ấm giữa hộp để quai khỏi tì vào thành.
+A|Lọ tương bằng sành có nắp rời, chuyển nhà thế nào?|Gạn tương sang chai kín trước. Rửa lọ cho ráo rồi quấn nắp thành một gói riêng. Ghi cùng một dấu tròn lên hai gói để lúc dỡ khỏi tìm. Chỗ tương trong chai cũng cần một nhãn riêng. Xếp chai đứng để khi tới nhà mới có thể rót lại vào đúng lọ.
+A|Xếp đĩa bầu dục trong thùng dọn bếp kiểu gì?|Cắt miếng bìa rộng hơn mặt đĩa một chút. Kẹp bìa giữa các đĩa đã quấn giấy rồi dựng nghiêng cả chồng trên lớp đệm. Chặn hai đầu cho đĩa khỏi đổ.
+A|Nhà bé mà có mấy chiếc vung gốm nặng, cất đâu?|Dành ngăn thấp nhất cho vung để lấy ngang tay. Dựng từng chiếc vào giá có rãnh lót mềm. Xoay núm về phía cửa tủ cho dễ cầm.
+A|Xin người bán đổi chiếc bát mẻ thế nào cho dễ nghe?|Chụp rõ vết mẻ cạnh miệng bát. Nhắn chị bán hàng: “Em vừa mở gói thì thấy vành bát sứt một miếng. Chị xem ảnh rồi đổi giúp em chiếc này nhé.”
+A|Dọn bàn nặn đất cho con xong thì xử lý đất thừa thế nào?|Gom đất còn mềm vào túi kín để buổi sau nặn tiếp. Cạo vụn khô trên tấm lót vào thùng rác. Lau bàn bằng khăn ẩm, hứng cặn đất riêng trước khi giặt khăn.
+A|Đóng đôi tượng nhỏ có tai thỏ dài sao đỡ gãy?|Cắt một vành bìa cao hơn chóp tai, dựng quanh mỗi con. Chèn đệm quanh chân tượng để thân đứng yên. Đậy tấm bìa lên vành rồi mới quấn lớp ngoài.
+A|Phân biệt mấy hũ men trắng sau khi tháo bao thế nào?|Dán nhãn ngay trên thân hũ khi bao cũ vẫn còn bên cạnh. Chép nguyên mã men và ngày mở. Gắn miếng thử đã nung tương ứng vào thẻ treo ở cổ hũ.
+S|Phác buổi sáng trong xưởng xoay.|Bàn xoay kêu rì rì dưới gót chân trần. Từ cục đất nâu, một cái cổ bình cứ cao dần lên giữa hai ngón tay. Cậu thợ dừng chân đạp, bàn xoay còn quay thêm một vòng. Ngoài hiên, con mèo hắt hơi vì giọt hồ văng trúng mũi.
+S|Tả ngăn tủ bán chén cũ.|Ánh cửa chớp kẻ sọc trên bụng chén. Cô hàng nhấc chiếc trên cùng, vành sứ chạm nhau nghe thanh đến lạnh tay. Dưới đáy còn nét son đã nhòe mất nửa chữ.
+S|Ghi lại lúc người thợ mở cửa lò nguội.|Viên gạch chặn cửa trượt ra nghe sột soạt. Chút nắng đầu ngày bò vào lò, chạm đúng một vệt men xanh. Anh thợ ngồi xổm nhìn vệt ấy rất lâu, tro bám trắng hai đầu gối. Rồi anh xê người sang một bên, nhường vệt nắng ấy cho chiếc bình kế tiếp.
+S|Viết một cảnh ngắn bên chum hứng mưa.|Nước theo tàu cau nhỏ từng giọt xuống chum. Mỗi tiếng tõm kéo một vòng sáng chạy tới tận vành sành sứt. Bên trong vòng sáng, một chiếc lá mận quay chầm chậm.
+S|Tả lúc khắc tên dưới đáy bình.|Cậu học việc lật úp chiếc bình lên khăn. Đầu que tre cày một rãnh nhỏ, đùn hai bờ đất ướt như luống cày. Đến dấu huyền trong tên mẹ, cậu rút tay thật nhẹ.
+S|Đặt người đọc cạnh chậu nhúng men.|Một lớp nước đục bám đến khuỷu tay người thợ. Cái bát chìm mất, rồi nhô lên trắng phau như vừa lăn qua bột gạo. Giọt cuối cùng đọng dưới chân đế rung mãi mới rơi.
+S|Tả tiếng rao của hàng lu dạo.|Từ đầu xóm đã nghe ba tiếng gõ vào lu, tròn và rỗng. Xe bò qua ổ gà, mấy nắp sành lạch cạch đáp lời. Bà tôi mở hé cổng, tay còn cầm cái gáo dừa ướt.
+D|Cho hai bà cháu nói chuyện quanh chiếc chén mẻ.|– Bà dùng cái chén lành của con đi. / – Thế con uống bằng gì? / – Con uống cốc quai vàng, vừa cả miếng chanh. / – Ừ, rót bà nửa chén thôi, còn để bà mời con.
+D|Viết lời qua tiếng lại khi giao bình hoa.|– Chú cầm giúp cháu cái cửa, bình nặng quá. / – Đặt lên đùi chú đây, nghỉ tay đã. / – Áo chú dính đất mất. / – Áo làm vườn mà, đưa nốt cái đế cho chú.
+D|Một cô học trò nặn hỏng quai tách, thầy nói gì?|– Thầy ơi, cái quai lại rụng. / – Em sờ xem chỗ nối còn trơn không. / – Trơn tuột ạ, cho em mượn que khía nhé? / – Đây, thầy giữ thân tách cho em làm lại.
+D|Hai chị em gói bát mang về quê.|– Chị ơi, hết giấy rồi. / – Lấy khăn bông của chị quấn chiếc cuối đi. / – Mai chị lau tóc bằng gì? / – Chị mang khăn nhỏ, em lo giữ cái bát cho bà.
+D|Nghe đôi bạn lựa quà ở hàng gốm.|– Cái cốc này cầm lọt bàn tay má tớ. / – Thử ngón tay qua quai chưa? / – Vừa đúng hai ngón, y như cốc cũ. / – Vậy lấy nó, tớ xách hộ túi rau cho.
+D|Mẩu thoại giữa bác lái xe và người chở chum.|– Bác đi chậm qua cái gờ kia giùm tôi. / – Tôi thấy rồi, chị cứ vịn vào ghế. / – Đến gốc sấu cho tôi xuống nhé. / – Tôi tấp sát hè để chị khỏi bê xa.
+D|Viết bốn lượt về chiếc đĩa trẻ con vừa đánh rơi.|– Ba ơi, con làm vỡ mất cái đĩa cá. / – Đứng yên đấy, ba đưa dép tới. / – Con cầm hót rác cho ba nhé? / – Để ba gom mảnh trước, con mở hộ ba cái đèn.
+P|Bốn câu lục bát về cái chum ngoài sân.|Môi chum còn đọng hạt sương / Con ong ghé xuống bên đường gạch non / Cỏ may đậu gót chân son / Ong đi để lại vòng tròn nước lay
+P|Thơ sáu tám về bàn xoay.|Bàn xoay nâng một vầng tròn / Tay nâng đáy chén đất còn in vân
+P|Bốn dòng lục bát bên cửa lò.|Tro bay đậu kẽ ngón tay / Bình xanh vừa chạm bàn tay ấm nồng / Ngoài sân mới nở hoa hồng / Trong men ai thả cánh đồng vào đây
+P|Lục bát cho nét cọ trên đĩa.|Cành mai nở giữa men ngà / Đầu lông chấm nhẹ mái nhà bỗng xuân
+P|Thử làm bài lục bát ngắn tặng bác vá lu.|Bác ngồi vá miệng lu nâu / Đường vôi chắp những nhịp cầu trắng tinh / Múc đầy soi thử bóng mình / Vệt vôi cắt dọc bóng hình đứa con
+P|Vần lục bát dưới mái xưởng.|Hiên phơi dãy bát chưa nung / Mưa nghiêng hạt bụi qua khung cửa vàng
+P|Tả chiếc vò cũ bằng lục bát.|Dây trầu quấn lấy thân vò / Mùa cau rụng trắng con đò lá khô
+@kim-chi
+A|Cứ rối chỉ khi mang đi vá áo, gỡ sao cho nhanh?|Đặt búi chỉ lên mặt bàn sáng. Tìm đầu chỉ lỏng bằng cách nhấc nhẹ cả búi lên rồi đặt xuống. Đừng siết hai đầu đang thò ra cùng một lúc. Dùng hai cây kim tù nới nút ngoài cùng, kéo từng vòng một. Quấn phần đã gỡ quanh miếng bìa ngay.
+A|Gấu quần bên cao bên thấp, lấy dấu lại thế nào?|Mặc quần với đôi dép hay đi. Nhờ người kê thước từ nền lên rồi chấm phấn vài điểm quanh mỗi ống. Cởi quần ra mới nối dấu và ghim nếp.
+A|Khuy sơ mi rơi mất mà chưa mua được chiếc giống thì sao?|Nhìn mặt trong nẹp áo xem còn khuy dự phòng không. Nếu có, tháo nó ra và ướm qua khuyết trước. Khâu lại bằng chỉ cùng màu đường may cũ. Cài thử khi áo đang mặc để xem nẹp còn bị kéo xéo không.
+A|Chia việc sửa đồng phục cho buổi tối bớt cuống.|Trải từng bộ lên giường, khoanh chỗ sút chỉ bằng phấn. Giao một người luồn chỉ, một người khâu. Treo riêng áo đã xong ở đầu sào.
+A|Nhắn cô thợ may xin nới tay áo sao cho rõ?|Chụp ngang chỗ tay áo bị kéo căng. Gửi kèm lời nhắn: “Cô chừa giúp cháu thêm một đốt tay ở bắp tay nhé. Mai cháu ghé mặc thử trước khi cô viền.”
+A|Chân váy dễ nhăn, gói vào vali nhỏ kiểu gì?|Lộn mặt trái rồi vuốt phẳng nếp. Đặt một áo thun cuộn tròn ở ngang cạp và cuốn váy quanh áo. Xếp cuộn váy sát nắp vali để khỏi bị đồ nặng ép.
+A|Khăn tắm bị tuột chỉ vòng, có nên kéo hết không?|Trải khăn lên bàn và tìm đúng vòng chỉ bị vướng. Dùng kim móc luồn vòng đó về mặt trái. Vuốt nhẹ lớp bông quanh chỗ vừa sửa.
+A|Cất kim khâu khi nhà có trẻ nhỏ thế nào cho gọn?|Đếm kim trước khi làm rồi cắm hết vào một miếng dạ. Khâu xong đếm lại, cho cả miếng dạ vào hộp nắp vặn. Cất hộp trên ngăn tủ cao.
+A|Dây chun trong cạp quần bị xoắn, làm sao?|Sờ dọc cạp tìm đúng chỗ dây lật mặt. Mở vài mũi ở đường ráp, kéo dây ra rồi vuốt phẳng. Đính dây vào hai sườn trước khi khâu kín.
+S|Tả buổi thử áo trong tiệm hẹp.|Cánh rèm hoa kêu sạt một cái. Cô thợ cúi xuống ngang hông khách, môi mím giữ mẩu phấn xanh. Trong gương, tà áo mới chạm vào đôi dép nhựa còn dính nước mưa. Cô gái nhích một chân về sau như sợ để cả vết dép lại trong gương.
+S|Viết cảnh tháo chỉ dưới đèn.|Ánh đèn gom lại trên đúng một đường may. Mỗi lần đầu kéo bật lên, mũi chỉ trắng lại trồi khỏi nền vải tím. Bà lấy móng tay hất chúng vào lòng chiếc đĩa con.
+S|Phác góc máy khâu buổi trưa.|Bàn đạp bằng gang đứng im, còn bánh đà quay nốt nửa vòng. Ngoài cửa có tiếng leng keng xe kem. Chẳng có đứa trẻ nào chạy theo, xóm đang ngủ trưa. Một sợi chỉ đỏ treo qua lỗ kim rung rinh trong hơi quạt.
+S|Tả chiếc áo lấy từ hòm gỗ.|Mùi long não xộc lên trước cả màu áo. Mẹ giũ nhẹ, nếp gấp ngang lưng vẫn trắng hơn chỗ vải chung quanh. Từ túi ngực rơi ra một vé đò đã mềm như lá.
+S|Ghi lại lúc lựa vải ở sạp.|Chị bán hàng giật nhẹ một đầu cây lụa. Cả mặt quầy bỗng đầy sóng màu mận chín. Cô khách áp thử vải lên má, khuyên tai lóe một chấm vàng.
+S|Tả em bé nhìn bà xâu kim.|Đầu chỉ cứ xòe ra thành hai sợi tơ mảnh. Thằng bé nín thở đến phồng cả má. Kim vừa xuyên qua, nó thở phù làm ngọn đèn bàn nghiêng bóng xuống rổ may.
+S|Một chiều treo rèm mới.|Mảnh rèm còn mùi hồ vải. Gió luồn dưới gấu, đẩy những con cá in xanh bơi tràn lên tường vôi. Con mèo với chân chụp hụt cái đuôi cuối đàn.
+D|Bốn lượt nói khi em bé tập đơm cúc.|– Mẹ giữ con thỏ vải nằm im nhé. / – Ừ, còn con chọn mắt cho nó đi. / – Một mắt nâu một mắt đen được chứ? / – Đưa mẹ xem, trông giống hệt chú cún nhà mình.
+D|Hai người chia nhau vá chiếc màn.|– Cậu thấy lỗ thủng chưa? / – Thấy rồi, tớ kê bìa phía dưới cho dễ nhìn. / – Giữ thêm chút nhé, sắp hết đường kim. / – Cứ thong thả, muỗi còn đứng ngoài màn kia mà.
+D|Đối thoại lúc mặc thử áo dài.|– Dì ơi, con ngồi xuống thì cổ hơi vướng. / – Ngồi lại cho dì đánh dấu bằng phấn. / – Dì đừng cắt mất bông thêu nhé. / – Dì nới từ phía sau, bông này vẫn nằm đây.
+D|Viết cảnh nói chuyện khi nhận quần vừa lên gấu.|– Chú bước thử một vòng xem sao. / – Đi thì vừa, ngồi xe có bị co quá không cháu? / – Chú kê chân lên bục nhỏ này thử đi. / – Ừ, thế thì mai chú diện được rồi.
+D|Đôi bạn trước ngăn phụ liệu.|– Tớ quên mang mẫu màu áo. / – Trong điện thoại còn tấm ảnh hôm qua đấy. / – À, cổ áo dưới nắng sẫm hơn nhỉ? / – Mình xin cô hai đoạn chỉ về ướm cho chắc.
+D|Lời bà cháu bên chiếc túi vá.|– Bà vá miếng to quá, ai cũng nhìn ra. / – Thế cháu vẽ cái tai lên đây xem. / – Thêm hai chấm tròn nữa thành mặt mèo! / – Đưa bà chỉ đen, bà làm cho nó bộ ria.
+D|Bố và con sửa khóa chiếc ba lô.|– Răng khóa mắc vào lót rồi bố. / – Con cầm đèn rọi sát tay bố nhé. / – Kéo nhẹ thôi, con còn đựng bài vẽ trong ấy. / – Ra rồi này, con mở xem giấy có nhàu không.
+P|Bốn câu lục bát đi theo mũi chỉ.|Mũi kim lặn giữa tà nâu / Sợi tơ đỏ bắc nhịp cầu qua tay / Ngón tròn níu vạt áo may / Con ngồi chờ mẹ đơm ngay khuy đồng
+P|Viết lục bát tả cúc trai.|Trên ve áo cũ cài trai / Bừng lên một mảnh sớm mai giữa nhà
+P|Nhịp sáu tám theo bàn đạp.|Chân bà đạp nhịp thoi đưa / Bánh đà lăn cả buổi trưa xuống thềm
+P|Thử bốn dòng tả tà áo vừa là.|Hơi bay mờ tấm gương soi / Bàn là đi hết một doi lụa vàng / Qua vai một dải nắng ngang / Em soi từng chiếc trong hàng cúc trai
+P|Thêu hoa bằng hai dòng thơ.|Kim nghiêng gánh sợi tơ đào / Chạm nền gấm biếc hoa chào nắng lên
+P|Bốn dòng gửi người cắt vải.|Phấn xanh kẻ một đường cong / Kéo đi nghe tiếng tơ trong tay bà / Vải hoa thừa một vạt tà / Em gom khâu áo cho gà bằng bông
+P|Gấu quần của bé qua một mùa, viết sáu tám.|Bé cao qua một mùa hè / Mẹ ngồi tháo gấu lắng nghe ve sầu
+@bep-gao
+A|Cơm cạn nước mà hạt còn sượng, cứu thế nào?|Xới tơi phần mặt bằng đũa. Rưới ít nước nóng quanh thành nồi, đậy kín rồi để lửa thật nhỏ. Chờ cơm ngậm nước hãy xới thử một góc. Bóp thử một hạt giữa hai đầu đũa, nếu lõi còn trắng cứng thì châm thêm một thìa nước.
+A|Nấu cháo trắng sắp trào, làm gì ngay?|Hạ lửa và nhấc hé vung về phía xa tay. Khuấy sát đáy bằng vá cán dài cho hạt khỏi bén. Chuyển sang nồi rộng nếu cháo vẫn dâng sát miệng.
+A|Gạo mới và gạo cũ còn nửa túi, sắp sao cho tiện?|Đổ mỗi loại vào một hộp khô có nắp. Ghi ngày mua trên miếng băng giấy, đặt hộp cũ phía trước. Dùng riêng từng loại để dễ căn nước.
+A|Muốn mang cơm nắm đi xe mà lá chuối hay rách.|Hơ nhanh lá sạch cho dịu rồi lau khô. Đặt hai lớp lá lệch gân, cho nắm cơm đã nén vào giữa. Gập hai mép trước khi buộc dây ngang.
+A|Cơm rang dễ bết thành mảng, chỉnh ở đâu?|Dùng cơm nguội đã bảo quản lạnh, bóp tơi hạt trước. Làm nóng chảo rồi cho từng phần cơm nhỏ vào đảo. Đợi cơm nóng đều mới thêm nước nêm sát mép chảo.
+A|Đong gạo luân phiên cho ba người nấu thế nào?|Để một chiếc ca có vạch cạnh thùng gạo. Dán trên nắp tờ giấy ghi số ca cả nhà ăn vừa một bữa. Ai có khách thì đánh thêm một dấu chì hôm đó.
+A|Xin hàng xôi để riêng hành phi cho bé thế nào?|Nói ngay khi cô vừa lấy lá gói. “Cô chừa phần xôi nhỏ ấy cho cháu nhé. Hành phi cô bỏ riêng vào gói giấy giúp cháu.”
+A|Đáy nồi có lớp cơm cháy, gỡ sao khỏi xước?|Múc hết phần cơm mềm ra trước. Ngâm đáy nồi với nước ấm cho lớp cháy tự bong mép. Dùng vá gỗ đẩy nhẹ từ ngoài vào giữa.
+A|Đổ bánh đúc bị vón lúc khuấy, sửa sớm ra sao?|Nhấc nồi khỏi bếp khi bột còn lỏng. Miết từng cục vào thành nồi rồi lọc hỗn hợp qua rây. Bắc lại trên lửa nhỏ, khuấy đều tay đến khi bột trong.
+S|Vẽ bằng lời cái rá vo gạo.|Nước vo gạo đục chảy qua kẽ rá, trắng cả rãnh sân. Mấy hạt gạo mắc lại ở chỗ nan tre tước. Con gà mái nghiêng đầu chờ bàn tay bà nhấc lên. Bà nhích cái rá sang bên, nó sấn tới mổ ngay hạt gạo vừa rơi.
+S|Tả lúc mở chõ xôi lá dứa.|Tấm vỉ tre hé ra trong một cuộn hơi xanh mùi lá dứa. Hạt nếp dính thành chùm ở đầu đũa cả. Dì chấm muối lên ngón út rồi nếm thử đúng ba hạt.
+S|Miêu tả quầy bánh cuốn vừa nhóm bếp.|Tấm vải căng trên miệng nồi phồng nhẹ. Cổ tay cô hàng xoay một vòng, lớp bột trắng mỏng như sương. Bên rìa mâm, hành phi còn kêu lách tách trong vá. Lá bánh được nhấc lên bằng thanh tre, để lộ một khoảng vải lại phồng hơi.
+S|Góc bếp khi mẹ rang thính ra sao?|Gạo chuyển vàng từ phía đáy chảo, mùi bùi len qua kẽ liếp. Mẹ lắc cổ tay nghe hạt chạy rào rào. Con chó nằm ngoài hiên cũng ngẩng mũi lên hít.
+S|Cảnh sàng tấm cuối buổi xay.|Mỗi nhịp sàng hất một vệt bụi cám vào nắng. Hạt tấm lọt xuống mâm nhôm nghe lộp độp. Bà cụ kéo vạt khăn lau khóe mũi, để lại một vệt trắng ngang má.
+S|Viết ba câu về cơm niêu còn nóng.|Thành niêu đen nhánh, chạm đũa vào nghe một tiếng cộc. Lớp cơm dưới cùng nổ tí tách như có ai gõ cửa từ phía bếp. Thằng út kê sẵn cái bát sứt để hứng miếng cháy.
+S|Tả bữa khuya của người gói bánh.|Lá dong xanh thẫm vì sương đêm. Mấy người ngồi xích lại quanh đĩa cơm nguội chiên trứng, bàn tay buộc lạt còn hằn vết đỏ. Nồi bánh phía sau thở phì từng hồi.
+D|Chị em bên thúng xôi sáng.|– Chị cho em cục xôi có đỗ ở giữa nhé. / – Đưa lá đây, chị xắn nguyên góc này. / – Chị lấy đâu ra đỗ nữa? / – Chị thích miếng sát vỉ, giòn hơn mà.
+D|Bốn lượt cạnh nồi cháo của ông.|– Ông ăn thêm miếng hành nhé? / – Cháu để một nhúm bên mép bát thôi. / – Thế cháu thổi cái thìa cho nguội. / – Cháu ngồi ăn với ông, ông tự thổi được mà.
+D|Hai cha con đổ bánh xèo.|– Con nghe chảo hát chưa ba? / – Rồi, nghiêng cán về phía ba một tí. / – Cái bánh méo như mặt trăng kìa! / – Để phần ba cái mặt trăng ấy nhé.
+D|Lời bạn bè chia hộp cơm.|– Cậu gói những hai đôi đũa à? / – Sáng thấy cậu phơi hộp cơm ngoài hiên mà. / – Tớ mang mỗi quả dưa leo thôi. / – Bẻ đôi đi, cơm với dưa là đủ bàn rồi.
+D|Đoạn thoại tập gói bánh tét.|– Sao đòn của cháu cứ có eo hả dì? / – Nới sợi lạt giữa ra cho dì xem. / – Dì ghì đầu bên kia nhé. / – Ừ, cháu lăn nhẹ trên mặt phản một vòng.
+D|Nghe khách dặn cô bán bánh bèo.|– Cô đừng rắc tôm lên hai chén đầu nhé. / – Hai chén để bà cụ phải không con? / – Dạ, bà mang theo hũ ruốc nấm rồi. / – Vậy cô xếp riêng bên này cho dễ bưng.
+D|Bốn lượt khi bố vo gạo cùng bé.|– Ba ơi nước trắng như sữa kìa. / – Con nghiêng rổ thật chậm xem hạt nào chạy. / – Có một hạt mắc trên ngón tay ba. / – Nhặt bỏ lại cho đông anh em với nó đi con.
+P|Viết bài lục bát ngắn về tiếng chày đêm.|Tiếng chày đánh thức bờ ao / Con rô quẫy nước trăng chao mấy vòng / Ông ngồi buông sợi dây dòng / Phao câu cũng nhún theo vòng gợn trăng
+P|Cơm nắm muối vừng, gieo vần sáu tám.|Bàn tay nắm trắng hạt ngà / Muối vừng lấm tấm như là cát sông
+P|Lục bát gói xôi trong lá.|Lá sen đựng nắm xôi vò / Hương theo chân mẹ xuống đò buổi mai
+P|Bốn dòng quanh chiếc cối xay nhỏ.|Thóc rơi vàng miệng cối xay / Cám vương một lớp bụi bay xuống thềm / Gà con được bữa ăn thêm / Mẹ ngồi giũ áo bên thềm gọi con
+P|Cặp lục bát nhìn qua vung nồi.|Vung nghiêng để lọt làn hơi / Đầu đôi đũa cả xới tơi hạt vàng
+P|Bốn câu lục bát tả bếp chiều.|Gió đưa tro bạc qua hè / Cơm reo trong bếp ai nghe cũng thèm / Mẹ ngồi xắn miếng cơm đem / Cho con chim sẻ bên rèm trúc xanh
+P|Đôi vần quanh chiếc muôi dừa.|Muôi dừa xới ánh trăng non / Nồi vơi đáy vẫn thơm giòn miếng cơm
+@giay-muc
+A|Gửi tranh màu nước khổ nhỏ đi xa thế nào?|Gỡ hết kẹp kim loại khỏi các góc tranh. Đợi mặt màu khô hẳn rồi phủ giấy sạch. Kẹp tranh giữa hai tấm bìa cứng lớn hơn tranh. Dán mép bìa với nhau, chừa mặt tranh nguyên vẹn.
+A|Tờ giấy gói cứ cuộn mép lúc cắt.|Trải mặt cong úp xuống bàn. Chặn bốn góc bằng mấy cuốn vở mỏng. Kẻ đường cắt từ phía trong ra mép để tay khỏi đẩy tờ giấy đi.
+A|Cất bút lông sau khi vẽ mực tàu ra sao?|Rửa ngòi trong nước sạch cho đến khi nước trong. Vuốt lông về dáng nhọn rồi thấm bớt nước trên khăn. Treo bút chúc đầu xuống nơi thoáng. Dùng hai ngón tay tách nhẹ chỗ sát quản bút, thấy còn ẩm thì cứ để ngoài. Đừng chụp nắp nhựa vào đầu lông ướt.
+A|Sổ gáy dán bị bung một tờ cần mang đi học ngay.|Cất tờ rời vào bìa kẹp trước. Chụp lại hai mặt để còn đọc nếu thất lạc. Về nhà hãy dán mép gáy bằng lớp keo giấy mỏng rồi ép phẳng.
+A|Tách nháp khỏi bài đã nộp trên bàn học thế nào?|Dựng hai bìa đứng ở hai đầu bàn. Viết tên môn trên góc bài đã nộp rồi cất theo môn. Để nháp nằm ngang trong khay thấp sát tay viết.
+A|Nhờ tiệm in giữ đúng màu nền thiệp thì nhắn gì?|Gửi tệp gốc kèm ảnh mẫu dưới ánh sáng ban ngày. “Anh in thử cho em một tờ trước nhé. Em ghé xem nền kem rồi mình mới chạy cả xấp.”
+A|Bút máy vừa dây mực trong túi, lấy đồ ra sao?|Lót khăn bên dưới rồi dựng túi lên. Nhấc bút bằng phần thân sạch, thấm chỗ mực đọng bằng giấy. Xem nhãn giặt của túi trước khi xử lý vết thấm.
+A|Dán nhãn vở cho khỏi bong góc.|Lau khô bìa vở và vuốt nhẵn nếp gấp. Bo tròn bốn góc nhãn, dán từ giữa ra mép. Miết thêm một lượt bằng cạnh miếng bìa.
+A|Gấp thư tay có nét mực còn ướt được chưa?|Đặt tờ thư nằm phẳng ở góc bàn sạch. Chấm nhẹ giấy thấm vào chỗ mực đọng, tránh miết ngang. Chờ nét cuối khô rồi mới gấp thư vào phong bì.
+S|Tả một bàn viết liễn ở đầu chợ.|Nghiên mực nằm giữa vệt nắng lạnh. Ông đồ nhích cổ tay, nét đen phình ra rồi thắt lại trên giấy hồng. Mép tờ liễn còn kẹp dưới một quả quýt nhỏ. Đến lượt tôi, ông nhấc quả quýt lên, mép giấy lật phật đòi bay.
+S|Một cảnh ngắn ở hàng đóng sổ.|Mùi keo bột lẫn với mùi vải nâu bọc gáy. Cô thợ gõ xấp ruột xuống bàn cho các mép bằng nhau. Tiếng gõ khô và vuông như chính tập giấy trên tay.
+S|Tả tủ con dấu trong bưu cục cũ.|Ngăn trên cùng có một ô trống phủ bụi xám. Mấy con dấu tròn treo ngược trên thanh gỗ. Bác nhân viên xoay bánh số nghe tách tách rồi ấn xuống bì thư. Vòng mực tím nhòe một giọt đúng ngay chữ cuối tên làng.
+S|Ngắm nét chì của đứa bé lần đầu vẽ mèo.|Đầu chì lạo xạo bò trên giấy nhám. Cái tai thứ hai cao quá, con mèo thành ra có dáng đang nghe ngóng. Thằng bé dùng ngón út quệt thêm một vệt râu đen ở mép.
+S|Ba câu về buổi phơi giấy dó.|Sân đầy những khung vuông màu sữa. Một chiếc lá mắc trong thớ giấy, gân nâu mảnh đến soi được cả nắng. Người thợ đi ngang bằng đầu ngón chân cho bụi khỏi tung lên.
+S|Kể lúc người đưa thư xếp bì.|Chiếc dây thun cũ siết một vệt sâu trên ngón cái. Ông chia thư theo thứ tự con dốc, phong bì xanh nằm ngoài cùng. Từ đáy túi da đưa lên mùi áo mưa lâu ngày.
+S|Phác nét tiệm photocopy sát giờ tan trường.|Máy nhả từng tờ còn âm ấm. Trên kính, một sợi tóc mắc lại thành vệt cong đen ở góc bản sao. Chị chủ lấy tay áo lau kính rồi bấm in lại đúng trang ấy.
+D|Bốn lời trao đổi khi viết thiệp cho ngoại.|– Con viết lệch hàng mất rồi. / – Mẹ kẻ chì mờ dưới tờ giấy cho con nhé? / – Thôi, chỗ trống con vẽ bàn tay ngoại. / – Đưa mẹ bút nâu, mẹ chấm nốt ruồi trên tay cho giống.
+D|Bạn nhỏ mượn bút trong giờ vẽ.|– Cậu còn cây xanh lá nào ngắn không? / – Có cây cụt ngủn, còn cầm được chứ? / – Được, tớ vẽ có một chiếc lá thôi. / – Cầm cả gọt bút này, đầu chì hơi mòn rồi.
+D|Ông cháu chọn phong bì.|– Ông gửi ảnh thì bì này chật. / – Quầy bên kia có bán cỡ lớn đấy cháu. / – Ông ngồi đây, cháu chạy sang mua. / – Nhớ lấy bì màu nâu, dì con nhận ra ngay.
+D|Hai người làm tờ báo tường nói bốn lượt.|– Tiêu đề đè lên hình con sáo rồi. / – Tớ nhấc miếng chữ, cậu giữ cái đuôi nhé. / – Dịch sang trái chừng một ngón thôi. / – Đấy, con sáo lại có chỗ mà hót.
+D|Đối thoại khi học sinh nộp lại vở ướt.|– Cô ơi, nước trong bình em đổ ra cặp. / – Em đặt vở nằm trên khăn này đã. / – Chữ ở trang cuối nhòe hết cô ạ. / – Cô giữ trang đó bằng kẹp, chiều mình đọc cùng nhau.
+D|Hai chị em chia giấy màu.|– Em cần miếng đỏ để cắt mào gà. / – Lấy góc này, chị chỉ cần dải dài thôi. / – Cái mào dư ra một mẩu đỏ xíu. / – Dán cho gà thêm cái tích dưới mỏ đi em.
+D|Nghe bà nhờ cháu đọc thư.|– Chữ ở dưới nếp gấp là gì con? / – Dì dặn bà để dành quả bưởi đầu mùa. / – Con lấy bút khoanh hộ bà dòng ấy. / – Con gấp một góc ở đây, bà sờ là thấy.
+P|Bốn dòng sáu tám về nghiên mực.|Nghiên con ôm bóng cau già / Ngòi tre vớt một mái nhà trong nghiên / Nước mưa đọng sát hàng hiên / Ông đưa nét bút mái hiên xuống dòng
+P|Làm thơ về tờ thiệp hồng.|Thiệp hồng hé tựa cánh sen / Ngón tay còn dính chút đen mực tàu
+P|Từ nét chì trên tờ nháp, viết bốn dòng lục bát.|Trang nghiêng một vết chì mờ / Tay em thêm cánh bất ngờ bướm bay / Mực còn lấm cả bàn tay / Em nghiêng tờ nháp bướm bay khỏi bàn
+P|Đôi dòng tả giấy mới.|Giấy thơm như nếp vừa sàng / Bàn tay vuốt phẳng cả hàng nắng xiên
+P|Vần sáu tám bên hòm thư.|Hòm thư sơn đỏ bên đường / Trong khe còn lọt mùi hương bút chì
+P|Lục bát bốn câu tặng người đóng sách.|Bìa nâu bọc tập thơ dày / Sợi gai rút khít từng tay sách liền / Mèo lim dim cạnh ô hiên / Thò chân khều sợi chỉ viền gáy thơ
+P|Lục bát về con dấu tròn.|Dấu son vừa chạm bì vàng / Mực in một đóa hoa bàng cuối thư
+@vuon-uom
+A|Chở khay cây con qua đường xóc thì chèn sao?|Lót khăn cũ dưới khay để đáy bám chắc. Chèn bìa gấp quanh thành, chừa thoáng phía ngọn. Đặt khay nằm ngang và thử lay nhẹ trước khi đi. Tới nơi, bê cả khay xuống trước rồi mới nhấc từng bầu con.
+A|Hạt nhỏ quá, ghi tên luống bằng cách nào?|Cắm một que ghi tên ngay khi mở gói hạt. Vẽ sơ đồ các hàng vào sổ, đánh dấu đầu luống gần vòi nước. Cất vỏ gói theo đúng thứ tự gieo.
+A|Tưới rau non hay làm bật gốc, đổi cách nào?|Gắn đầu hoa sen lỗ nhỏ vào bình. Cầm bình bằng hai tay để lúc mới nghiêng nước khỏi dồn mạnh. Thử tia nước trên lối đi rồi mới đưa qua luống. Với khay mới gieo, cho nước ngấm từ đáy và nhấc ra khi đất đủ ẩm.
+A|Xin hàng xóm tưới hộ chậu tía tô hai hôm.|Dời chậu ra chỗ người tưới dễ với. Nhắn bác: “Chiều thứ bảy và chủ nhật bác sờ thử mặt đất hộ cháu nhé. Nếu khô bác tưới nhẹ bằng bình xanh cạnh cửa ạ.”
+A|Bứng cây húng nhỏ sang chậu khác thế nào?|Làm ẩm đất quanh gốc trước. Lách thìa lấy cả bầu đất rồi đặt vào hốc đã đào ngang độ sâu cũ. Ém nhẹ và để chậu ở chỗ mát cho cây hồi.
+A|Lá khô và dây buộc đang lẫn trong thùng làm vườn.|Trút cả thùng lên bao tải cũ. Nhặt dây nhựa, kẹp và nhãn ra khay riêng trước khi gom lá. Treo cuộn dây lên móc để lần sau cắt tới đâu lấy tới đó.
+A|Bình phun sương nhãn mờ dễ lấy nhầm, sắp lại sao?|Tách riêng bình chỉ đựng nước sạch. Dán nhãn lớn ở cả thân lẫn tay cầm bằng băng chống ướt. Bình còn chất không rõ tên thì để riêng, giữ nguyên nắp.
+A|Mấy chậu cây hay để vệt nước trên kệ gỗ.|Kê mỗi chậu vào đĩa hứng vừa đáy. Sau khi tưới chờ nước chảy hết rồi đổ phần đọng đi. Lau khô kệ và kê chân đĩa cho thoáng.
+A|Chia lịch trực vườn lớp lúc nghỉ hè thế nào?|Kẻ bảng theo ngày, mỗi ngày ghi một bạn chính và một bạn thay. Kẹp bảng trong túi trong bên vòi tưới. Ai trực xong ghi tình trạng đất và ký ở ô ngày ấy.
+S|Tả một vạt rau vừa dỡ lưới.|Bác cuộn tấm lưới đen lên khỏi giàn. Nắng đổ thành một vệt sắc bên rìa luống cải, sâu đo đứng khựng trên cuống lá. Mùi đất ướt bốc lên dưới đế guốc.
+S|Ba câu quanh một hạt đậu nứt nanh.|Lớp bông ẩm ôm hạt đậu như ôm cái răng sữa. Ở đường nứt có một móc cong trắng sữa thò ra. Con bé ghé sát đến nỗi hơi thở phủ mờ thành cốc.
+S|Viết cảnh ghép mắt bưởi.|Lưỡi dao lướt qua chồi non, vỏ bưởi tỏa mùi cay mát. Bác làm vườn ép mắt ghép vào khe vỏ vừa mở. Miếng ni lông mỏng kêu lép bép giữa hai đầu ngón tay. Lúc buộc xong, chồi bé chỉ còn ló một chấm xanh bằng mắt kiến.
+S|Tả góc ươm dưới chân cầu thang.|Mấy lon sữa đục lỗ đứng trên viên gạch vỡ. Từ cầu thang rớt xuống một hình nắng nhỏ, vừa đậy kín ngọn rau răm. Tiếng chổi trên lầu làm con thạch sùng thót vào kẽ vách.
+S|Thoáng nhìn cô bé buộc giàn đậu.|Nút lạt đầu tiên rộng đến lọt cả ngón tay. Con bé luồn dây qua cọc, miệng huýt gió theo con sáo bên hè. Vòi đậu quặp đúng mép khăn quàng bỏ quên trên giàn.
+S|Tả bàn bán cây ở chợ phiên.|Từ xa đã ngửi thấy mùi lá é bị chạm dập. Cây ớt bé bằng bàn tay mang hai quả đỏ như đèn lồng. Ông bán hàng búng đất khỏi móng tay rồi gói bầu bằng lá chuối.
+S|Ghi một cảnh ngắn sau trận mưa trong vườn ươm.|Bạt che trĩu xuống thành một cái túi trong. Chị chống sào đẩy nhẹ, nước ào xuống rãnh kéo theo ba chiếc lá vàng. Lũ sẻ dưới mái tôn im bặt đúng một nhịp.
+D|Lời hai người chia cây con.|– Mạ ơi, cây này nghiêng mất ngọn. / – Dựng que bên cạnh cho nó tựa coi. / – Con buộc bằng sợi len được không? / – Được, thắt rộng cho thân nó còn lớn.
+D|Hai bạn trực nhật ở luống rau.|– Cậu mang bình nặng quá, để tớ rót bớt. / – Cậu xách bình nhỏ tưới dãy trong nhé. / – Còn khay mới gieo thì sao? / – Đưa tớ cái khay nông, mình cho nó uống từ dưới.
+D|Đoạn thoại mua hạt giống cho bà.|– Bà trồng trên bậu cửa hay ngoài sân ạ? / – Bậu nhỏ thôi con, được chút nắng sớm. / – Vậy bà xem gói cải con này, gieo thưa được. / – Con chép ngày gieo to lên cho bà coi với.
+D|Bốn lượt khi em bé làm gãy cọc.|– Chú ơi, con đạp trúng cọc rồi. / – Con nhấc bàn chân lên chậm thôi. / – Để con lấy chiếc đũa cũ thay nhé? / – Ừ, chú giữ dây đậu chờ con.
+D|Viết hội thoại cạnh chậu hoa chưa nở.|– Mai bà về rồi mà nụ còn kín. / – Cháu chụp bà với nụ hôm nay đi. / – Rồi lúc nở con gửi ảnh cho bà xem? / – Bà sẽ đặt hai tấm cạnh nhau trên đầu giường.
+D|Đôi vợ chồng xếp cây tránh gió.|– Anh ôm chậu quất, em mở cửa chái. / – Còn cây nguyệt quế sau lu? / – Em buộc sát cột rồi, chừa lối anh đi. / – Khoan đóng cửa, để anh nhặt cái nụ vừa rơi.
+D|Hai ông cháu thăm giun trong đất.|– Ông ơi nó chạy xuống rồi! / – Cháu nhấc miếng lá khô lên thử xem. / – Đầu nó đây, con lấp lại nha? / – Ừ, trả cái mái nhà cho nó.
+P|Tả bầu cây bằng bốn câu lục bát.|Bầu con ôm nắm đất nâu / Mầm xanh đội chiếc nón dâu lên trời / Giọt mưa mới đậu lưng trời / Lăn theo lá xuống nằm nơi gốc mầm
+P|Lục bát tả dây đậu leo.|Dây leo níu ngón tay mềm / Sớm mai quấn cả bên thềm nắng tơ
+P|Thơ sáu tám về đôi guốc làm vườn.|Guốc mòn gõ nhịp bờ mương / Gót in một nhánh rau hương mới trồi
+P|Bốn dòng nhìn giọt nước trên rau.|Lá non hứng một đồng vàng / Lá nghiêng trút nắng sang hàng cải con / Gió lay vạt cải xanh non / Lật lên mấy dấu chân son bọ rùa
+P|Lục bát nhìn khay hạt giống.|Trong khay thức giấc mầm ngô / Vỏ bung chiếc áo bên ô cửa hồng
+P|Bốn dòng dưới giàn mướp.|Giàn nghiêng hoa mướp bên bờ / Gió lay quả mướp như chờ tay ai / Sương còn đẫm ngọn ban mai / Ngọn tua níu chặt bờ vai áo bà
+P|Đôi câu cho cọc tre.|Cọc tre đội nón dây bầu / Tay tua khâu nắng qua đầu ngọn tre
+@xe-dap
+A|Gửi đèn xe đạp nhỏ trong thùng đồ nghề sao khỏi nứt?|Thử ấn công tắc một lần để biết nút nào dễ bị đồ khác đè trúng. Tháo đèn khỏi ngàm và tắt công tắc. Bọc mặt kính bằng khăn mềm rồi đặt vào hộp con. Xếp hộp ở trên cùng, cách xa cờ lê.
+A|Xích bẩn quệt vào ống quần mỗi sáng, xử lý quần thế nào?|Cuộn gấu bên phải lên vừa khỏi đĩa xích. Dùng quai dán mềm bó gọn phần vải thừa. Ngồi thử trên yên, co chân xem quai có siết không.
+A|Mất chìa khóa xe ở sân chung, nhắn nhóm sao cho rõ?|Ghi đoạn đường vừa dắt xe và giờ phát hiện mất. “Em đánh rơi chìa có móc hình bắp ngô ở lối xuống sân. Cô chú nhặt được nhắn em ra nhận với ạ.”
+A|Cất hai chiếc xe ở hành lang hẹp thế nào?|Đo khoảng lùi cần cho cửa mở hết. Đặt hai xe quay đầu ngược nhau để tay lái khỏi vướng. Kẻ một vạch nhỏ sát bánh, chừa lối đi thông suốt.
+A|Mang bánh sinh nhật bằng giỏ xe, xếp ra sao?|Chọn hộp vừa đế bánh và có nắp cao hơn mặt kem. Kê tấm phẳng trong giỏ rồi chặn quanh hộp bằng khăn. Nếu giỏ nghiêng hoặc quá chật, nhờ người xách bánh bằng tay.
+A|Phân đồ sửa xe dùng chung ở nhà thế nào?|Để bơm ở móc ngang tầm tay, đầu vòi cuộn lỏng. Xếp bộ vá và lốp dự phòng vào túi khô có nhãn cỡ bánh. Trả cờ lê về đúng ô sau mỗi lần dùng.
+A|Nhớ độ cao yên vừa chỉnh bằng cách nào?|Ngồi thử và chỉnh đến lúc đạp thoải mái. Đánh một vạch nhỏ trên cọc yên ngay sát cổ khung. Chụp lại vạch cùng chiếc thước đặt cạnh.
+A|Áo mưa còn ướt sau chuyến đạp xe, cất đâu?|Giũ nước bên ngoài cửa rồi treo áo rộng vai. Lộn mặt trong ra khi mặt ngoài đã ráo. Chỉ gấp vào túi xe sau khi các đường viền khô.
+A|Chuyển xe của bé cho em họ, ghi chú gì?|Lau khung để thấy rõ chỗ trầy và nhãn cỡ xe. Ghi chiều cao yên hiện tại lên miếng bìa buộc ở ghi đông. Đưa kèm chìa khóa dự phòng và chỉ chỗ cất bơm.
+S|Tả tiếng sửa xe ở quán cóc.|Bác thợ nhúng ruột xe vào chậu nhôm. Một chuỗi bọt bằng đầu kim leo lên sát đốt ngón tay đen nhớt. Bác ghì ngón cái vào đúng cái lỗ ấy. Ngoài lề đường, chiếc chuông ai vừa thử kêu kính coong.
+S|Ba câu về xe đạp chở hoa sớm.|Cành lay ơn quệt qua bức tường rêu, để rơi một cánh cam. Bánh xe nghiến hạt sỏi nghe rôn rốt. Cô gái cúi đầu tránh sào phơi, cả bó hoa cúi theo.
+S|Tả một lượt tập xe ở sân trường.|Tay bố buông ra lúc tà áo con bé vừa căng gió. Bánh trước đảo một đường ngoằn ngoèo giữa hai vạch phấn. Từ gốc phượng bỗng bật lên một tiếng cười như chuông. Bố vẫn còn khom lưng, bàn tay xòe trước gió.
+S|Góc nhìn từ yên sau một trưa hè.|Lưng áo anh hai in nguyên hình hai bàn tay em ướt mồ hôi. Con đường gạch nhấp nhô dưới dép tổ ong. Qua hàng kem, cả hai cái đầu cùng ngoảnh sang trái.
+S|Tả chiếc xe dựng dưới giàn sử quân tử.|Một cánh hoa nằm ngang trên tay phanh. Khung sườn còn ấm nắng, sờ vào nghe ráp lớp sơn đã rộp. Dưới chân chống có đàn kiến khiêng một mẩu bánh vụn đi vòng.
+S|Viết cảnh bơm bánh ở đầu ngõ.|Từng nhịp bơm nện bụp xuống tấm ván. Bác gái bóp thử lốp, đầu ngón cái để lại một vệt phấn mì trắng. Từ giỏ xe thơm ra mùi bánh tiêu vừa mua.
+S|Mô tả bóng xe qua tường vôi.|Nắng kéo chiếc xe lên vách thành hai vòng tròn méo. Nan hoa đan nhau như những mũi kim đang chạy. Một tiếng thắng rít ngắn, cái bóng gấp lại bên cửa.
+D|Bố tập thả tay cho con tự đạp.|– Ba còn giữ không đó? / – Con nhìn gốc bàng trước mặt đi. / – Con tới gốc bàng rồi nè! / – Ừ, ba chạy dép đứt quai mới theo kịp con.
+D|Hai chị em gặp mưa khi đang dắt xe.|– Em giữ giúp chị cái giỏ nhé. / – Chị trùm áo lên xấp vở trước đi. / – Tóc em ướt mất một bên rồi. / – Nhà ngay kia, chị em mình dắt chậm thôi.
+D|Ông nhờ cháu thử chuông.|– Con bóp cái lẫy cho ông nghe coi. / – Kêu khẽ quá, ông vặn lại nhé? / – Cháu đưa vít nhỏ ở túi kia. / – Con kê sẵn hộp đựng ốc đây ông.
+D|Lời bạn chờ nhau trước dốc.|– Cậu lên trước đi, tớ phải xuống dắt. / – Tớ xuống luôn, đằng nào cũng cần duỗi chân. / – Tớ cầm giúp bình nước nhé? / – Ừ, tới bóng cây kia mình uống chung.
+D|Đoạn thoại bên chiếc xe tuột xích.|– Khoan đạp, xích nằm dưới cỏ rồi. / – Tay áo cậu trắng lắm, để tớ nhặt. / – Lấy cái lá khô này lót tay. / – Được rồi, cậu dắt chậm cho tớ quay thử.
+D|Chú giữ xe gặp học sinh quên vé.|– Chú ơi tờ vé của con trong áo mưa. / – Con móc áo ở đâu, chú giữ cặp cho. / – À nó dính ngay ống tay đây chú. / – Lau khô đã rồi hẵng bỏ vào túi con.
+D|Trò chuyện khi gắn ghế sau cho em nhỏ.|– Chị ngồi thử xem đệm có xê không. / – Chắc rồi, còn chân thằng bé thì sao? / – Anh gắn gác chân thấp xuống một nấc. / – Em đi lấy đôi dép có quai cho con.
+P|Viết bốn dòng về niềng bánh xe đạp.|Vành xe hứng sợi nắng vàng / Lăn qua ngõ nhỏ mang sang cuối làng / Chỗ em dừng trước cổng làng / Một vòng nắng đổ loang vàng chân xe
+P|Lục bát cho tiếng chuông xe.|Chuông ngân rớt cạnh giàn trầu / Chim ri nghiêng mỏ trên đầu cọc rơm
+P|Thơ về chiếc bơm tay.|Ống đồng hứng giọt mồ hôi / Bàn chân ghì chặt cho đôi bánh đầy
+P|Tả ghi đông bằng sáu tám.|Cong như đôi nhánh sừng trâu / Tay con vừa vặn hai đầu cao su
+P|Bốn dòng lục bát theo xe hoa qua ổ gà.|Bánh sau chợt nảy qua mô / Chùm hoa trong giỏ nhấp nhô tím chiều / Chị qua quãng dốc thả diều / Trẻ con chạy bộ một chiều theo hoa
+P|Bốn câu lục bát về yên sau.|Yên sau buộc một nhành đào / Mùi hương theo gió lọt vào tóc em / Dừng xe chị gọi tên em / Nụ đào vừa hé cho xem nhụy vàng
+P|Cặp lục bát trên đường tan lớp.|Nan hoa xẻ bóng cây bàng / Ve rơi tiếng mỏng dọc ngang con đường
+@giat-phoi
+A|Áo len phơi móc bị chảy vai, làm sao cho ráo?|Cuốn áo trong khăn khô rồi ép nhẹ bằng tay. Trải ngang trên giàn có lót lưới thoáng. Nắn lại vai và ống tay theo dáng áo khi còn ẩm. Lật áo khi mặt trên đã ráo. Thay tấm khăn lót nếu sờ xuống còn lạnh và ướt.
+A|Gom tất của ba đứa nhỏ sao khỏi lạc chiếc?|Chia cho mỗi bé một túi lưới khác màu. Bỏ cả đôi vào túi trước khi giặt và phơi sát nhau trên sào. Khi cất để hai chiếc lồng cổ vào nhau.
+A|Quên khăn giấy trong túi quần lúc giặt.|Lấy khăn giấy còn nguyên khỏi túi trước. Lật túi quần ra cho cả mớ giấy ướt rơi xuống chậu. Giũ từng món ở chỗ dễ quét, phơi khô rồi dùng cây lăn bụi nhặt vụn giấy. Lau luôn gioăng cửa máy chỗ vụn giấy mắc lại.
+A|Nhắn bạn cùng phòng thu đồ khi mình về muộn.|Chụp chỗ treo áo để bạn nhận ra. “Tớ còn hai áo sơ mi sọc ở đầu sào sát cửa. Cậu thu giúp vào giỏ mây trước khi sương xuống nhé.”
+A|Ga giường quá rộng, phơi sao cho mau khô?|Vắt ga theo đúng nhãn vải. Vắt ngang qua hai thanh cách nhau để hai mặt khỏi áp sát. Đổi đầu ga khi phần trên đã ráo.
+A|Cất khăn tắm cho căn phòng trọ hẹp.|Chờ khăn khô hẳn rồi gấp dọc làm ba. Cuộn lỏng, xếp đứng trong giỏ thoáng ở chỗ khô. Để chiếc dùng trước sát mép ngoài.
+A|Áo tối màu hay dính xơ khăn, chia mẻ sao?|Để khăn bông vào giỏ riêng trước khi giặt. Lộn trái quần áo sẫm và lấy giấy vụn khỏi túi. Giặt hai mẻ riêng rồi làm sạch túi lọc xơ.
+A|Kẹp áo hay để dấu ngay vai, đổi chỗ nào?|Giũ cho vải rũ xuống trước. Với áo thun thường, kẹp ở đường may gấu và gập vào ít nhất có thể. Gỡ khi khô rồi vuốt phẳng gấu áo.
+A|Giỏ quần áo sạch và bẩn trông giống hệt nhau.|Buộc một dải vải có nút vào quai giỏ đồ bẩn. Đặt giỏ đó cạnh máy, giỏ sạch để gần sào. Nhắc cả nhà sờ nút ở quai trước khi bỏ quần áo vào.
+S|Viết cảnh vò áo ở sân giếng.|Miếng xà phòng trượt qua cổ tay đen nhẻm rồi biến dưới bọt. Dì dộng áo lên tấm đá nghe bồm bộp. Cái gáo úp bên thành giếng cũng nảy lên một nhịp. Từ kẽ ngón tay, nước chảy thành năm sợi bạc xuống rãnh rêu.
+S|Tả giàn phơi buổi trở gió.|Cái quần yếm vung hai ống chân đá vào cánh cửa. Kẹp gỗ gõ nhau lách tách như đũa bếp. Mẹ chạy ra giữ được đúng chiếc khăn hồng vừa tuột mép.
+S|Tả cảnh là áo trắng trước giờ khai giảng.|Vệt nước xịt lên ngực áo thành những chấm xám li ti. Bàn là đi qua để lại mùi vải nóng quen quen. Hai hàng cúc nằm thẳng tắp như đang chờ trống điểm. Đến cổ tay áo, mẹ nhấc bàn là lên để né chiếc khuy bé bằng hạt bắp.
+S|Mùi sân phơi sau đêm mưa ra sao?|Gió đưa mùi gạch ướt lên tận sào quần áo. Khăn khô ngoài mặt mà véo vào gấu vẫn lạnh tay. Một giọt nước từ mái rơi trúng giữa chậu thau úp ngửa.
+S|Gợi cảnh bà gấp màn.|Tấm màn trắng bung ra như một hơi thở dài. Bà gom bốn góc vào cùng một tay, tay kia vuốt những mắt lưới bé xíu. Nắng xuyên qua in nguyên tấm ren lên trán bà.
+S|Tả phòng giặt chung lúc vắng.|Qua ô cửa máy, chiếc tất đỏ cứ nhô lên rồi chìm nghỉm. Tiếng mô tơ ì ì át cả tiếng vòi nước rỉ. Trên ghế nhựa còn lõm dấu một chiếc giỏ vừa được nhấc đi.
+S|Viết ba câu khi nhấc chăn khỏi dây.|Chăn bông căng phồng, áp má vào vẫn còn ấm nắng. Thằng bé chui dưới góc chăn hít một hơi đầy bụi vải. Mẹ giật đầu kia, căn lều của nó sập xuống thơm nức.
+D|Một em bé tự phơi chiếc khăn mặt.|– Con kẹp lên dây cao không tới. / – Mẹ căng cho con sợi thấp bên này. / – Khăn của gấu bông phơi đâu mẹ? / – Phơi cạnh khăn con, gấu cũng có kẹp riêng đây.
+D|Hai người đang gấp vỏ chăn.|– Cậu cầm hai góc sọc vàng nhé. / – Ừ, tớ lùi tới cửa là vừa. / – Đừng lùi nữa, sau lưng có chậu nước. / – May cậu nhắc, đưa tay đây mình chập góc.
+D|Lời trao đổi lúc hàng xóm trả áo bay qua rào.|– Chị coi có phải áo của bé Tôm không? / – Đúng cái túi thêu con kiến đây rồi. / – Tôi nhặt trên bụi sả nên còn ít lá. / – Chị cứ đưa, để tôi giũ luôn cả mùi sả vào áo.
+D|Hội thoại lúc tìm tất thất lạc.|– Ông thấy cái tất hươu của con đâu không? / – Ông thấy con hươu thò sừng sau chậu kìa. / – Ôi em nó mắc dưới chân ghế. / – Mang cả đôi lại đây, ông kẹp tai chúng cạnh nhau.
+D|Hai anh em chạy ra thu đồ.|– Anh lấy sào, em ôm cái giỏ! / – Đợi anh nhặt cặp tóc mắc trên dây. / – Trời mới rơi có mấy hạt thôi. / – Vậy mình lấy áo đồng phục của em trước.
+D|Lúc mẹ phát hiện màu loang trên áo cũ.|– Mẹ ơi, túi áo bị nhuộm hồng rồi. / – Con soi thử dưới nắng có đều màu không. / – Trông giống miếng vá hình quả đào ấy. / – Tối mẹ khâu thêm cái lá lên miệng túi nhé.
+D|Bốn lời cạnh chậu ngâm rèm.|– Bà ngồi nghỉ, để cháu nhấc rèm lên. / – Hai tay thôi chưa đủ đâu, nó ngấm nước rồi. / – Vậy con kê rổ vào sát mép. / – Tốt, mình kéo từng đoạn sang cho ráo.
+P|Cho sào phơi một khổ thơ lục bát.|Sào tre uốn một vầng cong / Áo ai hứng trọn nắng trong vườn chiều / Gió luồn túi áo căng diều / Mẹ sờ trong túi bao nhiêu hạt bàng
+P|Đôi dòng về cái kẹp áo.|Kẹp tre ngậm mép khăn đào / Gió lay đôi cánh vẫy chào mái hiên
+P|Bọt xà phòng thành thơ lục bát.|Bọt bay tròn tựa hòn bi / Ngón tay bé xíu đuổi đi giữa trời
+P|Bốn câu lục bát nhìn giọt áo xuống sân.|Tà xanh rỏ giọt xuống sân / Con gà lần dấu bàn chân nước tròn / Bỗng nghe sau dậu gà con / Chạy ra nhặt những hạt tròn vỡ mau
+P|Lục bát bên thau đồng.|Thau đồng níu bóng mây trôi / Mẹ vò tấm áo mây ngồi trên vai
+P|Bốn dòng thơ gấp chăn.|Chăn thơm nắng đậu quanh giàn / Gập đôi lại thấy một làn gió bay / Em dang cả cánh ra lay / Hương đồng ở lại trong tay chị rồi
+P|Lục bát về mùi áo phơi trưa.|Áo phơi bên giậu chè tàu / Vướng mùi lá mới một màu nắng hanh
+@hang-trai
+A|Xếp xoài vừa chín vào giỏ biếu thế nào?|Lau khô quả và gỡ cuống nhọn. Lót đáy giỏ bằng giấy mềm, đặt quả chắc phía dưới. Chèn giấy hai bên để xoài khỏi lăn khi xách. Nhấc giỏ đi thử vài bước, quả nào xê dịch thì lót lại chỗ ấy.
+A|Bưởi đã bóc dư mấy múi, cất sao khỏi khô?|Giữ lớp màng quanh những múi chưa ăn. Đặt vào hộp sạch có nắp kín rồi cất ngăn mát. Chỉ bóc màng lúc bày ra đĩa.
+A|Sinh tố chuối đặc quánh, pha lại ra sao?|Dừng máy rồi gạt phần chuối bám thành cối xuống. Nếu định thêm đá, cứ để đá bên ngoài cho đến khi chuối đã xay mượt. Thêm sữa từng thìa nhỏ và xay nhịp ngắn. Rót thử một ít để xem độ chảy rồi mới pha tiếp.
+A|Nhờ cô bán ổi lựa giúp quả giòn thế nào?|Nói rõ định ăn trong ngày. “Cô lựa giúp con mấy quả còn giòn, đừng chín mềm nhé. Cô xếp quả to xuống đáy túi cho con tiện chở.”
+A|Đĩa dứa hơi chua, đổi cách ăn sao cho ngon?|Cắt thử một miếng ở sát cuống để biết độ chua. Thái dứa mỏng rồi trộn ít đường và nhúm muối. Để lạnh một lát, nếm lại trước khi thêm đường.
+A|Mang nải chuối đi thăm nhà xa bằng tàu.|Chọn nải còn cứng cuống, không xước vỏ. Đặt cong ngửa trong hộp thoáng có lót giấy vò. Xách riêng hộp và để trên mặt phẳng khi lên tàu.
+A|Cắt mít làm nhựa dính dao, thu dọn sao?|Gạt xơ mít vào thùng trước. Thấm ít dầu ăn vào khăn rồi lau sống và mặt dao, hướng lưỡi ra xa tay. Rửa bằng nước rửa bát cho hết dầu.
+A|Hai túi trái cây chín khác ngày, sắp sao đỡ quên?|Lựa quả đã chín để vào khay nhỏ cạnh bàn ăn. Ghi ngày mở túi lên khay còn lại. Mỗi tối lật xem mặt dưới, nhặt riêng quả bị dập.
+A|Muốn đãi khách đĩa thanh long mà sợ nước đỏ lem.|Cắt trên thớt có rãnh hứng nước. Gắp miếng bằng kẹp lên đĩa riêng rồi lau sạch mép. Đặt khăn giấy cạnh đĩa trước khi mời khách.
+S|Tả sạp vải thiều vừa mở bạt.|Hơi đêm còn đọng trên gai vỏ như bụi bạc. Cô hàng cắt dây buộc chùm, mùi lá hăng bốc lên từ túm cuống. Chiếc cân đung đưa dưới chùm quả nặng trĩu. Một quả rời cành rơi xuống bạt, lăn đến đúng chỗ cô tì khuỷu tay.
+S|Cảnh một quả hồng chín trên bàn.|Quả hồng mỏng vỏ đến mức nhìn thấy ánh đèn bên trong. Bà bẻ cuống, chỗ lõm ở giữa rịn ra một giọt ngọt lịm. Con kiến đứng khựng ngay miệng đĩa.
+S|Tả người gọt dứa ở chợ.|Lưỡi dao men theo đường mắt nâu thành một lạch xoắn. Một dải mắt dứa nối đuôi nhau rơi xuống chậu. Mỗi vòng tay qua, quả dứa vàng lại gầy thêm chút nữa. Hương chua thơm bật lên át cả mùi thớt gỗ.
+S|Ghi cảnh khui sọt quýt.|Sợi lạt đứt nghe phựt. Một chiếc lá xanh đẫm mồ hôi nằm áp trên vỏ quýt sần. Ông tôi chạm móng tay vào vỏ, tinh dầu bắn lên mắt kính.
+S|Tả hàng dừa xiêm một ngày oi.|Mấy trái dừa xanh ngâm chân trong thau đá. Chát một tiếng, miếng vỏ trắng bật qua bên rổ và nước ngọt rịn đầy quanh lỗ cắm ống hút. Khách vừa lau trán vừa kéo ghế sát lại.
+S|Viết cảnh lột chùm nhãn bên cửa.|Vỏ nhãn vỡ lép bép giữa hai móng tay. Cùi trắng bọc hạt đen bóng nhìn y như mắt cá con. Dưới bàn, chiếc rổ hứng vỏ thoắt đã có mùi ngọt ong ong.
+S|Tả cái rổ đựng chanh giấy.|Quả chanh cuối nằm lọt trong vết lõm ở đáy rổ. Nắng xuyên qua nan tre cắt vỏ xanh thành những ô vàng nhỏ. Ai vừa đi ngang đã để lại một vệt hương chanh nơi cổ tay.
+D|Mẹ dạy con mua măng cụt.|– Con bóp mạnh thế có hỏng quả không mẹ? / – Con chỉ ấn nhẹ thử vỏ thôi. / – Quả này có bông hoa nhỏ dưới đít nè. / – Mang về mình đếm múi xem bông nói có đúng không.
+D|Bà cháu chia quả na.|– Bà lấy nửa to, con ăn nửa méo. / – Nửa méo lại ít hạt đấy cháu. / – Vậy bà ăn miếng này con gỡ hạt rồi. / – Ừ, bà chìa thìa ra đây.
+D|Người mua trả lại cô hàng trái cây tiền thừa.|– Cô đếm lại giúp, con thấy dư một tờ. / – Chết, hai tờ dính nước đá vào nhau. / – Con tách ra để trên cái cân đây. / – Cô lấy khăn lau tay cho con đã.
+D|Lời hai chị em đóng giỏ quà.|– Quả lê này có vết tím dưới bụng. / – Để chị cắt ăn ở nhà, đừng nhét vào giỏ. / – Em lấy quả cam có cả lá nhé? / – Ừ, để chiếc lá thò lên trên nơ.
+D|Hội thoại trước cây khế vừa có trái.|– Ông cho con hái quả trên cao được chưa? / – Chờ ông kéo cành xuống, đừng trèo ghế. / – Con để lại quả bé cho con chào mào. / – Thế ông cháu mình chia quả vàng nhất.
+D|Cô bán nước nói với khách cầm quả cóc.|– Cháu muốn cô chẻ nhỏ cho dễ cầm không? / – Dạ cô để nguyên một quả mang về cho em. / – Có cần muối trong túi riêng chứ? / – Vâng, em cháu chỉ thích chấm cóc rồi nhăn mũi.
+D|Bạn bè chọn quả bơ chín.|– Cậu định ăn ngay tối nay à? / – Ừ, má tớ thích dầm với sữa. / – Lấy quả tím này, cuống hơi mềm tay. / – Cậu cầm hộ cái túi, tớ trả tiền luôn hai quả.
+P|Gọt cam ngoài nắng, viết bốn dòng lục bát.|Vỏ cam bật giọt hương cay / Móng tay còn giữ chút ngày nắng hanh / Vỏ dài vắt vẻo trên cành / Đàn ong thơ thẩn còn canh giọt dầu
+P|Lục bát quanh chùm nhãn.|Chùm nâu rủ sát bên song / Bóc ra đôi mắt đen trong ngó trời
+P|Viết một khổ lục bát về trái dừa xiêm.|Dao nghiêng hé miệng dừa xanh / Nước trong soi tận đầu cành nắng trưa / Bóng ai che bớt trời trưa / Em kê miệng uống giọt mưa ngọt lành
+P|Hai dòng nhìn múi bưởi.|Múi vàng khum tựa ghe con / Tép căng chở nắng trăng non lững lờ
+P|Tả trái na bằng lục bát.|Mắt na mở giữa vườn chiều / Hương thơm khẽ gọi bao nhiêu ong về
+P|Bốn dòng bên thúng xoài.|Xoài thơm chạm nhẹ bàn chân / Mẹ nghiêng đáy thúng lựa dần quả ngon / Quả xanh để chấm cùng con / Quả vàng đem biếu bà còn nghỉ trưa
+P|Cặp thơ quanh túi quýt.|Quýt vàng trong túi áo nâu / Bé đi ríu rít qua cầu gió thơm
+@don-go
+A|Bọc mặt bàn gỗ khi chở đi xa sao khỏi xước?|Lau sạch cát bụi trên mặt bàn. Phủ chăn mềm rồi chụp bìa gấp vào bốn góc. Buộc dây quanh lớp đệm, tránh dán băng keo thẳng lên vecni. Nhấc bàn bằng khung chịu lực ở dưới. Kéo thử góc chăn xem có tuột trước khi hai người cùng khiêng.
+A|Dỡ giá gỗ nhiều ốc, làm sao ráp lại đúng?|Chụp ảnh từng mặt khi giá còn nguyên. Tháo đến tầng nào thì bỏ ốc tầng ấy vào túi ghi số. Buộc các túi vào thanh dọc bằng dây mềm.
+A|Ngăn kéo có toàn núm gỗ giống nhau, phân loại sao?|Lót khăn sáng trên bàn rồi xếp núm theo đường kính. Ghép từng núm với vít vừa ren. Bọc từng bộ vào giấy nhỏ có ghi tên ngăn.
+A|Xin thợ mộc bo góc ghế cho nhà có bé.|Đánh dấu hai góc hay vướng bằng băng giấy. “Chú vuốt tròn giúp cháu hai góc có dấu xanh nhé. Cháu sẽ sờ thử trước lúc chú đánh bóng.”
+A|Khung ảnh gỗ có kính, đóng gói ra sao?|Đặt tấm bìa cứng phủ kín mặt kính. Ôm cả khung bằng khăn mềm, đệm dày ở bốn góc. Dựng hộp đứng và ghi rõ chiều mở.
+A|Bàn ăn cập kênh trên nền gạch, kiểm tra đâu trước?|Nhấc đồ dễ đổ xuống rồi xoay bàn sang vị trí khác. Ấn nhẹ từng góc để tìm chân hẫng. Chèn miếng đệm dẹt vừa khe và thử lại khi bàn đã đứng yên.
+A|Mùn cưa dính đầy vải phủ, dọn sao?|Mang vải ra ngoài, cuộn mặt bẩn vào trong khi đi. Giũ nhẹ ở chỗ khuất gió rồi dùng bàn chải mềm chải dọc thớ vải. Quét phần rơi thành đống nhỏ để hốt.
+A|Gói bộ đũa gỗ làm quà mà không có hộp dài.|Xếp đũa thẳng hàng trên tấm khăn ăn sạch. Cuộn khăn từ phía đầu to rồi buộc hai dải vải gần hai đầu. Lót thêm bìa dài dưới cuộn nếu cần mang xa.
+A|Cất miếng lót nồi bằng gỗ sau khi rửa.|Thấm khô hai mặt bằng khăn sạch. Dựng đứng miếng lót ở chỗ có gió để mép dưới cũng ráo. Khi cất, chừa một khe giữa miếng lót và vách tủ.
+S|Tả phoi bào trên nền xưởng.|Lưỡi bào trượt một hơi, nhả ra dải gỗ vàng cong như vỏ quýt. Cậu bé nhặt lên đeo vào cổ tay. Vòng chưa kịp khoe đã gãy vụn, để lại mùi gỗ mới trên da. Chú thợ bào cho nó một vòng khác, lần này dày bằng hai vòng trước.
+S|Ba câu về ông thợ đóng ghế đẩu.|Mỗi tiếng vồ xuống, chân ghế lại lún thêm vào mộng. Ông kê cằm ngang mặt ghế ngắm bốn đầu chân. Lọn tóc bạc trên trán dính một hạt keo còn trong veo.
+S|Tả khoảnh khắc mở cửa tủ cũ.|Bản lề rên một tiếng nhỏ. Mẹ phải nhấc cánh tủ lên một chút mới mở được hết. Từ hộc tối đưa ra mùi gỗ long não lẫn mùi giấy báo đã ố vàng. Ánh đèn rọi đến đâu, bụi vàng lăn chậm đến đó.
+S|Viết cảnh mài nhẵn con ngựa gỗ.|Giấy nhám sột soạt trên chiếc bờm chưa sơn. Dưới ngón tay chú, cạnh gỗ sắc dần tròn như lưng hạt đậu. Con bé ghé cằm lên bàn đợi tới lượt vuốt cái đuôi.
+S|Một góc nhà có tấm phản lim.|Mặt phản mát lạnh qua lớp chiếu thưa. Trên vân gỗ có một hòn đảo màu mật mà hồi nhỏ tôi vẫn lấy móng tay lần quanh. Buổi trưa tiếng ai xoay mình nghe kêu nhẹ như gõ đốt tre.
+S|Tả tiếng cưa lúc ngõ vừa sáng.|Lưỡi cưa đi tới thì rít, kéo về thì thở khàn. Bà hàng xôi ngang cửa khẽ nhấc cao đôi quang. Mùn cưa đậu lên lá gói xôi như chút cám vàng.
+S|Ghi lại lúc gắn tay nắm mới.|Đồng thau sáng chói giữa cánh tủ nâu sậm. Người thợ vặn thêm nửa vòng, dừng lại để lau dấu tay trên núm. Căn phòng nhỏ bỗng có một con mắt vàng nhìn ra cửa.
+D|Bốn lượt nói quanh cái ghế thấp.|– Ông đóng thêm cho cháu một cái thấp hơn nhé. / – Cháu ngồi chiếc này chân chưa chạm đất à? / – Để cháu nhường ghế này cho mẹ rửa rau. / – Vậy ông đo từ gót đến đầu gối cháu nào.
+D|Viết lời bố con khi xếp mảnh gỗ thừa.|– Ba ơi cái miếng tam giác cho con nhé? / – Con định làm mũi thuyền phải không? / – Ba giữ hộ, con đi kiếm cái buồm. / – Để ba chà hết dằm trên mũi trước đã.
+D|Người khách mang hộc bàn kẹt đến sửa.|– Tôi mới kéo nhẹ mà miếng đáy đã xê ra này bác. / – Chị để xuống đây, tôi rà cạnh cho. / – Bác giữ giùm mấy nét chì bên trong nhé. / – Nét đo chiều cao này tôi lấy giấy che lại.
+D|Hai anh em khiêng kệ vào nhà.|– Khoan, phía anh vừa chạm khung cửa. / – Em lùi một bước rồi xoay nghiêng nhé. / – Anh coi chừng ngón út đó. / – Lọt rồi, mình hạ bên anh trước.
+D|Đứa bé chọn màu cho con quay.|– Bác sơn cho cháu một vòng xanh được không? / – Cháu muốn vòng ở đầu hay ở bụng? / – Ở bụng để lúc quay còn thấy. / – Đưa cháu chọn giữa xanh lá với xanh biển đây.
+D|Thợ cả bảo người mới thử bào.|– Con bào cứ nhảy trên mặt gỗ. / – Con vuốt tay thử xem thớ xuôi về đâu. / – À, con đi ngược từ cái mắt gỗ này. / – Xoay tấm ván lại, thầy chặn đầu cho.
+D|Đôi bạn sửa chiếc móc áo.|– Cái chốt bé xíu lăn mất rồi. / – Để tớ rọi đèn ngang sàn thử. / – Nó nằm cạnh mũi giày cậu kìa! / – Cậu chìa lòng tay ra, tớ nhặt đặt vào ngay.
+P|Tặng ông thợ mộc bài thơ về cây thước.|Thước lim đã sẫm màu tay / Vạch son còn giữ những ngày đo song / Vừa đo khít lọt chấn song / Ông ngồi vạch dấu phía trong khung nhà
+P|Lục bát nhìn phoi bào.|Phoi vàng cuộn tóc bên hiên / Chú mèo lăn cả một miền gỗ thơm
+P|Hai câu cho chiếc vồ gỗ.|Vồ lim hạ xuống đều tay / Mộng ôm khít mảnh ván dày như in
+P|Cho vân gỗ chảy qua bốn dòng thơ.|Vân nâu uốn một dòng sông / Bé men ngón trỏ qua đồng lúa xa / Ngón tay đi mãi đường xa / Gặp con mắt gỗ thành ra giếng làng
+P|Lục bát gửi chú ngựa gỗ.|Ngựa con bốn vó im lìm / Bờm sơn đỏ giấu trái tim gỗ vàng
+P|Bốn câu làm quà cho ông thợ.|Ván thơm dựa chái sau nhà / Lưỡi cưa kéo ngọt như là tiếng ru / Mộng vuông khép giữa chiều thu / Ghế con đỡ bước bé đu lên thềm
+P|Đôi câu về chân bàn cũ.|Chân bàn mòn vẹt một bên / Miếng tre kê cả tháng quên tháo rồi
+@am-tra
+A|Trà xanh vừa pha bị chát, có cách nào cứu ấm này?|Rót hết nước trà ra bình khác để lá ngừng ngâm. Nhấc luôn giỏ lọc ra nếu bình có giỏ. Pha loãng từng chén bằng chút nước nóng rồi nếm lại. Lượt sau hãm ngắn hơn và rót cạn ấm.
+A|Mang bình trà nóng ra sân họp tổ, xếp đồ sao?|Tráng bình giữ nhiệt bằng nước ấm rồi đổ bỏ. Rót trà, chừa khoảng trống dưới nắp và vặn kín. Đặt bình đứng trong giỏ, để chén vào ngăn riêng.
+A|Bánh ăn với trà bị ỉu, cất phần còn giòn sao?|Nhặt phần còn giòn sang hũ sạch khô. Đậy kín ngay khi bánh đã nguội hẳn. Mỗi lần đãi khách chỉ lấy đủ một đĩa nhỏ.
+A|Khách muốn trà nhạt, nói với người đang rót sao khéo?|Đặt chén khách gần bình nước nóng. Nhắn nhỏ: “Anh rót giúp bác nửa chén thôi nhé. Em châm thêm chút nước cho bác dễ uống.”
+A|Ba loại trà đựng trong túi bạc giống nhau, tránh pha nhầm sao?|Dán tên trà ngay trên mép túi nơi tay hay cầm. Ghi thêm lượng dùng cho chiếc ấm ở nhà. Cài kẹp khác màu cho từng túi rồi xếp mặt nhãn ra ngoài.
+A|Chanh làm nước trà đá đắng, sửa lượt sau thế nào?|Vắt chanh qua rây để giữ hạt. Vớt lát chanh trang trí ra sớm, đừng ép phần vỏ vào nước. Pha riêng một cốc nhỏ và thử trước khi rót cho cả bàn.
+A|Chia người rửa chén sau buổi trà đông khách.|Đưa chén bẩn về một đầu bàn, để riêng quai và nắp nhỏ trong rổ. Một người rửa, một người tráng rồi úp từng chiếc lên khăn. Đếm chén sau cùng để tìm chiếc còn sót ngoài sân.
+A|Cất trà khô ở bếp nhỏ chỗ nào hợp?|Chọn hũ kín sạch, khô và ít lọt sáng. Đặt hũ cách xa bếp lửa cùng kệ đựng gia vị. Dùng thìa khô lấy trà rồi đóng nắp ngay.
+A|Khăn lót khay trà bị trượt lúc bưng.|Trải thử khăn lên khay khô, gấp mép thừa xuống dưới. Lót miếng chống trượt sạch nếu khăn vẫn xê. Xếp chén trống lên bưng thử trước khi rót trà nóng.
+S|Viết cảnh quán nước sát bờ đê.|Chõng tre lún một chân xuống cỏ. Bát nước chè xanh hăng hăng in bóng cái nón lá treo ngược trên cọc rào. Mỗi lượt xe bò đi qua, mặt nước lại run thành vành nhỏ. Bà kê lại chân chõng bằng một mảnh sành, vỗ tay xuống chỗ vừa kê mời khách ngồi.
+S|Gợi buổi hái nụ ướp trà.|Sương đọng trong tay áo khi chị vạch bụi nhài. Nụ trắng rời cuống khẽ đến mức chỉ nghe tiếng chiếc rổ tre cọ vào hông. Hương hoa theo chị vào tận ngăn bếp tối.
+S|Tả động tác rót trà sen.|Dòng trà hổ phách mảnh dần ở chót vòi. Ông đặt ấm xuống khăn, mùi sen còn treo ngay dưới vành mũi. Qua thành thủy tinh, một hạt bụi phấn xoay như đốm lửa.
+S|Viết ba câu quanh cốc trà đá ở bến.|Viên đá nứt đánh tách trong cốc vại. Chị hàng nước luồn tay qua quai, hai ngón tay ướt quệt lên tà tạp dề. Ngoài sông có tiếng máy nổ dội về theo từng gợn sóng.
+S|Tả buổi chiều vớt cánh trà.|Mẹ nghiêng chén để một lá trà xoay sát bờ sứ. Chiếc thìa con chạm vành kêu lanh canh. Ngoài rèm, nắng vừa đủ hong khô một vệt nước trên khay.
+S|Cảnh chờ nước sôi ở nhà ngoại.|Siêu nhôm mới kêu rin rít, mèo đã bỏ chỗ ấm bên bếp. Ngoại đặt sẵn ba chén úp trên khăn rằn. Đầu vòi run một cái, hơi trắng đội nắp siêu lên.
+S|Tả gói trà mới mở.|Sợi dây chun tuột khỏi ngón cái, bắn vào thành hộp nghe bụp. Một mùi cốm non thoát ra khỏi nếp giấy bạc. Cha đổ một nhúm lên lòng tay, cánh trà xoăn đen như cái móc câu.
+D|Bà và cháu pha trà gừng.|– Cháu thái gừng dày quá hả bà? / – Hai lát này để bà đập dập là được. / – Cháu giữ cái thớt cho khỏi chạy nhé. / – Xong rồi, cháu chọn chiếc cốc có quai cho mình đi.
+D|Bốn lời lúc bạn tới chơi sớm.|– Cậu cứ ngồi dép ngoài thềm làm gì? / – Tớ thấy nền nhà còn ướt. / – Thế mình bưng ấm ra bậc cửa uống. / – Để tớ mang hai cái đệm ngồi.
+D|Một người tập mời trà ông ngoại.|– Ngoại cầm quai bên này cho đỡ nóng. / – Tay con run kìa, đặt xuống đĩa đã. / – Ngoại uống thử rồi chê nhỏ thôi nha. / – Ngoại nhấp thêm ngụm nữa rồi mới tính.
+D|Lời khách quen ở quán trà.|– Hôm nay cô úp sẵn chén sành của tôi à? / – Ông vẫn thích nó vì đáy dày mà. / – Chắc cô nghe tiếng gậy từ ngoài đầu dốc. / – Tôi nghe tiếng ông huýt sáo trước cơ.
+D|Hai chị em rửa bình giữ nhiệt.|– Nắp có cái gioăng tuột ra rồi chị. / – Bỏ nó vào đĩa con kẻo trôi xuống cống. / – Em lau khô, chị xem chiều nào lắp nhé. / – Được, lắp xong mình thử bằng nước nguội.
+D|Đối thoại khi chia chỗ ngồi quanh khay.|– Cháu dịch ghế để cụ có chỗ gác tay. / – Cụ ngồi sát cửa thì có bị gió không? / – Để cháu khép bớt một cánh nhé. / – Vừa rồi, rót cho cháu chén trước đi.
+D|Đôi bạn chọn trà sau buổi tập.|– Tớ muốn cốc mát mà ít đá thôi. / – Tớ xin cô cho đá ra bát riêng nhé. / – Ừ, thêm cho tớ lát tắc là được. / – Tớ lấy cả cái ghế thấp cho cậu duỗi chân.
+P|Bốn dòng lục bát ở quán chè chân đê.|Chè xanh sóng sánh chân đê / Bóng tre nghiêng xuống uống mê cả chiều / Trâu đi kéo bóng liêu xiêu / Quai gàu cũng ngả theo chiều cỏ lay
+P|Đôi dòng tả khói trà.|Hơi trà buộc sợi dây tơ / Vắt qua đầu ngõ ai chờ khách sang
+P|Nhịp lục bát bên bếp nước.|Siêu nhôm nhả sợi mây ngà / Chui qua kẽ liếp tìm tà áo nâu
+P|Viết thơ lục bát bốn dòng về chén trà nhài.|Nụ nhài nằm giữa lòng men / Đêm qua trắng cả ngọn đèn của ông / Sớm ra còn một cánh bông / Áo nâu đem giặt còn nồng hương hoa
+P|Cặp sáu tám về đá trong cốc.|Đá tan thả giọt bên thềm / Chạm viên gạch đỏ nghe mềm bước trưa
+P|Bốn câu quanh khay tre.|Khay tre đỡ lấy chiều vàng / Trà thơm mở lối qua hàng giậu xanh / Khách về để lại đầu cành / Một con sáo nhỏ chuyền quanh mái nhà
+P|Lục bát cho ấm trà bé.|Ấm con đội chiếc mũ tròn / Qua quai em thấy trăng non cuối vườn
+@nhac-cu
+A|Chở đàn bầu có cần đàn dài, chuẩn bị thế nào?|Chụp lại vị trí các phụ kiện trên cây đàn trước khi tháo. Hỏi người làm đàn cách hạ cần đúng với mẫu đang dùng. Cất phụ kiện rời vào túi riêng có ghi tên. Đặt đàn vào bao vừa khít, tránh để vật nặng tựa lên mặt đàn.
+A|Sáo trúc tập xong còn ẩm trong lòng ống.|Nghiêng ống cho nước đọng chảy ra. Luồn khăn mềm bằng que lau vừa cỡ, tránh mắc sợi ở lỗ bấm. Để sáo thoáng một lúc rồi mới cất bao.
+A|Nhắc nhóm tập đến sớm lên dây sao cho dễ nghe?|Ghi giờ ráp bài và giờ mở phòng thành hai dòng. “Bảy giờ mình vào bài đầu nhé. Ai cần lên dây ghé sớm mười phút, mình giữ cửa cho.”
+A|Sổ nhạc hay bị gió lật khi tập ngoài sân.|Kẹp hai mép ngoài của trang đang chơi vào giá. Đánh dấu chỗ phải lật bằng mảnh giấy màu. Chạy thử riêng đoạn chuyển trang trước khi vào bài.
+A|Để dùi trống ở đâu cho buổi diễn đỡ cuống?|Buộc hai dùi dự phòng thành một đôi bằng dây tháo nhanh. Đặt đôi đang dùng ngay phía tay thuận. Gõ thử rồi cất dây buộc vào túi áo để khỏi vướng chân.
+A|Dây đeo đàn dài quá mà phải dùng chung, đánh dấu sao?|Đeo đàn ở tư thế hay chơi và chỉnh khóa cho vừa. Khâu một mũi chỉ màu cạnh vị trí khóa. Người thứ hai chọn màu khác để lúc đổi đàn nhìn là biết.
+A|Chia bản nhạc cho nhóm có người nhìn chữ nhỏ khó.|Hỏi người chơi xem cỡ chữ nào dễ đọc. In thử một trang rồi đánh số trang thật rõ ở góc ngoài. Kẹp cả tập theo thứ tự bài diễn.
+A|Mang phách tre đi cùng micro, đóng vào một túi được không?|Bọc đôi phách vào vải để hai thanh khỏi gõ nhau. Đặt micro trong ngăn đệm riêng và cuộn cáp lỏng. Kéo khóa thử xem có chỗ nào cấn đầu micro.
+A|Nhờ hàng xóm báo khi tiếng đàn quá lớn.|Ghé lúc ban ngày và nói giờ mình định tập. “Nhà em tập đàn từ năm giờ đến năm rưỡi. Nếu tiếng dội sang phòng bác, bác gõ cửa để em chỉnh nhỏ nhé.”
+S|Tả tiếng đàn bầu vọng qua vách.|Âm trầm luồn qua vách ván như một sợi dây ấm. Đầu cần khẽ nghiêng, tiếng đàn bỗng chênh lên rồi rơi chậm. Tôi đang khâu áo cũng dừng kim ở nửa mũi. Tới lúc cúi xuống, tôi thấy sợi chỉ đã tuột khỏi kim từ bao giờ.
+S|Một buổi tập trống ở nhà văn hóa.|Mặt trống nhăn một nếp nhỏ sát vành. Hai chiếc dùi đuổi nhau, đám bụi mịn nhảy nhót dưới luồng đèn tuýp. Đứa bé đứng ngoài cửa gõ bắp chân theo nhịp.
+S|Phác cảnh em bé thử sáo giấy.|Nó phồng má, cái ống chỉ thở phù một tiếng. Môi xoay đi chút nữa, tiếng sáo vọt lên làm con mèo giật nảy. Mảnh giấy làm tua rung liên hồi trên cổ tay.
+S|Cảnh người kéo nhị ở hiên đình.|Bầu nhị tựa nhẹ lên đầu gối đã sờn vải. Cung kéo đi, tiếng gỗ kẽo kẹt trên mái bỗng lùi xa. Con chim khách ngoài sân đáp xuống mà chẳng ai quay lại.
+S|Tả người chỉnh dây đàn nguyệt.|Móng gảy khảy đúng một dây sáng nhất. Bác nghiêng tai sát mặt đàn, tay kia vặn trục nhích từng li. Bóng trăng sơn trên thân đàn lay nhẹ dưới ngọn đèn vàng.
+S|Tả góc đặt cái mõ tre.|Mõ nằm úp trên tấm vải điều sẫm. Gõ một tiếng, lồng ngực như chạm phải cái gì rỗng và mát. Từ đầu ngõ có đứa bé cũng gõ hai que kem đáp lại.
+S|Ghi cảnh mở bao đàn lâu ngày.|Khóa đồng bật khỏi miếng da đã sạm. Dây đàn ngân khe khẽ dù ngón tay mới chỉ chạm thành hộp. Trong ngăn con còn chiếc móng gảy màu hổ phách mòn một góc.
+D|Ông chỉ bé cầm phách.|– Con gõ đau cả ngón cái rồi ông. / – Xòe bàn tay ra, cho thanh tre nằm lỏng thôi. / – Thế này nghe thanh hơn nè! / – Ừ, con giữ nhịp đó để ông hát thử.
+D|Hai người tập bài đàn mới.|– Chỗ ngân dài tớ hay vào sớm. / – Đến đó cậu cứ nhìn mũi giày tớ. / – Khi cậu nhấc gót thì tớ gảy nhé? / – Đúng rồi, mình lấy lại từ hai ô trước.
+D|Thầy giáo hỏi về cây sáo đầu tiên.|– Em có nghe hơi xì ở mép môi không? / – Có ạ, cứ như ấm nước sắp sôi. / – Em hạ cằm một chút rồi thổi nhẹ. / – Ra tiếng rồi thầy, cho em giữ nốt này thêm tí nữa.
+D|Hai chị em kéo ghế cho bà xem hát.|– Chị để ghế bà sát lối ra nhé. / – Chỗ đó có nhìn thấy trống không em? / – Em ngồi thấp xuống là bà thấy hết. / – Vậy chị mang cái gối kê lưng ra đây.
+D|Bạn nhỏ trấn an bạn trước lượt độc tấu.|– Nếu tớ quên khúc cuối thì sao? / – Tớ ngồi hàng đầu cầm tờ nhạc của cậu. / – Cậu để ngón tay đúng dòng cuối nhé. / – Ừ, cậu chỉ cần nhìn sang bên trái.
+D|Một người đi mưa ghé lớp đàn.|– Áo em ướt, em ngồi ngoài cũng nghe được. / – Vào trong đi, cô có cái khăn to. / – Em đặt hộp đàn ở đâu cho khô? / – Trên ghế mây kia, cô vừa lau đấy.
+D|Lời qua tiếng lại lúc tháo sân khấu nhỏ.|– Còn sợi dây đỏ dưới chân bục kìa. / – Để tớ cuộn, cậu giữ hai đầu cắm nhé. / – Cuộn xong bỏ cạnh cái loa phải không? / – Bỏ vào túi có miếng vá hình sao ấy.
+P|Nghe tiếng đàn bầu rồi viết bốn dòng.|Cần run nâng sợi âm trầm / Đầu dây rung tới tay cầm quạt mo / Trăng nghiêng theo mép nón mo / Ông rung cần trúc tiếng đò gọi khuya
+P|Lục bát bên mặt trống.|Dùi tre đánh thức da trâu / Tiếng vang lăn tít qua cầu đá ong
+P|Hai câu về tiếng sáo.|Sáo tre thổi gió qua đồng / Bầy cò xếp cánh trên đồng cỏ may
+P|Một khổ sáu tám bên cây đàn nguyệt.|Dây tơ bắt ánh trăng vàng / Tay ông khẽ gảy dây ngang mặt đàn / Mèo khoang vừa bước qua màn / Tay ngừng mà tiếng còn lan mặt hồ
+P|Một cặp thơ tả chiếc phách.|Phách tre còn đượm màu son / Khua lên tiếng mẹ ru con những chiều
+P|Bốn dòng vần chính cho tiếng nhị.|Nhị ngân tựa tiếng con tàu / Rời ga để lại một màu khói lam / Dáng ông đổ bóng bên am / Dư âm xuống tận vườn cam cuối làng
+P|Lục bát tiếng mõ.|Mõ tre gõ giữa đêm thâu / Bóng đa chạm xuống mái đầu khách xa
+@phien-cho
+A|Đi chợ mang làn nhỏ, xếp đồ sao cho rau khỏi dập?|Mua củ cứng trước và lót phẳng dưới đáy. Nếu mua trứng, dành một góc đáy làn cho hộp trứng có nắp. Bỏ rau lá vào túi nhẹ, đặt lên trên lúc gần về. Xách riêng đồ tươi sống trong túi kín.
+A|Cô hàng đưa nhầm rau răm thành rau ngổ, nhắn sao?|Chụp bó rau còn nguyên dây buộc. “Cô ơi, bó con vừa lấy có lá rau ngổ. Cô còn rau răm thì để con quay lại đổi nhé.”
+A|Sắp tiền lẻ để mua đồ cho hai nhà sao khỏi lẫn?|Dùng hai túi kéo khóa có màu khác nhau. Viết danh sách mỗi nhà lên tờ giấy bỏ cùng tiền. Mua xong món nào thì ghi giá ngay bên cạnh tên món.
+A|Rổ cà chua nhiều quả mềm, định nấu dần trong tuần.|Tách quả mềm còn lành ra nấu sốt trước. Xếp quả chắc thành một lớp để dễ trông chừng. Bỏ riêng quả mốc hoặc rỉ nước để khỏi dây sang quả khác.
+A|Gấp túi vải đi chợ sao cho khỏi quên ở nhà?|Giũ sạch rồi gập túi theo chiều quai. Cuộn gọn vào chiếc túi con buộc ở móc chìa khóa. Lấy chìa ra cửa là tay chạm ngay túi.
+A|Nhờ người bán cân hai phần riêng cho mẹ và dì.|Đưa sẵn hai túi và chỉ rõ túi nào của ai. “Phần nấu canh cô cân nửa ký cho mẹ con trước nhé. Chỗ còn lại cô bỏ túi có quai xanh cho dì.”
+A|Trời mưa, bảng giá viết phấn của sạp hay nhòe.|Dời bảng vào trong mép bạt, nghiêng mặt bảng về phía khách. Che ngang đỉnh bằng một miếng nhựa trong đã lau khô. Treo khăn riêng cạnh bảng để xóa chỗ nước tạt.
+A|Chia nhau đi mua đồ cho mâm giỗ sao khỏi trùng?|Lập danh sách theo từng món sẽ nấu. Ghi tên người mua bên mỗi nguyên liệu, gộp những thứ dùng chung vào một dòng. Ai mua về đặt lên bàn và gạch dòng đó.
+A|Mấy bó hành lá héo khi xách qua chợ đông.|Nhặt lá dập trước khi cất. Quấn phần gốc trong khăn giấy hơi ẩm, chừa ngọn thoáng. Để hành trong ngăn rau và dùng bó đã mềm trước.
+S|Tả lúc hạ đòn gánh đầu phiên.|Đòn tre cong xuống rồi bật thẳng khi đôi thúng chạm gạch. Dì đổi vai, vệt áo sẫm mồ hôi hằn dưới xương đòn. Tiếng mời mua rau còn khàn vì gió sớm. Dì ho một tiếng sau vành nón rồi mới cất giọng rao lần nữa.
+S|Gợi cảnh sạp đậu phụ.|Tấm vải xô bóc khỏi khuôn để lại những ô vuông nhỏ trên bìa đậu. Hơi nóng phả mùi đỗ mới xay. Cô bán hàng nhúng dao vào thau nước, lưỡi thép lóe dưới mái bạt.
+S|Tả chiếc cân đĩa chợ quê.|Hai đĩa đồng xỉn nắng chao qua chao lại. Quả cân nhỏ nhất buộc dây đỏ kẻo thất lạc. Bà khách chờ chiếc kim đứng im mới hé miệng túi tiền.
+S|Buổi trưa dọn sạp cá khô.|Cô hàng cuộn tấm cót từ mép ngoài vào trong. Vảy cá bé li ti chớp sáng mỗi khi bóng bạt dạt sang bên. Con mèo tam thể thò một chân dưới gầm sạp rồi rụt lại.
+S|Phác cảnh quầy bán lá gói.|Lá dong dựng xanh rì như một bức vách mát. Người mua bấm móng vào cuống lá nghe tách gọn. Chút nhựa trong dính lên ngón tay đeo nhẫn bạc.
+S|Tả lối đi qua hàng củ nghệ.|Mùi đất mới cào lên từ mớ củ sần sùi. Chỗ nghệ bị gãy có màu cam đậm như lòng đỏ trứng vịt. Một vệt vàng in lên tay áo bà cụ vừa cúi lựa.
+S|Ghi cảnh chợ vừa tắt nắng.|Tấm bạt cuối cuộn lên để lộ vòm trời tím nhạt. Vài cọng hành còn nằm vắt trên đường gạch ướt. Bác quét chợ khều một đồng xu ra khỏi búi rễ, lau lên ống quần.
+D|Bốn lượt giữa khách và cô bán hành.|– Cô còn gốc hành nào có rễ không ạ? / – Cháu muốn đem trồng chứ gì? / – Dạ, bé nhà cháu đang có cái lon trống. / – Đây, cô chọn cho mấy gốc còn bám đất.
+D|Hai người nhường nhau chỗ đứng trú mưa ở chợ.|– Bác dịch làn vào đây kẻo ướt trứng. / – Cô nép được vào trong không? / – Tôi đứng sát cọc, vẫn còn chỗ cho cháu bé. / – Lại đây con, cầm giúp bác cái nón.
+D|Em bé tập trả tiền mua đậu.|– Con đặt đồng xu vào tay cô nhé? / – Ừ, cô xòe tay đây, con đếm đi. / – Còn một đồng lăn vào đáy túi mẹ. / – Con cứ tìm, cô gói thêm lá cho đậu khỏi nóng tay.
+D|Bạn chờ bạn ở cổng chợ.|– Tớ đứng cạnh hàng bánh căn mà không thấy cậu. / – Cậu nhìn lên, thấy chiếc ô kẻ sọc không? / – Thấy rồi, đừng băng qua, tớ sang. / – Ừ, tớ cầm sẵn chai nước mát cho cậu.
+D|Đối thoại khi lựa rổ tre.|– Dì chọn cái miệng hơi méo làm gì? / – Nó lọt vừa chỗ kệ nhà dì con ạ. / – Con lật đáy xem dằm cho dì nhé. / – Vuốt nhẹ thôi, để dì cầm vành.
+D|Hai mẹ con chia quai làn.|– Mẹ cho con xách bên nhẹ với. / – Con xách túi nấm thôi, làn này còn cá. / – Tới đầu ngõ mình đổi tay nha mẹ. / – Ừ, đi chậm cho hai mẹ con cùng bước.
+D|Người bán hàng gửi lại chiếc ví.|– Chị tìm ví có thêu trái bần phải không? / – Dạ, em để quên ở đâu hả cô? / – Trên cái ghế chị ngồi buộc dây giày. / – May quá, cô giữ giùm luôn cả tấm ảnh má em.
+P|Bốn dòng lục bát về thúng hành đi chợ.|Thúng tre chở ngọn hành hoa / Gió ngang cổng chợ ghé qua ngửi thầm / Mẹ đi bước chậm âm thầm / Giọt sương lăn phía tay cầm đòn tre
+P|Đôi câu sau phiên chợ.|Chợ tan sót một tàu cau / Bóng người quét nắng qua màu gạch phai
+P|Làm sáu tám về quả cân.|Quả cân đen bóng nằm im / Chờ bàn tay nhấc chiếc kim mới dừng
+P|Viết một khổ lục bát cạnh khuôn đậu.|Khuôn vuông hé lớp vải màn / Bìa non thở khói trắng tràn ngón tay / Cô đem một chiếc khăn dày / Gói bìa đậu ấm vào tay mẹ cầm
+P|Bốn dòng quanh đòn gánh.|Vai gầy gánh buổi tinh mơ / Lá dong còn đẫm bên bờ ruộng sâu / Thúng sau vừa chạm nhịp cầu / Một con bướm trắng ngóc đầu nhìn sông
+P|Lục bát về rổ cà.|Cà tròn chen giữa lá xanh / Đầu ruồi tím tựa nụ chanh cuối mùa
+P|Viết đôi vần cho cô bán lá.|Lá dong tỏa mát bàn tay / Chợ trưa còn giữ một ngày rừng non
+@bua-canh
+A|Canh rau lỡ mặn mà nồi đã đầy, cứu sao?|Múc bớt nước canh sang một cái ca. Nếu rau đã mềm, vớt rau ra tô để khỏi nát khi đun lại. Thêm nước nóng từng ít một rồi đun sôi lại, nếm sau mỗi lượt. Giữ phần nước đậm để nêm cho món khác trong bữa.
+A|Nồi canh bí có miếng nhừ miếng cứng, giờ làm gì?|Vớt những miếng đã mềm ra tô trước. Đậy vung nấu riêng phần còn cứng đến khi xiên đũa vừa lọt. Trút bí đã vớt vào hâm nóng rồi tắt bếp.
+A|Băm hành cho món canh mà nhà có người không ăn.|Chừa hành vào một bát con có thìa riêng. Múc phần canh nguyên vị ra trước, che lại cho ấm. Rắc hành vào các tô còn lại khi dọn bàn.
+A|Giao phần canh cho hàng xóm, chọn hộp thế nào?|Chọn hộp đựng thực phẩm có nắp khít và chịu được nhiệt. Đặt hộp trên mặt bàn khi múc, chừa khoảng dưới nắp. Cho hộp đứng thẳng trong túi đáy bằng.
+A|Nêm canh chua bị gắt vị me, cân lại ra sao?|Vớt xác me nếu còn trong nồi. Múc một chén nhỏ thử pha với nước dùng nhạt để tìm độ chua vừa miệng. Thêm nước dùng vào nồi theo từng vá rồi nếm lại.
+A|Sơ chế rau ngót thế nào cho đỡ rơi lá khắp bếp?|Đặt rổ sâu trên khăn ẩm để rổ khỏi trượt. Cầm từng cành ngay trên lòng rổ rồi tuốt lá từ ngọn xuống. Gom cành xong mới mang rau đi rửa.
+A|Nhắc em trông nồi nước dùng khi mình ra cửa.|Đặt đồng hồ cạnh bếp và dặn đúng việc cần làm. “Nước sôi lăn tăn thì em hạ lửa giúp chị nhé. Nếu phải rời bếp cứ tắt bếp chờ chị về.”
+A|Hớt mỡ khỏi tô nước dùng khi không có vá nhỏ.|Để tô yên cho mỡ nổi thành váng. Nghiêng thìa nông sát mặt nước, hớt từng lớp mỏng từ một bên. Lau đáy thìa vào bát đựng mỡ sau mỗi lượt.
+A|Đậu hũ non hay nát khi múc canh, chuyển sang tô sao?|Đặt tô sát nồi để đường đưa vá thật ngắn. Luồn vá rộng dưới miếng đậu rồi nhấc cả đậu lẫn chút nước. Rót phần nước còn lại dọc theo thành tô.
+S|Gợi mùi căn bếp lúc nấu canh cua.|Mùi gạch cua chưng hành bò ra tận bậc cửa. Trên miệng nồi, riêu nổi thành từng hòn nhỏ màu gạch cũ. Bà khum tay chắn gió, nhích ngọn lửa xuống vừa bằng hạt ngô. Chút riêu bám trên đầu đũa bà vẫn để phần đứa cháu đứng chờ bên bếp.
+S|Tả rổ rau tập tàng của bà.|Lá dền đỏ để một vệt hồng nhạt trên mớ rau trai. Bà vớt rổ khỏi thau, nước róc qua những ngọn mồng tơi bóng mướt. Con ốc con bám ở đáy rổ bỗng thò hai cái râu trong.
+S|Cảnh dầm sấu cho nồi canh.|Quả sấu mềm ép xuống dưới lưng thìa, vỏ nứt ra một đường. Mùi chua xanh xộc lên làm thằng bé nuốt nước bọt. Mẹ dùng đũa gạt cái hạt trơ sang mép bát hoa.
+S|Tả lúc thái bầu thật mỏng.|Ruột bầu trắng mịn còn dính giọt nước ở giữa. Lưỡi dao lướt qua, từng lát mỏng ngả chồng lên nhau như vảy cá. Ngoài sân giàn bầu kẽo kẹt khi gió về.
+S|Phác tô canh khổ qua trên bàn.|Mấy khoanh xanh nổi ngang mặt nước trong. Hơi canh bám vào kính ông ngoại, ông tháo kính đặt cạnh đôi đũa mun. Vòng mướp đắng hở một đường để lộ tai nấm mèo đen óng.
+S|Tả cảnh hái lá giang ở hàng rào.|Dây leo quấn chặt mắt lưới sắt gỉ. Cô bé níu ngọn xuống, mùi lá giang vò dập chua ngay nơi đầu ngón tay. Cái rá tre đung đưa sát đầu gối còn lấm bùn.
+S|Tả vệt sáng trên nồi canh rong biển.|Rong bung ra thành dải đen mềm óng. Một khe nắng lọt qua chấn song làm từng hạt dầu nổi lên như hột cườm. Khi chị khẽ nghiêng nồi, cả vệt cườm trôi ra sát miệng vá.
+D|Nghe bà dạy cháu nếm canh.|– Bà cho con cầm vá lớn được chưa? / – Múc ra thìa nhỏ đã, nóng lắm. / – Con thổi đến hết khói rồi bà nếm nha. / – Cháu nếm trước, hôm nay cháu làm bếp trưởng.
+D|Mẹ và con nhặt rau muống nấu canh.|– Ngọn này bẻ không kêu mẹ ơi. / – Coi lại xem con cầm phải đoạn già không. / – À, đoạn trên giòn cái tách nè. / – Bỏ vào rá, mẹ lấy cho con chiếc ghế ngồi.
+D|Hai chị em chia tô canh cuối.|– Chị múc hết phần nước cho em rồi. / – Thế chị ăn cơm với gì? / – Chị thích bí, trong vá còn hai miếng bự. / – Em nghiêng tô lại cho chị một tí nước đây.
+D|Đối thoại lúc hàng xóm mang canh nóng sang.|– Cô đặt lên kệ giúp con, hai tay con dính bột. / – Kệ hơi chênh, cô kê miếng lót nha. / – Con trả cô tô hôm qua luôn nhé. / – Cứ ăn đi, mai cô ghé xin ngọn húng là vừa.
+D|Bố quên loại rau con thích.|– Con thích thì là hay hành lá nhỉ? / – Mấy cái lá như sợi chỉ ấy bố. / – Vậy bố gắp nhánh thì là này cho con ngửi. / – Đúng rồi, bát của con rắc cả nhánh nhé.
+D|Bạn đi xa nhớ bữa canh ở nhà.|– Ở đây có ai bán bông thiên lý không cậu? / – Chiều thứ năm bà bán rau có mang ít đấy. / – Cậu đi chợ cho tớ đi ké nhé. / – Được, tớ mang thêm túi cho cậu đựng hoa.
+D|Bốn lời quanh miếng đậu cuối nồi.|– Ông gắp thử xem còn vừa miệng không. / – Nó mềm quá, ông gắp là vỡ mất. / – Con lấy thìa xúc cả miếng cho ông nha. / – Lấy luôn ít nước, ông chan nốt miếng cơm.
+P|Viết bốn dòng về cái vá múc canh.|Vá dừa nghiêng đón trưa xanh / Vớt lên mấy ngọn rau canh cuối vườn / Bàn tay ai mới hái vườn / Nhựa rau còn dính bên sườn ngón tay
+P|Vần sáu tám về quả sấu.|Sấu non chìm đáy tô sành / Dầm ra chua tới đầu cành ngón tay
+P|Hai dòng tả nồi canh bí.|Bí xanh thả nguyệt vào nồi / Lăn tăn bóng bếp cùng trôi với hành
+P|Bốn dòng nhìn bé ăn canh rau dền.|Rau dền nhuộm tím bờ môi / Bé nghiêng chiếc nắp thành đôi má hồng / Bên kia vành nắp bằng đồng / Má ai cũng ửng sắc hồng rau non
+P|Bốn câu lục bát quanh vườn bầu.|Giàn bầu buông quả bên ao / Mẹ vin một trái mang vào nấu canh / Vỏ dài một dải dây xanh / Quấn quanh chân chạn để dành dế con
+P|Lục bát bên nồi canh chua.|Me chua đánh thức đầu hè / Cá nằm trong nước lắng nghe gió về
+P|Cặp lục bát cho bông thiên lý.|Hoa thơm mát cả vành tai / Rổ con đưa xuống một vài nụ xanh
+@ben-do
+A|Đi đò cùng ông xách nhiều túi, chia đồ thế nào?|Chia hành lý ngay trên bờ, trước lúc xếp hàng xuống đò. Gộp đồ nhỏ vào ba lô đeo gọn để còn tay vịn. Đưa ông xuống khi đò đã cập chắc và có người hướng dẫn. Chuyển đồ theo sau rồi ngồi vào chỗ được chỉ.
+A|Hẹn người nhà đón ở bến có hai cửa, nhắn sao?|Chọn biển hiệu cố định dễ thấy thay cho màu chiếc xe đang đỗ. “Con đứng trong mái chờ cạnh bảng giờ chuyến. Bố tới cổng bán vé thì gọi, con ra cùng.”
+A|Mang giấy tờ qua sông ngày mưa, bọc thế nào?|Đặt giấy nằm phẳng trong bìa cứng mỏng. Cho cả bìa vào túi kín, miết khóa từ đầu này qua đầu kia. Cất túi ở ngăn trong cùng của ba lô. Khi cần lấy vé, lau tay ở chỗ có mái che rồi hẵng mở túi giấy tờ.
+A|Sắp đồ ăn nhẹ cho quãng chờ phà buổi sớm.|Chia bánh thành từng phần ăn vừa tay. Đựng nước trong chai kín, mang theo một túi nhỏ bỏ giấy gói. Đặt cả hai ở ngăn ngoài để khỏi phải dỡ hành lý.
+A|Muốn xin ngồi gần lối lên vì bà đi chậm.|Đợi nhân viên sắp chỗ rồi trình bày ngắn gọn. “Bà cháu bước bậc hơi chậm. Anh chỉ giúp hai bà cháu một chỗ ngồi dễ lên bờ với ạ.”
+A|Dép ướt bùn trước khi vào nhà chờ, dọn sao?|Gạt bùn ở mép giày vào chỗ rửa chân nếu có. Chùi đế lên thảm trước cửa cho ráo. Cất khăn lau riêng trong túi thay vì đặt lên ghế chờ.
+A|Đón đoàn có mấy chiếc vali đen giống hệt nhau.|Buộc dải ruy băng riêng lên từng quai trước lúc đi. Chụp cả nhóm vali với nhãn tên quay ra ngoài. Đến bến, từng người kiểm tra thẻ của mình rồi mới xách đi.
+A|Nhờ giữ hộ chỗ trong hàng mua vé khi đưa bé đi vệ sinh.|Báo người đứng liền sau trước khi rời hàng. “Chị ơi, em đưa cháu vào nhà vệ sinh ngay kia. Nếu đến lượt sớm chị cứ mua trước giúp em nhé.”
+A|Gói chai nước mắm mang theo hành lý xách tay đường thủy.|Siết nắp rồi kiểm tra bằng cách nghiêng chai trên bồn. Cho chai vào túi kín, bọc khăn quanh thân và đặt đứng. Xếp xa áo quần sạch để dễ lấy ra kiểm tra.
+S|Tả âm thanh ở cầu ván lúc nước ròng.|Ván cầu kêu cọt kẹt dưới quang thúng. Một chiếc guốc gỗ vừa nhấc lên thì tấm ván cong đã bật trả lại. Dây neo lúc chùng lúc căng, cọ vào trụ nghe rít như dế. Dưới bùn đen, một con còng đỏ giương càng lên khỏi vết chân người.
+S|Phác bến phà có hàng chè đậu.|Hơi chè ngọt lẫn với mùi nước sông ngai ngái. Cô hàng úp muôi vào lòng bát cho khỏi lăn theo nhịp phà. Trên lan can, một giọt chè vàng dụ đàn kiến nối đuôi.
+S|Nhìn bến đò từ dưới nón lá.|Vành nón che mất nửa bầu trời chì. Những đôi dép bước xuống cầu tàu trước, theo sau là vạt quần đã vén. Một giọt mưa chạy vòng theo nan nón rồi rơi đúng lưng bàn tay.
+S|Tả trụ neo bằng đá.|Mặt trụ nhẵn bóng một vòng ngang bụng vì dây thừng cọ mãi. Trong hốc nhỏ phía trên có mầm si hai lá. Nước lên, cái bóng mầm cây dài ngoẵng lay dưới chân bến.
+S|Viết cảnh chiếc vé đò bị gió thổi.|Miếng giấy hồng cuộn mình như con tép. Nó lướt qua mũi giày bác lái rồi mắc ở bao trấu cạnh ghế. Cô bé cúi nhặt, thổi phù lớp bụi vàng bám lên hai con số.
+S|Tả một chuyến ngang sông cuối chiều.|Từ mạn đò thò ra cái đuôi gà trống trong giỏ đan. Nước vỗ ì oạp, chiếc mào đỏ cũng gật gù theo. Bên kia bờ, khói bếp lên thẳng thành một nét bút xám.
+S|Gợi cảnh buộc đò vào sáng lạnh.|Sợi chão ngậm nước nặng trĩu trong tay. Bác lái vòng dây quanh cọc, hơi thở mờ trắng mép khăn len. Từ lòng đò vọng lên tiếng cái phích lăn rồi chạm một tiếng cộc.
+D|Hai mẹ con đợi phà lần đầu.|– Con nghe tiếng còi là chạy ra hả mẹ? / – Mình chờ cô soát vé mở dây đã. / – Con cầm vé của con được không? / – Được, con kẹp giữa hai ngón tay thế này.
+D|Bốn lượt khi hàng xóm đón ông ở bến.|– Bác để cháu cầm cái bị cói. / – Cẩn thận, trong ấy toàn trứng vịt đấy. / – Vậy cháu xách bằng hai quai cho cân. / – Bác cầm bó mùi già cho cháu rảnh tay.
+D|Lời chị nhường ghế cạnh cửa sổ trên đò.|– Em ngồi đây nhìn thấy ruộng mía kìa. / – Còn chị ngồi đâu cho mát? / – Chị ngồi cạnh má để giữ cái nón. / – Lát em thấy chim là em gọi chị liền.
+D|Khách hỏi bác lái về chiếc ô quên trên thuyền.|– Bác có thấy cái ô cán cong chứ ạ? / – Có phải ô buộc sợi len xanh không? / – Dạ, sợi len bà cháu tự bện đó. / – Bác hong dưới mái che đây, cháu sờ xem khô chưa.
+D|Hai anh em cùng nghe còi phà.|– Anh ơi, nó kêu trầm như bò rống. / – Em bịt một bên tai thôi cũng đỡ. / – Em muốn nghe tiếng nước dưới kia nữa. / – Đứng sát anh, mình nhìn qua khe lan can này.
+D|Đối thoại ngắn ở quầy vé cuối ngày.|– Cô ơi, chuyến này còn kịp sang thăm dì không? / – Cháu qua được, nhớ coi bảng chuyến về nhé. / – Con chụp lại giờ ở góc này nha cô. / – Đợi cô gạt cánh rèm cho ảnh khỏi lóa.
+D|Nghe cô lái đò nói chuyện với bé cầm chong chóng.|– Gió trên sông quay nhanh hơn ở sân cô nhỉ? / – Cháu giữ cán trong lòng đò thôi nhé. / – Dạ, nó thổi tóc cô bay kìa. / – Thế cô nhờ cháu ngồi làm quạt mát hôm nay.
+P|Bốn câu về bậc bến phủ rêu.|Bậc rêu ngậm vết chân trần / Nước lên xóa một đường vân cát vàng / Mép cầu ai thả dây ngang / Chuyến đò chầm chậm chở sang bóng người
+P|Thơ sáu tám cho mái chèo.|Chèo tre khua vỡ chiều tà / Mạn đò buộc chiếc bóng đa giữa dòng
+P|Viết khổ lục bát về chiếc vé đã soát.|Vé hồng xếp giữa bàn tay / Bến xa đã lọt vào ngay túi bà / Mảnh con theo suốt đường xa / Cháu xin gấp cánh con gà giấy chơi
+P|Hai dòng quanh dây neo.|Dây neo tết sợi đay vàng / Nước trôi còn buộc một hàng sóng ngang
+P|Lục bát tả con còng.|Còng con vác chiếc càng son / Qua chân cọc đá in tròn dấu sao
+P|Bốn câu cho chuyến đò quê.|Con đò chở chiếc nón mê / Vành nghiêng che một lối về bãi ngô / Gió lay những lá lau khô / Đò nghiêng như thể cái bồ đựng trăng
+P|Đôi câu bên ngọn đèn bến.|Đèn treo thức giữa hơi sương / Vệt vàng trải xuống con đường nước đêm
+@thu-vien
+A|Trả sách mượn nhiều người sao cho khỏi nhầm?|Kẹp mảnh giấy ghi tên chủ vào từng cuốn. Xếp sách theo từng người trên bàn, kiểm lại trang và bìa. Cho mỗi chồng vào một túi có quai khác màu. Để thiệp và dấu trang của từng chủ sách vào đúng túi. Đến khi trả hãy mở từng túi một.
+A|Góc sách lớp bé lộn xộn sau giờ đọc, chia việc sao?|Một bạn nhặt thẻ đánh dấu, một bạn gom sách úp trên bàn. Xếp truyện tranh vào hộp thấp để em nhỏ tự với tới. Cử một bạn nhìn lại kệ trước lúc đóng cửa.
+A|Xin gia hạn sách đang đọc dở sao cho lịch sự?|Xem ngày hẹn trả trên phiếu trước. Nhắn cô thủ thư: “Em còn hai chương cuối của cuốn ký họa. Cô xem giúp em có thể mượn thêm tới thứ sáu không ạ?”
+A|Sách bìa mềm dễ quăn trong cặp đi học.|Ép sách sát một tấm bìa phẳng có cùng khổ. Cho vào ngăn riêng với gáy hướng xuống dưới. Để bình nước ở túi bên hông cặp.
+A|Lập chỗ đổi sách ở hành lang chung cư thế nào?|Xin phép nơi quản lý rồi chọn kệ khô ngoài lối đi. Dán một tờ giấy ghi cách nhận và để sách lại. Xếp cuốn nặng ở tầng thấp, giữ mép lối đi trống.
+A|Ghi chỗ đọc dở mà không gấp góc sách mượn.|Cắt một thẻ giấy mỏng thấp hơn chiều dài trang. Ghi số trang và dòng cuối lên thẻ. Kẹp thẻ sát gáy vừa đủ để đóng sách phẳng.
+A|Sắp truyện theo bộ cho bé chưa đọc số thành thạo.|Dán chấm màu lên hộp đựng từng bộ. Xếp gáy theo thứ tự tập rồi vẽ sơ đồ chấm màu tương ứng trên kệ. Rủ bé lấy thử tập đầu và tự trả về chỗ cũ.
+A|Sách cũ hơi bụi trước buổi đổi sách, lau thế nào?|Khép sách lại để bụi khỏi lọt sâu vào trang. Dùng cọ mềm quét cạnh giấy hướng ra ngoài. Lau nhẹ bìa bằng khăn khô và để sách thoáng trước khi gói.
+A|Muốn chụp hai trang tư liệu mà giữ gáy sách nguyên.|Kê hai bên bìa để sách mở góc vừa phải. Đặt máy ngang mặt trang, dịch máy theo từng bên. Kiểm tra đủ chữ sát gáy trước khi trả sách vào kệ.
+S|Tả tiếng lật sách trong phòng vắng.|Một tờ giấy mỏng cứ dính mãi vào ngón út cô gái. Khi nó tách ra, căn phòng vang tiếng sột soạt dài hơn tưởng tượng. Bên ô kính, con ruồi vừa ngừng cọ hai chân trước. Cô khép ngón cái lên chỗ đang đọc, chờ nó bay đi mới lật tiếp.
+S|Viết cảnh tìm thẻ sách trong ngăn kéo.|Tay nắm bằng đồng lạnh buốt. Các tấm thẻ ố vàng nghiêng lần lượt qua ngón cái, phả lên mùi giấy cũ. Đến tên cuốn cần tìm, bà thủ thư dừng tay ngay một vết mực tím.
+S|Tả chỗ ngồi đọc bên cửa sổ.|Một ô nắng nằm vắt ngang đùi người đọc. Khi cậu giở trang, cái bóng của gân lá ngoài sân lướt qua câu văn như một nét gạch chì. Cốc nước bên cạnh vẫn còn nguyên hạt bụi nổi giữa. Đến khi nắng rút khỏi mép bàn, cậu mới với tay tìm cốc.
+S|Cảnh phục chế bìa sách rách.|Chị đặt gân lá chuối khô sang bên rồi gắp sợi chỉ sờn khỏi gáy. Miếng giấy dó mỏng đến mức lộ cả dấu vân tay bên dưới. Vệt hồ mới quét óng lên rồi tắt dần khi thấm vào giấy.
+S|Ghi ba câu lúc thư viện mở cửa.|Chùm chìa khóa khua ngoài hiên lát đá. Cánh cửa vừa hé, mùi sáp sàn cũ lùa ra lẫn với hương sữa đậu nành của cậu bé. Cậu ôm bình vào ngực và nhón chân bước qua.
+S|Tả một tấm thẻ mượn sách cũ.|Góc thẻ mềm nhũn ở chỗ có vết bấm tròn. Dọc hàng ngày trả sách, mực xanh nhường dần chỗ cho những con dấu đỏ. Sau lưng thẻ còn một phép cộng viết bằng chì tím.
+S|Một buổi đọc truyện cho trẻ trong sân.|Chiếc ghế mây kêu nhẹ khi cô cúi cho lũ nhỏ xem tranh. Một ngón tay dính nhựa mít đặt đúng lên chóp mũi con cáo. Cả đám trẻ ngồi yên cho đến lúc cô giả tiếng nó hắt xì.
+D|Bốn lượt ở quầy mượn sách.|– Cháu nhớ bìa xanh có con tàu nhưng quên tên. / – Tàu buồm hay tàu có ống khói cháu nhỉ? / – Có chú mèo đứng trên buồm ấy ạ. / – Vậy mình ra kệ truyện biển với cô nhé.
+D|Hai bạn cùng muốn đọc tập cuối.|– Cậu mượn trước đi, tớ chờ được. / – Hay tụi mình ngồi chung bàn đọc đến giờ về? / – Cậu đừng lật nhanh chỗ bản đồ nhé. / – Tớ lấy hai thẻ đánh dấu, mỗi đứa một màu.
+D|Ông nhờ cháu lấy sách trên cao.|– Ông nhớ gáy sách màu gì không? / – Màu gạch cua, có một khoanh bạc nhỏ. / – Đây rồi, cháu để lên gối ông nhé. / – Lấy cho cháu quyển tranh bên cạnh mà xem cùng.
+D|Cô thủ thư và bé trả sách đánh rơi.|– Cháu làm góc bìa bị gập, cô xem nè. / – Cháu vuốt nhẹ đoạn này cùng cô nhé. / – Lần sau cháu để thẳng trong túi cứng. / – Ừ, cô có miếng bìa vừa khéo cho cháu mang về.
+D|Một bạn đợi mẹ tan ca ở phòng đọc.|– Mẹ con nhắn còn phải chờ chút nữa cô ạ. / – Con muốn ngồi chỗ cũ có chú sóc trên rèm không? / – Dạ, con đọc nốt phần nó giấu hạt dẻ. / – Cô để đèn bàn sáng thêm cho con.
+D|Lời hai anh em chọn truyện cho bà.|– Bà thích nghe có tí chuyện buồn cười. / – Cuốn này có ông vua đánh rơi dép nè anh. / – Em cầm sách, anh mang kính của bà. / – Tối anh làm giọng vua, em làm giọng người bán dép nhé.
+D|Đối thoại khi phát hiện lá ép trong sách.|– Cậu đừng lật vội, có cái lá mỏng quá. / – Tớ lấy phong bì con cho vào nhé. / – Nhớ ghi số trang, biết đâu chủ nó quay lại. / – Tớ đem gửi cô trực quầy luôn.
+P|Lục bát bốn dòng về tấm thẻ đọc sách.|Thẻ con kẹp giữa trang vàng / Nằm im nghe bước chân nàng mọt qua / Đường cong in giữa nền hoa / Mọt men theo mép trang qua nét chì
+P|Lục bát cho bìa vải.|Bìa xanh bọc mép tơ sờn / Tay bà khép lại nét hờn mực xưa
+P|Hai câu về cửa phòng đọc.|Cửa lim hé mắt nhìn sân / Trẻ con nhón gót bàn chân nhẹ nhàng
+P|Đọc một cuốn sách bằng bốn câu lục bát.|Kệ cao nâng những dòng sông / Bàn tay vừa mở cánh đồng chạy ra / Bé ngồi dưới mái hiên nhà / Trên trang trâu đã đi qua mấy làng
+P|Lục bát khi ép lá.|Lá phong nằm giữa trang thơ / Mạch khô còn đỏ như bờ môi son
+P|Bốn câu cho người đọc muộn.|Đèn khuya rọi ngón tay gầy / Chữ như kiến nhỏ nối bầy qua trang / Mưa đêm gõ nhịp bên hàng / Ghế mây kẽo kẹt theo nàng gió nghiêng
+P|Lục bát về cọ quét sách.|Cọ mềm chạm gáy thơ xưa / Bụi bay lấp lánh nắng trưa giữa phòng
+@den-long
+A|Xách lồng đèn giấy trên xe buýt, che sao khỏi móp?|Đặt lồng vào hộp cao hơn cả quai xách. Lót miếng bìa dưới khung rồi thử nhấc hộp bằng cả hai quai. Chèn nhẹ quanh khung chân bằng giấy vo, chừa mặt giấy thoáng. Ôm hộp thẳng trên lòng để mép ghế khỏi tì vào nan.
+A|Giấy kiếng dán bị nhăn lúc làm sao năm cánh.|Trải giấy trên tấm phẳng sạch và cắt dư mép nhỏ. Phết hồ mỏng lên nan, dán lần lượt từ một cạnh ra hai bên. Chờ mặt đầu ráo mới lật khung dán mặt sau.
+A|Đo dây xách lồng đèn cho hai bé khác chiều cao.|Cho từng bé đứng thẳng và cầm thử cán khi lồng chưa lắp đèn. Rút dây tới lúc đáy lồng cách chân một khoảng thoải mái. Thắt nút rồi đánh dấu bằng sợi chỉ riêng cho mỗi bé.
+A|Nhắn xóm nhờ nhường lối cho đoàn rước đèn.|Ghi đoạn đường và khoảng giờ đoàn đi qua. “Tối nay lúc bảy giờ các bé đi từ sân tổ sang nhà văn hóa. Cô chú để giúp một lối trống dọc hàng rào trúc nhé.”
+A|Tổ chia đồ làm đèn cho cả lớp, chuẩn bị từng bàn ra sao?|Đếm số bạn rồi chia nan đã làm nhẵn thành từng bó. Mỗi bàn nhận một khay hồ, một xấp giấy màu và khăn lau tay. Để vài khung dự phòng ở bàn cô.
+A|Đèn dùng pin cất sau hội còn nguyên giấy, làm gì trước?|Tắt đèn và tháo pin rời theo hướng dẫn của hộp pin. Bọc khung bằng giấy sạch, tránh ép vào mặt giấy kiếng. Cất trong hộp khô có ghi phía trên.
+A|Tua giấy cứ rối vào nan khi đi rước.|Treo lồng lên rồi gỡ từng dải từ ngoài vào. Cắt bớt dải dài chạm tay cầm, vuốt phẳng bằng ngón tay khô. Đi thử một vòng ngắn xem tua còn vướng chỗ nào.
+A|Muốn trả khung đèn đã mượn mà gãy một thanh.|Chụp chỗ gãy rồi báo ngay cho người cho mượn. “Anh cho em xin cỡ nan để em thay đúng thanh này nhé. Nếu anh muốn tự chỉnh, em mang cả khung sang chiều nay.”
+A|Sắp mâm phá cỗ có nhiều đèn giấy trên bàn.|Đặt các đĩa ăn ở giữa để trẻ với tới dễ dàng. Treo đèn dùng pin lên cao hơn mâm, cố định dây gọn. Chừa một đầu bàn để những chiếc lồng vừa rước về.
+S|Tả chiếc đèn cá chép ở sân đình.|Vảy đỏ bằng giấy kiếng hiện rõ từng vệt hồ đã khô. Mỗi lần cậu bé bước hụt, con cá lại quẫy đuôi vào ống quần. Bên hông cá, một chấm khói bếp bám đen vừa bằng con ngươi. Vệt sáng hồng dưới đất bơi theo hai chân trần.
+S|Góc nhìn từ trong xưởng chẻ nan.|Mũi dao tách ống tre, sợi nan mở ra trắng ngà. Bàn tay ông miết dọc cạnh tre qua miếng vải dày. Dưới gầm bàn, con bé đã xếp nan thành bộ xương con bướm.
+S|Viết cảnh lồng đèn tắt giữa đám đông.|Con thỏ giấy bỗng xám ngoét giữa rừng đốm đỏ. Thằng bé đứng im, tai còn ù vì tiếng trống nhỏ. Từ phía sau có một con thỏ vàng ghé sát, soi sáng cả đôi tai mềm. Hai cái bóng tai thỏ chụm vào nhau trên chân tường.
+S|Tả mâm cỗ trăng dưới giàn nho.|Trăng chui qua kẽ lá, làm múi bưởi chỗ trắng chỗ xanh. Chú chó kết bằng tép bưởi xù bộ lông thơm ngát giữa mâm. Một hạt nhãn tụt khỏi hốc mắt, lăn tọt vào đĩa hồng.
+S|Cảnh dán mặt trăng bằng giấy bạc.|Mảnh giấy bạc chớp lóa khi dì lật cổ tay. Nếp gấp mảnh hằn lên má ông trăng thành một cái lúm. Đứa bé ghé môi thổi, hạt bụi hồ khô rụng xuống nền.
+S|Viết cảnh rước đèn đi qua vũng nước.|Mỗi chiếc đèn trên tay lại có một chiếc nữa nằm dưới vũng. Cậu nhỏ dừng chân, bóng con cua đỏ cũng đứng im. Một chiếc dép quệt qua làm càng cua vỡ ra từng mảnh sáng.
+S|Ghi lại khi trống hội ngừng.|Nhịp cuối đọng lại trong vành tai như tiếng ong. Bọn trẻ tản ra, tua đèn quệt những vệt màu dọc bờ tường. Trên vai người đánh trống có một mảnh kim tuyến không biết mắc từ bao giờ.
+D|Hai cha con sửa đèn kéo quân.|– Sao đoàn ngựa chưa chịu đi ba? / – Con coi cái trục có chạm vách giấy không. / – À, con ngựa cuối quệt đuôi vào thành. / – Con giữ cái vành, ba nắn đuôi nó lại.
+D|Đối thoại khi em nhỏ sợ lạc ở đêm rằm.|– Đông quá, em chẳng thấy dép mình đâu. / – Nắm vạt áo chị chỗ thêu quả chanh nhé. / – Chị đi chậm như con rùa giấy của em nha. / – Ừ, chị em mình theo sau đuôi rùa.
+D|Một bạn nhường que cầm đèn.|– Tay cậu đỏ lên vì cái dây nhỏ rồi. / – Tớ cầm thêm đoạn nữa là tới sân. / – Đổi qua que tre của tớ này, dễ nắm hơn. / – Vậy cậu xách hộ tớ túi bánh nhé.
+D|Lời ông với cháu đang tô mắt lân.|– Ông ơi, mắt trái con tô nhỏ quá. / – Cháu chấm thêm đốm trắng vào mắt nhỏ xem. / – Trông nó như đang nháy cháu đó! / – Thế giữ nguyên, để nó còn nháy cả xóm.
+D|Hai người đi tìm chiếc dép sau hội.|– Dép em màu cam, quai có hình vịt. / – Anh thấy một con vịt thò đầu sau chân trống. / – Đúng rồi, còn chiếc kia em cầm đây. / – Mang vào xem vừa không, anh soi đèn cho.
+D|Lời mời ông hàng xóm ra xem đèn.|– Ông đừng đứng sau cửa, ra bậc này với con. / – Mắt ông nhìn xa đâu còn rõ. / – Con mang đèn lại sát, ông sờ thử cái râu tôm. / – Ồ, râu làm bằng dây cước câu của ông đây mà.
+D|Cô giáo nhận chiếc đèn khung méo.|– Cô treo cái của con vào phía trong được không? / – Sao con muốn giấu con bướm này thế? / – Cánh bên trái nó cụp xuống rồi. / – Cô treo nghiêng cả con, giống nó vừa sà xuống hoa.
+P|Bốn câu nhìn bóng đèn cá chép.|Cá hồng bơi giữa hàng cau / Đuôi in lên vách một màu lửa đêm / Bà ngồi khép cửa bên thềm / Cá lùa đốm sáng qua đêm tóc bà
+P|Hai câu cho nan tre vót.|Nan tre mỏng tựa vành trăng / Tay ông uốn nhẹ trời giăng mái đầu
+P|Đôi vần về đèn ông sao.|Sao tre năm cánh nghiêng nghiêng / Bé mang một mảnh trăng riêng xuống đường
+P|Trống của em bé trong bốn dòng lục bát.|Trống con thắt dải lụa đào / Tùng dinh gọi cả trăng vào ngõ chơi / Vành trăng treo giữa lưng trời / Ngoài sân em đánh trống mời trăng sang
+P|Lục bát cho giấy kiếng.|Giấy xanh lọc ánh đèn vàng / Lòng bàn tay trẻ nở hàng lá non
+P|Bốn dòng nhìn trăng rằm.|Trăng nằm đáy giếng trong veo / Bé cầm cán gáo cúi theo bóng mình / Ngoài sân rộn tiếng trống đình / Đáy sâu soi tỏ một hình trăng con
+P|Đôi câu khi tan hội.|Đèn con gấp cánh bên hè / Tua hồng còn vướng nan tre rạng ngày
+@anh-chup
+A|Gửi ảnh rửa cho ông qua bưu điện sao khỏi cong?|Rửa và lau tay thật khô trước khi nhặt ảnh. Lồng ảnh vào túi giấy sạch, mặt ảnh tránh cọ nhau. Kẹp túi giữa hai tấm bìa cứng vừa phong bì. Ghi lời nhắn ở tờ riêng để nét bút khỏi hằn lên ảnh.
+A|Nhờ bạn gửi ảnh gốc của buổi họp lớp sao cho rõ?|Nêu đúng bức cần lấy để bạn khỏi lục cả buổi. “Cậu gửi tớ tấm cả lớp đứng cạnh cây sứ nhé. Tớ định rửa tặng cô nên cho tớ xin tệp gốc.”
+A|Chụp đồ gốm bán lại mà mặt men bị lóa.|Dời món đồ khỏi chỗ đèn rọi thẳng. Kê gần cửa có rèm mỏng rồi xoay nhẹ đến khi thấy rõ hoa văn. Chụp thêm một góc nghiêng để người xem thấy tình trạng lớp men. Giữ một tấm chụp thẳng dưới ánh sáng đó để người mua nhìn màu men.
+A|Chia ảnh chuyến đi có trẻ con thế nào để dễ tìm?|Tạo một thư mục theo ngày và điểm đến. Giữ các ảnh chụp liên tiếp thành cụm nhỏ, chọn một tấm sáng mặt cho album. Hỏi người nhà trước khi chia sẻ ảnh của các bé.
+A|Ép ảnh vào khung mà kính hay bám vân tay.|Rửa tay và lau khô trước khi bắt đầu. Cầm cạnh kính bằng khăn mềm, soi nghiêng xem có vệt mờ. Úp kính xuống tấm lót sạch rồi đặt ảnh vào từ mép.
+A|Định chụp chung bốn thế hệ trong nhà hẹp.|Chọn góc đủ sáng, kê ghế chắc cho hai cụ trước. Xếp người đứng vòng nhẹ về hai bên để ai cũng thấy máy. Chụp thử một tấm rồi phóng lên kiểm tra mặt từng người.
+A|Nhãn sau ảnh gia đình cũ sắp bong, ghi lại sao?|Đặt ảnh lên bàn rồi chụp cả mặt sau trước. Chép nguyên chữ đọc được vào tờ giấy rời, để trống chỗ còn nghi. Cất nhãn và ảnh chung một túi có số thứ tự.
+A|Mượn chân máy chụp ở nhà, lúc trả cần rà gì?|Đếm các bộ phận nhỏ theo ảnh khi nhận. Gấp chân đúng nấc, lau đất cát ở đế và kiểm tra miếng gắn máy. Cất túi phụ kiện vào ngăn có khóa.
+A|Gói album dày làm quà sao cho góc bìa khỏi lộ?|Cắt giấy rộng đủ ôm cả gáy trước khi gấp. Lót bốn góc bằng giấy mềm rồi gập nếp sát cạnh bìa. Buộc dây theo chiều ngang và lót tấm thiệp dưới nút.
+S|Ba câu trong tiệm ảnh thẻ cũ.|Phông xanh có một nếp gấp như đường chân trời. Bác thợ ảnh kéo cổ áo cậu bé thẳng lại, ngón tay phảng phất mùi thuốc lào. Đèn chớp lóe lên đúng lúc cậu kịp nuốt một cái.
+S|Tả bức ảnh đen trắng trong ví.|Mảnh ảnh mỏng hơn tờ vé tàu. Nếp ví cắt ngang con đường đất, ngay giữa hai đứa trẻ đứng chân trần. Ông vuốt lên mái tóc bạc trong ảnh, ngón cái gần che khuất cả người.
+S|Tả cảnh phơi ảnh giấy.|Dãy ảnh ướt đung đưa trên kẹp nhựa vàng. Trong khay nước, bóng người cầm máy kéo dài thành một vệt nhòe dưới đèn đỏ. Giọt cuối rơi khỏi tấm ảnh em bé nghe nhỏ như đầu kim. Ở tấm kế bên, người mẹ bế con cũng đang nghiêng đầu xuống.
+S|Nhìn bức ảnh vừa rơi khỏi album.|Tấm ảnh trượt úp mặt trên sàn, hở ra nét bút tím ghi mùa lụt. Mẹ lật lên, nhận ngay chiếc ghế dài đang nổi nghiêng trước ngõ. Bên góc ảnh còn vệt bùn khô như hạt cườm.
+S|Viết cảnh chụp đàn sẻ ở sân chùa.|Máy ảnh nằm im trên chiếc khăn gấp tư. Một con sẻ rúc mỏ vào cánh rồi rũ tơi lớp bụi vàng quanh chân. Tiếng bấm khẽ vang lên, nó chỉ ngoẹo đầu nhìn sang.
+S|Một cảnh em nhỏ nhìn qua ống ngắm.|Mắt trái bé nhắm tịt, má ép bẹt vào lưng máy. Qua ô vuông, cái mũi ông to hẳn khi ông ghé lại gần. Tiếng cười làm khung hình rung lên như mặt nước.
+S|Gợi cảnh soi phim âm bản.|Bố giơ dải phim lên ô kính đục. Những hàng cây bỗng trắng muốt còn bầu trời đen như nước mực. Ở rìa phim, một vết xước nhỏ chạy suốt ba mùa sinh nhật.
+D|Lời hai bà cháu chụp ảnh Tết.|– Bà muốn ngồi ở ghế có nắng hay ghế mây? / – Cho bà ngồi cạnh cái lu hoa súng. / – Bà nhìn vào bông đỏ con cầm nè. / – Chụp xong con ngồi đây với bà một tấm nhé.
+D|Hai bạn thử máy ảnh lấy liền.|– Tờ giấy trắng bóc, máy hỏng hả cậu? / – Khoan, cứ đặt nó xuống bàn đã. / – Tớ thấy cái tai của cậu hiện lên rồi! / – Còn cái mũ lệch của cậu hiện nhanh hơn mặt kìa.
+D|Bé nhờ bác chụp cho tấm ảnh đôi dép.|– Bác đừng chụp mặt cháu vội nhé. / – Cháu muốn lấy cả hai bàn chân à? / – Dạ, dép này tự tay ông cháu đóng. / – Cháu đứng vào vệt nắng để thấy rõ cái quai nào.
+D|Bốn lượt khi tìm ảnh tặng cô.|– Tấm cười to này tóc cô bị gió thổi. / – Cô hay vén tóc như thế mà, tớ thích tấm ấy. / – Vậy in thêm tấm cô đứng yên cho cô chọn. / – Tớ sẽ ghi ngày ở tờ thiệp kèm theo.
+D|Cha hướng dẫn con cầm máy.|– Sao cái cây ngã nghiêng hết vậy ba? / – Con nhìn thử cạnh khung với cạnh cửa. / – À, con chỉnh hai đường đứng sát nhau rồi. / – Bấm đi, ba đứng yên cho con đếm.
+D|Lời bác thợ ảnh với cụ khách.|– Tôi tháo kính ra trông lạ lắm chú à. / – Cụ cứ đeo, cháu dịch đèn qua đây. / – Giờ thấy rõ hai mắt chưa chú? / – Rõ cả cái nốt ruồi nhỏ của cụ rồi.
+D|Hai anh em xem ảnh hồi sơ tán.|– Anh đoán ai là đứa cầm cái rổ? / – Cái rốn lồi kia chắc chắn là anh rồi. / – Lật ra sau coi chữ má ghi đi. / – Trúng rồi, còn cái chân sau gốc chuối là em!
+P|Bốn câu lục bát khi soi dải phim.|Dải phim mỏng tựa cánh ve / Giơ lên còn thấy bờ tre ngược màu / Mái nhà đen dưới hàng cau / Trên phim lá trắng một màu mây trôi
+P|Cặp sáu tám về ảnh thẻ.|Ảnh con vừa lọt khuôn tròn / Mẹ cười má lúm vẫn còn như xưa
+P|Lục bát trước ống kính.|Mắt đen nằm giữa vòng đồng / Gom vào một thoáng mây hồng cuối sân
+P|Viết khổ lục bát về cái khung ảnh.|Khung tre đóng mộng bốn bề / Ôm con ngõ nhỏ lối về nhà xưa / Mặt tường mờ ánh ban trưa / Mái đầu sau kính đong đưa bóng rèm
+P|Hai dòng bên ảnh cưới.|Bông hồng cài áo năm nao / Màu phai còn nét tay trao nụ cười
+P|Bốn dòng lục bát xếp album.|Trang đen in dấu bàn tay / Mười năm tay ấy khéo may áo bà / Hình nghiêng bóng nhãn sau nhà / Cành cong chạm tóc mượt mà tuổi thơ
+P|Đôi câu về lần bấm máy.|Tách vang một tiếng ngoài đồng / Diều ai dừng lại giữa đồng mây bay
+@lo-banh
+A|Bánh mì mua về vỏ mềm do hấp hơi, xử lý thế nào?|Lấy bánh khỏi túi kín và đặt lên giá thoáng. Cắt riêng phần định ăn, phần để dành giữ nguyên ổ. Làm nóng lại một đoạn ngắn trong lò rồi kiểm tra độ giòn. Ăn ngay khi vỏ vừa se, ruột vẫn còn mềm.
+A|Vận chuyển bánh kem nhỏ khi hộp rộng hơn đế.|Đặt tấm chống trượt sạch dưới đế bánh. Chèn bìa vào khe giữa đế và thành hộp, tránh chạm mặt kem. Nâng hộp từ đáy bằng hai tay.
+A|Nhờ quán để riêng sốt cho bánh kẹp mang xa.|Dặn ngay trước khi quán xẻ bánh. “Chị gói phần khô vào bánh trước giúp em. Sốt chị cho vào cốc nhỏ có nắp để lúc ăn em mới rưới.”
+A|Mẻ bánh quy vừa nguội có chiếc giòn chiếc còn mềm.|Tách bánh theo độ dày rồi thử bẻ một chiếc mỗi nhóm. Nhóm đã giòn cho lên giá khô. Nhóm còn mềm nướng thêm ngắn từng lượt, canh sát mép bánh.
+A|Phân công nhào bột làm bánh cuối tuần với trẻ.|Người lớn đong sẵn nguyên liệu và trông phần lò nóng. Cho bé phần bột riêng cùng tấm lót sạch để vo hình. Đánh dấu góc khay đựng bánh của bé cho dễ nhận.
+A|Chọn hộp bánh ít ngọt làm quà, hỏi tiệm sao cho rõ?|Hỏi loại bánh có nhân gì và lớp phủ bên ngoài ra sao. “Mẹ em thích vị bùi, chị có mẫu nào ít đường phủ không? Chị cho em lấy mỗi vị hai chiếc để mẹ thử nhé.”
+A|Bột áo rơi đầy bàn lúc cán, gom sao đỡ bụi?|Dùng miếng vét bột kéo từng vạt bột khô về giữa bàn. Hót vào bát rồi mới dùng khăn hơi ẩm lau phần sót. Giặt khăn riêng cho hết bột trước khi phơi.
+A|Cất khuôn cắt bánh nhỏ hình sao, tim và lá.|Rửa sạch các góc khuất bằng cọ mềm. Hong khuôn úp nghiêng cho nước ở mép gấp chảy hết. Xếp lồng theo cỡ và cất trong hộp thấp để nhìn được hình.
+A|Bánh bông lan bị dính đáy khuôn, lấy ra sao?|Chờ bánh nguội bớt theo công thức. Lách dao mỏng quanh thành rồi úp khuôn lên giá có lót. Nếu dùng giấy nến, bóc chậm từng mép sát mặt bánh.
+S|Tả tiệm bánh trước giờ mở cửa.|Sau tấm kính còn mờ hơi nước, bánh mì nằm thành hàng trên vỉ. Vỏ bánh nguội dần kêu răng rắc như củi con. Bà chủ kéo rèm lên, mùi bơ chạy trước bà ra tận vỉa hè. Chú xe ôm phía đối diện gấp tờ báo lại, giơ hai ngón tay.
+S|Viết ba câu quanh tay người nhào bột.|Hai cổ tay lún sâu vào khối bột trắng. Mỗi lần lật bột, cái vòng bạc ở tay trái lại kêu keng vào thành thau. Mùi men phả lên ngai ngái như trái cây vừa chín tới.
+S|Tả nhát rạch trên ổ bánh.|Lưỡi lam kéo xéo, lớp bột áo mở thành một vệt da căng. Vào lò, vệt ấy tách rộng như miệng trẻ con cười. Rìa bánh bắt nắng trước, chuyển vàng sẫm dưới ngọn đèn. Cậu thợ lấy bánh ra, nghiêng ổ bánh bên tai nghe mép vỏ còn nổ lách tách.
+S|Mô tả quầy bánh tiêu ngày mưa.|Mấy hạt mè đậu lấm tấm trên lưng bánh mới phồng. Ngoài mái bạt mưa gõ ràn rạt, trong chảo dầu lại rì rào nhỏ hơn. Cô hàng trở đôi đũa, lật úp cái bụng bánh vàng.
+S|Phác buổi chia bánh ở trường làng.|Chiếc bánh bông lan cắt ra để lộ những lỗ tròn nhỏ xíu. Có em nhặt cả hạt vụn dính trên khăn, đặt lên miệng chậm rãi. Mùi vani theo bảng đen và bụi phấn vương hết phòng.
+S|Cảnh lau tủ bánh lúc tối.|Cô bán hàng hé hai cánh tủ cho mùi quế bay ra. Khăn ẩm đi đến đâu, đèn xe ngoài phố sáng rõ đến đó trên mặt kính. Góc trong cùng còn chiếc kẹp gắp, giữa hai hàm răng mắc đúng một hạt nho khô.
+S|Tả bánh tai heo trong lọ.|Mấy vòng xoáy nâu chen nhau sau thành thủy tinh dày. Chỉ cần lắc nhẹ, cả lọ đã reo lên như hộp nút áo. Em bé lựa miếng có cái tâm lệch hẳn sang bên.
+D|Cha con canh mẻ bánh đầu.|– Ba đừng mở lò vội, con chưa vẽ xong cái bánh lúc còn bé. / – Con xem qua kính, nó phồng lên rồi kìa. / – Con vẽ thêm một vòng ở ngoài nhé? / – Ba ghi giờ bên cạnh cho con so.
+D|Bốn lượt khi bạn nhỏ mua bánh cho em.|– Cháu cần cái mềm nhất trong khay. / – Em cháu vừa thay răng phải không? / – Nó còn đúng một cái răng cửa thôi cô. / – Thế cô chọn bánh ruột mịn, khỏi rắc hạt nhé.
+D|Hai chị em nặn bánh quy.|– Cái này là thỏ hay là dép thế em? / – Là thỏ nằm ngủ, tai nó cụp xuống. / – Chị lấy tăm vẽ hai mắt nhắm nha? / – Vẽ thêm cho nó sợi râu ngắn ở đây.
+D|Đối thoại về ổ bánh cuối ngày.|– Cậu ăn nửa có cái chóp giòn đi. / – Còn cậu thích miếng nào nhất? / – Tớ muốn xé phần ruột chấm sữa. / – Thế để tớ rót sữa ra hai đĩa nhỏ.
+D|Ông thử món cháu vừa nướng.|– Ông đoán xem trong bánh có gì? / – Ngửi thì giống vỏ quýt nhà ông. / – Con bào có tí xíu mà ông cũng biết. / – Vì vân tay con còn thơm lúc đưa đĩa sang đây.
+D|Lời cô làm bánh với người nhận hàng.|– Hộp này để ngang, bên phải có bông kem cao. / – Tôi ôm dưới đáy thế này được chưa? / – Anh đợi tôi buộc thêm quai cho dễ mở cửa. / – Cảm ơn cô, tôi để ghế trước trống sẵn rồi.
+D|Khách quen trò chuyện ở quầy bánh mì.|– Hôm nay cô bỏ lá húng riêng ra à? / – Ừ, con bữa trước hắt hơi khi ngửi nó mà. / – Vậy cô cho ba con ít lá vào gói kia. / – Cô nhớ rồi, ổ của ba buộc dây xanh.
+P|Lục bát bốn dòng về khay lấy bánh.|Khay đồng đựng ổ bánh nâu / Hương men ghé cửa từ lâu chưa về / Gói nâu theo mẹ qua đê / Chỗ con đứng đợi gió về đã thơm
+P|Hai dòng về lò than.|Than hồng soi má em thơ / Bánh phồng như giấc trẻ mơ cuối ngày
+P|Hạt mè trên bánh, thử bốn dòng.|Nhón tay rắc hạt mè vàng / In trên mặt bánh hai hàng chân chim / Nướng xong em lại ngồi tìm / Dấu chân chim nhỏ đã chìm vào đâu
+P|Thơ lục bát tả cây cán bột.|Trục tròn lăn trắng sân con / Dấu tay ép xuống vẫn còn hình hoa
+P|Lục bát cho túi bánh nóng.|Túi nâu ôm nắng vào lòng / Bẻ đôi nghe vỡ một vòng giòn tan
+P|Bốn câu nhìn mẻ bánh đêm.|Đêm nghe bột nở bên lò / Mèo con ngồi cạnh rình vò sữa tươi / Tàn than bật đốm lửa cười / Bánh ra một mẻ vừa mười chiếc con
+P|Đôi vần tặng bé nặn bánh.|Bé vo cục bột thành trăng / Cắn nghiêng một góc in răng bé cười
+@buoi-cam-trai
+A|Xếp giỏ ăn trưa ngoài đồng cỏ thế nào cho gọn?|Cho hộp nặng nằm phẳng dưới đáy, để đồ cần giữ lạnh trong túi giữ nhiệt riêng. Xếp khăn trải và túi đựng rác trên cùng. Kẹp thìa đũa vào khăn để khỏi rơi dọc đường. Buộc một sợi dây màu lên túi đồ nguội để người mở giỏ nhận ra ngay.
+A|Cốc men mang đi cắm trại hay va vào nhau.|Bọc từng cốc trong khăn ăn sạch. Xếp cốc nằm cùng chiều rồi lèn khoảng trống bằng túi vải mềm. Đặt chúng ở ngăn ngoài dễ lấy khi dựng trại.
+A|Thảm ngồi cứ bị gió lật ở bãi cỏ.|Nhìn ngọn cỏ để biết gió đang tạt từ phía nào sang. Trải từ mép đón gió và nhờ một người giữ hai góc. Dùng ba lô hoặc chai nước đầy chặn các góc còn lại. Xem dưới thảm có đá nhọn trước khi mời mọi người ngồi.
+A|Nhờ bạn cho mượn đèn pin mà chưa biết loại pin.|Hỏi cả giờ lấy đồ lẫn loại pin trong một tin nhắn. “Chiều nay tớ ghé mượn chiếc đèn nhỏ nhé. Cậu chụp hộ ngăn pin để tớ mang pin dự phòng cho đúng cỡ.”
+A|Dọn rác sau buổi picnic với trẻ ra sao?|Phát túi riêng cho vỏ đồ ăn và chai có thể mang về dùng lại. Người lớn nhặt vật sắc, trẻ nhặt giấy bằng kẹp. Đi chậm một vòng quanh chỗ ngồi rồi buộc kín túi.
+A|Mang áo khoác mỏng trên ba lô mà gặp mưa bất chợt.|Cuộn áo khô vào túi kín trước khi buộc ngoài ba lô. Cài hai đầu quai để cuộn áo khỏi đung đưa khi đi. Nếu áo đã ướt, cất tách riêng đồ khô cho đến lúc phơi.
+A|Chia đồ dùng chung để không ai phải xách cả làn.|Liệt kê đồ nặng trước rồi ghép mỗi món nặng với vài món nhẹ. Hỏi từng người đoạn nào họ đi bộ xa nhất. Chốt danh sách và để lại ở điểm hẹn một túi trống để đổi vai xách.
+A|Cất dây lều sau chuyến đi sao khỏi thắt nút?|Gỡ dây từng sợi khi lều còn dựng để thấy đúng đầu nối. Lau sạch và hong khô rồi quấn hình số tám quanh bàn tay. Buộc nhẹ mỗi cuộn và cho vào túi riêng.
+A|Để đồ ăn dã ngoại khỏi bị kiến bu quanh.|Đặt hộp kín lên mặt bàn hoặc tấm kê sạch. Chia từng phần nhỏ ra đĩa, đậy nắp hộp chính ngay. Nhặt vụn rơi và dọn sạch nước ngọt bị đổ quanh chỗ ngồi.
+S|Tả cảnh căng bạt dưới hàng phi lao.|Tấm bạt no gió phập phồng như lưng cá. Mùi nhựa thông bám vào bàn tay đang nắm dây. Qua mép bạt xanh, trời trưa bị xén thành một miếng tam giác sáng lóa. Một cành phi lao cào khẽ lên góc trời ấy.
+S|Cảnh lấy bi đông từ đáy ba lô.|Bình nhôm lạnh lướt ra khỏi đám khăn đầy vụn cỏ. Nắp vừa xoay nghe khục một cái, mùi nước vối thoảng lên. Cậu nhỏ đưa môi uống rồi in một vệt nước hình bán nguyệt lên vai áo.
+S|Gợi bãi trại khi sương chưa tan.|Cỏ ép rạp thành những hình chữ nhật chỗ người ta vừa gỡ lều. Từ mũi giày bốc lên chút hơi trắng lẫn mùi đất mềm. Một con dế lồm cồm bò khỏi cái hõm do chân ghế để lại. Nó ngừng râu một lát rồi nhảy vào chỗ cỏ còn đứng thẳng.
+S|Tả bữa cơm hộp trên sườn đồi.|Nắp hộp vừa mở, trứng chiên thơm hơn cả lúc ở nhà. Gió tạt, một cọng tóc dính vào hạt cơm nơi khóe miệng con bé. Bên dưới sườn cỏ, chiếc xe khách nhỏ tí đang bò qua đèo.
+S|Viết ba câu về cái võng trống.|Võng dù xanh rêu vẫn đưa qua lại dù người đã bước xuống. Một chùm nắng lắc lư trong lòng võng như bị bỏ quên. Hai thân keo cọ vỏ vào dây nghe khô khốc.
+S|Tả lúc gom củi khô làm kỷ niệm lớp mỹ thuật.|Đám trẻ lựa toàn cành có chạc nom giống chân chim. Vỏ khô bong ra để lộ lớp gỗ vàng nhợt ám mùi nắng. Cô giáo buộc thành bó, đầu dây lòng thòng mắc một sợi cỏ may.
+S|Nhìn ngọn đèn trại từ trong lều.|Ánh đèn treo ngoài cửa in bóng chiếc ca lên vải bạt. Côn trùng lướt ngang làm cái bóng chớp liên hồi. Trong mền, bàn chân lạnh của thằng em lần mãi mới chạm được chân anh.
+D|Hai anh em chọn góc dựng lều đồ chơi.|– Chỗ này có tổ kiến, mình lùi ra nhé. / – Còn gần gốc cây cong kia được không? / – Anh sờ đất rồi, khô mà phẳng lắm. / – Em đem bốn cái cọc sang cho anh.
+D|Lời mẹ với bé đi bộ chậm nhất nhóm.|– Mẹ cho con đứng nhìn cái kén một tí. / – Mẹ báo với cô dẫn đường rồi, mình đứng sát mép này. / – Nó có sợi tơ ánh lên kìa mẹ. / – Con vẽ nó vào sổ, mẹ cầm bình nước cho.
+D|Bạn xin đổi việc khi dỡ trại.|– Tay tớ phồng, cuộn bạt hơi rát. / – Cậu giữ túi cọc, đưa dây đây tớ buộc. / – Tớ đếm đủ mười hai cái rồi nhé. / – Tốt, mình cất riêng cái hơi cong để về chỉnh.
+D|Trò chuyện quanh chiếc thìa bỏ quên.|– Em gói cơm kỹ mà quên thìa anh ạ. / – Anh có đôi đũa con trong bao đây. / – Còn anh ăn bằng gì? / – Anh lấy thìa lớn chia thức ăn, mình ngồi gần nhau.
+D|Hai người nghe tiếng dế ngoài lều.|– Cậu nghe bên phải hay bên trái? / – Ngay sát bình nước, mà tớ bật đèn nó lại im. / – Thôi tắt đi cho nó hát tiếp. / – Ừ, cậu kéo màn hé chút cho thoáng nhé.
+D|Nghe bé tặng ông một chiếc lá nhặt được.|– Ông cầm cuống nhé, lá giòn lắm. / – Cháu tìm ở đâu ra cái lá có cửa sổ này? / – Sâu ăn thành lỗ, con nhìn thấy trời qua được. / – Ông kẹp vào sổ, chừa cửa sổ cho nắng chui qua.
+D|Bạn đợi nhau lúc chụp hình cả nhóm.|– Còn Linh đang cột dây giày kìa. / – Mình hạ máy chút, cho bạn ấy kịp chạy lên. / – Tớ chừa chỗ giữa, Linh thấp nhất mà. / – Rồi, cậu vẫy cái mũ cho bạn thấy.
+P|Bốn câu thơ lục bát trên đồi cỏ.|Đồi xanh trải chiếu đón người / Sương trên lá cỏ bật cười dưới chân / Lúc về còn dấu người thân / Chỗ ngồi cỏ rạp in gần bên nhau
+P|Đôi câu chiếc ca đi trại.|Ca nhôm hứng nước ven đồi / Mây soi bóng núi rồi ngồi đáy ca
+P|Thơ về túi ngủ.|Túi bông khép một chồi xanh / Sáng ra nở tiếng chim oanh gọi đàn
+P|Một khổ sáu tám cho sợi dây lều.|Dây căng nối gốc cây già / Chạm tay nghe gió như là dây cung / Nắng trưa sa xuống một vùng / Ngón tay vừa chạm dây rung nhịp nhàng
+P|Hai dòng nhìn khói bếp xa.|Khói lam mọc phía chân đèo / Bên này một cánh diều theo nắng vàng
+P|Bốn dòng lục bát bãi cỏ ban mai.|Sớm nay tháo cọc bên đồi / Vết chân trên cỏ thành đôi dấu giày / Sương còn ướt lạnh bàn tay / Cài lên tóc bạn nhành may cuối mùa
+P|Lục bát cho người gấp võng.|Võng không còn bóng người nằm / Gấp tư vẫn thấy trăng rằm ở trong
+@mua-ngo
+A|Ô ướt mang vào phòng khách nhà người ta cất sao?|Rũ hạt nước ngay ngoài hiên, hướng ô ra xa người đứng cạnh. Hỏi chủ nhà chỗ để ô rồi dựng cho nước chảy vào khay. Về nhà mở ô hong khô trước khi gấp. Nếu chủ nhà có túi bọc ô, lồng đầu ô vào túi trước khi đi sâu vào nhà.
+A|Gói đôi giày vải khô đem tới trường ngày mưa.|Cho mỗi chiếc vào một túi sạch rồi ép bớt khí. Xếp tất khô trong túi kín riêng ở giữa hai giày. Để sẵn túi khác đựng đôi đang mang bị ướt.
+A|Sàn cửa ra vào lúc mưa dễ trơn, chia việc dọn thế nào?|Một người chuyển dép ướt lên khay có gờ. Người kia lau nước từ phía trong ra ngưỡng cửa và hong khô giẻ. Trải tấm thảm bám nền lên chỗ đã ráo. Cứ một lúc lại nhìn dưới đáy khay, đầy nước thì mang đổ. Cất dép khô riêng bên trong để chẳng ai phải bước tất xuống nền ướt.
+A|Nhờ bác bên cạnh cất hộ gối đang hong ngoài hiên.|Nhắn rõ màu vỏ và chỗ đặt gối. “Bác ơi, mưa vừa tạt qua hiên nhà cháu. Bác chuyển hộ đôi gối màu nghệ lên ghế trúc phía trong nhé.”
+A|Bìa vở vừa dính nước mưa, xử lý lúc còn ẩm.|Tháo vỏ bọc nhựa ra trước. Chèn giấy thấm sạch vào vài chỗ ẩm, thay giấy khi nó thấm no. Hong vở mở hé ở chỗ thoáng đến khi trang khô mới ép phẳng.
+A|Đặt giá để áo mưa ở ngõ nhỏ sao khỏi chắn đường?|Đo khoảng cửa mở và chừa đủ lối cho người dắt xe. Treo móc hướng vào tường, kê khay dài dưới gấu áo. Dọn áo đã khô vào tủ để nhường chỗ cho chiếc còn ướt.
+A|Em hay lấy nhầm áo mưa của anh ở trường.|Buộc miếng vải khác màu vào quai treo mặt trong mỗi áo. Ghi tên ở túi đựng bằng bút không nhòe. Lúc cất, gấp cả áo và túi vào cùng một ngăn.
+A|Cửa chớp hắt vài giọt lên bàn học khi mưa ngang.|Dời sách và đồ điện khỏi vùng bị tạt trước. Khép cánh phía đón gió, lót khăn ở bậu cửa để hứng nước. Khi mưa ngớt, mở thoáng và lau khô cả mặt dưới bậu.
+A|Vạt áo mưa đi bộ bị bùn bắn, phơi thẳng được chứ?|Xả bùn dưới vòi nhẹ trước khi vết bám khô cứng. Lau vạt áo bằng khăn mềm theo chỉ dẫn trên nhãn. Giũ nước rồi treo xòe cả hai mặt cho ráo.
+S|Tả mùi ngõ gạch khi mưa vừa bén.|Những viên gạch sẫm dần từ góc đầu hồi. Mùi đất nóng trộn mùi lá bưởi, bốc lên như ai vừa mở nắp nồi xông. Bà bán bánh rút chân vào thềm trước khi giọt to đầu tiên rơi trúng. Nửa viên gạch dưới gót bà còn trắng bệch.
+S|Tả giọt mưa ở đầu nan ô.|Nước chạy men theo đường chỉ rồi tụ lại ở đầu nan bạc. Mỗi bước chân làm nó run lên một lần. Đến bậc cuối, giọt rơi xuống đúng hình chiếc ô in trên vũng.
+S|Cảnh trẻ con gấp thuyền giấy ngày mưa.|Ngón cái miết gáy thuyền xuống nền xi măng mát. Mũi thuyền vừa chạm rãnh đã bị dòng nước đẩy ngang vào cọng rác. Cậu anh lấy que tách cọng rác, chiếc thuyền chao nhẹ rồi đi.
+S|Tả mái hiên lợp tôn giữa trận rào.|Tiếng hạt lớn dội xuống tôn át mất nửa câu gọi cửa. Nước đổ qua máng thành một dải rèm trắng. Bên trong, ấm trà vẫn lặng im trên cái khăn ô vuông xanh.
+S|Phác cảnh cô bé xỏ ủng vàng.|Ống ủng nuốt cả gấu quần ngủ có hình quả mận. Cô bé dậm thử lên vũng nông, giọt bùn bắn thành vòng ngang bắp chân. Tiếng cười bật ra theo tiếng nước óc ách trong rãnh.
+S|Gợi cảnh mưa ngừng trên dây điện.|Một hàng giọt nước treo cách đều trên dây đen. Chim sẻ đáp xuống, cả hàng rụng lộp bộp lên thùng thư. Ngoài chái bếp có người thò tay ra thử rồi mới bước xuống thềm.
+S|Tả lối chợ qua tấm áo mưa trong.|Sau lớp nhựa lấm tấm, đèn xe tách ra thành những chấm cam. Bà cụ nắm mép mũ kéo khỏi trán, nghe mùi lá húng từ chiếc làn ủ kín. Cái dép lỏng quai kêu bẹp một tiếng ở ngã rẽ.
+D|Một bạn nhỏ chia ô ở cổng trường.|– Cậu đi bên phải tớ nhé, cặp cậu thò ra rồi. / – Thế vai trái của cậu lại ướt. / – Mình đi chậm và nghiêng ô về giữa. / – Tớ xách hộ ống tranh cho cậu dễ cầm cán.
+D|Hai chị em hong tóc ở bậc cửa.|– Chị ngồi xuống, em với không tới gáy. / – Em lấy chiếc khăn có con gấu ấy. / – Tóc chị còn nguyên một chiếc lá dính đây. / – Để chị cài nó lên tóc em cho đủ đôi.
+D|Nghe bà gọi cháu từ hiên mưa.|– Cháu vớt hộ bà cái gáo đang trôi kia với. / – Nó mắc ở chân chậu rồi bà ơi. / – Chờ nước rút, đừng thò tay qua hàng rào. / – Vậy cháu kê ghế cho bà ngồi ngắm nó làm thuyền.
+D|Bạn rủ nhau ở lại dưới mái chờ.|– Cậu rét thì kéo khóa áo lên một nấc. / – Khóa kẹt vạt áo rồi, cậu soi giúp tớ. / – Đây, tớ giữ vạt, cậu kéo xuống từ từ. / – Được rồi, mưa ngớt mình hẵng chạy ra nhé.
+D|Mẹ giải thích tiếng động trên mái.|– Có ai ném sỏi lên nhà mình hả mẹ? / – Là giọt nước rơi từ cái tàu dừa đấy con. / – Con đặt cái thau ở cửa nghe thử nha? / – Đặt trong hiên thôi, mẹ cầm quai kia cho.
+D|Hai người hàng xóm đổi lại ô.|– Cán ô tôi khắc chữ L ở dưới cơ. / – Chị lật cái này lên xem, tôi thấy có nét xước. / – Đúng rồi, còn cái kẻ xanh của anh đây. / – Về tôi buộc cái nơ vào cán cho hai nhà dễ nhận.
+D|Chú giữ cổng cho bé mượn áo mưa.|– Nhà cháu qua hai con hẻm nữa chú ạ. / – Áo nhỏ treo phía trong vừa người cháu đấy. / – Mai cháu giặt khô mang trả nha chú. / – Mai gặp mưa thì cứ mặc sang trường luôn.
+P|Bốn dòng theo máng xối bằng tre.|Máng tre dốc nước nghiêng trời / Con thuyền lá mít xa rời bậc sân / Em ngồi nhặt lá tần ngần / Thả thêm chiếc nữa ghé gần thuyền anh
+P|Lục bát tả ủng mưa.|Ủng vàng dẫm vũng nước nâu / Gấu quần hứng cả ao sâu về nhà
+P|Hai dòng cho chiếc ô cũ.|Ô đen hé một vành cong / Mưa khâu chỉ bạc qua lòng ngõ quen
+P|Tả bậu cửa sau mưa bằng bốn dòng.|Bậu vôi in vết chân chim / Mưa vừa tắt tiếng đã im cả vườn / Con chim giũ cánh ven vườn / Nước văng mấy giọt ướt sườn chậu lan
+P|Đôi câu về thuyền lá.|Lá bàng chở cuống hoa rơi / Lênh đênh tới tận chân trời rãnh con
+P|Bốn câu lục bát khi tạnh mưa.|Mưa ngưng trước cửa nhà ai / Em nghiêng vành nón đổ hai lá vàng / Một con ốc nhỏ bò ngang / Đội trên lưng cả cây bàng bé con
+P|Lục bát dưới tàu dừa.|Tàu dừa trút giọt sau cùng / Mảnh sân gạch rỗ bỗng rung tiếng đàn
+@hang-hoa
+A|Mang bó cúc đi chúc mừng bằng xe buýt sao khỏi gãy?|Bọc phần gốc bằng khăn giấy ẩm rồi phủ túi nhỏ quanh chân cành. Ôm bó đứng, quay đầu hoa về phía khoảng trống trước ngực. Đặt bó nằm ngang chỉ khi có mặt phẳng đủ dài. Nếu xe đông, đứng sát một bên thành xe và giữ quai vịn bằng tay kia.
+A|Bó hồng mới nhận còn lá ngập nước trong bình.|Lấy hoa ra và bỏ những lá nằm dưới mặt nước. Rửa bình, châm nước sạch rồi cắt lại gốc bằng kéo bén. Cắm thưa để nhìn được mực nước mỗi sáng.
+A|Gom cành hoa sau buổi liên hoan để chia cho khách.|Chọn cành còn chắc và nhặt lá dập ra trước. Chia theo chiều cao, buộc lỏng thành từng bó đủ cầm một tay. Quấn giấy quanh chân cành trước lúc trao.
+A|Nhắn tiệm hoa xin bó vừa giỏ trước xe.|Đo miệng giỏ và gửi số đo cho tiệm. “Chị bó giúp em dáng thấp, gọn trong giỏ mây này nhé. Em đến lấy nên khỏi cần hộp cao.”
+A|Bình miệng rộng làm mấy nhánh lay ơn cứ xòe ra.|Chọn bình nặng và đủ cao để đỡ thân. Đan lưới bằng băng dán trên miệng bình khô hoặc đặt lõi cắm hoa vào trong. Luồn từng cành qua ô riêng rồi chỉnh độ nghiêng.
+A|Bó hoa giấy gói quá nhiều lớp, gỡ sao giữ được nơ?|Đặt bó nằm nghiêng trên bàn sạch, nơ quay lên trên. Luồn ngón tay nới vòng thắt ngoài trước rồi lần đến dây buộc cành. Cuộn riêng nơ và gấp giấy còn lành để dùng lại.
+A|Phấn hoa rơi trên mặt tủ bóng, lau thế nào?|Đặt tờ giấy bên dưới vùng có phấn. Dùng cọ mềm quét nhẹ hạt phấn sang giấy, tránh chà lan rộng. Lau lại bằng khăn mềm theo chiều vân gỗ.
+A|Xin thêm một cành lá khi mua bó hoa tặng thầy.|Nhìn bó từ phía trước xem chỗ nào còn trống. “Cô cài giúp cháu một nhánh lá ở phía quai giấy này nhé. Cháu cầm thử xem có che mất bông trắng không.”
+A|Làm thẻ tên cho nhiều lọ hoa trong buổi họp mặt.|Cắt thẻ cùng cỡ nhưng ghi tên từng bàn bằng chữ đậm. Buộc thẻ vào cổ lọ, quay mặt chữ ra lối đi. Đặt lọ xuống bàn đúng tên rồi mới chỉnh hoa.
+S|Phác cảnh tước gai hồng ở chợ sớm.|Đôi găng tay da đã sẫm đen ở đầu ngón. Chị kéo dụng cụ dọc cành, lá và gai lách tách rơi xuống tờ báo cũ. Một cánh hồng mắc ở cổ tay áo như mẩu giấy hồng ai vừa dán.
+S|Tả xô hoa huệ trong gian tối.|Hoa trắng đến mức nhìn thấy trước cả cái xô thiếc. Mùi huệ đậm dần khi cô hàng kéo rèm che nắng xuống. Trong làn nước đục có một cánh hoa úp mặt sát thành xô.
+S|Tả buổi bọc sen bằng lá.|Mỗi nụ sen được đặt nằm giữa hai bàn tay xanh mùi lá. Cô gái cuộn mép lá vòng theo búp hồng, ghim cuống bằng sợi lạt tươi. Mặt lá xám bạc giữ nguyên dấu ngón trỏ hơi ướt. Chị lau tay lên tạp dề, vết ngón tay vẫn còn trên lá.
+S|Viết cảnh lựa hoa mào gà.|Bà vuốt nhẹ chóp hoa, lớp nhung đỏ không để lại màu trên da. Mấy hạt đen bé như hạt cát văng lên miếng vải trắng lót bàn. Bà nhặt một hạt gói riêng vào góc khăn tay.
+S|Tả một bình đồng tiền có bông bị nghiêng.|Cuống hoa bẻ góc ngay dưới chiếc đài xanh. Bông đỏ sà xuống ngang miệng bình như muốn soi gương. Con bé kê chiếc đũa cũ vào trong, cái đầu tròn từ từ ngẩng dậy.
+S|Ghi cảnh người bán thu dọn lá rụng.|Mặt sạp đầy những mẩu lá răng cưa và đầu cuống dập. Bác gom bằng chổi rơm ngắn, đống lá bốc mùi xanh cay. Dưới tấm bạt xanh còn một bông thạch thảo nguyên cả nhụy vàng.
+S|Tả bó violet trên xe sớm.|Túm hoa tím thò ra khỏi giấy báo in kết quả bóng đá. Bánh xe lăn qua vệt nước, giọt bùn dính đúng con số ở góc tờ báo. Hoa vẫn rung rinh trên đầu gối người ôm.
+D|Hai chị em cắm hoa cho mẹ.|– Em để bông thấp này ở đâu thì đẹp? / – Cắm sát bên miệng bình cho mẹ thấy khi ngồi xuống. / – Còn bông cao nhất che cả khung hình rồi. / – Chị xoay bình một chút, em nhìn lại coi.
+D|Bốn lượt ở tiệm hoa ngày thường.|– Hôm nay có dịp gì mà cháu chọn cúc vàng? / – Nhà cháu mới kê cái bàn cạnh cửa sổ. / – Thế cô cắt thấp cho vừa tầm ăn cơm nhé? / – Dạ, con muốn bà vẫn nhìn thấy con qua lọ hoa.
+D|Người cắm hoa nhờ bạn giữ dây.|– Cậu ấn đầu ngón tay ngay nút này nhé. / – Tớ buông ra là bó hoa xòe mất hả? / – Chờ tớ luồn cái nơ xong là được. / – Xong chưa, con bọ rùa đang bò lên tay tớ này.
+D|Đối thoại khi tặng cô bạn một cành cẩm chướng.|– Tớ mang có một cành, quai túi tớ nhỏ quá. / – Vừa cái chai mực rỗng trên bàn tớ đấy. / – Để tớ rửa sạch chai rồi cắm giúp. / – Cậu để luôn chiếc lá cong ở dưới nhé.
+D|Bà bán hoa cho bé lựa một nhánh.|– Bà ơi, con chỉ có từng này tiền thôi. / – Con tính mua tặng ai mà ngắm kỹ thế? / – Tặng em con, nó thích bông bé xíu. / – Thế chọn cành trắng này, còn nhiều nụ cho em chờ.
+D|Lời hai người đang chở hoa tới nhà dưỡng lão.|– Tới cổng rồi, anh đỡ mấy cái xô trước. / – Em giữ xe đứng thẳng giúp anh nhé. / – Mình dành bó thơm nhẹ cho bàn gần cửa sổ. / – Anh nhớ, lần trước các cụ ngồi đánh cờ ở đó.
+D|Con hỏi bố về nhành hoa héo.|– Sao bố còn giữ cái cuống nâu này? / – Hôm con tập đi, con bứt nó cho bố. / – Để con kiếm cho bố bông mới. / – Con ngồi xuống đã, hai bố con ép cả đôi vào sổ.
+P|Bó sen ở phố trong bốn dòng thơ.|Lá xanh bọc một làn hồng / Hương len kẽ lạt thơm nồng phố trưa / Bên đường một chiếc quang thưa / Qua rồi còn đọng giọt mưa trên hè
+P|Lục bát cho hoa huệ đêm.|Huệ thơm rót trắng gian nhà / Người ngồi chưa nói hương đà ghé môi
+P|Bốn dòng về đóa cúc nhỏ bằng cúc áo.|Cúc con tròn chiếc khuy vàng / Đính lên tà lá một hàng nắng non / Mẹ cài trước ngực cho con / Cài thêm một chiếc cúc tròn sau lưng
+P|Đôi câu về gai hồng.|Gai cong giữ vạt tơ mềm / Hoa chưa kịp tặng đã thêm sợi hồng
+P|Lục bát về mâm hoa cau.|Hoa cau rụng xuống mâm đồng / Mỗi bông trắng một khúc sông đêm rằm
+P|Bốn dòng thơ buộc bó hoa.|Lạt mềm buộc bó lan thơm / Cành nghiêng chạm chiếc nón rơm mẹ cầm / Mẹ đi gót nhỏ êm thầm / Mùi lan còn đậu ngang tầm cửa con
+P|Đôi vần quanh bình lay ơn.|Kiếm xanh dựng cạnh rèm thưa / Nụ son thắp lửa sớm trưa trong bình
+@don-nha
+A|Dán nhãn thùng chuyển trọ sao cho tới nơi khỏi bới tung?|Ghi phòng đến trên cả nắp lẫn một mặt bên. Dưới tên phòng, liệt kê ba món cần lấy trước. Đánh dấu thùng có đồ dễ vỡ bằng miếng giấy màu thật rõ. Chụp lại nhãn trước khi khuân. Có chiếc thùng quay mặt chữ vào tường thì vẫn tra được nó đựng gì.
+A|Lọ gia vị nắp bật xếp lên xe chuyển nhà thế nào?|Kiểm tra từng nắp rồi cho lọ vào túi kín riêng. Đặt đứng trong thùng thấp có vách bìa ngăn từng ngăn. Lót thêm khăn quanh thành trước khi nhấc cả thùng.
+A|Chuyển gương dài xuống cầu thang, bọc góc sao?|Bọc bốn góc bằng đệm mềm rồi kẹp bìa cứng hai mặt. Dọn lối trước và nhờ người thứ hai giữ đầu kia. Mang gương đứng nghiêng, dừng lại ở chiếu nghỉ để đổi tay.
+A|Nhắn chủ trọ hẹn trả chìa khóa và chốt số nước.|Gửi ngày giờ cụ thể cùng ảnh đồng hồ nước vừa chụp. “Chiều chủ nhật cháu ghé lúc bốn giờ để cùng cô xem lại phòng. Cháu sẽ mang đủ hai chìa khóa và thẻ cổng.”
+A|Chuẩn bị túi mở đầu tiên ở chỗ ở mới gồm những gì?|Gom khăn mặt, quần áo thay, sạc điện thoại và đồ vệ sinh vào một túi sáng màu. Cho thêm cuộn giấy và chai nước ở ngăn ngoài. Mang túi theo người để vừa tới đã lấy được.
+A|Gói sách nặng sao cho dễ khiêng lên tầng?|Chia sách vào nhiều thùng nhỏ có đáy chắc. Xếp cuốn lớn nằm phẳng phía dưới rồi lấp khoảng trống bằng khăn nhẹ. Nâng thử từng thùng trước khi dán kín.
+A|Bộ điều khiển quạt và đèn dễ lạc lúc dọn nhà.|Tháo pin rời nếu phải cất lâu, để pin riêng đúng loại. Bọc từng điều khiển và ghi tên thiết bị lên túi. Đặt mọi túi vào một hộp phụ kiện có danh sách bên ngoài.
+A|Chậu cây cao vừa cửa nhưng cành dễ mắc, xoay sao?|Buộc gom cành lỏng bằng dải vải mềm, tránh ép ngọn non. Đo lại chiều rộng bó cành với khung cửa. Một người giữ thân chậu, người kia dẫn cành qua từng phía.
+A|Nhờ mấy bạn đến phụ dọn phòng mà không muốn phiền lâu.|Nêu phần việc và khoảng thời gian cần giúp. “Sáng thứ bảy tớ cần hai tay khiêng cái bàn từ tầng hai xuống xe. Các cậu ghé lúc chín giờ, đồ nhỏ tớ đóng xong trước.”
+S|Tả căn phòng sau khi dỡ hết tranh.|Trên tường còn bốn hình chữ nhật xanh hơn màu vôi chung quanh. Đầu đinh trơ ra vướng một sợi len đỏ. Khi chị kéo chiếc ghế cuối cùng đi, tiếng chân ghế bỗng vang gấp đôi. Chị gọi với xuống cầu thang, nghe giọng mình dội trở lại từ bức tường trống.
+S|Mùi căn nhà vừa mở cửa lại.|Mùi gỗ ủ lâu ngày ùa ra trước luồng gió. Mẹ lần tay trên bậu, nhấc được cả một vệt bụi mịn dài bằng gang tay. Ngoài bếp, then cửa phụ khẽ kêu như có người vừa về.
+S|Tả cái thùng đựng đồ chơi lúc chuyển nhà.|Hai tai thỏ bông thò qua khe nắp chưa dán. Lúc bố nhấc thùng, chiếc tàu hỏa bên trong bỗng ngân một tiếng chuông ngắn. Con bé chạy theo đúng thùng ấy suốt hành lang.
+S|Gợi cảnh dọn ra từ ngăn bàn cũ.|Từ khe ván rơi xuống hai hạt nhãn khô đét. Chị thổi bụi, nhận ra sợi thun đỏ đã chai cứng bên một chiếc khóa đồng tí tẹo. Trên ngăn kéo vẫn còn mùi bút sáp từ thuở chị học vỡ lòng.
+S|Viết cảnh mưa ngoài xe chở tủ.|Tấm bạt căng phồng ở chỗ có núm tủ chìa lên. Một dòng mưa trượt từ nóc bạt xuống thẳng vũng dầu loang. Người phụ xe vỗ hai cái lên thành thùng, tiếng trầm như gõ cửa nhà ai.
+S|Tả bữa cơm đầu trong phòng mới.|Nồi cơm đặt tạm trên chiếc ghế nhựa úp cạnh cửa. Hơi nóng mang mùi trứng kho lan vào bốn bức tường còn thơm vôi. Hai mẹ con dùng cái nắp thùng gỗ làm mâm, ngồi xếp bằng nhìn nhau.
+S|Phác cảnh treo tấm rèm đầu tiên.|Mẹ đứng dưới giữ hai đầu vải cho khỏi chạm đất. Bố luồn chiếc khoen cuối vào sào, tấm rèm màu mật ong đổ xuống che vệt xi măng. Ánh chiều trong phòng dịu hẳn như vừa được hạ giọng.
+D|Hai anh em chọn thùng đựng kỷ niệm.|– Anh đừng bỏ cái lon méo này nhé. / – Lon đựng ve hồi nhỏ của em phải không? / – Dạ, đáy còn dòng chữ anh viết sai tên em. / – Thế bỏ vào thùng của anh, để anh giữ cái chữ sai ấy.
+D|Bốn lượt lúc bà tới nhà mới.|– Cháu đặt ghế bà sát chỗ nghe tiếng chim đây. / – Sáng mặt trời rọi bên tay nào hở con? / – Bên phải, chỗ có cái chậu hẹ của bà. / – Vậy mai bà ngồi đây nhặt lá vàng cho nó.
+D|Bạn bè khiêng tủ qua ngưỡng.|– Cậu hạ đầu bên kia xuống một chút nhé. / – Tớ chạm bậc rồi, để tớ đổi tay. / – Được, tớ kê miếng gỗ bên dưới đợi cậu. / – Vững rồi, mình nhấc theo tiếng đếm của cậu nha.
+D|Mẹ dỗ con chia tay phòng cũ bằng hành động.|– Con muốn mang cái vạch đo cao theo. / – Mẹ áp dải giấy lên tường, con chấm từng vạch nhé. / – Cả vạch có dấu mũi thuyền cũng lấy hả mẹ? / – Lấy hết, cửa nhà mới vừa đủ treo dải này.
+D|Cô hàng xóm mang rổ sang chào.|– Tôi đem mấy trái su su nhà trồng sang đây. / – Cô ngồi ghế đẩu giúp cháu, bàn còn trên xe. / – Cứ dỡ đồ đi, tôi gọt sẵn cho một trái. / – Thế để cháu lục cái thùng có dao bếp ra.
+D|Đoạn thoại về chiếc chìa khóa mới.|– Anh xoay thử xem còn rít không. / – Nhích cánh cửa vào tí, chìa đi êm rồi. / – Em buộc cho anh cái tua bằng dây dù nhé. / – Lấy dây xanh, tối nhìn là biết chìa nhà mình.
+D|Lời hai mẹ con lau cửa lần cuối.|– Con lau bên thấp, mẹ lau ô kính trên cao. / – Mẹ ơi, con thấy mặt mình trong cửa lại rồi. / – Mình đứng chung vào đây, chào cái cửa cái nào. / – Tạm biệt nhé, mai có em khác tới vẽ hơi lên kính rồi.
+P|Viết bốn câu tả gian phòng mới dọn trống.|Tường vôi in dấu khung hình / Nắng qua cửa cũ thấy mình rộng thêm / Chừa nguyên chiếc móc trên thềm / Vẫn nghe áo mẹ rơi êm một tà
+P|Hai dòng về chùm chìa mới.|Chìa đồng chạm khóa ngân dài / Con mèo ghé mắt nhìn ai ghé nhà
+P|Cho thùng đồ chơi một khổ lục bát.|Thùng nâu ló chiếc tai dài / Thỏ con đi giữa ban mai phố phường / Xe qua chỗ rẽ đầu đường / Bé nghiêng đầu thỏ nhìn tường vôi xanh
+P|Cặp sáu tám quanh tấm rèm.|Rèm buông như suối tơ vàng / Cửa con ôm lấy một hàng lá xanh
+P|Đôi câu về bậc cửa mới.|Bậc thềm chưa vết chân ai / Mũi giày con vẽ sớm mai một đường
+P|Bốn dòng bữa cơm dọn nhà.|Nồi cơm mở giữa gian không / Mùi cơm thơm tới mấy chồng bát con / Thùng vuông thay chiếc mâm tròn / Ngồi nghe tiếng đũa gõ giòn bữa trưa
+P|Lục bát khi chào ngõ.|Ngõ quen ngoái lại hai lần / Chiếc xe chở cả dấu chân tuổi hồng

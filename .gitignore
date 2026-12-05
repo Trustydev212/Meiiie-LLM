@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.bin
+*.sqlite3
+*.sqlite3-*
+*.jsonl.gz
+runs/
+data/
+.env
+.venv/

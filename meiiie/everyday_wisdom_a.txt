@@ -1,0 +1,166 @@
+@nom
+Trời nồm, mẹ mở cửa đón gió mà gạch lại rịn nước. Nước ở đâu ra thế?|Không khí ấm ẩm lùa vào, gặp nền gạch còn lạnh thì hơi nước đọng xuống. Lúc ngoài trời vẫn ẩm, mẹ khép cửa rồi lau nền bằng khăn khô sẽ đỡ trơn hơn.|Bao giờ mẹ mở cửa lại được?|Khi ngoài trời khô hơn trong nhà, mở hai cửa cho gió xuyên phòng sẽ giúp nền ráo. Nếu vừa mở mà mặt gạch lại mờ nước thì khép lại đã.
+Máy hút ẩm chạy ở phòng khách, có nên mở hé cửa ban công cho thoáng?|Hé cửa lúc trời nồm khiến máy phải hút thêm hơi ẩm từ ngoài vào. Đóng cửa phòng trong lúc chạy máy, đến lúc không khí bên ngoài khô hơn thì thông gió.
+Lau sàn mấy lượt mà dép bà vẫn trượt, làm gì trước?|Dắt bà sang chỗ khô ngồi rồi thấm nước ở lối bà hay đi. Tạm cất tấm thảm mỏng dễ xô dưới chân.
+Quần áo phơi trong phòng ngủ ngày nồm cứ hôi, bật quạt đủ chưa?|Quạt giúp gió luồn qua lớp vải, nhưng hơi nước vẫn ở trong phòng kín. Vắt kỹ, treo các móc cách nhau và bật máy hút ẩm trong phòng phơi nếu có.|Chỗ nào lâu khô nhất để mình kiểm tra?|Sờ phần cạp quần, nách áo và túi lót trước khi gấp. Mấy chỗ vải chồng lên nhau có thể còn ẩm dù thân áo đã ráo.
+Giọt nước bám cả mặt ngoài cốc inox đựng đá, cốc bị rò à?|Đặt cốc lên đĩa khô rồi lau thành cốc. Nếu giọt mới xuất hiện đều quanh phần lạnh, đó thường là hơi ẩm trong phòng ngưng lại.
+@com
+Cơm bữa tối để nguyên trong nồi đã rút điện đến sáng, đem rang kỹ được chứ?|Mẻ ấy nên bỏ, dù hạt cơm còn thơm. Cơm để ấm lâu có thể sinh độc tố mà rang nóng lại vẫn còn.
+Nhà còn nửa nồi cơm mới nấu, cất sao để trưa mai ăn?|Xới cơm ra hộp nông cho tản nhiệt nhanh rồi cất lạnh, cố gắng trong vòng một giờ từ lúc nấu. Dùng trong 24 giờ và chỉ hâm phần sắp ăn.|Có cần đợi cả nồi nguội hẳn mới chia không?|Chia ngay lúc này sẽ nhanh nguội hơn. Đừng để nguyên khối cơm trên bếp đến tận lúc dọn xong nhà.
+Cơm nguội trong tủ mát, hâm lên mà giữa bát vẫn lạnh thì sao?|Đảo tơi phần giữa rồi hâm tiếp cho nóng bốc hơi đều cả bát. Ăn ngay khi vừa hâm xong.
+Trưa đã hâm hộp cơm một lần, tối hâm tiếp nốt có ổn?|Phần đã hâm thì đừng giữ để hâm lần nữa. Bữa sau dùng thìa sạch xúc riêng phần đủ ăn, phần cơm lạnh còn lại cất ngay.
+Mang cơm nguội đi tàu sáng đến trưa, túi vải thường có giữ được không?|Túi vải không giữ cơm đủ lạnh suốt mấy tiếng. Dùng túi cách nhiệt với túi đá đông để giữ lạnh liên tục, hoặc mua cơm mới ở nơi đến.|Sờ hộp hơi mát thì tính là đủ chưa?|Tay khó phân biệt mát với đủ lạnh để bảo quản. Nếu không giữ được cơm lạnh suốt đường đi, chọn món khô đóng gói cho chuyến đó.
+@bong
+Nước canh vừa bắn lên cổ tay, em định bôi kem đánh răng cho dịu.|Đưa cổ tay dưới dòng nước sạch mát ngay, làm mát đủ 20 phút. Kem đánh răng hay nước mắm đều không thích hợp cho vùng da vừa bỏng.|Cổ tay đang đeo vòng thì sao?|Tháo vòng nhẹ nhàng trước khi tay sưng, nếu vòng còn trượt ra được. Đừng cố kéo vật đã dính vào da.
+Ngón tay chạm nắp nồi nóng, áp viên đá cho nhanh hết rát được không?|Đá lạnh có thể làm da tổn thương thêm. Cho ngón tay dưới vòi nước mát chảy nhẹ trong 20 phút.
+Da chỗ bị nước sôi tạt nổi bóng, chọc cho xẹp có mau lành?|Giữ nguyên bóng nước, đừng chọc vỡ. Nếu bóng ở bàn tay, vùng khớp hoặc vết bỏng rộng, nên đi khám sớm.
+Áo dính vào chỗ bỏng khi bị đổ nước nóng, có nên lột ra?|Để phần vải dính nằm yên, làm mát chỗ bỏng bằng nước sạch mát chảy nhẹ trong 20 phút. Nhờ người đưa đi khám để xử lý phần áo dính.
+Sau khi xả mát vết bỏng, có thể quấn chặt gạc quanh tay để khỏi cọ không?|Phủ gạc sạch loại không dính, để lỏng vì tay còn có thể sưng. Nếu da trắng bệch, tê hoặc bỏng vòng quanh tay, đến cấp cứu ngay.|Chỗ trắng ấy chẳng đau mấy, có đợi được không?|Vết bỏng sâu đôi khi lại ít đau vì dây thần kinh đã tổn thương. Nhờ người đưa đi cấp cứu ngay cả khi cảm giác rát đã giảm.
+@mui
+Con bị chảy máu cam lúc ngồi học, bảo con ngửa mặt lên à?|Cho con ngồi hơi cúi về trước, bóp phần mềm hai cánh mũi liên tục 10 đến 15 phút. Con thở bằng miệng, máu chảy xuống miệng thì nhổ ra.|Mới ba phút con đòi buông tay xem hết chưa.|Giúp con canh đồng hồ và giữ nguyên lực bóp. Buông ra xem giữa chừng có thể làm chỗ vừa đông lại chảy tiếp.
+Bóp sống mũi cứng phía gần mắt mà máu vẫn nhỏ thì mình bóp sai chỗ à?|Dời ngón tay xuống phần mềm ngay trên hai lỗ mũi rồi bóp khép hai bên. Hơi cúi đầu, thở miệng và giữ yên 10 đến 15 phút.
+Bố chảy máu mũi nhiều, giờ choáng và đứng không vững.|Gọi cấp cứu ngay, đừng để bố tự đi. Nếu còn tỉnh, đỡ bố ngồi hơi nghiêng về trước và bóp cánh mũi trong khi chờ.
+Vừa cầm được máu cam, có nên xì mũi để tống cục máu ra?|Để yên cục máu đang bịt chỗ chảy. Trong ngày đầu tránh ngoáy hay xì mũi mạnh, kẻo máu lại rỉ.
+Em bóp cánh mũi đủ mười lăm phút mà vẫn chảy, có nhét khăn giấy sâu hơn không?|Đừng nhét giấy sâu vào mũi. Nhờ người đưa em đến cấp cứu, tiếp tục cúi nhẹ và ép phần mềm của mũi trên đường đi.
+@sot
+Bé mới sáu tuần đo nách được 38 độ, vẫn bú thì chờ sáng được không?|Đưa bé đi khám ngay vì trẻ dưới ba tháng sốt từ 38 độ cần được đánh giá sớm. Mang theo giờ đo và nói rõ bé bú, tiểu thế nào.
+Con sốt mà thở rút lõm dưới sườn, nên lau trán trước chứ?|Gọi cấp cứu ngay vì bé đang phải gắng sức để thở. Có người bên cạnh thì nhờ họ gọi trong lúc bạn ở sát con.|Con vừa ngủ lịm, gọi khó dậy.|Báo ngay với nhân viên cấp cứu rằng bé khó đánh thức. Theo hướng dẫn của họ và đừng cố đổ nước vào miệng bé.
+Bé bốn tuổi nóng người sau khi trùm chăn, sờ trán có biết sốt bao nhiêu không?|Sờ trán khó biết chính xác nhiệt độ. Bỏ bớt chăn dày, đợi ít phút rồi dùng nhiệt kế điện tử ở nách theo hướng dẫn của máy.
+Bé sốt vẫn tỉnh nhưng cả buổi uống ít, tã khô hơn mọi ngày.|Cho bé uống từng ngụm hoặc bú thường xuyên và liên hệ cơ sở y tế sớm vì bé có thể thiếu nước. Nếu bé lơ mơ khó gọi hoặc thở khó, cần cấp cứu ngay.
+Con sốt mấy ngày, lúc đi khám tôi hay quên kể diễn biến.|Ghi ngày bắt đầu sốt, nhiệt độ đã đo, giờ đo và những thay đổi về ăn uống, tiểu tiện. Ghi cả tên thuốc đã dùng rồi mang sổ theo.|Có cần dựng bé dậy liên tục để lấy đủ con số không?|Bác sĩ cần cả việc bé tỉnh táo và thở thế nào. Ghi những lần đã đo được, đừng trì hoãn đi khám chỉ vì sổ chưa đủ giờ.
+@ra_dong
+Quên bỏ cá xuống ngăn mát, giờ cứ ngâm nguyên buổi ngoài bồn cho tan đá?|Lớp ngoài con cá có thể ấm lên rất lâu trước khi lõi tan hết. Rã trong ngăn mát, hoặc dùng chế độ rã đông của lò vi sóng rồi nấu ngay.
+Gói thịt đang rã trong tủ lạnh rỉ nước hồng xuống rau sống.|Bỏ phần rau ăn sống bị nước thịt dính vào và làm sạch chỗ bị rỉ. Lần tới đặt thịt vào khay kín ở ngăn thấp nhất.|Rau ấy rửa qua vòi thật mạnh thì sao?|Nước bắn có thể mang chất bẩn sang chậu và thức ăn khác. Với rau định ăn sống đã dính nước thịt, bỏ đi là an toàn hơn.
+Rã đông thịt bằng lò xong có việc phải chạy ra phố, lát về mới nấu được không?|Một số chỗ đã ấm hoặc chín sơ trong lò, nên nấu chín ngay. Lần khác nếu chưa chắc giờ nấu, chuyển thịt xuống ngăn mát từ tối trước.
+Thịt đông thành tảng to, bữa nào cũng chỉ dùng một ít, xử lý từ lúc mua thế nào?|Chia thịt tươi thành từng phần vừa một bữa rồi bọc kín trước khi cấp đông. Dàn gói hơi dẹt cho dễ xếp và ghi ngày lên mép túi.
+Gói cá hút chân không ghi phải mở bao trước khi rã, có cần làm đúng không?|Mở bao như nhãn dặn rồi đặt cá trong khay sạch ở ngăn mát. Điều kiện kín ít ôxy khi rã đông có thể thuận lợi cho một số vi khuẩn nguy hiểm.
+@thot
+Thớt vừa thái gà sống, lấy mặt sau xắt dưa leo cho nhanh nhé?|Nước gà có thể dính cả cạnh thớt, tay và mặt bàn. Dùng thớt sạch riêng cho dưa hoặc rửa kỹ cả hai mặt cùng dao trước khi đổi món.|Tay cầm dao cũng phải rửa à?|Dầu và nước thịt dính được lên cán dao lúc cầm. Rửa cán cùng lưỡi rồi rửa tay trước khi chạm vào dưa.
+Đĩa đựng xiên thịt sống ban nãy dùng hứng luôn thịt đã nướng được chứ?|Lấy đĩa sạch cho xiên chín. Nước thịt sống còn trên đĩa cũ có thể làm bẩn lại cả mẻ vừa nướng.
+Gắp đồ lẩu sống và rau chín chung đôi đũa dài tiện quá, có sao không?|Để một đôi riêng gắp thịt sống và một đôi vớt đồ đã chín. Đánh dấu đầu đũa hoặc chọn hai màu khác nhau cho cả nhà dễ nhìn.
+Có cần xối nước rửa gà sống cho sạch vi khuẩn trước khi kho?|Rửa dưới vòi dễ bắn nước gà ra quanh bếp. Nấu chín kỹ và rửa tay, dao, thớt sau khi sơ chế mới giúp giảm nguy cơ lây bẩn.
+Thớt nhựa nhà tôi xước thành rãnh đen sâu, cứ chà mãi không sạch.|Đổi chiếc thớt nếu các rãnh đã sâu đến mức khó rửa. Thớt dùng xong dựng cho ráo hai mặt trước khi cất.|Dựng hai cái áp sát nhau có ổn không?|Chừa khe giữa hai mặt thớt cho không khí lọt qua. Hai mặt còn ẩm úp sát nhau sẽ lâu khô.
+@tu_lanh
+Sao sữa để ở cánh tủ mau ấm hơn chai nằm sâu bên trong?|Cánh tủ hứng khí ấm mỗi lần mở cửa. Đặt sữa cần giữ lạnh lên kệ phía trong và đóng nắp kín.
+Nhồi rau kín cả chỗ thổi hơi lạnh trong tủ có tiết kiệm điện hơn không?|Đồ chặn cửa gió khiến hơi lạnh khó đi khắp các kệ. Chừa một khoảng trống trước khe gió rồi dùng nhiệt kế tủ lạnh kiểm tra.|Nên đặt nhiệt kế sát chỗ phả gió à?|Đặt ở khu vực thực sự để thức ăn. Số đo ngay cửa gió có thể lạnh hơn chỗ hộp sữa đang nằm.
+Tủ lạnh cứ hở cửa vì hộp canh quá dài, hé tí xíu qua đêm có được không?|Đổi sang hộp vừa kệ để cửa ép kín gioăng. Khe hở nhỏ cũng khiến tủ nhận khí ấm suốt đêm.
+Mở tủ thấy nước canh đổ lên mép gioăng cửa, lau thế nào?|Mở nhẹ nếp gioăng, lấy khăn mềm thấm nước xà phòng loãng lau chỗ canh đọng. Lau lại bằng nước sạch rồi thấm khô trước khi đóng.
+Tủ lạnh còn chạy đèn nhưng sữa chỉ hơi mát, đèn sáng là đủ lạnh chứ?|Đèn chỉ báo tủ có điện. Đặt nhiệt kế ở kệ giữa, ngăn mát nên ở khoảng 4 độ C trở xuống và cần kiểm tra tủ nếu nhiệt độ cứ cao.
+@banh_moc
+Một đầu ổ bánh mì có đốm mốc, cắt bỏ đầu đó ăn nốt được không?|Bánh xốp nên sợi nấm có thể lan xa hơn vết nhìn thấy. Bỏ cả ổ, đừng ngửi sát đốm mốc.|Nướng giòn lại có cứu được ổ bánh không?|Nướng không bảo đảm loại được những chất nấm mốc có thể đã tạo ra. Dùng ổ mới cho bữa này.
+Hũ mứt mềm nổi mảng mốc mỏng, hớt mặt trên rồi đun lại được chứ?|Bỏ hũ mứt ấy vì mốc có thể đã lan xuống dưới bề mặt. Lần sau dùng thìa sạch khô và cất theo chỉ dẫn trên nhãn.
+Túi lạc nhà có mùi mốc, rang thơm lên làm muối vừng được không?|Đừng dùng mẻ lạc đã có mùi mốc. Rang ở bếp nhà không bảo đảm phá hủy độc tố nấm mốc.
+Bó bánh vừa ra lò còn nóng mà em buộc kín, sao túi đọng nước?|Hơi nước từ bánh bị giữ lại rồi ngưng trên mặt túi. Để bánh nguội trên giá sạch trước khi gói, nhất là khi định cất lâu.
+Để dành bánh mì cho mấy bữa sau, mỗi lần lại mở cả túi đông đá thấy phiền.|Cắt lát và chia theo bữa trước khi cấp đông lúc bánh còn tốt. Khi ăn chỉ lấy đúng phần cần hâm, túi còn lại đóng kín ngay.|Có nên ghi ngày cấp đông lên túi không?|Viết ngày ở chỗ dễ thấy rồi xếp túi cũ ra trước. Nhìn ngoài hai túi đông cứng thường khó biết túi nào cất trước.
+@trung
+Trứng sống vỡ trong túi đi chợ, em không biết nứt từ lúc nào.|Bỏ quả đã vỡ ấy vì không rõ phần ruột đã tiếp xúc với gì. Lau rửa chỗ trứng chảy và rửa tay trước khi làm tiếp.
+Thả trứng vào nước thấy chìm, thế là chắc chắn ăn sống an toàn hả?|Phép thử nổi chìm chủ yếu liên quan đến túi khí và độ cũ của trứng. Nó không cho biết có vi khuẩn gây bệnh hay không.
+Đập một loạt trứng thẳng vào tô bột rồi mới thấy quả cuối có mùi lạ.|Mẻ đã trộn với quả có mùi hỏng thì nên bỏ. Lần tới đập từng quả vào chén nhỏ, xem và ngửi bình thường rồi mới đổ vào tô chung.|Dùng chén đó đựng hành rắc lên bánh chín luôn được không?|Đổi chén sạch cho hành ăn ngay. Chén vừa đập trứng vẫn còn trứng sống bám quanh thành.
+Lòng đỏ trứng luộc có viền xanh xám, liệu trứng có nhuộm màu không?|Luộc lâu có thể làm lưu huỳnh ở lòng trắng phản ứng với sắt ở lòng đỏ, tạo viền xám xanh. Riêng dấu viền ấy chưa nói lên trứng bị hỏng.
+Để trứng trong hộp giấy chật chỗ, đổ hết sang rổ đặt cạnh cá sống trong tủ nhé?|Hộp giúp trứng ít va nứt và giữ được thông tin ngày trên nhãn. Xếp cách cá sống, nhất là chỗ nước cá có thể rỏ xuống.
+@hap
+Mở nắp xửng bánh, sao tay bị hơi nóng táp dù chưa đụng thành nồi?|Hơi nước gặp da sẽ ngưng lại và truyền thêm nhiệt. Dùng găng khô, hé mép nắp phía xa người để hơi thoát về phía trống.|Khăn ướt cầm nắp tốt hơn vì mát sẵn chứ?|Khăn ướt truyền nhiệt nhanh sang tay và nước trong khăn có thể nóng lên thành hơi. Đổi sang găng hoặc miếng nhấc nồi khô.
+Nước trong xửng cạn lúc nào không hay, đáy nồi nóng khét rồi.|Tắt bếp và chờ nồi nguội ở chỗ an toàn. Rót nước lạnh ngay vào đáy đang quá nóng dễ làm hơi bốc mạnh và nồi biến dạng.
+Hấp bánh mà giọt từ nắp nhỏ xuống làm rỗ mặt, giọt ấy từ đâu?|Hơi trong xửng gặp nắp mát hơn thì tụ thành nước. Chừa chỗ cho hơi lưu thông và tránh để nước sôi mạnh bắn vào khuôn.
+Em xếp bánh kín bưng hết lỗ xửng, tại sao mẻ này chín không đều?|Các lỗ bị che khiến hơi nóng khó len tới từng chiếc. Chừa khe quanh bánh, cần thì chia làm hai mẻ nhỏ.
+Để hộp nhựa mang về vào xửng hấp lại cho tiện được chứ?|Chỉ dùng hộp được nhà sản xuất ghi rõ thích hợp để hấp ở nhiệt độ đó. Nếu trên hộp không ghi rõ, chuyển đồ ăn sang đĩa chịu nhiệt trước.
+@nuoc_da
+Chai thủy tinh đổ đầy nước cho vào ngăn đá, sao cổ chai lại nứt?|Nước nở ra khi đông và chai đầy kín không còn chỗ nhường. Dùng hộp phù hợp để đông, chừa khoảng trống theo vạch hướng dẫn.|Lọc nước đá qua rây rồi bỏ vào trà được không?|Bỏ cả phần đá trong chai nứt. Rây bếp có thể để lọt mảnh thủy tinh rất nhỏ.
+Có phải viên đá tan trong cốc nước đầy sẽ luôn làm nước tràn?|Nếu đá nước ngọt nổi tự do trong nước ngọt, nó đã chiếm chỗ của một lượng nước có cùng khối lượng. Khi tan, mực nước hầu như giữ nguyên.
+Đi cắm trại, bọc đá vào khăn có làm đá tan nhanh vì khăn ấm không?|Khăn khô cách nhiệt, giúp nhiệt từ ngoài truyền vào chậm hơn. Để gói đá trong bóng râm, tránh mở ra xem liên tục.
+Khay đá có mùi hành dù em chỉ đổ nước lọc vào.|Đá và khay hở có thể ám mùi thức ăn trong ngăn đông. Rửa khay, đậy kín đồ có mùi và thử dùng khay có nắp.
+Muốn làm mát bình trà mà không pha loãng bằng đá thì làm sao?|Ngâm thân bình chịu nhiệt trong chậu nước mát rồi thêm đá vào chậu. Với bình thủy tinh đang rất nóng, để hạ nhiệt dần kẻo nứt.|Có cần để nước chậu ngập cả miệng bình không?|Giữ miệng bình cao hơn mặt nước và đậy hờ để nước ngoài không lọt vào trà. Khuấy trà bằng thìa sạch sẽ giúp nguội đều hơn.
+@am_can
+Đáy ấm siêu tốc có lớp trắng cứng, sao nhà dùng nước sạch vẫn bị?|Nước có thể chứa khoáng hòa tan, khi đun nhiều lần chúng bám dần lên đáy ấm. Xem hướng dẫn tẩy cặn của đúng loại ấm rồi súc kỹ trước khi dùng.
+Thấy cặn trong bình, lấy búi sắt chà mâm nhiệt được không?|Búi sắt dễ xước bề mặt và làm hỏng lớp phủ nếu có. Chọn cách tẩy cặn nhà sản xuất cho phép rồi lau bằng miếng mềm.
+Rửa xong cả đế điện của ấm dưới vòi, giờ cắm thử xem còn chạy không?|Cứ để đế ấm rút điện vì bên trong có thể còn nước. Hỏi nơi bảo hành cách kiểm tra trước khi dùng lại.|Lau chân tiếp xúc thấy khô rồi mà?|Bề mặt khô chưa cho biết khoang bên trong đã an toàn. Để đế riêng và nhờ nơi sửa kiểm tra.
+Đun nước quá vạch trên thân ấm, lúc sôi nước phụt lên gần tay.|Đổ bớt trước khi bật để mực nước dưới vạch tối đa và trên vạch tối thiểu. Khi nước sôi, bọt và sóng cần khoảng trống trong ấm.
+Nấu mì ngay trong ấm chỉ ghi dùng đun nước có tiện không?|Tinh bột có thể trào và bám vào bộ phận ngắt của ấm. Dùng ấm đun nước rồi rót vào tô hoặc nấu bằng nồi thích hợp.
+@binh_giu_nhiet
+Bình giữ nhiệt mới rót nước nóng mà vỏ ngoài nóng ran, có bình thường không?|Vùng sát miệng có thể ấm, còn cả thành bình nóng nhanh có thể do lớp cách nhiệt bị hỏng. Đặt bình xuống chỗ vững và hỏi nơi bán trước khi dùng tiếp.
+Sao bình giữ nhiệt dùng được cả cho nước đá lẫn nước nóng?|Lớp cách nhiệt làm chậm dòng nhiệt đi qua thành bình theo cả hai chiều. Nắp hở lâu thì đồ uống vẫn dần về nhiệt độ phòng.
+Bình bị rỉ nước trong cặp dù em đã vặn chặt hết cỡ.|Kiểm tra vòng đệm có bị xoắn, lệch rãnh hoặc nứt không. Thử lại bằng nước nguội trên bồn rửa trước khi bỏ bình vào cặp.|Không thấy vòng đệm đâu, nhét tạm giấy vào rãnh nhé?|Giấy sẽ ngấm nước và không làm kín đúng cách. Tìm vòng đệm đúng cỡ của nắp hoặc dùng bình khác khi mang đi.
+Trà để trong bình cả tối, rửa lòng bình rồi mà nắp vẫn có mùi.|Nếu hướng dẫn cho tháo gioăng, lấy ra rửa cả rãnh dưới gioăng. Hong khô từng phần trước khi lắp lại.
+Đổ nước có ga vào bình chỉ dùng cho trà, sao nắp bật mạnh thế?|Khí thoát khỏi đồ uống làm tăng áp suất trong bình kín. Chỉ đựng nước có ga bằng bình được thiết kế cho loại đồ uống ấy.
+@giat
+Áo mới màu đỏ, lấy gì biết có loang sang áo trắng lúc giặt không?|Thử chấm khăn trắng ẩm lên đường may khuất xem có dính màu. Dù thử chưa thấy loang, mấy lượt đầu vẫn nên giặt riêng theo nhãn.
+Khăn bông ra máy giặt cứ nhờn và nhiều bọt, cho thêm bột giặt có sạch hơn?|Dư chất giặt có thể bám vào sợi khăn. Xả lại mẻ này và đong theo hướng dẫn cho lượng đồ thực tế ở mẻ sau.|Máy chỉ có nửa lồng thì sao?|Dùng mức chất giặt dành cho mẻ nhỏ trên nhãn. Đừng lấy nguyên lượng của một lồng đầy cho vài chiếc khăn.
+Áo len treo ướt qua đêm dài hẳn ra, có cách phơi khác không?|Nước làm áo nặng và kéo giãn sợi khi treo. Ép nhẹ qua khăn rồi trải phẳng theo dáng áo nếu nhãn cho phép.
+Nhét chăn sát cứng cửa máy giặt, máy vẫn đóng được là vừa tải chưa?|Đóng được cửa chưa bảo đảm chăn có chỗ đảo và xả nước. Đối chiếu tải cho chế độ giặt chăn, dùng máy lớn hơn nếu chăn vượt mức.
+Dây rút quần cứ tuột hẳn vào cạp lúc giặt, mình làm sao trước khi bỏ máy?|Buộc lỏng hai đầu dây với nhau nếu cạp còn đủ rộng. Cài khóa kéo và cho đồ có dây dài vào túi giặt để bớt mắc vào áo khác.
+@giay
+Giày vải ướt mưa, đặt sát bếp than cho chóng khô được không?|Để xa bếp vì vải và keo có thể hỏng do nhiệt. Tháo lót, nới dây và hong nơi có gió.
+Giấy nhét trong giày đã sũng mà mũi giày vẫn ướt.|Thay giấy thấm khô, nhét vừa phải để còn đường thoát hơi. Khi đã bớt nước thì lấy giấy ra và hong thoáng.|Lấy báo in chèn vào đôi giày trắng được không?|Mực trên giấy báo ướt có thể dây sang vải trắng. Chọn giấy thấm không in hoặc khăn sạch sáng màu.
+Dép cao su ướt ít, sao đi trên gạch láng lại trượt ghê vậy?|Màng nước làm giảm độ bám giữa đế và gạch, nhất là khi rãnh đế đã mòn. Lau khô chỗ đi lại rồi kiểm tra mặt đế trước khi mang tiếp.
+Cất giày vừa chạy xong vào hộp kín luôn cho đỡ mùi ngoài phòng nhé?|Hơi ẩm bị nhốt trong hộp sẽ làm giày lâu khô và dễ có mùi hơn. Nới lưỡi gà rồi hong khô hẳn mới cất.
+Áo mưa gấp ướt bỏ chung ngăn giày hai hôm rồi, mở ra hôi quá.|Lấy từng món ra làm sạch theo nhãn và hong riêng cho ráo. Lau cả ngăn tủ, nếu không hơi ẩm còn đọng sẽ ám vào đồ vừa khô.
+@rau
+Rửa rau thơm xong nhét nguyên bó ướt vào túi, sao lá nhanh nhũn?|Nước bám trên lá và lá bị ép sát khiến bó rau dễ dập hỏng. Nhặt lá dập, để ráo rồi cất nhẹ tay trong ngăn mát thích hợp.
+Xà phòng rửa tay thơm, dùng rửa táo cho trẻ có sạch hơn nước không?|Xà phòng dùng cho tay có thể để lại chất không nên ăn. Rửa quả dưới vòi nước sạch và xoa nhẹ vỏ bằng tay sạch.
+Cắt dưa hấu xong mới rửa vỏ, vậy có ngược thứ tự không?|Dao đi qua vỏ có thể đưa chất bẩn vào phần ruột. Rửa và lau sạch vỏ trước khi bổ, dùng thớt sạch cho trái cây ăn ngay.|Nửa quả chưa ăn cứ úp lồng bàn hả?|Che kín mặt cắt rồi đưa vào tủ lạnh sớm. Lồng bàn ngăn ruồi nhưng không giúp dưa giữ lạnh.
+Rau héo có phải lúc nào cũng đã thối không?|Lá có thể héo chỉ vì mất nước. Nếu rau đã nhớt, mốc hoặc có mùi hỏng thì bỏ, đừng cố ngâm cho tươi lại.
+Sao để chuối chín cạnh trái bơ còn cứng, bơ lại mềm nhanh?|Chuối chín nhả khí ethylene có thể thúc quả bơ chín nhanh hơn. Kiểm tra mỗi ngày và tách ra khi bơ vừa độ ăn.
+@vi_song
+Hâm canh trong hộp đậy khóa kín, sao nắp phồng lên?|Hơi nước nóng tích lại trong hộp. Dùng đồ chịu vi sóng và hé nắp đúng hướng dẫn để hơi có đường ra.|Mở xong đưa mặt lại gần ngửi được chưa?|Để hộp vững trên bàn rồi mở nắp hướng hơi ra xa mặt. Hơi nóng phụt ra cũng có thể gây bỏng.
+Luộc trứng còn vỏ trong lò vi sóng có nhanh hơn nồi nước không?|Áp suất hơi trong trứng có thể làm trứng nổ, kể cả lúc vừa lấy ra. Chọn nồi nước để luộc trứng nguyên vỏ.
+Tô sứ có viền nhũ vàng cho vào lò vi sóng được chứ?|Viền trang trí có thể chứa kim loại gây tóe lửa. Chuyển đồ ăn sang tô ghi rõ dùng được trong lò vi sóng.
+Hâm hai phần canh đặc giống nhau, sao chỗ bỏng lưỡi chỗ lại nguội?|Vi sóng có thể làm nóng không đều, nhất là với món đặc. Dừng lại khuấy đều, hâm tiếp rồi để yên theo hướng dẫn trước khi ăn.
+Lò tắt rồi mà cháo trào khi vừa khuấy, bế con một tay hâm được không?|Đặt con ở nơi an toàn trước rồi mới lấy tô nóng. Dùng tô đủ sâu và đặt xuống mặt bàn chắc trước khi khuấy.
+@chao
+Chảo đang có dầu nóng, đổ đồ vừa rửa còn sũng vào sao bắn tung tóe?|Nước gặp dầu nóng hóa hơi rất nhanh, hất dầu ra ngoài. Thấm ráo mặt thực phẩm trước khi rán và hạ nhẹ từng miếng vào chảo.
+Chảo dầu bén lửa trên bếp, lấy ca nước tạt vào được không?|Đừng tạt nước hay bê chảo vì dầu cháy có thể văng rộng. Nếu còn an toàn, tắt bếp và trượt nắp kim loại vừa khít lên chảo, nếu lửa lan thì rời nhà và gọi cứu hỏa.|Đã đậy được nắp, hé xem lửa hết chưa?|Để nguyên nắp đến khi chảo nguội hẳn. Hé sớm đưa ôxy vào có thể làm dầu bùng cháy lại.
+Chiên đậu cứ dính, em lấy thìa kim loại cạo đáy chảo chống dính được không?|Dụng cụ kim loại dễ làm xước lớp phủ. Giảm nhiệt và dùng xẻng phù hợp với chảo để lật khi mặt đậu đã se.
+Cán chảo nhà mình hay thò hẳn ra lối đi cạnh bếp.|Xoay cán vào trong để người đi qua khỏi quệt phải. Chọn hướng không nằm trên ngọn lửa hoặc mâm nhiệt bên cạnh.
+Chảo vừa nhấc khỏi bếp có vết cháy, ngâm ngay dưới vòi lạnh cho dễ rửa?|Đặt chảo lên đế chịu nhiệt và chờ nguội bớt. Thay đổi nhiệt độ đột ngột có thể làm đáy chảo cong.|Đáy đã cập kênh, kê thêm miếng giấy lên bếp nhé?|Giấy gần nguồn nhiệt có thể bắt lửa. Đổi chảo đáy phẳng vừa mặt bếp để chảo đứng vững.
+@dien
+Ổ kéo dài cạnh chậu rửa bị nước bắn vào, em rút ngay bằng tay ướt được chứ?|Tránh chạm vào ổ và giữ mọi người xa chỗ ướt. Nếu tiếp cận được cầu dao ở chỗ khô an toàn thì ngắt điện, rồi nhờ người có chuyên môn kiểm tra.
+Phích cắm ấm nước có vệt đen và mùi khét, cắm lại cho biết hỏng đâu nhé?|Dừng dùng cả phích lẫn ổ đó. Ngắt nguồn an toàn rồi nhờ thợ kiểm tra vì tiếp xúc kém có thể sinh nhiệt.
+Dây nối chạy dưới thảm cho khỏi vướng mắt, làm vậy được lâu dài không?|Thảm che mất chỗ dây bị đè, sờn hoặc nóng lên. Đổi vị trí ổ hay bố trí đường dây gọn sát tường, tránh chỗ người dẫm.|Nếu phải băng qua lối đi trong buổi họp?|Dùng máng bảo vệ dây phù hợp ở chỗ khô và dễ thấy. Thu dây ngay khi xong việc.
+Ấm và bếp điện cùng cắm một ổ chia còn mấy lỗ trống, thế là ổ còn tải đúng không?|Số lỗ trống không cho biết công suất còn chịu được. Xem định mức của ổ và tổng tải, với thiết bị công suất lớn nên dùng nguồn phù hợp theo hướng dẫn.
+Rút sạc bằng cách giật dây ở giữa cho nhanh có sao không?|Lâu ngày lõi dây sát phích có thể đứt dù vỏ ngoài còn nguyên. Tay khô thì cầm thân phích để rút.|Chân phích bị lỏng lắc được thì ép sát tường dùng tiếp à?|Ngừng dùng chiếc phích lỏng. Nhờ thay đúng loại trước khi cắm điện lại.
+@than
+Mất điện, nhà định mang bếp than đang đỏ vào phòng kín cho ấm.|Để bếp than ngoài trời, xa cửa và chỗ ngủ. Than cháy có thể sinh khí CO không màu, không mùi, rất nguy hiểm trong phòng kín.|Mở hé ô cửa bé bằng bàn tay thì đủ không?|Khe cửa nhỏ không bảo đảm khí độc thoát hết. Đổi sang chăn ấm và giữ bếp than ngoài nhà.
+Cả nhà đau đầu chóng mặt khi đang sưởi than, phải làm gì đầu tiên?|Mọi người ra ngay nơi có khí trời rồi gọi cấp cứu từ bên ngoài. Đừng quay vào lấy đồ hay chờ tìm thấy mùi lạ.
+Than đã gần tàn, còn mỗi lớp tro xám thì cho vào nhà hong áo được chưa?|Than âm ỉ vẫn có thể sinh khí CO. Để lò ở ngoài trời và chọn cách hong áo không dùng than trong phòng.
+Máy phát điện để trong gara mở cửa có an toàn khi mất điện không?|Khí thải có thể tích trong gara rồi lọt vào phòng ở. Chạy máy ngoài trời xa cửa sổ, cửa ra vào và làm đúng khoảng cách trong hướng dẫn.
+Nhà có máy báo khói rồi, nó có kêu khi có khí than không?|Máy báo khói thường không phát hiện CO trừ khi ghi rõ tích hợp cả hai chức năng. Xem nhãn thiết bị và vẫn để nguồn đốt ngoài nơi ở.|Vì sao mình chẳng ngửi thấy CO?|Con người không ngửi được khí này. Mùi khói giảm không chứng tỏ căn phòng đã an toàn.
+@chattrua
+Nước tẩy clo còn ít, pha thêm nước lau bồn cầu cho mạnh được không?|Dùng riêng từng sản phẩm đúng nhãn. Nước tẩy chứa clo trộn với chất có tính axit có thể sinh khí độc.
+Vừa lỡ trộn hai chai tẩy, phòng tắm nồng hắc làm em ho.|Ra chỗ thoáng khí ngay và ngăn người khác bước vào. Nếu khó thở hoặc vẫn ho rát, gọi cấp cứu từ nơi an toàn.|Để em quay vào đổ thêm nước cho loãng?|Ở ngoài và nói rõ tên hai sản phẩm khi gọi trợ giúp. Đừng quay lại hít thêm hơi để tự xử lý hỗn hợp.
+Chai nước lau sàn mất nắp, san sang chai trà xanh rồi ghi bút dạ được không?|Chai đồ uống rất dễ bị người nhà cầm nhầm dù đã ghi chữ. Giữ hóa chất trong bao bì chuyên dụng có nhãn rõ và cất xa trẻ.
+Bé chạm tay dính nước tẩy rồi dụi mắt, em tìm chai nhỏ mắt trước nhé?|Xả ngay mắt bé dưới dòng nước sạch chảy nhẹ ít nhất 20 phút, nhờ người gọi cấp cứu hoặc cơ sở chống độc trong lúc xả. Mang theo nhãn sản phẩm, đừng tự nhỏ hóa chất khác vào mắt.
+Người nhà uống nhầm chất lau bếp, có nên móc họng cho nôn ra?|Gọi cấp cứu ngay và giữ vỏ chai để nhân viên y tế nhận diện chất. Đừng gây nôn vì chất ăn mòn có thể làm tổn thương thêm lần nữa.
+@tat_nuoc
+Nước rịn ngay dưới bồn rửa, nên kê xô hay vặn khóa trước?|Nếu van cấp dưới bồn ở chỗ khô an toàn, khóa van rồi đặt xô hứng phần nước còn rỉ. Lau khô và nhìn xem nước tiếp tục đến từ ống cấp hay ống thoát.|Van cũ vặn rất cứng, lấy kìm cố một chút nhé?|Đừng cố bẻ van vì có thể làm gãy cả đầu ống. Báo chủ nhà hoặc thợ để khóa nước ở vị trí phù hợp.
+Đêm không dùng nước mà đồng hồ vẫn nhích đều, có phải rò không?|Đóng hết vòi và kiểm tra cả máy giặt, bồn cầu có đang nạp nước không. Nếu đã ngừng hết mà đồng hồ vẫn chạy, ghi chỉ số và nhờ kiểm tra đường ống.
+Vòi kêu tách tách, để ca hứng qua đêm thấy gần đầy, có đáng sửa không?|Chiếc ca cho biết lượng nước mất thật dù mỗi giọt rất nhỏ. Báo thợ xem gioăng hoặc van, dùng chỗ nước hứng phù hợp để lau nhà.
+Rỉ nước trên trần gần đèn, trải khăn lên chụp đèn cho đỡ nhỏ được không?|Tránh chạm đèn lẫn nước và giữ người khác ra xa. Ngắt mạch ở vị trí khô nếu làm được an toàn rồi gọi thợ điện cùng người sửa ống.
+Đi xa cuối tuần, em muốn người nhà biết van khóa nước nằm đâu.|Dẫn họ đến đúng van và dán nhãn dễ đọc ở cạnh. Chỉ cả lối đi tới van để khi có nước tràn không phải lục đồ tìm.|Dán mỗi mũi tên trên cánh tủ đủ chưa?|Ghi rõ đó là van nước khu nào vì dưới bồn có thể có vài van. Đừng để thùng đồ chặn cánh tủ.
+@chan_gio
+Cửa hai phòng đối diện nhau, mở cả hai sao mát hơn mở mỗi cửa sổ?|Khi có chênh lệch áp suất, không khí đi vào một phía rồi thoát ở phía kia. Đường gió thông giúp phòng bớt bí, miễn là khí ngoài trời phù hợp.
+Rèm che kín ngay trước quạt, quạt vẫn quay mà sao chỗ ngồi ít gió?|Tấm rèm cản luồng khí và có thể bị hút sát lồng quạt. Kéo rèm gọn, để khoảng trống quanh quạt.
+Để quạt quay trong phòng trống suốt trưa thì tối phòng có lạnh sẵn không?|Quạt thường làm người dễ chịu nhờ chuyển động của không khí và mồ hôi bay hơi. Trong phòng kín trống người, nó không tự hạ nhiệt như máy lạnh.
+Bếp nấu có máy hút mùi tuần hoàn, sao hơi nước vẫn đọng lên kính?|Loại tuần hoàn chủ yếu lọc mỡ và mùi rồi trả khí vào phòng. Đậy nắp khi phù hợp và cho hơi ẩm đường thoát an toàn.|Làm sao biết máy nhà tôi xả ra ngoài hay tuần hoàn?|Xem sơ đồ lắp máy hoặc kiểm tra có ống dẫn ra ngoài không. Có lưới lọc mỡ thôi chưa phân biệt được hai loại.
+Phòng sát đường đang bụi mù, mở toang hai cửa để đổi khí ngay có tốt không?|Đợi lúc ngoài đường bớt bụi rồi mở thoáng một lượt. Khi bụi đang dày, đóng cửa phía mặt đường giúp hạn chế bụi vào.
+@rem_nang
+Nắng chiều chiếu thẳng qua cửa kính, kéo rèm lúc phòng đã nóng có muộn không?|Che nắng trước lúc tia nắng hắt vào sẽ giảm phần nhiệt tích lại trong phòng. Nếu có mái che ngoài cửa thì bức xạ bị chặn từ phía ngoài kính.
+Áo đen và áo trắng phơi nắng, vì sao sờ áo đen nóng hơn?|Vải tối thường hấp thụ nhiều ánh sáng hơn vải sáng cùng chất liệu. Độ dày, độ thoáng và gió cũng ảnh hưởng cảm giác khi mặc.
+Để bình xịt có áp cạnh cửa sổ nắng gắt, vỏ kim loại nóng lắm.|Chuyển bình đến chỗ mát theo nhãn nếu vẫn cầm được an toàn. Nhiệt làm áp suất trong bình tăng, đừng chọc thủng vỏ để xả.|Bình đã phồng thì sao?|Tránh xa, giữ người khác tránh khu vực đó và liên hệ đơn vị xử lý phù hợp. Đừng cầm lắc hay thử xịt.
+Ngồi cạnh bức tường hứng nắng, trời đã tối mà vẫn thấy hầm.|Tường dày có thể tích nhiệt ban ngày rồi tỏa dần vào buổi tối. Khi khí ngoài trời mát hơn, mở đường thông gió để đưa bớt nhiệt ra.
+Mái tôn trưa nóng ran, vì sao dưới bóng cây ngay cạnh lại đỡ nóng?|Lá cây cản một phần nắng trước khi nắng chạm mái hoặc mặt đất. Nước thoát qua lá cũng góp phần làm mát vùng xung quanh.
+@binh_hoa
+Hoa cắm hôm qua mà nước bình đã đục, phần lá nào cần bỏ?|Tỉa các lá nằm dưới mực nước vì chúng dễ mục. Rửa bình, thay nước sạch rồi đặt hoa cách chỗ nắng gắt.
+Miệng bình hoa sâu khó rửa, đổ đầy nước mới là đủ sạch chưa?|Nước mới không tự lấy đi lớp nhớt bám ở thành. Dùng bàn chải phù hợp cọ cả đáy rồi tráng kỹ.
+Hoa hồng nằm sát nải chuối chín trên bàn, có làm hoa mau tàn không?|Chuối chín nhả ethylene, một số hoa cắt cành nhạy với khí ấy. Tách bình hoa ra chỗ mát và theo dõi độ tươi.
+Cành hoa vừa mua bị dập nát ở gốc, cứ cắm cả đoạn ấy à?|Dùng kéo sạch bén cắt bỏ phần gốc dập rồi cắm vào nước sạch. Tránh nghiền nát vết cắt thêm bằng kéo cùn.|Sao cành cắt xong lại nên cắm sớm?|Để ngoài lâu làm mặt cắt khô, cành khó hút nước lúc đầu. Chuẩn bị bình trước rồi mới tỉa gốc.
+Nhà có trẻ nhỏ, bình cao miệng hẹp để giữa mép bàn có vững không?|Chọn bình đế rộng và đặt lùi khỏi mép bàn. Thu khăn trải bàn dài vì trẻ có thể kéo cả bình xuống theo khăn.
+@kien
+Đường rơi gần bếp, quét hết mà kiến vẫn nối hàng ở đúng đường cũ.|Kiến có thể lần theo vệt mùi đồng loại để lại. Lau đường kiến đi bằng nước xà phòng phù hợp với mặt bàn và đóng kín hũ đường.
+Cất bánh vào hộp mà kiến vẫn vào, nhìn hộp còn nguyên thì kiểm tra gì?|Xem nắp có kênh vì vụn bánh hoặc gioăng bị lệch không. Lau cả mặt ngoài vì một vệt siro ở thành hộp cũng thu hút kiến.
+Kiến bò qua bát mèo, xịt thuốc ngay sát bát có được không?|Cất thức ăn và bát ra khỏi khu định xử lý. Chỉ dùng sản phẩm đúng nhãn, tránh nơi thú có thể liếm và ưu tiên dọn sạch nguồn thức ăn.|Có nên để hạt thừa qua đêm dưới nền?|Cho lượng vừa ăn, cất phần còn lại trong hộp kín. Lau vụn quanh chân bát trước khi đi ngủ.
+Rác hữu cơ buộc túi rồi mà sáng ra kiến quanh thùng nhiều quá.|Nước ngọt hay nước trái cây có thể dính dưới đáy thùng. Rửa thùng, để ráo và gom rác thực phẩm sớm.
+Kiến cứ chui qua khe chân cửa sổ, chỉ lau nền có dứt không?|Lau giúp mất dấu mùi nhưng khe hở vẫn là lối vào. Sau khi dọn nguồn thức ăn, trám khe thích hợp nếu đó không phải lỗ thoát nước của khung.
+@banh_xe
+Bơm bánh xe đạp theo số in trên bơm hay theo dấu trên lốp?|Xem khoảng áp suất cho phép trên lốp và giới hạn của vành. Dùng đồng hồ áp suất, tránh vượt mức thấp hơn trong hai giới hạn tối đa.
+Bánh xe mềm rõ chỉ sau một đêm, bơm thật căng cho bù vài hôm được không?|Mất hơi nhanh như vậy cần kiểm tra van và săm. Bơm quá giới hạn không sửa được chỗ rò và có thể làm lốp hỏng.|Em thấy lốp phồng cục ở bên hông.|Đừng đạp tiếp vì thành lốp có thể đã hỏng. Mang xe đến chỗ sửa để kiểm tra lốp và vành.
+Sao đạp xe bánh non hơi lại thấy nặng chân hơn?|Lốp mềm biến dạng nhiều hơn mỗi vòng lăn, làm hao thêm năng lượng. Bơm về mức phù hợp với tải và loại lốp sẽ dễ đạp hơn.

@@ -1,0 +1,160 @@
+@C can_dia missing
+x=cân đĩa|cân móc|cân lò xo|cân bàn
+y=lệch 2 lạng|lệch 3 lạng|lệch 1 lạng
+Phiếu kiểm ghi loại cân là {x}.{detail} Họ kiểm loại cân nào? ~ Hôm nay tổ cân kiểm chiếc {x}.{detail} Họ vừa kiểm cân gì?
+Họ kiểm {x}.
+Kết quả kiểm lệch bao nhiêu?
+Kết quả ghi {y}.
+Phiếu chưa ghi độ lệch.
+ Kết quả đo ghi {y}.
+
+@C goi_tra missing
+x=trà gạo rang|trà hoa bưởi|trà lá nếp|trà cúc chi
+y=70 gam|85 gam|90 gam|65 gam
+Trên bao ghi {x}.{detail} Trong bao là trà gì? ~ Mình mua một bao {x}.{detail} Bao mình mua là trà gì nhỉ?
+Đó là {x}.
+Đọc giúp mình cả tên trà lẫn khối lượng nhé.
+Bao {x} nặng {y}.
+Bao ghi {x}, chưa ghi khối lượng.
+ Góc nhãn có ghi khối lượng {y}.
+
+@C phim_am missing
+x=tiếng cửa liếp|tiếng sáo diều|tiếng guốc mộc|tiếng chày giã cốm
+y=38 giây|47 giây|53 giây|62 giây
+Mẩu thu mình chọn có {x}.{detail} Mẩu đó thu tiếng gì? ~ Để ghép vào phim, mình chọn mẩu ghi {x}.{detail} Mẩu ghi âm thanh nào?
+Thu {x}.
+Nhắc mình âm thanh đã chọn và độ dài cần chừa cho mẩu ấy.
+Mẩu {x} cần {y}.
+Bạn chọn {x}, còn độ dài thì chưa nói.
+ Mẩu này dài {y}.
+
+@C giao_tan missing
+x=ghế mây|kệ chén|đôn gỗ|giá phơi khăn
+y=xe ba gác|xe tải nhỏ|xe kéo tay|xe đẩy hàng
+Biên nhận ghi món mình thuê chở là {x}.{detail} Họ chở món nào? ~ Mình thuê chở {x}, có ghi vào biên nhận.{detail} Mình thuê chở gì?
+Họ chở {x}.
+Có biết họ dùng xe gì để chở không?
+Họ chở bằng {y}.
+Biên nhận chưa ghi loại xe.
+ Dưới dòng tên hàng có ghi chở bằng {y}.
+
+@C danh_ba private
+x=sửa đàn|lên dây|bọc hộp đàn|làm ngựa đàn
+y=26|38|47|65
+{g} nhận việc {x} cho nhóm mình.{detail} Ai nhận việc ấy? ~ Nhóm mình giao việc {x} cho {g}.{detail} Mình giao ai làm?
+{g} nhận việc {x}.
+Mình quên mất hai số cuối điện thoại của người đó. Bạn có thấy mình ghi không?
+Hai số cuối là {y}.
+Bạn chưa ghi hai số cuối điện thoại của {g}.
+ Mình ghi riêng hai số cuối điện thoại của {g} là {y}.
+
+@C ten_nguoi private
+x=quầy sách cũ|sạp thiệp giấy|quầy đồ ký gửi|bàn đổi đĩa nhạc
+y={r}|{g}
+Mình thấy {x} có treo tấm bảng tìm người trực thay.{detail} Chỗ nào cần người? ~ Có bảng tìm người trực thay ở {x}.{detail} Bảng treo chỗ nào?
+{x_cap} đang tìm người trực thay.
+Ai đăng ký trực thay vậy?
+{y} đã đăng ký trực thay.
+Bạn chưa nhắc tên người đăng ký trực thay.
+ Dòng đăng ký bên dưới có tên {y}.
+
+@C hen_goi private
+x=bàn so màu|phòng dựng tiếng|tổ in lụa|quầy giữ đồ diễn
+y=203|317|428|516
+{g} ghi vào giấy bộ phận cần gọi là {x}.{detail} Người ấy cần liên hệ bộ phận nào? ~ {g} dặn mình gọi sang {x}.{detail} Gọi bộ phận nào nhỉ?
+Cần liên hệ {x}.
+Mẩu giấy có cho biết máy lẻ để gọi vào đó không?
+Máy lẻ của {x} là {y}.
+Mẩu giấy chưa ghi số máy lẻ của {x}.
+ Bên cạnh tên bộ phận có số máy lẻ {y}.
+
+@C trom_thiep private
+x=bưu thiếp lá khô|thiệp ép dương xỉ|thiệp gấp nổi|thiệp vải vụn
+y={g}|{r}
+Trong túi quà có {x}.{detail} Có loại thiệp gì trong túi? ~ Mở túi quà ra mình thấy {x}.{detail} Thiệp trong túi thuộc loại nào?
+Có {x}.
+Thiệp do ai ký?
+Thiệp có chữ ký của {y}.
+Bạn chưa nhắc tới chữ ký trên thiệp.
+ Mặt trong có chữ ký của {y}.
+
+@C quay_mau future
+x=viên bi vân đá|viên bi sứ|viên bi mắt mèo|viên bi thủy tinh
+y=trắng đục|xanh cổ vịt|vàng chanh|đỏ son
+Tụi mình chơi bốc màu bằng {x}.{detail} Tụi mình dùng gì để bốc? ~ Buổi chơi bốc màu này dùng {x}.{detail} Cả nhóm sẽ bốc thứ gì?
+Dùng {x}.
+Lượt đầu bốc trúng màu nào?
+Lượt đầu trúng màu {y}.
+Bạn chưa kể kết quả lượt bốc đầu tiên.
+ Lượt mở màn vừa bốc xong, trúng màu {y}.
+
+@C noi_chao future
+x=niêu đất|chảo gang|nồi đồng|xửng tre
+y=46|57|68|73
+Lúc mình tới xem, phiên đấu giá {x} còn một lượt chốt.{detail} Họ đấu giá gì? ~ Mình ghé lúc phiên đấu giá {x} sắp chốt.{detail} Món đem đấu giá là gì?
+Họ đấu giá {x}.
+Giá chốt cuối cùng là bao nhiêu nghìn?
+Giá chốt là {y} nghìn.
+Bạn chưa kể phiên đấu giá chốt ở mức nào.
+ Vừa có tin mới, lượt chốt đã xong ở mức {y} nghìn.
+
+@C den_cho future
+x=chụp đèn dệt|đèn lồng giấy dó|đèn bàn sắt uốn|đèn kéo quân
+y=8|11|14|17
+Sạp mình đem {x} ra hội chợ.{detail} Sạp bán gì nhỉ? ~ Tụi mình mở sạp bán {x} ở hội chợ.{detail} Tụi mình mang gì đi bán?
+Sạp bán {x}.
+Hết hội chợ sạp bán được đúng mấy chiếc?
+Sạp bán được {y} chiếc.
+Chưa có số tổng kết để biết sạp bán được mấy chiếc.
+ Chủ sạp vừa tổng kết sau hội chợ, bán được {y} chiếc.
+
+@C cot_mua future
+x=lu sành|thùng tôn|chum đất|vại đá
+y=7|9|13|16
+Trước trận mưa mình đặt {x} ngoài hiên.{detail} Mình dùng gì hứng nước? ~ Mình kê {x} ở hiên để hứng nước mưa.{detail} Mình kê thứ gì nhỉ?
+Dùng {x}.
+Sau trận ấy mực nước dâng thêm mấy phân?
+Nước dâng thêm {y} phân.
+Chưa có số đo sau mưa để biết nước dâng mấy phân.
+ Mưa vừa tạnh, mình đo thấy nước dâng thêm {y} phân.
+
+@C doi_bong fiction
+x=con thằn lằn giấy|con chim dẽ|con dế bằng vải|con rùa thiếc
+y=hốc gạch|vỏ ốc|kẽ phên|ống nứa
+Trong truyện mình bịa, {x} làm mất chiếc bóng.{detail} Con gì bị mất bóng vậy? ~ Mình kể chuyện {x} đi tìm chiếc bóng bị mất.{detail} Con nào đang tìm bóng?
+{x_cap} bị mất bóng.
+Thế chiếc bóng trốn ở đâu?
+Bóng trốn trong {y}.
+Bạn chưa kể chỗ chiếc bóng trốn.
+ Ở đoạn sau, bóng trốn trong {y}.
+
+@C dao_cua fiction
+x=chiếc khuy khảm|vòng mây nhỏ|lá bàng khô|mảnh ngói vỡ
+y=tiếng huýt gió|tiếng vỗ tay|tiếng gõ mõ|tiếng hắt hơi
+Trò mình nghĩ ra có cánh cửa vẽ hình {x}.{detail} Trên cửa có hình gì? ~ Trong trò của mình, trên cửa có vẽ {x}.{detail} Cửa vẽ hình gì vậy?
+Có hình {x}.
+Cửa trong trò ấy mở khi nghe tiếng gì?
+Cửa mở khi nghe {y}.
+Bạn chưa nói âm thanh nào mở được cửa.
+ Mình đặt luật là cửa mở khi nghe {y}.
+
+@C mat_na fiction
+x=mặt nạ mo cau|mũ lá cọ|áo choàng cói|vòng cổ hạt gấc
+y=giấu tiếng bước chân|đổi màu chiếc bóng|nghe được tiếng mầm cây|đếm được hạt mưa
+Nhân vật mình vẽ đeo một món đồ phép là {x}.{detail} Đó là món gì? ~ Mình vẽ {x} làm vật phép cho nhân vật.{detail} Vật phép là thứ gì?
+Đó là {x}.
+Món đồ phép của nhân vật làm được gì?
+Nó giúp nhân vật {y}.
+Bạn mới tả món đồ, chưa kể phép của nó.
+ Phép của món đó giúp người đeo {y}.
+
+@C am_nhac fiction
+x=chiếc kèn vỏ ốc|đàn gáo dừa|trống vỏ mít|chiếc sáo xương
+y=người gác đầm|cô thợ đan|đứa trẻ vá lưới|người chèo thúng
+Trong vở rối mình đang viết có {x}.{detail} Đạo cụ mình nhắc tới là gì? ~ Mình đưa {x} vào danh sách đạo cụ cho vở rối.{detail} Mình vừa thêm món gì?
+Đạo cụ là {x}.
+Trong vở, ai chơi nhạc cụ đó?
+{y_cap} chơi nhạc cụ đó.
+Bạn chưa phân vai chơi nhạc cụ ấy.
+ Mình giao cho {y} chơi nhạc cụ ấy.
+

@@ -1,0 +1,220 @@
+@cho_cau|thu sạp rau khi dời chợ|bày lại rau trên sân gạch|dời một sạp rau sang sân gạch
+Nhặt riêng rau dập khỏi rổ.|Buộc gọn từng bó rau thơm.|Lót lá vào sọt trước khi xếp rau.
+Kê sọt khỏi nền gạch.|Bày rau dễ héo vào bóng râm.|Chừa lối cho xe đẩy quay đầu.
+Nhặt rau dập khỏi rổ.|Lót sọt, xếp rau rồi chuyển sang sân gạch.|Kê sọt ở chỗ râm.|Chừa đủ lối cho xe đẩy qua.
+@phong_dia|chuẩn bị cho buổi nghe đĩa than|cất đĩa sau khi nghe|trông coi góc nghe đĩa than
+Lau khô mặt bàn đặt máy.|Kiểm tra tốc độ ghi trên nhãn đĩa.|Cầm đĩa ở mép khi đặt lên mâm.
+Nhấc cần máy trước khi lấy đĩa.|Lồng đĩa vào đúng túi giấy.|Dựng bìa đĩa thẳng trên kệ.
+Chọn tốc độ theo nhãn đĩa.|Cầm mép đĩa, đặt lên mâm.|Nhấc cần máy khi nghe xong.|Lồng đĩa vào túi rồi dựng trên kệ.
+@ban_in|soát bìa trước khi in sổ|thử nếp gấp của bìa mới|kiểm tra mẫu bìa sổ tay
+Đối chiếu tên sổ với bản duyệt.|Đo khoảng chừa ở gáy.|In thử một bìa đúng khổ.
+Gấp mẫu theo đường gáy.|Soi lớp màu ở nếp gấp.|Đánh dấu mẫu bị nứt để đổi giấy.
+So tên sổ và khổ bìa với bản duyệt.|In một bìa mẫu.|Gấp thử theo đường gáy.|Soi nếp gấp xem lớp màu có nứt không.
+@ben_do|chuẩn bị đi đò cùng xe đạp|dắt xe đạp từ đò lên bến|đưa xe đạp qua đò
+Hỏi nhà đò xem bến nào đang đón.|Cột gọn túi trên baga.|Dắt xe xuống khi người lái cho phép.
+Chờ ván cầu nằm chắc trên bến.|Xuống dắt từng xe theo lượt.|Đẩy xe qua hết đầu ván mới dừng.
+Hỏi đúng bến đón xe đạp.|Cột gọn túi, dắt xe xuống theo hiệu nhà đò.|Đợi ván cầu kê chắc khi cập bờ.|Dắt xe lên lần lượt, đi khỏi đầu ván mới dừng.
+@hat_giong|chọn đậu để làm giống|cất túi đậu giống trong nhà|để dành đậu giống qua vụ
+Chọn quả già từ cây khỏe.|Tách hạt trên nia khô.|Loại hạt lép hoặc có lỗ mọt.
+Hong hạt thật khô dưới mái thoáng.|Ghi giống và ngày hái lên túi.|Cất túi xa nền ẩm.
+Tách hạt từ những quả đã già.|Nhặt bỏ hạt lép và hạt có lỗ.|Hong thật khô rồi cho vào túi giấy.|Ghi giống, ngày hái và treo túi nơi khô.
+@ke_sach|dời bộ sách tranh sang kệ khác|chỉ cho bạn đọc tìm kệ mới|đổi chỗ bộ sách tranh
+Đếm số tập theo từng bộ.|Chọn kệ tránh nắng hắt.|Xếp từng bộ đúng thứ tự gáy.
+Gắn nhãn tên bộ ở đầu kệ.|Sửa vị trí trên sơ đồ phòng.|Đặt mũi tên chỉ đường ở kệ cũ.
+Xếp trọn từng bộ lên kệ khuất nắng.|Gắn nhãn sách ở đầu kệ.|Đánh dấu kệ mới trên sơ đồ.|Chỉ hướng từ kệ cũ sang kệ mới.
+@lo_gom|soạn bát gốm trước khi đóng sọt|xếp bát gốm vào sọt giao khách|đóng sọt bát gốm
+Đợi bát nguội hẳn.|Soi men dưới ánh sáng xiên.|Tách riêng bát có vết rạn.
+Lót đáy sọt bằng rơm khô.|Chèn giấy mềm giữa từng cặp bát.|Lấp khoảng trống cho bát khỏi xô.
+Đợi bát nguội, soi từng chiếc tìm vết rạn.|Lót rơm khô dưới đáy sọt.|Chèn giấy giữa các bát còn nguyên.|Chèn nốt khoảng trống để bát khỏi xô.
+@so_may|ghi số đo khi thử áo|chốt phiếu đo sau lần thử cuối|lập phiếu thử áo cho khách
+Hỏi khách thường mặc áo lót dày hay mỏng.|Ghi tên khách lên đầu phiếu.|Đo khi khách đứng thả lỏng vai.
+Đánh dấu chỗ phải nới.|Đọc lại số đo cho khách nghe.|Kẹp phiếu đã chốt vào bìa riêng.
+Ghi tên khách và ngày thử.|Đo khi khách mặc lớp áo lót thường dùng.|Ghim chỗ cần nới khi khách thử lần cuối.|Đọc lại số đo rồi cất phiếu đã chốt.
+@cau_long|chuẩn bị sân cầu lông trong nhà xe|thu sân cầu lông sau buổi tập|mượn nhà xe làm sân cầu lông
+Xin người giữ xe dành một khoảng trống.|Kiểm tra nền có vệt dầu không.|Căng lưới cách xa chỗ dựng xe.
+Tháo lưới khỏi hai cọc.|Nhặt cầu rơi dưới gầm xe.|Trả lại lối dắt xe lúc tan ca.
+Xin phép người giữ xe và dọn khoảng trống.|Kiểm tra nền, lau sạch vệt dầu.|Căng lưới cách xa xe đang dựng.|Thu lưới và nhặt cầu trước khi trả sân.
+@ban_do|ghi lại vị trí một giếng cổ|chú thích giếng trên bản đồ giấy|đánh dấu giếng làng lên bản đồ
+Hỏi người trông giếng tên thường gọi.|Ghi tên ngõ dẫn vào giếng.|Phác vị trí so với mái đình.
+Chấm vị trí giếng lên sơ đồ.|Ghi ký hiệu vào ô chú giải.|Nhờ người sống gần giếng xem lại.
+Hỏi tên giếng và tên ngõ dẫn vào.|Xác định vị trí giếng so với đình.|Chấm vị trí rồi ghi chú giải.|Nhờ người ở gần giếng kiểm lại.
+@tap_hat|chuẩn bị bản lời cho đội chèo|thu bản lời sau buổi tập|quản lý bản lời của đội chèo
+Chọn bản có ngày sửa mới nhất.|In riêng lời từng vai.|Kẹp từng xấp theo thứ tự lớp diễn.
+Gom lại những tờ có ghi sửa.|Đối chiếu chỗ sửa với người lĩnh xướng.|Cất bản đã chốt vào bìa riêng.
+So ngày sửa để lấy đúng bản lời.|Chia lời theo vai và lớp diễn.|Gom những tờ có sửa sau buổi tập.|Hỏi lại người lĩnh xướng rồi cất bản cuối.
+@tra_anh|soạn ảnh cưới chờ khách lấy|trả ảnh cưới tại quầy|giao bộ ảnh cưới cho khách
+Tra số phiếu hẹn của đôi khách.|Đếm ảnh theo cỡ đã đặt.|Lồng ảnh vào túi vừa khổ.
+Hỏi khách mã ghi trên phiếu.|Mở túi cùng khách kiểm số ảnh.|Ghi ngày khách đã nhận vào sổ.
+Tra phiếu hẹn và đếm ảnh từng cỡ.|Lồng ảnh vào túi ghi mã hẹn.|Khớp mã khách đọc với mã trên túi.|Cùng khách kiểm ảnh rồi ghi ngày giao.
+@cho_chieu|khoanh chỗ lún giữa chợ|mở lại lối đi sau khi lát nền|giữ lối đi quanh chỗ nền chợ lún
+Dời sọt hàng khỏi chỗ trũng.|Căng dây quanh mép nền yếu.|Chỉ lối vòng qua sạp bên cạnh.
+Hỏi thợ xem vữa đã cứng chưa.|Thu dây chắn khi thợ đồng ý.|Quét sạch cát trước khi mở lối.
+Dời sọt hàng khỏi mép nền lún.|Căng dây và chỉ lối vòng cho khách.|Chờ thợ xác nhận vữa đã cứng.|Gỡ dây, quét cát rồi mở lối.
+@lo_banh|soạn bánh giao cho trường|bàn giao giỏ bánh ở cổng trường|giao bánh buổi sáng cho lớp
+Đọc lại đơn bánh của lớp.|Tách riêng bánh không rắc mè.|Đếm đủ phần rồi mới buộc giỏ.
+Đối chiếu tên lớp trên dây buộc.|Mời cô nhận bánh đếm lại.|Mang giỏ trống về lò.
+Đối đơn để chọn đúng loại bánh.|Đếm đủ phần và buộc giỏ theo lớp.|Trao đúng cô phụ trách ở cổng trường.|Cùng cô đếm lại trước khi thu giỏ trống.
+@may_chieu|dọn chỗ chiếu phim lên tường|thu phòng sau buổi chiếu phim|tổ chức buổi chiếu phim ở sân nhỏ
+Chọn mảng tường trống sáng màu.|Chiếu thử để chỉnh nét.|Chừa lối đi giữa hai dãy ghế.
+Đợi máy nguội theo hướng dẫn.|Cuộn dây gọn vào túi.|Xếp ghế sát vách để trả lối đi.
+Dọn khoảng trống trước mảng tường sáng.|Chiếu thử và chỉnh nét trên tường.|Xếp ghế chừa lối đi giữa sân.|Chờ máy nguội rồi thu máy và ghế.
+@chon_che|hái búp chè sau khi sương tan|rải búp chè ở lán|đưa búp chè từ đồi về lán
+Sờ lá xem sương đã ráo chưa.|Chọn búp vừa độ hái.|Đặt nhẹ từng nắm vào sọt thoáng.
+Lựa bỏ lá dập trên nong.|Rải búp thành lớp mỏng.|Đặt nong dưới mái tránh nắng gắt.
+Chờ lá ráo sương rồi mới hái.|Đặt búp vào sọt thoáng, tránh nén.|Mang sọt về lán, lựa bỏ lá dập.|Rải búp mỏng trên nong dưới mái.
+@lich_nuoc|báo lịch khóa nước cho xóm|kiểm tra nước sau khi mở van|thu xếp sinh hoạt khi xóm sửa ống
+Hỏi thợ giờ khóa và mở van.|Báo từng nhà chưa vào nhóm xóm.|Hứng đủ nước sinh hoạt vào thùng sạch.
+Mở nhẹ vòi gần bếp.|Kiểm tra màu nước trong cốc sáng.|Báo thợ nếu nước tiếp tục đục.
+Xác nhận với thợ khoảng thời gian khóa van.|Báo các hộ và hứng đủ nước dùng.|Mở nhẹ vòi sau khi nhận tin cấp nước.|Hứng thử một cốc, báo thợ nếu nước còn đục.
+@don_he|chuẩn bị buổi quét ngõ|thu dọn sau buổi quét lá|dọn lá quanh miệng cống
+Chọn giờ ít xe qua ngõ.|Mang chổi cứng và bao đựng lá.|Đặt bao cách xa miệng cống.
+Hót lá thành từng bao nhỏ.|Buộc kín miệng bao đã đầy.|Chuyển bao tới điểm gom của tổ.
+Chọn giờ vắng xe, mang chổi và bao.|Quét lá ra khỏi miệng cống.|Hót lá vào bao rồi buộc kín.|Đưa bao tới chỗ xe rác có thể lấy.
+@hoi_nghi|đổi lịch duyệt bản vẽ|chuẩn bị phòng duyệt bản vẽ|thu xếp lại buổi duyệt bản vẽ
+Hỏi người duyệt khung giờ còn trống.|Kiểm tra lịch phòng cùng khung giờ.|Gửi giờ mới cho từng người dự.
+Ghim bản mới lên bảng.|Đánh dấu chỗ cần xin ý kiến.|Đặt bản cũ cạnh bàn đối chiếu.
+Tìm giờ trống của người duyệt và phòng họp.|Gửi lời hẹn mới cho từng người dự.|Ghim bản vẽ mới, đánh dấu chỗ cần bàn.|Để sẵn bản cũ cho người dự đối chiếu.
+@phieu_thu|gom phiếu thu tiền màu|đối chiếu sổ quỹ với phiếu thu|chốt tiền màu của lớp vẽ
+Xếp phiếu theo ngày nộp.|Kiểm tra chữ ký người nộp.|Kẹp riêng phiếu thiếu chữ ký.
+So từng khoản với dòng tương ứng trong sổ.|Cộng lại các khoản bị lệch.|Ghi lý do sau khi tìm ra chênh lệch.
+Xếp phiếu theo ngày và kiểm chữ ký.|Tách phiếu thiếu chữ ký để bổ sung.|Đối từng khoản thu với sổ quỹ.|Tính lại khoản lệch rồi ghi lý do.
+@duong_chay|đổi điểm hẹn cho nhóm chạy|chỉ đường cho người lần đầu chạy cùng nhóm|đưa nhóm chạy sang tuyến mới
+Đi thử đoạn tránh đường rải đá.|Chọn điểm hẹn dễ nhìn từ xa.|Gửi sơ đồ ngắn cho cả nhóm.
+Đón người mới ở điểm hẹn.|Chỉ ngã rẽ có người đứng chờ.|Đếm lại người khi tới điểm nghỉ.
+Đi thử đường vòng tránh đoạn rải đá.|Chọn điểm xuất phát dễ nhận ra.|Gửi sơ đồ, hẹn người dẫn ở ngã rẽ.|Đếm lại nhóm khi tới chỗ nghỉ.
+@vay_ao|chuẩn bị cho buổi thử áo dài|kiểm tra độ dài tà khi thử áo|thử tà áo dài mới may
+Mang đôi guốc sẽ dùng cùng áo.|Chọn đúng chiếc quần mặc kèm.|Cài đủ khuy trước khi soi gương.
+Đứng thẳng trên nền phẳng.|Đi vài bước xem tà có vướng gót.|Nhờ thợ ghim lại chỗ cần lên gấu.
+Mặc quần và đi guốc đúng bộ.|Cài khuy áo rồi đứng thẳng.|Bước thử xem gót có vướng tà.|Nhờ thợ ghim gấu ở độ dài vừa ý.
+@hoa_ep|đặt hoa vào tập ép|thay giấy cho hoa đang ép|làm một mẫu hoa ép
+Chọn bông có cánh còn nguyên.|Đặt hoa giữa hai tờ giấy hút ẩm.|Vuốt nhẹ cho cánh khỏi gập.
+Nhấc vật chèn khỏi tập ép.|Đổi tờ giấy ẩm lấy giấy khô.|Chèn lại tập cho phẳng.
+Chọn bông nguyên cánh và tờ giấy thấm khô.|Đặt hoa nằm phẳng giữa hai tờ giấy.|Chèn tập bằng sách nặng.|Thay giấy ẩm và chèn lại cho phẳng.
+@ve_troi|chuẩn bị giấy tờ để đổi vé rạp|nhận vé mới ở quầy rạp|đổi một vé xem phim tại quầy
+Kiểm tra ngày trên vé cũ.|Giữ nguyên phần cuống có mã.|Hỏi giờ quầy đổi vé đóng cửa.
+Đưa cuống vé cho người trực.|Chọn suất còn ghế phù hợp.|Xem lại giờ trên vé vừa đổi.
+Giữ cuống gốc, xem ngày chiếu trên vé.|Hỏi giờ quầy còn nhận đổi.|Đưa cuống và chọn suất còn ghế.|Kiểm tra ngày giờ in trên vé mới.
+@ban_chieu|phân lác trước khi đem phơi|trở lác trên giàn phơi|phơi lác nhuộm để dệt chiếu
+Tách lác theo từng màu nhuộm.|Gỡ các sợi đang dính nhau.|Trải lác thưa trên giàn sạch.
+Chạm thử mặt lác khuất nắng.|Trở nhẹ từng lớp lác.|Thu riêng từng màu khi lác đã khô.
+Phân riêng từng màu lác.|Gỡ chỗ dính, trải thưa trên giàn.|Trở lác để mặt khuất cũng được nắng.|Thu theo màu sau khi cả hai mặt khô.
+@cuon_bang|chuẩn bị chép băng kể chuyện|soát tệp âm thanh vừa chép|lưu một cuộn băng kể chuyện
+Đọc nhãn trên hai mặt băng.|Ghi tên người kể vào sổ.|Thu thử một đoạn ngắn để nghe mức âm.
+Nghe lại đầu và cuối tệp.|Đặt tên tệp kèm mặt băng.|Lưu thêm một bản ở ổ khác.
+Ghi người kể và ký hiệu hai mặt băng.|Thu thử để nghe mức âm rồi chép từng mặt.|Nghe lại đầu và cuối mỗi tệp.|Đặt tên theo mặt băng rồi sao lưu.
+@vuon_chim|chọn chỗ đứng đếm cò|ghi số cò bay về bãi|đếm cò ở bãi bồi lúc chiều xuống
+Chọn chỗ nhìn rõ đường chim bay.|Đứng sau bụi rậm cách xa đàn.|Chốt một mốc để đếm chim bay qua.
+Gạch một vạch cho mỗi con qua mốc.|Ghi riêng đàn quay đầu.|Chép tổng số cùng giờ quan sát.
+Đứng khuất sau bụi, nhìn rõ bãi bồi.|Chọn một mốc trên đường cò bay.|Gạch vạch khi cò qua, tách riêng đàn quay lại.|Chép số đếm và giờ quan sát vào sổ.
+@mui_theu|căng khăn vào khung thêu|cất khăn khi dừng thêu|soạn và cất một khung khăn thêu
+Ủi phẳng chỗ định thêu.|Canh giữa mẫu trong vòng khung.|Siết vừa đủ để mặt khăn phẳng.
+Gài kim vào gối kim.|Nới vòng khung để khăn khỏi hằn.|Gấp khăn vào túi vải sạch.
+Ủi phẳng góc khăn định thêu.|Canh mẫu giữa khung rồi siết vừa tay.|Cắm kim vào gối khi dừng thêu.|Nới khung, gấp khăn vào túi sạch.
+@bo_suu_tap|chuyển tem khỏi tủ kính bị ẩm|bày lại bộ tem khi tủ khô|chăm bộ tem lúc tủ đọng hơi
+Chuẩn bị bìa lót khô.|Dùng kẹp tem gắp từng tờ.|Đặt bìa tem vào hộp sạch khô.
+Lau hết hơi nước trên mặt kính.|Đợi tủ khô cả mép trong.|Đặt lại từng bìa theo thứ tự cũ.
+Gắp tem bằng kẹp, đặt lên bìa khô.|Cất bìa tem vào hộp sạch.|Lau kính và chờ khô cả mép tủ.|Bày lại các bìa theo thứ tự cũ.
+@dong_dau|chuẩn bị đơn xin đóng dấu|nhận lại giấy đã đóng dấu|nộp và nhận đơn ở quầy dấu
+Đọc lại tên người đứng đơn.|Ký vào chỗ quầy yêu cầu.|Kẹp giấy kèm theo sau tờ đơn.
+So tên trên giấy với phiếu hẹn.|Xem dấu có rõ nét không.|Đợi mực khô rồi cất giấy.
+So tên và ký chỗ quầy yêu cầu.|Kẹp giấy tờ theo đơn rồi nộp.|Đối tên và kiểm tra dấu khi nhận lại.|Đợi mực khô hẳn mới gấp giấy.
+@suon_dan|mang đàn nguyệt ra tiệm thay dây|nhận lại đàn sau khi thay dây|gửi đàn nguyệt đi thay dây
+Chụp lại chỗ xước trên mặt đàn.|Ghi rõ dây cần thay.|Lót khăn mềm trong hộp đàn.
+Đối chiếu dây mới với phiếu gửi.|Gảy thử từng dây ở vài phím.|Cài khóa hộp trước khi mang đàn về.
+Chụp mặt đàn và ghi rõ dây cần thay.|Lót hộp, cài khóa trước khi mang đi.|Kiểm dây mới theo phiếu gửi.|Gảy thử từng dây rồi mới nhận đàn.
+@ban_phim|ghi lỗi bàn phím ở quầy cân|thử bàn phím thay thế|xử lý bàn phím liệt ở quầy cân
+Mở trang nháp để thử phím.|Ghi lại các phím không nhận.|Dán nhãn lỗi lên bàn phím cũ.
+Cắm bàn phím thay vào máy.|Gõ thử cả dãy số trên trang nháp.|So số hiện ra với số vừa gõ.
+Gõ thử trên trang nháp để tìm phím liệt.|Dán nhãn ghi lỗi lên bàn phím cũ.|Cắm bàn phím thay và gõ thử dãy số.|Đối số đã gõ với số hiện trên màn hình.
+@duong_thu|ghi địa chỉ lên phong bì|bỏ thư vào hòm công cộng|gửi một lá thư tay
+Ghi tên người nhận ngoài bì.|Thêm địa chỉ đủ để phát thư.|Ghi địa chỉ gửi lại ở góc bì.
+Dán kín nắp phong bì.|Kiểm tra tem và giờ gom thư.|Thả thư lọt hẳn qua khe.
+Ghi đủ người nhận và địa chỉ phát thư.|Thêm địa chỉ gửi lại, dán kín phong bì.|Dán tem và xem giờ gom thư.|Thả cả phong bì qua khe hòm.
+@tre_xanh|trồng tre dọc bờ suối|chăm bụi tre vừa trồng|giữ bụi tre mới trồng khỏi nghiêng
+Chừa khoảng trống cho lối đi.|Đặt bầu tre thẳng trong hố.|Lấp đất quanh bầu vừa kín.
+Cắm cọc bên ngoài bầu rễ.|Buộc thân tre bằng dây mềm.|Tưới chậm quanh gốc.
+Đặt bầu tre ngoài phần lối đi.|Lấp đất rồi cắm cọc ngoài bầu rễ.|Buộc thân vào cọc bằng dây mềm.|Tưới chậm quanh gốc, xem thân còn nghiêng không.
+@cho_mua|dọn chỗ chứa ván trước cơn mưa|xếp ván dưới mái kho|cất ván mới xẻ cho khỏi ướt
+Chọn nền khô dưới mái kín.|Dọn lối khiêng ván vào kho.|Kê đà gỗ cách mặt nền.
+Đặt tấm dày trên lớp dưới.|Chèn thanh kê thẳng hàng giữa các lớp.|Đánh dấu riêng mấy tấm cong.
+Dọn lối khiêng ván vào mái kho.|Kê đà trên nền khô.|Xếp ván với các thanh kê thẳng hàng.|Đánh dấu riêng những tấm đã cong.
+@phien_dich|chép lời kể từ đoạn ghi âm|nhờ người kể duyệt bản chép|làm bản chép lời để lưu ở làng
+Nghe trọn đoạn kể một lượt.|Chép đúng tiếng người kể dùng.|Khoanh chỗ chưa nghe rõ.
+In bản chữ to dễ đọc.|Hỏi lại từng tên riêng đã khoanh.|Ghi ngày người kể duyệt bản cuối.
+Nghe trọn đoạn kể rồi chép nguyên lời.|Khoanh chỗ nghe chưa rõ, nhất là tên riêng.|In chữ dễ đọc để người kể xem lại.|Sửa theo lời người kể và ghi ngày duyệt.
+@ban_ngo|chuẩn bị cân ngô ở sân kho|lập phiếu cho một mẻ ngô|cân một bao ngô cho hộ bán
+Kê cân trên nền bằng.|Chỉnh kim về vạch không.|Tách bao ướt khỏi ngô khô.
+Cân cả bao khi kim đứng yên.|Trừ khối lượng vỏ bao.|Ghi khối lượng ngô vào phiếu giao hộ bán.
+Kê cân cho bằng và chỉnh về vạch không.|Đặt bao ngô khô lên cân.|Chờ kim dừng rồi trừ khối lượng vỏ bao.|Ghi khối lượng thực vào phiếu giao người bán.
+@nuoc_mam|soạn chai để rót mắm|dán nhãn mắm sau khi rót|đóng chai một mẻ mắm cốt
+Chọn chai nguyên miệng.|Rửa sạch chai và nắp.|Úp chai cho ráo hẳn.
+Vặn kín nắp sau khi rót.|Lau sạch cổ chai.|Dán nhãn ghi mẻ và ngày rót.
+Rửa chai nguyên miệng và nắp sạch.|Đợi chai ráo rồi rót mắm.|Vặn kín nắp, lau khô cổ chai.|Dán nhãn ghi ngày rót và tên mẻ.
+@bao_tuong|chuẩn bị tranh nộp báo tường|nhận tranh của bạn trong lớp|thu tranh làm báo tường
+Chờ màu trên tranh khô.|Ghi tên người vẽ sau tranh.|Kẹp tranh giữa hai tờ bìa.
+So tên người nộp với chữ ký.|Ghi tựa tranh vào sổ lớp.|Cất tranh phẳng trong bìa lớn.
+Nhắc người vẽ chờ màu khô rồi ký sau tranh.|Nhận tranh, đối chữ ký với người nộp.|Ghi tên người vẽ và tựa tranh vào sổ.|Xếp tranh phẳng giữa hai tấm bìa.
+@hang_vai|bọc mẫu vải rèm trước khi gửi|giao gói rèm cho xe khách|gửi mẫu rèm bằng xe khách
+Gắn mã vào mép từng mẫu.|Lót giấy riêng cho mẫu trắng.|Buộc gọn các mẫu cùng đơn.
+Ghi số người nhận trên gói.|Hỏi lại bến trả hàng.|Gửi giờ xe tới cho người nhận.
+Gắn mã để khách nhận ra từng mẫu.|Lót giấy riêng cho mẫu trắng rồi gói chung.|Ghi số người nhận và giao đúng chuyến xe.|Báo khách giờ xe tới và bến trả hàng.
+@tre_em|bày chỗ ngồi nghe kể chuyện|thu rối tay sau buổi kể|soạn một góc kể chuyện rối tay
+Trải chiếu trên nền khô.|Chừa lối cho trẻ ra vào.|Xếp rối theo thứ tự xuất hiện.
+Kiểm lại đủ các con rối.|Gỡ chỉ vướng ở miệng rối.|Hong rối khô rồi cất vào túi.
+Trải chiếu khô, chừa lối ra vào.|Xếp rối theo thứ tự câu chuyện.|Sau buổi kể, kiểm đủ rối và gỡ chỉ vướng.|Hong rối rồi mới cất vào túi.
+@nghi_om|báo nghỉ một ca trực khi bị ốm|bàn giao quầy cho người trực thay|thu xếp nghỉ một ca khi đang sốt
+Xem mình phụ trách ca nào.|Báo sớm cho trưởng ca.|Hỏi đồng nghiệp có thể nhận thay.
+Ghi việc còn dang dở vào sổ.|Chỉ chỗ cất chìa khóa quầy.|Xác nhận người thay đã nhận bàn giao.
+Báo trưởng ca mình bị sốt và cần nghỉ.|Tìm người có thể trực thay đúng giờ.|Ghi việc dở và chỗ cất chìa khóa.|Xác nhận người trực thay đã nhận bàn giao.
+@dua_me|xin đổi ca để đưa mẹ đi khám|chuẩn bị đưa mẹ tới quầy khám|thu xếp công việc cho buổi đưa mẹ đi khám
+Đối lại giờ hẹn với lịch trực.|Tìm đồng nghiệp rảnh đúng ca.|Xin trưởng ca xác nhận lịch đổi.
+Cất giấy hẹn cùng giấy tờ của mẹ.|Ghi tên quầy cần đến.|Hẹn người nhà chỗ đón sau buổi khám.
+Đối giờ khám của mẹ với ca trực.|Thỏa thuận với đồng nghiệp rồi xin duyệt đổi ca.|Xếp giấy hẹn với giấy tờ của mẹ.|Hẹn người nhà chỗ đón sau buổi khám.
+@ho_so|soạn hồ sơ xin mượn sạp|nộp bộ hồ sơ tại bàn nhận|gửi đơn mượn sạp ở chợ
+Đối lại tên trên thẻ chợ.|Chụp thẻ đủ cả hai mặt.|Ký tên ở cuối đơn mượn sạp.
+Nộp đơn cùng bản chụp thẻ.|Hỏi ngày được trả lời.|Cất phiếu nhận vào ngăn riêng.
+Chụp đủ hai mặt thẻ chợ.|Ký đơn và kẹp thêm bản chụp.|Nộp ở bàn nhận hồ sơ mượn sạp.|Hỏi ngày trả lời rồi cất phiếu nhận.
+@qua_thay|soạn sách tặng thầy|đem sách tới nhà thầy|chuẩn bị một cuốn sách đề tặng
+Chọn bản in đủ trang.|Viết lời đề tặng lên trang lót.|Chờ mực khô trước khi gấp sách.
+Hỏi thầy giờ ghé thuận tiện.|Bọc sách tránh quăn góc.|Trao sách để thầy đọc lời tặng.
+Chọn cuốn đủ trang, không quăn góc.|Viết lời tặng thầy trên trang lót.|Đợi mực khô rồi bọc sách.|Hẹn giờ thuận tiện để mang sách tới thầy.
+@cuoi_ban|báo với bạn mình lỡ đám cưới|sắp xếp buổi ghé thăm sau khi lỡ cưới|thu xếp khi ca trực trùng ngày cưới bạn
+Đối chiếu thiệp với lịch trực.|Báo sớm việc mình vắng mặt.|Gửi lời chúc riêng cho đôi bạn.
+Hỏi ngày hai bạn rảnh.|Chốt giờ ghé nhà với bạn.|Chuẩn bị món quà mang theo.
+Kiểm lại lịch trực đúng ngày cưới.|Nhắn sớm để bạn biết mình vắng mặt.|Gửi lời chúc và hỏi hôm nào tiện gặp.|Hẹn giờ rồi mang quà tới thăm.
+@dieu_giay|thu diều khi buổi chơi phải hoãn|cất một chiếc diều sáo|xếp diều sáo sau buổi chơi
+Đưa diều xuống chỗ trống.|Cuốn dây đều tay vào suốt.|Tháo ống sáo khỏi khung.
+Lau khô phần khung bị ẩm.|Bọc riêng ống sáo bằng vải.|Treo diều nơi không bị đè.
+Hạ diều xuống chỗ trống, cuốn dây vào suốt.|Tháo ống sáo ra khỏi khung diều.|Hong khô chỗ khung bị ẩm.|Bọc sáo và treo diều khỏi tầm va quệt.
+@keo_luoi|tìm mắt lưới bị rách|thử chỗ lưới vừa vá|soát một tấm lưới trước chuyến chài
+Trải lưới trên nền sạch.|Căng nhẹ từng khoảnh về phía sáng.|Buộc chỉ màu vào mắt rách.
+So mắt vá với mắt bên cạnh.|Kéo nhẹ mối nối xem có tuột.|Gỡ chỉ dấu sau khi kiểm xong.
+Trải lưới sạch, căng từng khoảnh nhìn về phía sáng.|Buộc chỉ màu vào từng mắt rách.|Vá rồi so cỡ mắt với mắt bên cạnh.|Thử mối nối trước khi gỡ chỉ dấu.
+@doi_sach|chọn sách mang đi đổi|ghi phiếu đổi ở quầy|đổi sách cũ lấy phiếu
+Kiểm tra sách còn đủ trang.|Lấy giấy ghi chú riêng khỏi sách.|Lau bụi ở bìa.
+Đưa sách cho người nhận kiểm lại.|So số phiếu với số sách được nhận.|Cất phiếu trước khi chọn sách khác.
+Lật sách kiểm trang và lấy giấy riêng ra.|Mang sách tới quầy cho người nhận xem.|Đối số phiếu với số sách được nhận.|Cất phiếu để chọn sách mang về.
+@ban_pho|soạn phở cho khách mang về|bàn giao túi phở tại quầy|đóng một phần phở mang về
+Cho bánh phở vào tô có nắp.|Để rau thơm vào gói riêng.|Rót nước dùng vào hộp chịu nóng.
+Đậy kỹ nắp hộp nước dùng.|Đặt hộp đứng trong túi.|Nhắc khách giữ túi thẳng khi xách.
+Cho bánh phở và rau vào gói riêng.|Rót nước dùng vào hộp chịu nóng.|Đóng kín nắp, xếp hộp đứng trong túi.|Dặn khách xách thẳng túi khi mang về.
+@huong_bai|bày vỉ phơi hương|thu hương khi trời sắp mưa|phơi một mẻ hương ngoài sân
+Kê giàn ở chỗ có nắng.|Xếp tăm hương thưa trên vỉ.|Chừa lối giữa các giàn.
+Khiêng vỉ vào mái che.|Tách hương còn ẩm khỏi bó khô.|Đặt vỉ ẩm nơi thoáng gió.
+Đặt giàn nơi có nắng, chừa lối khiêng.|Xếp tăm hương thưa để hong đều.|Chuyển vỉ vào mái trước cơn mưa.|Để phần còn ẩm nơi thoáng, tách khỏi bó khô.
+@may_ep|ghi yêu cầu sửa máy ép bìa|ghi nhận kết quả sau lần ép thử|theo dõi một lượt bảo trì máy ép
+Ghi số máy trên phiếu bảo trì.|Mô tả vết hằn trên bìa mẫu.|Kẹp mẫu lỗi cùng phiếu.
+Xin thợ gửi tấm bìa ép thử.|So vết ép mới với mẫu lỗi.|Ghi kết quả vào sổ của ca.
+Ghi số máy và mô tả vết hằn.|Gửi tấm bìa lỗi kèm phiếu sửa.|So mẫu ép thử của thợ với mẫu cũ.|Ghi kết quả vào sổ ca.
+@dua_khach|chuẩn bị đón đoàn hát ở ga|gom khách và hòm đàn ở cổng ga|đón một đoàn hát tới ga
+Kiểm tra giờ tàu đến.|Chọn cổng gần lối kéo hòm.|Gửi hình bảng đón cho đoàn.
+Giơ bảng ở chỗ dễ thấy.|Đếm khách theo danh sách.|Đối lại số hòm trước khi lên xe.
+Kiểm giờ tàu và chọn cổng thuận đường kéo hòm.|Gửi đoàn hình bảng đón và tên cổng.|Giơ bảng, tập hợp khách theo danh sách.|Đếm đủ khách và hòm rồi mới lên xe.
+@thung_thu|mở thùng góp ý của tòa nhà|trả lời thư có ghi số căn|xử lý một lượt thư góp ý
+Kiểm tra niêm phong ở nắp thùng.|Lấy hết thư trong khe.|Ghi ngày mở vào sổ.
+Tách thư có địa chỉ trả lời.|Ghi rõ việc đã giải quyết trong thư đáp.|Bỏ thư vào phong bì ghi số căn.
+Xem niêm phong rồi mở thùng lấy thư.|Ghi ngày mở, tách thư có số căn.|Viết hồi âm cho từng việc đã giải quyết.|Ghi số căn ngoài phong bì rồi chuyển thư.
+@mam_com|nhận đặt một mâm chay|chốt đơn mâm chay với khách|ghi đơn đặt mâm cho bếp nhỏ
+Hỏi số khách dùng bữa.|Ghi món khách muốn kiêng.|Đánh dấu ngày và giờ giao mâm.
+Đọc lại thực đơn cho khách.|Xác nhận địa chỉ giao.|Chép đơn đã chốt vào sổ bếp.
+Hỏi số người ăn và những món cần kiêng.|Ghi ngày giờ cùng địa chỉ giao.|Đọc lại thực đơn để khách chốt.|Chép đủ các chi tiết đã chốt vào sổ bếp.

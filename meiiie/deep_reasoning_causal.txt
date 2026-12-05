@@ -1,0 +1,495 @@
+@ao_len|cause
+Từ hôm đổi chỗ bày áo len ra sát cửa, cô Điệp bán chạy hơn. Cũng hôm ấy trời trở rét.
+Cô có thể quy hết phần bán thêm cho chỗ bày mới chưa?|Khách có thể mua áo vì rét. Hai việc xảy ra cùng lúc nên sổ bán hàng chưa tách được tác dụng của chỗ bày.
+Muốn thử xem khách có dễ thấy áo hơn, cô nên đếm gì?|Cô có thể đếm số người dừng xem áo trên tổng số người qua cửa. Nên đổi qua lại hai chỗ bày vào những buổi có thời tiết tương tự.
+Nếu nhiều người dừng mà số áo bán vẫn thế thì sao?|Chỗ bày mới có thể thu hút ánh mắt. Chưa thấy khách mua áo nhiều hơn.
+Ngày rét thứ hai áo vẫn ở sát cửa mà bán ít hơn, thế có bác được tác dụng của chỗ bày không?|Hai ngày có thể khác nhau về lượng khách. Muốn xét chỗ bày, phải có lúc đưa áo về chỗ cũ để so.
+Giả sử trời ấm lại mà áo vẫn bán chạy, liệu còn phải xét nguyên nhân khác?|Có. Chẳng hạn một đoàn khách vừa ghé mua thì sức mua cũng tăng.
+Nếu đoàn ấy đặt áo qua điện thoại từ tuần trước?|Đơn ấy đã có trước lúc đổi chỗ. Khi xét tác dụng của cách bày, cô nên tính riêng số áo khách mua tại cửa hàng.
+
+@doi_sach|cause
+Tuần có buổi đổi sách, phòng đọc đông gấp đôi. Trường bên cạnh cũng vừa cho học sinh nghỉ giữa kỳ.
+Chỉ nhìn lượt vào cửa, cô thủ thư đã biết buổi đổi sách hút được bao nhiêu người chưa?|Một phần khách có thể đến vì đang nghỉ học. Cô chưa biết tuần nghỉ ấy sẽ đông đến đâu nếu không tổ chức đổi sách.
+Phiếu ghi rõ ai mang sách đến đổi có giúp gì?|Phiếu cho biết có bao nhiêu người trực tiếp tham gia. Một người tham gia vẫn có thể vốn định ghé đọc hôm đó.
+Hỏi thêm họ điều gì để hiểu lý do đến?|Có thể hỏi nếu hôm ấy không đổi sách thì họ có ghé không. Câu trả lời cho biết ý định của họ, nhưng vẫn là lời kể.
+Chỉ có mười người mang sách, có thể bảo buổi đổi sách chỉ thu hút mười người không?|Có khách đến xem hoặc đi cùng bạn mà không mang sách. Đếm người mang sách sẽ bỏ sót họ.
+So với một tuần nghỉ giữa kỳ khác có ích ở đâu?|Hai tuần đều có học sinh rảnh nên bớt một chỗ lệch. Còn phải xem giờ mở cửa và các hoạt động quanh trường có giống nhau không.
+Tuần kia phòng đọc đóng buổi chiều thì nên so thế nào?|Hãy so riêng những giờ cả hai tuần đều mở. Gộp cả buổi chiều sẽ khiến tuần mở lâu hơn có thêm lượt chỉ vì có thêm giờ đón khách.
+
+@vuon_muop|cause
+Luống mướp cạnh bể nước được bón phân ủ và sai quả hơn luống ngoài cổng. Nước rửa rau cũng thường chảy về phía bể.
+Có nên lấy số quả chênh nhau làm số quả tăng nhờ phân?|Hai luống còn khác nhau về lượng nước. Chênh lệch số quả có thể do cả nước lẫn phân.
+Nếu chỉ còn một luống để thử vụ sau, bác làm vườn có cách nào so?|Bác có thể chia luống thành nhiều khoảnh rồi bốc thăm khoảnh nào bón phân. Các khoảnh cần được tưới như nhau.
+Nước từ khoảnh bón lại tràn sang khoảnh bên thì sao?|Khoảnh dùng để so cũng có thể nhận chất từ phân. Nên ngăn dòng tràn trước khi đếm quả.
+Năm ngoái luống cạnh bể cũng sai quả dù chưa bón, chi tiết này nói được gì?|Luống ấy vốn đã có lợi thế nào đó. Vẫn cần thử mới biết bón thêm phân có giúp tăng quả nữa hay không.
+Nếu chỉ cân tổng số mướp thay vì đếm quả, câu hỏi đổi thế nào?|Lúc đó bác đo sản lượng theo cân. Nhiều quả nhỏ có thể nhẹ hơn ít quả lớn.
+Bác muốn bán theo cân thì nên ghi gì trong cả vụ?|Cân phần mướp bán được của từng khoảnh trên cùng diện tích. Ghi hết các lứa hái để tránh so một khoảnh đang rộ với một khoảnh chưa đến lứa.
+
+@chuong_vao|cause
+Từ ngày trường đổi tiếng chuông, số em vào lớp muộn giảm. Bác bảo vệ cũng bắt đầu mở cổng phụ mỗi sáng.
+Tiếng chuông mới có chắc đã giúp các em đến sớm?|Cổng phụ có thể rút ngắn đường từ ngoài đường vào lớp. Hai thay đổi trùng ngày nên chưa biết phần nào do chuông.
+Muốn xem riêng tác dụng của cổng phụ, cần giữ điều gì như nhau?|Giữ tiếng chuông và giờ vào học như cũ trong những ngày thử. Sau đó so những sáng có mở cổng phụ với những sáng chỉ mở cổng chính.
+Nếu chỉ mở cổng phụ hôm trời khô?|Ngày mưa vốn có thể khiến học sinh đi chậm. So hai nhóm ngày như thế vẫn lẫn tác dụng của thời tiết.
+Một em kể chuông to hơn nên em nghe thấy từ sân. Lời kể đủ cho kết luận nào?|Có ít nhất một em nhận thấy chuông dễ nghe hơn. Lời kể ấy chưa cho biết bao nhiêu em vào lớp đúng giờ nhờ chuông.
+Nếu sổ chỉ ghi lúc qua cổng, có trả lời được chuyện vào lớp muộn không?|Qua cổng và ngồi vào lớp là hai mốc khác nhau. Học sinh có thể qua cổng sớm rồi nán lại sân.
+Ghi thêm mốc nào để biết các em chậm ở đoạn nào?|Ghi cả lúc từng em đến cửa lớp. Ghép hai thời điểm của cùng một em mới biết em mất bao lâu từ cổng tới lớp.
+
+@bien_gia|cause
+Quán bún treo bảng giá mới thì khách đông lên. Đúng tuần đó quán bên kia đường nghỉ sửa mái.
+Ông chủ bảo nhờ chữ trên bảng dễ đọc. Sổ thu tiền có chứng minh được không?|Khách của quán đang sửa mái có thể đã sang ăn tạm. Sổ thu tiền chỉ ghi được tiền bán, không ghi được vì sao khách chọn quán.
+Khi quán bên mở lại, có thể thử riêng bảng giá thế nào?|Giữ món và giá bán như cũ rồi luân phiên hai bảng vào những buổi tương đương. Đếm cả người đi ngang lẫn người bước vào.
+Tại sao phải đếm người đi ngang?|Một buổi phố đông tự nó đã có thể đem lại thêm khách. Tỉ lệ ghé vào cho biết trong số người có dịp nhìn bảng thì bao nhiêu người vào quán.
+Khách nói bảng mới đỡ phải hỏi giá. Điều gì đã có căn cứ?|Ít nhất với khách ấy, đọc giá thuận tiện hơn. Có tiện hơn chưa đủ để tính phần doanh thu tăng nhờ bảng.
+Nếu tiền thu tăng nhưng số bát bán không đổi?|Có thể mỗi bát bán đắt hơn hoặc khách mua thêm món. Tiền thu tăng chưa cho thấy số khách tăng.
+Sổ ghi thêm mỗi bàn gọi mấy bát, đã đếm được người ăn chưa?|Một người có thể mua hai bát mang về. Muốn biết lượt người, quán cần ghi người đến hoặc quy định rõ đang đếm đơn hàng.
+
+@son_mai|cause
+Dãy nhà vừa sơn mái màu sáng có phòng áp mái mát hơn dãy đối diện. Phía dãy mới sơn còn có hàng cây che nắng.
+Số đo nhiệt độ có đủ để bảo sơn làm mát từng ấy độ?|Bóng cây cũng có thể làm phòng mát hơn. Chênh lệch giữa hai dãy chưa cho biết riêng tác dụng của sơn.
+Nếu dùng hai phòng cùng dãy để thử, nên chọn thế nào?|Chọn hai phòng nhận nắng gần như nhau và đo trước khi sơn. Chỉ đổi màu mái ở một phòng rồi đo cả hai trong cùng khung giờ.
+Một phòng mở cửa suốt buổi đo thì sao?|Gió lùa có thể làm nhiệt độ hai phòng khác nhau. Lần đo ấy còn lẫn ảnh hưởng của việc mở cửa.
+Hôm trời râm cả hai dãy mát ngang nhau có giải quyết được tranh luận không?|Bóng cây và màu mái đều có thể ảnh hưởng ít hơn khi trời râm. Một hôm như thế chưa cho biết vì sao hôm nắng hai phòng chênh nhiệt.
+Nếu cây bị tỉa trụi ngay trước lần đo sau?|Lượng nắng lên mái đã đổi. Không thể coi lần đo sau chỉ khác lần trước ở màu sơn.
+Có thể ghi thêm gì để biết mái nào thực sự nhận nắng?|Ghi khoảng thời gian từng mái nằm ngoài bóng cây. Hai phòng cùng hướng vẫn có thể bị che vào các giờ khác nhau.
+
+@loa_cho|cause
+Chợ phát loa nhắc mang giỏ, rồi số túi phát ở quầy rau giảm. Cùng tuần ấy quầy bắt đầu tính tiền túi.
+Có thể nói người mua đổi thói quen chỉ vì nghe loa không?|Giá một chiếc túi cũng vừa thay đổi. Khách có thể mang giỏ vì muốn tiết kiệm tiền túi.
+Nếu vẫn thu tiền túi, muốn thử lời nhắc thì làm sao?|So các buổi có và không có lời nhắc trong khi tiền túi giữ nguyên. Nên xen kẽ các buổi tương đương về lượng khách.
+Hôm không phát loa khách vẫn nhớ lời nhắc hôm qua thì sao?|Ảnh hưởng của lời nhắc có thể kéo sang buổi sau. Hai buổi sẽ ít khác nhau hơn dù lời nhắc từng có tác dụng.
+Số túi ít đi một nửa có đồng nghĩa số người mang giỏ tăng gấp đôi?|Một người trước kia có thể lấy vài túi cho một lần mua. Số túi và số người mang giỏ đo hai việc khác nhau.
+Nếu khách tự mang túi cũ, quầy có nên ghi là mang giỏ không?|Còn tùy câu hỏi của quầy. Muốn biết ai tránh lấy túi mới thì nên ghi cả người dùng giỏ lẫn người mang túi cũ.
+Muốn biết tổng lượng nhựa dùng một lần thì chỉ nhìn túi quầy phát đủ chưa?|Khách có thể mua túi mới ở nơi khác rồi mang đến. Sổ của quầy chỉ cho biết lượng túi quầy đã phát.
+
+@tin_nhan|cause
+Tổ trưởng gửi tin nhắn trước buổi dọn ngõ và thấy đông người hơn tháng trước. Tháng trước buổi dọn rơi đúng hôm mưa.
+Có thể tính hết số người tăng thêm là nhờ tin nhắn?|Hôm khô ráo vốn dễ ra quét ngõ hơn. So hai buổi ấy chưa tách được chuyện nhắc lịch khỏi chuyện trời mưa.
+Muốn thử thời điểm gửi tin, tổ trưởng nên giữ gì giống nhau?|Dùng cùng nội dung và cùng một buổi dọn rồi chia ngẫu nhiên các hộ nhận sớm hoặc muộn. Ghi xem mỗi nhóm có bao nhiêu hộ đến.
+Nhà nhận tin sớm sang nhắc nhà bên thì sao?|Nhà bên có thể biết lịch trước cả giờ nhận tin của mình. Khi ấy hai nhóm không còn khác rõ về lúc được nhắc.
+Có người bảo thấy tin nhưng đã định đi từ trước. Có tính họ là người đi nhờ tin nhắn không?|Chỉ biết họ vừa nhận tin vừa có mặt. Chính lời kể cho thấy có thể họ vẫn đi dù không nhận tin.
+Nếu muốn biết tin đã đến tay ai, nhìn dấu đã gửi đủ chưa?|Máy báo đã gửi không bảo đảm người nhận đã đọc. Cần phân biệt lúc gửi, lúc đọc và lúc người ấy quyết định đi.
+Một hộ không trả lời nhưng vẫn có mặt thì ghi thế nào?|Ghi họ có tham gia, còn việc đã đọc tin thì để chưa rõ. Im lặng không chứng minh họ bỏ qua lời nhắc.
+
+@xe_cu|selection
+Ở phiên chợ xe cổ, những chiếc xe ba mươi năm tuổi đem trưng bày đều còn chạy tốt.
+Khách xem suy ra xe thời ấy chiếc nào cũng bền. Lập luận hụt ở đâu?|Xe hỏng đến mức phải bỏ thường chẳng được mang ra trưng. Gian xe chỉ cho thấy những chiếc còn sót lại.
+Muốn ước tính độ bền của cả lứa xe, cần lần theo những chiếc nào?|Lấy danh sách xe khi còn mới rồi tìm xem từng chiếc đã dùng được bao lâu. Cần ghi cả xe đã tháo bán phụ tùng.
+Có chiếc mất dấu chủ, cứ tính là hỏng được không?|Mất dấu chỉ có nghĩa là chưa rõ tình trạng. Gán hết vào nhóm hỏng sẽ tự tạo thêm hỏng hóc trong sổ.
+Nhìn mỗi gian xe này có thể khẳng định được điều gì?|Ít nhất một số xe cùng thời vẫn chạy được tới nay. Chừng ấy đủ chứng minh khả năng tồn tại, chưa cho biết nó phổ biến đến đâu.
+Nếu ban tổ chức chọn ngẫu nhiên trong số xe còn đăng kiểm?|Những xe đã bỏ từ lâu vẫn nằm ngoài danh sách chọn. Kết quả chỉ nói về nhóm còn đăng kiểm.
+Muốn so với xe mới, nên tính cả tuổi xe mới thế nào?|So khả năng trụ được cùng một số năm sử dụng. Một lứa xe vừa xuất xưởng chưa có dịp cho thấy có chạy nổi ba mươi năm hay không.
+
+@quan_pho|selection
+Một người hỏi bí quyết ở các quán phở đã bán hơn hai mươi năm. Chủ quán nào cũng kể hồi đầu từng tự tay đi chợ.
+Từ đó có suy ra cứ tự đi chợ thì quán sẽ trụ lâu?|Người hỏi chưa gặp các chủ quán cũng từng tự đi chợ rồi phải đóng cửa. Một thói quen chung của quán còn mở chưa đủ làm bí quyết thành công.
+Muốn biết thói quen ấy có đi cùng tuổi thọ quán, nên hỏi thêm ai?|Tìm cả những người từng mở quán cùng thời nhưng đã nghỉ. Hỏi cách họ mua hàng khi mới bán để so với nhóm còn mở.
+Vì sao hỏi người đang bán cách họ đi chợ hôm nay chưa đủ?|Sau hai mươi năm, quán có thể đã thuê người mua hàng. Cách làm hiện tại chưa chắc giống lúc khởi đầu.
+Nếu chỉ viết bài kể chuyện những hàng phở lâu năm, nhóm được hỏi có phù hợp không?|Có, vì chính họ là đối tượng của bài kể. Chỉ cần giữ kết luận trong phạm vi các hàng phở được gặp.
+Một quán nghỉ vì chủ chuyển tỉnh thì có tính là thất bại không?|Nghỉ bán và kinh doanh thua lỗ là hai kết quả khác nhau. Người khảo sát phải ghi rõ đang xét thời gian mở cửa hay khả năng kiếm lời.
+Nếu câu hỏi là quán có còn ở đúng phố cũ không?|Chuyển tỉnh thì được tính là không còn ở phố cũ. Quán có tiếp tục có lãi ở nơi mới cũng không làm đổi câu trả lời ấy.
+
+@thu_moc|selection
+Album triển lãm nghề mộc chỉ chụp những chiếc ghế qua được vòng chấm cuối. Ghế nào trong ảnh cũng có các mộng khít.
+Từ album có biết đa số ghế dự thi đóng mộng khít không?|Ghế bị loại không xuất hiện trong ảnh. Muốn nói về đa số phải xem cả những chiếc dừng ở vòng trước.
+Muốn tính tỉ lệ ghế đạt ngay lần chấm đầu, phải lấy số nào làm mẫu số?|Lấy toàn bộ số ghế được chấm lần đầu. Chỉ đếm ghế vào triển lãm sẽ bỏ mất các lần trượt.
+Một chiếc sửa mộng rồi nộp lại có tính thêm một ghế chưa từng trượt không?|Vẫn là chiếc đã trượt lần đầu. Có thể ghi thêm lần chấm sau nhưng phải giữ kết quả ban đầu của nó.
+Tấm ảnh cận cảnh cho phép nhận xét gì?|Có thể tả đường mộng nhìn thấy trên chính chiếc ghế ấy. Ảnh không cho biết độ khít của những chỗ khuất hay của ghế bị loại.
+Nếu người chụp chọn ngẫu nhiên trong phòng triển lãm?|Cách chọn ảnh đã bớt thiên về chiếc đẹp nhất trong phòng. Hàng ghế dừng từ vòng trước vẫn vắng mặt.
+Mượn cả ảnh chụp ở bàn tiếp nhận thì giúp được gì?|Ảnh lúc nhận có thể chứa cả ghế sau này bị loại. Cần kiểm xem người ta có chụp đủ từng chiếc hay chỉ chụp vài món nổi bật.
+
+@thu_cam_on|selection
+Trên tường lớp đàn chỉ treo thư của học viên gửi lời cảm ơn sau khi biểu diễn thành công.
+Tường đầy thư có chứng tỏ hầu hết người theo học đều diễn tốt?|Người bỏ học hay diễn chưa tốt ít có lý do viết thư cảm ơn. Còn phải biết cả lớp từng có bao nhiêu người.
+Nếu gọi hỏi tất cả học viên còn theo học thì đã khắc phục được gì?|Có thể nghe cả những người còn học mà chưa diễn tốt. Những người đã nghỉ vẫn chưa được hỏi.
+Dùng danh sách đóng học phí tháng đầu thì khác gì?|Danh sách đó có thể đưa cả người bỏ giữa chừng trở lại cuộc khảo sát. Cần liên hệ theo danh sách dù họ còn học hay đã nghỉ.
+Một bức thư kể cụ thể cách cô sửa tư thế tay. Dùng nó cho nhận xét nào thì vừa?|Có thể kể một học viên thấy cách sửa tay ấy có ích. Không thể lấy trải nghiệm đó đại diện cho cả lớp.
+Nếu cô chỉ muốn chọn tiết mục cho buổi diễn cuối kỳ, có cần hỏi người đã nghỉ?|Người đã nghỉ và không dự diễn không thuộc nhóm cần chọn. Cô cần nghe thử những người thực sự đăng ký diễn.
+Nhưng muốn báo tỉ lệ học viên từng được lên sân khấu thì sao?|Phải xác định lứa nhập học rồi tính trên cả lứa. Người không dự diễn vẫn thuộc mẫu số của tỉ lệ đó.
+
+@hat_giong|selection
+Cô bé nhặt hạt dưới những cây đậu đã leo kín giàn. Cô bảo lô hạt mua hồi đầu vụ chắc hạt nào cũng khỏe.
+Nhìn giàn đậu có thấy được những hạt không nảy mầm?|Những hạt ấy không thành dây để có mặt trên giàn. Dây khỏe chỉ kể chuyện của phần hạt đã vượt qua lúc nảy mầm.
+Muốn biết tỉ lệ nảy mầm của lô, nên bắt đầu ghi từ lúc nào?|Đếm hạt ngay khi gieo rồi ghi số hạt mọc trong khoảng thời gian đã định. Đợi đến lúc hái quả là bỏ qua cả một đoạn đầu.
+Hạt đã mọc nhưng bị gà bới mất có coi là không nảy mầm?|Hạt đó đã nảy mầm. Nên ghi riêng chuyện cây con bị mất sau khi mọc.
+Từ giàn đậu này có thể lấy ví dụ cho điều gì?|Có hạt trong lô cho được cây leo và kết hạt. Chưa biết bao nhiêu hạt trong cả lô đạt đến mức ấy.
+Chỉ lấy hạt từ dây nhiều quả nhất để trồng vụ sau có còn là mẫu ngẫu nhiên của vụ này?|Cô đã chọn theo số quả. Lứa hạt lấy về đại diện cho những dây được chọn chứ không trải đều trên cả giàn.
+Nếu mục tiêu chỉ là giữ hạt của đúng những dây sai quả nhất?|Lúc ấy chọn như thế đúng với mục tiêu. Vẫn phải trồng thử mới biết cây con có tiếp tục sai quả hay không.
+
+@so_muon|selection
+Thủ thư chỉ hỏi những người đến trả sách đúng hạn xem thời hạn mượn có đủ dài. Ai được hỏi cũng nói đủ.
+Có thể giữ nguyên hạn mượn dựa vào câu trả lời của họ không?|Những người thấy hạn quá ngắn có thể đang trả muộn nên chưa được hỏi. Cô thiếu đúng nhóm dễ gặp vướng mắc nhất.
+Nếu đứng ở quầy cả tuần để hỏi mọi người đến trả thì sao?|Sẽ gặp thêm một số người trả muộn. Người vẫn đang giữ sách quá hạn cả tuần ấy vẫn có thể bị sót.
+Nên lấy danh sách nào để liên hệ cho đủ người?|Chọn từ sổ các lượt mượn đã đến hạn trong cùng kỳ. Sổ này gồm cả lượt đã trả lẫn lượt còn treo.
+Một người trả đúng hẹn nhưng phải đọc vội. Xếp họ vào nhóm thấy hạn đủ có ổn không?|Trả đúng hẹn là hành vi, thấy thời hạn thoải mái là nhận xét. Phải hỏi họ mới biết lần mượn ấy có đủ thời gian đọc không.
+Nếu mục tiêu chỉ là rút ngắn thời gian đứng ở quầy trả, hỏi tại quầy có hợp lý?|Có, người đang trả sách vừa trải qua việc đó. Nên hỏi vào cả lúc quầy vắng lẫn lúc đông.
+Người quay về vì hàng chờ quá dài thì sao?|Họ cũng bị ảnh hưởng nhưng đã rời hàng trước khi được hỏi. Có thể ghi thêm số người bỏ hàng và tìm cách lấy ý kiến của họ.
+
+@to_bao|selection
+Người viết lịch sử làng chỉ đọc các số báo cũ còn được gia đình bác Hòe đóng thành tập. Bài nào trong tập cũng nhắc tới đội chèo.
+Có thể viết rằng số báo nào ngày ấy cũng nhắc đội chèo?|Bác Hòe có thể chỉ giữ những số có tin mình thích. Phải biết các số thất lạc đăng gì mới nói được về toàn bộ tờ báo.
+Nếu tập có ghi ngày tháng liên tục trong một tuần thì kết luận thu hẹp ra sao?|Nếu đủ từng số phát hành tuần ấy, có thể nói về tuần ấy. Một tuần đủ số vẫn không thay được những tháng còn thiếu.
+Cần đối chiếu với gì để biết tuần ấy có đủ số?|Xem lịch phát hành hoặc sổ lưu chiểu. Ngày tháng liên tiếp chưa loại được khả năng mỗi ngày có cả số sáng lẫn số chiều.
+Một bài ghi đội chèo diễn đêm rằm. Tập báo được chọn lọc có làm tin ấy tự động sai không?|Không. Việc chọn lưu ảnh hưởng đến chuyện tin ấy có đại diện hay không, còn sự kiện cụ thể cần đối chiếu theo chứng cứ riêng.
+Nếu tìm thấy thêm một số báo hoàn toàn vắng tin chèo thì sao?|Chỉ một số như thế đã bác được chữ “mọi” trong nhận định ban đầu. Nó chưa cho biết tin chèo hiếm hay thường.
+Muốn ước lượng tần suất thì nên làm thế nào?|Lấy một giai đoạn có danh mục số phát hành rõ ràng rồi kiểm từng số hoặc chọn ngẫu nhiên từ danh mục. Ghi riêng các số chưa tìm được.
+
+@lot_danh_sach|selection
+Danh sách cựu vận động viên về dự họp mặt chỉ gồm những người còn liên lạc với câu lạc bộ. Phần lớn người đến vẫn chạy mỗi sáng.
+Có thể nói phần lớn hội viên cũ vẫn chạy đều không?|Người còn chạy có thể cũng dễ giữ liên lạc với câu lạc bộ hơn. Cuộc họp vắng những người đã rời hẳn sinh hoạt chung.
+Nếu mời thêm qua nhóm chạy hiện tại thì sao?|Lời mời vẫn dễ đến tay người đang chạy. Muốn gặp người đã dừng, nên lần theo sổ hội viên các năm cũ.
+Có mấy người không trả lời thư, nên ghi họ đã bỏ chạy chứ?|Chưa có tin về họ. Ghi là chưa phản hồi sẽ giữ được ranh giới giữa điều biết và điều đoán.
+Ảnh buổi họp có kể được chuyện người nào còn chạy không?|Ảnh cho biết ai đến họp. Muốn biết họ chạy mỗi sáng vẫn phải hỏi hoặc có ghi chép khác.
+Nếu chỉ đặt mục tiêu chọn người dẫn buổi chạy ngay sau họp?|Những người có mặt và sẵn lòng chạy là nhóm phù hợp để chọn. Chuyện đại diện cho toàn bộ hội viên cũ không cần thiết cho quyết định ấy.
+Nếu muốn mời người chạy chậm để dẫn nhóm mới thì dựa vào số năm sinh hoạt đủ chưa?|Số năm sinh hoạt không cho biết nhịp chạy hiện tại. Hãy hỏi tốc độ họ giữ được và họ có muốn dẫn người mới không.
+
+@ve_xem|condition
+Rạp dán thông báo buổi chiếu kín chỉ nhận người có vé mời và đến trước lúc tắt đèn.
+Bình cầm vé mời nhưng đã tắt đèn. Vé có đủ để Bình vào?|Bình còn thiếu điều kiện đến đúng lúc. Theo thông báo, vé trong tay chưa mở được cửa buổi này.
+Người gác cửa cho Thu vào đúng quy định. Có suy ra Thu có vé không?|Có. Quy định đòi mọi người được nhận đều phải có vé mời.
+Thế người đứng ngoài chắc chắn không có vé?|Họ có thể có vé nhưng tới muộn. Cũng có người đến đúng giờ mà chưa muốn vào.
+An đến rất sớm nhưng để vé ở nhà. Bạn An bảo đến sớm là được. Bạn ấy quên gì?|An vẫn phải xuất trình vé mời. Đến sớm chỉ giải quyết chuyện giờ giấc.
+Nếu rạp thêm dòng “người không vé có thể vào khi có ghế trống”, vé còn bắt buộc cho tất cả không?|Không còn. Ghế trống tạo thêm một đường vào cho người không vé.
+Có ghế trống thì người đến sau lúc tắt đèn đương nhiên được vào chứ?|Dòng mới chỉ nới chuyện vé. Hạn giờ vẫn còn nếu rạp chưa đổi điều đó.
+
+@hop_tac|condition
+Tổ rau ghi trong sổ rằng mọi hộ giao rau hữu cơ cho tổ đều phải có tên trong danh sách kiểm tra.
+Thấy tên dì Tám trong danh sách có biết dì đang giao rau hữu cơ không?|Danh sách là điều kiện để được giao. Dì có thể đăng ký và được kiểm tra nhưng vụ này chưa giao bó nào.
+Một hộ không có tên mà bảo tuần này đã giao đúng quy định, có chỗ nào vênh?|Nếu danh sách đầy đủ và quy định còn hiệu lực, lời kể không khớp. Hộ giao đúng quy định phải có tên.
+Nếu bản danh sách trên tường chưa được cập nhật?|Hộ ấy có thể đã có tên trong sổ mới. Cần xem đúng phiên bản trước khi bảo họ làm sai.
+Biên nhận cho thấy nhà Dần đã giao rau thường. Có suy ra nhà Dần được kiểm tra rau hữu cơ?|Quy định nêu riêng rau hữu cơ. Tờ biên nhận rau thường không cho biết nhà Dần nằm trong danh sách nào.
+Nếu muốn biết hộ trong danh sách đã giao lần đầu khi nào, cần xem gì?|Tìm phiếu nhận rau hữu cơ ghi đúng tên hộ. Ngày kiểm tra chưa phải ngày giao hàng.
+Hộ có nhiều phiếu trong tháng thì lấy phiếu mới nhất à?|Cần phiếu sớm nhất trong toàn bộ thời gian muốn xét. Phiếu cuối tháng chỉ cho biết một lần giao về sau.
+
+@den_san|condition
+Đèn sân tự bật nếu có người đi qua lúc trời tối. Bác giữ sân cũng có công tắc để bật đèn bằng tay.
+Thấy đèn sáng, bé quả quyết có người vừa đi qua. Vì sao chưa chắc?|Bác có thể vừa bật công tắc. Một ánh đèn sáng có thể do hai cách bật khác nhau.
+Nếu biết công tắc tay đang tắt, có kết luận vừa có người không?|Cần biết đèn có thể sáng bằng nguyên nhân nào khác và giữ sáng bao lâu. Công tắc tắt chỉ loại được một cách bật.
+Đèn giữ sáng mười phút sau khi có người. Nó đang sáng thì người ấy còn ở sân chứ?|Người ấy có thể đã ra khỏi sân trong mười phút đó. Ánh đèn còn lưu dấu một lần đi qua.
+Ban ngày có người đi qua mà đèn không tự bật. Cảm biến hỏng rồi sao?|Chế độ tự bật còn đòi trời tối. Đi qua vào ban ngày chưa phải phép thử đúng điều kiện.
+Nếu ngắt cảm biến rồi đèn vẫn bật bằng tay, biết được gì?|Đường bật tay còn hoạt động trong lần thử này. Chưa kiểm được cảm biến vì nó đã bị ngắt.
+Muốn thử riêng cảm biến khi tối thì để công tắc thế nào?|Để công tắc tay ở trạng thái không bật đèn. Chờ đèn tắt hẳn rồi đi qua vùng cảm biến.
+
+@ve_do|condition
+Bến đò quy định chỉ rời bến khi nước đủ cao. Bác lái còn phải chờ khách lên hết mới nhổ sào.
+Nước vừa đủ cao, đò chắc chắn đi ngay chứ?|Khách có thể vẫn đang bước xuống đò. Đủ nước mới hết một lý do phải chờ.
+Nếu đò đã rời bến đúng lệ thì suy được gì về mực nước lúc rời?|Mực nước lúc ấy phải đủ cao. Đó là điều bến buộc phải kiểm trước khi đi.
+Một giờ sau nước xuống thấp, có chứng minh chuyến trước đi sai lệ?|Nước có thể đã rút sau khi đò đi. Cần biết mực nước đúng lúc nhổ sào.
+Khách đã ngồi hết mà đò vẫn đậu. Có biết chắc nước đang thấp?|Bác lái có thể còn chờ vì chuyện khác. Đò chưa đi không tự nó chỉ ra lý do.
+Nếu hôm đó chỉ còn hai việc phải chờ là nước và khách, biết nước đủ thì sao?|Nếu đò bắt buộc đi ngay khi đủ cả hai, việc nó còn chờ cho thấy khách chưa lên hết. Cần thêm đúng cam kết đi ngay ấy.
+Không có cam kết đi ngay thì vì sao kết luận yếu đi?|Bác lái vẫn có thể nấn ná sau khi đủ điều kiện. Điều được phép làm chưa chắc đã xảy ra.
+
+@con_dau|condition
+Xưởng chỉ đóng dấu xuất kho lên thùng đã cân. Có thùng cân xong vẫn để lại chờ khách xác nhận màu.
+Thùng mang dấu xuất kho cho biết việc nào đã xong?|Việc cân đã xong nếu xưởng làm đúng lệ. Dấu là bằng chứng của một bước diễn ra trước nó.
+Thùng chưa có dấu, có thể ghi vào sổ là chưa cân?|Có thể thùng đã cân nhưng đang chờ khách duyệt màu. Chưa thấy dấu chưa đủ để gạch bước cân.
+Tìm gì để biết chắc thùng ấy đã cân?|Đối chiếu mã thùng với phiếu cân. Phiếu của một thùng khác dù cùng màu cũng không thay được.
+Khách xác nhận màu qua điện thoại, người mới định đóng dấu ngay. Còn phải xem gì?|Phải xem thùng đã được cân hay chưa. Lời xác nhận màu không làm thay công việc ở bàn cân.
+Nếu xưởng cho cân lại sau khi đóng dấu, dấu cũ có cho biết cân nặng mới nhất?|Dấu chỉ cho biết thùng từng qua cân trước lúc đóng dấu. Con số mới nhất phải lấy ở lần cân sau cùng.
+Nếu đã thay một món trong thùng sau lần cân ấy?|Khối lượng có thể đã đổi. Muốn ghi khối lượng hiện tại phải cân lại thùng đang có.
+
+@thi_ke|condition
+Ai muốn vào vòng kể chuyện cuối đều phải qua vòng đọc. Ban chấm chỉ chọn một nửa số người qua vòng đọc.
+Quỳnh đọc đạt. Có thể in tên Quỳnh vào danh sách vòng cuối chưa?|Quỳnh đã qua một cửa bắt buộc. Còn phải biết ban chấm có chọn Quỳnh trong số người đọc đạt không.
+Nếu thấy tên Mẫn trong danh sách vòng cuối, có biết Mẫn đọc đạt?|Có, nếu ban chấm giữ đúng thể lệ. Không ai vào vòng cuối mà được bỏ qua vòng đọc.
+Một người đọc trượt lại có tên thì nên kiểm gì trước?|Đối chiếu đúng người, đúng đợt và hai danh sách. Nếu đều khớp, kết quả ấy mâu thuẫn với thể lệ đã nêu.
+Có mười người đọc đạt, vậy Quỳnh có đúng một nửa cơ hội được chọn?|Chỉ biết năm người sẽ được chọn. Cơ hội của từng người còn tùy cách ban chấm xếp chọn.
+Nếu bốc thăm công bằng năm tên trong mười người ấy?|Khi ấy mỗi người có cơ hội như nhau. Quỳnh có năm phần mười cơ hội được gọi tên.
+Đã bốc xong mà chưa công bố, có thể nói chính xác Quỳnh đã vào không?|Kết quả đã được định nhưng mình chưa nhìn thấy. Cần mở danh sách mới biết tên Quỳnh có trong đó hay không.
+
+@chi_khoa|condition
+Phòng nhạc có hai bộ chìa cùng mở được cửa. Một bộ cô giáo giữ, một bộ gửi ở văn phòng.
+Thấy cửa mở, có chắc cô giáo vừa tới?|Văn phòng cũng có chìa mở cửa. Chỉ nhìn cánh cửa không phân biệt được ai mở.
+Nếu chìa ở văn phòng vẫn nằm nguyên trong phong bì niêm kín từ sáng?|Có thể loại khả năng ai đó dùng bộ chìa ấy trong khoảng niêm kín. Vẫn phải biết cửa ban đầu có khóa và còn cách mở nào khác không.
+Biết cửa khóa từ sáng và chỉ hai bộ ấy mở được thì kết luận đến đâu?|Nếu cửa đã được mở, phải có người dùng bộ chìa do cô giữ. Người cầm chìa lúc đó chưa chắc là cô.
+Cô cho mượn chìa mà cửa còn khóa. Chìa có hỏng không?|Người mượn có thể chưa thử mở. Có chìa trong túi và đã tra chìa vào ổ là hai chuyện khác nhau.
+Nếu đã thử mà không mở được, có thể khẳng định ổ hỏng?|Chìa có thể cong hoặc người mở chưa xoay hết. Một lần thử hỏng chưa chỉ ra bộ phận nào có lỗi.
+Bộ ở văn phòng mở được ngay cùng lúc ấy thì sao?|Ổ còn mở được bằng ít nhất một bộ. Nên kiểm lại bộ chìa chưa mở được và cách người mượn đã dùng.
+
+@quy_giay|condition
+Quỹ lớp hoàn tiền giấy vẽ nếu có hóa đơn và phiếu nhận giấy của lớp. Mai mới nộp phiếu nhận.
+Mai có thể lĩnh tiền ngay theo quy định này?|Mai còn thiếu hóa đơn. Phiếu nhận cho biết lớp đã lấy giấy nhưng chưa đủ bộ chứng từ.
+Nếu tìm được hóa đơn của một tập giấy mua cho em ở nhà?|Hóa đơn ấy thuộc món khác. Hai giấy tờ phải cùng nói về khoản lớp cần hoàn.
+Nếu cửa hàng cấp lại hóa đơn đúng món thì sao?|Ghép hóa đơn ấy với phiếu nhận tương ứng là đủ hai chứng từ đã nêu. Mai có căn cứ yêu cầu hoàn khoản mua giấy.
+Thủ quỹ thấy hóa đơn nên ghi là lớp đã nhận giấy, có vội không?|Hóa đơn ghi việc mua. Lớp đã nhận hay chưa còn phải xem phiếu nhận.
+Nếu quy định mới cho dùng sổ giao hàng thay phiếu nhận, hóa đơn có còn cần?|Có. Điều mới chỉ thay chứng từ về khâu nhận giấy.
+Nếu thiếu cả phiếu lẫn sổ nhưng có người nói đã trông thấy giấy?|Lời kể có thể giúp tìm lại việc giao nhận. Theo quy định mới nêu, nó chưa thay được một trong hai chứng từ nhận hàng.
+
+@banh_lo|counter
+Lò chỉ có một khay. Mẻ bánh đầu đang nướng, mẻ sau đã nặn xong và phải đợi khay ấy.
+Thêm người nặn bánh lúc này có giúp mẻ sau vào lò sớm hơn?|Mẻ sau đã sẵn sàng. Chỗ phải chờ là khay còn trong lò nên thêm người nặn không đẩy được giờ vào lò.
+Nếu có thêm khay nhưng lò chỉ chứa được một khay thì sao?|Có thể xếp bánh sẵn lên khay mới. Mẻ sau vẫn phải đợi mẻ đầu ra khỏi lò mới vào được.
+Thế việc xếp bánh sẵn tiết kiệm được đoạn nào?|Có thể bớt thời gian giữa hai mẻ dành cho việc xếp bánh. Thời gian nướng mẻ đầu vẫn giữ nguyên.
+Nếu mẻ đầu đã ra lò mà bột mẻ sau còn chưa nặn thì người phụ có ích chứ?|Lúc đó lò phải chờ bột. Người phụ có thể rút ngắn việc nặn nếu hai người chia nhau làm được.
+Thêm một lò trống ngay bây giờ nhưng chỉ có một khay dùng được, có nướng đồng thời hai mẻ không?|Mỗi mẻ cần một khay nên một khay chỉ phục vụ được một lò. Lò thêm vẫn phải chờ.
+Mượn được khay thứ hai vừa cả lò mới thì điều gì đổi?|Nếu mẻ sau đã nặn xong, có thể cho vào lò mới cùng lúc mẻ đầu còn nướng. Hai mẻ không còn phải nối đuôi nhau vì thiếu chỗ nướng.
+
+@nuoc_mang|counter
+Nước mưa từ mái chảy qua một máng xuống chum. Máng đang lệch miệng chum nên nước rơi hết ra sân.
+Đổi chum lớn hơn mà vẫn đặt ngoài dòng chảy có hứng thêm được nước?|Dòng nước vẫn rơi ra sân. Dung tích chỉ có ích sau khi nước chảy vào chum.
+Chỉnh lại máng ngay sau khi tạnh thì có lấy lại phần nước vừa mất không?|Chỉnh máng sẽ có ích cho dòng nước còn chảy hoặc trận sau. Phần nước đã thấm xuống sân không tự quay lại.
+Nếu mái còn đọng nước và vẫn đang nhỏ giọt?|Phần nhỏ xuống sau lúc chỉnh có thể vào chum. Phải phân biệt nước sắp chảy với nước đã rơi mất.
+Nếu chum đã đầy mà máng đang đúng chỗ, hứng lâu hơn có chứa thêm được không?|Nước mới sẽ tràn ra khi chum đã đầy. Lúc ấy chỗ chứa mới là điều hạn chế.
+Đặt thêm chum bên cạnh mà không nối đường tràn thì sao?|Nước tràn có thể vẫn rơi xuống nền. Muốn chum bên nhận nước cần dẫn dòng tràn vào miệng nó.
+Nếu nối được hai chum nhưng trận mưa quá nhỏ để đầy chum đầu?|Đường tràn chưa có nước để dẫn. Chum thứ hai có thể vẫn khô dù lắp đúng.
+
+@doi_tuyen|counter
+Tuyến xe qua chợ chỉ chạy đến trưa. Phiên chợ chiều vẫn họp, nhưng người bán không thể về bằng chuyến xe ấy.
+Dời phiên chợ muộn thêm một giờ có giải quyết được chuyến về?|Xe đã ngừng chạy từ trưa. Dời muộn hơn không tạo thêm chuyến về.
+Nếu hãng xe chỉ thêm một chuyến đi tới chợ lúc chiều?|Người bán có thêm cách đến chợ. Vấn đề nêu ra là đường về nên phải xem có chuyến chạy chiều ngược lại không.
+Chuyến về rời bến trước khi tan chợ mười phút thì sao?|Người thu hàng đúng lúc tan chợ sẽ lỡ xe. Chuyến về phải khớp cả giờ thu dọn lẫn thời gian ra bến.
+Đổi sang chợ sáng có luôn bảo đảm về kịp chuyến cuối buổi trưa?|Cần biết chợ sáng kết thúc lúc nào và từ sạp ra bến mất bao lâu. Chỉ chữ “sáng” chưa bảo đảm kịp giờ.
+Nếu bác bán hàng cử con thu dọn thay để ra bến sớm?|Bác có thể kịp xe nếu đi sớm đủ lâu. Còn người con và hàng hóa vẫn cần cách về riêng.
+Nếu vé xe chỉ chở người còn hàng đã có xe tải chở về?|Vậy chỉ cần đối chiếu giờ ra bến của từng người với giờ xe khách. Việc chuyển hàng không còn buộc họ phải chờ tại sạp.
+
+@tu_phoi|counter
+Nhà may phơi áo ngoài sân. Áo đã khô hết trước lúc người thợ quay lại lấy, nhưng cửa kho còn khóa.
+Mua thêm quạt hong áo có giúp đưa lô áo này vào kho sớm?|Lúc người thợ tới, áo đã khô. Việc còn cản là cửa kho đang khóa.
+Nếu lấy được chìa sớm mà người thợ vẫn quay lại đúng giờ cũ?|Kho có thể mở sớm hơn nhưng chưa ai chuyển áo. Giờ cất còn phụ thuộc người đến lấy.
+Nếu có người khác nhận việc cất áo ngay khi khô?|Khi cửa đã mở và áo đã khô, người ấy có thể cất ngay. Không cần đợi người thợ ban đầu quay lại.
+Nếu trời mưa trước khi áo khô thì kết luận về quạt có giữ nguyên?|Không thể giữ nguyên vì lúc này áo ướt có thể là việc phải chờ. Cần biết có chỗ hong khô và mất bao lâu.
+Người thợ ghi giờ khóa kho là giờ áo khô, sai ở đâu?|Giờ khóa kho ghi một việc khác. Áo có thể đã khô từ lâu trước khi được mang vào.
+Nên ghi hai mốc nào để đo riêng thời gian chờ cất?|Ghi lúc xác nhận áo đã khô và lúc thực sự đưa vào kho. Hiệu hai mốc là thời gian áo khô còn nằm ngoài.
+
+@ban_in|counter
+Bản tin đã dàn xong nhưng còn chờ người phụ trách duyệt ảnh mới được in. Máy in đang rảnh.
+Thuê máy nhanh hơn có làm bản tin được phép in sớm hơn?|Máy nhanh chỉ rút ngắn lúc in. Quyền bắt đầu vẫn phải đợi duyệt ảnh.
+Nếu bỏ ảnh thì có thể đem in ngay không?|Cần biết bản không ảnh có phải trình duyệt lại không. Bỏ thứ đang chờ duyệt có thể làm nảy sinh một bản mới phải xem.
+Quy định ghi bản chỉ có chữ được in ngay sau khi dàn xong thì sao?|Nếu dàn lại phần chữ đã xong, có thể in theo quy định ấy. Khi đó không còn ảnh để chờ duyệt.
+Nếu ảnh được duyệt ngay nhưng máy vừa nhận một lô khác?|Đã hết vướng ở khâu duyệt, nay phải chờ máy trống. Hai việc có thể cản bản tin ở hai thời điểm khác nhau.
+Biên tập viên chỉ gửi ảnh nhỏ hơn cho nhẹ thư. Việc ấy giúp đoạn nào?|Có thể bớt thời gian chuyển thư. Nó chưa bảo đảm người duyệt sẽ mở thư sớm hơn.
+Người duyệt đã mở ảnh từ sáng và đang chờ tác giả xác nhận chú thích thì sao?|Kích thước thư không còn là lý do chờ. Cần lời xác nhận chú thích trước khi người duyệt quyết định.
+
+@giao_hoa|counter
+Tiệm hẹn giao hoa sau khi khách báo số nhà. Bó hoa đã gói, người giao đang đứng chờ ở cửa.
+Đổi sang giấy gói dễ buộc hơn có giúp bó này rời tiệm sớm?|Bó hoa đã gói xong. Thiếu địa chỉ mới là lý do người giao còn đứng lại.
+Nếu khách chỉ báo tên phố mà phố có hai ngõ trùng số nhà?|Người giao vẫn thiếu tên ngõ để chọn đúng nơi. Biết thêm một phần địa chỉ chưa phải biết đủ đường đi.
+Nếu khách ra tận cửa tiệm nhận thì sao?|Không cần tìm nhà khách cho lần giao này. Hai bên có thể trao hoa ngay tại tiệm.
+Thay người giao bằng người thuộc phố ấy có đủ không?|Thuộc đường giúp người giao tìm nhanh khi đã biết nơi đến. Họ vẫn không thể tự biết khách đang ở số nhà nào.
+Nếu khách gửi vị trí chính xác thay cho số nhà?|Nếu tiệm chấp nhận vị trí ấy và người giao đọc được, đã có điểm đến. Không nhất thiết phải đợi đúng một chuỗi chữ số.
+Điện thoại người giao hết pin nhưng tiệm in được bản đồ thì sao?|Bản đồ có thể thay màn hình nếu đánh dấu đúng địa chỉ. Cần giao bản đồ cho người đi trước khi rời tiệm.
+
+@doi_phong|counter
+Hai lớp định đổi phòng để lớp đông ngồi vừa. Phòng lớn lại đang sửa cửa và chưa được bàn giao.
+Chỉ đổi tên phòng trên thời khóa biểu có làm lớp đông ngồi được ngay?|Phòng lớn vẫn chưa dùng được. Dòng chữ mới chưa giải quyết được chiếc cửa đang sửa.
+Nếu chuyển lớp đông sang sân có mái che ngay buổi đó?|Cách ấy có thể tránh phải chờ phòng lớn. Cần biết sân có đủ chỗ và được phép dùng để học không.
+Nếu sân đủ ghế nhưng đã dành cho tiết thể dục?|Hai lớp sẽ tranh cùng một chỗ. Phải đổi được lịch sử dụng sân mới thực hiện được phương án.
+Nếu thợ sửa xong nhưng vẫn chưa bàn giao chìa khóa, lớp đã vào được chưa?|Sửa xong cửa mới giải quyết phần kỹ thuật. Lớp vẫn phải đợi người phụ trách bàn giao phòng và mở cửa.
+Nếu tách lớp đông thành hai nhóm nhỏ, phòng nhỏ có đủ cho cả hai cùng lúc?|Chia tên thành hai nhóm không làm tăng tổng số ghế. Muốn dùng một phòng nhỏ phải học khác giờ hoặc có thêm phòng.
+Nếu một nhóm đi thực địa suốt buổi đó?|Chỉ nhóm còn lại cần chỗ ngồi trong phòng. Có thể dùng phòng nhỏ nếu số ghế đủ cho nhóm ấy.
+
+@lich_phim|counter
+Buổi chiếu ngoài sân chỉ bắt đầu khi trời đủ tối và người thuyết minh có mặt. Hôm qua trời tối trước lúc chị tới.
+Nếu hôm qua trời tối sớm hơn nữa còn chị vẫn tới giờ cũ thì phim có chiếu sớm?|Không. Trời đã tối sẵn khi chị tới, nên đổi riêng giờ trời tối không gỡ được phần phải chờ chị.
+Nếu chị tới từ lúc trời còn sáng thì lúc nào mới có thể bắt đầu?|Phải chờ đến lúc đủ tối. Trong hai điều kiện, điều kiện đạt sau quyết định mốc sớm nhất.
+Đạt đủ cả hai có chứng minh phim thực tế đã bắt đầu ngay?|Chỉ biết lúc ấy đã có thể chiếu. Muốn biết giờ chiếu thật cần xem sổ buổi chiếu.
+Nếu đổi sang phòng kín đủ tối từ đầu chiều, điều kiện nào có thể bỏ chờ?|Không cần chờ ánh sáng ngoài trời giảm nữa. Người thuyết minh vẫn phải có mặt theo quy định.
+Nếu thu sẵn lời thuyết minh mà giữ nguyên quy định chị phải có mặt?|Bản thu thay được phần tiếng nói nhưng chưa đổi quy định. Ban tổ chức vẫn phải đợi chị.
+Nếu ban tổ chức công bố chấp nhận bản thu thay người và phòng kín đã sẵn sàng?|Hai điều kiện từng phải chờ đều đã được đáp ứng theo cách mới. Nếu không có việc gì khác, buổi chiếu có thể bắt đầu.
+
+@khung_tranh|counter
+Khung tranh đã đóng vừa bức tranh, nhưng xe chở hàng không qua được cổng hẹp nên đang dừng ngoài ngõ.
+Nới khung tranh có giúp xe qua cổng?|Khung không phải vật đang mắc ở cổng. Nới nó còn có thể làm món hàng cồng kềnh hơn.
+Nếu khiêng tranh qua cổng bằng tay thì cần kiểm điều gì?|Phải biết kiện tranh có lọt cổng và có thể khiêng an toàn hay không. Xe không lọt chưa có nghĩa là kiện cũng không lọt.
+Kiện lọt nhưng không có ai nhận tranh phía trong thì sao?|Có thể đưa kiện qua cổng về mặt kích thước. Muốn hoàn tất giao nhận vẫn cần người có trách nhiệm nhận.
+Nếu dỡ khung cho kiện nhỏ hơn, có kết luận xe sẽ lọt?|Chiều rộng của xe không thay đổi. Dỡ khung chỉ tác động đến kích thước kiện.
+Nếu đổi sang xe nhỏ qua cổng nhưng thùng xe quá ngắn cho kiện?|Tháo được vướng ở cổng lại gặp vướng khi chở kiện. Phải kiểm cả kích thước xe lẫn kích thước hàng.
+Nếu người nhận đồng ý ra ngoài cổng nhận nguyên kiện?|Có thể giao tại chỗ xe đang đỗ nếu hai bên chuyển kiện xuống được. Khi đó xe không cần qua cổng.
+
+@muon_dia|condition
+Quầy cho mượn đĩa chỉ nhận thẻ còn hạn. Thẻ của Huy đến cuối tháng mới hết hạn, nhưng đĩa Huy muốn mượn đang có người giữ.
+Thẻ còn hạn có bảo đảm lấy được đúng chiếc đĩa hôm nay?|Huy đủ điều kiện về thẻ. Chiếc đĩa vẫn chưa trở về quầy nên chưa thể giao cho Huy.
+Nếu người kia trả đĩa nhưng có người đặt trước Huy?|Chiếc đĩa đã về chưa có nghĩa tới lượt Huy. Cần biết thứ tự đặt mượn.
+Nếu quầy cho mượn theo thứ tự đến và không nhận đặt trước?|Lời đặt trước không tạo quyền ưu tiên theo quy định ấy. Huy cần xem mình đứng thứ mấy trong hàng thực tế.
+Người bạn thấy Huy về tay không và nói thẻ đã hết hạn. Bạn ấy bỏ qua gì?|Huy có thể không mượn được vì đĩa đang ở ngoài quầy. Kết quả tay không chưa xác định lỗi nằm ở thẻ.
+Nếu quầy báo rõ từ chối vì thẻ quá hạn thì nên kiểm hai mốc nào?|Kiểm ngày hết hạn in trên thẻ và ngày thực tế đến mượn. Cần chắc quầy đang đọc đúng thẻ của Huy.
+Quầy đọc nhầm thẻ cũ, sửa lại thẻ mới thì chắc có đĩa luôn chứ?|Chuyện hạn thẻ đã được sửa. Vẫn phải đợi chiếc đĩa có mặt và đến lượt Huy.
+
+@rach_tui|denominator
+Sạp lớn đổi 12 túi bị rách trong 600 túi đã bán. Sạp nhỏ đổi 4 túi trong 100 túi.
+Mua ở đâu gặp túi phải đổi với tỉ lệ cao hơn theo sổ này?|Sạp nhỏ đổi 4%, sạp lớn đổi 2%. Số túi đổi ít hơn vẫn có thể đi cùng tỉ lệ cao hơn.
+Chủ sạp lớn muốn bớt việc ở bàn đổi hàng, nên nhìn số túi hay tỉ lệ?|Muốn biết bàn đổi đã phải xử lý bao nhiêu túi thì nhìn số túi. Tỉ lệ lại có ích khi so nguy cơ tính trên một túi bán ra.
+Nếu tuần tới sạp lớn bán gấp đôi và vẫn giữ tỉ lệ ấy?|Dự kiến số túi phải đổi cũng gấp đôi, khoảng 24 túi. Đó là dự tính theo tỉ lệ cũ, chưa phải số đếm tuần tới.
+Nếu khách vứt túi rách thay vì quay lại đổi, sổ này đo được gì?|Sổ đo những túi bị rách đã đem đổi. Nó có thể bỏ sót túi rách mà khách tự bỏ.
+Hai sạp gộp sổ, lấy trung bình 2% và 4% có đúng?|Phải gộp 16 túi đổi trên 700 túi bán. Sạp lớn bán nhiều hơn nên phải chiếm phần lớn hơn trong phép tính.
+Nếu hai sạp bán số túi bằng nhau thì sao?|Khi mẫu số bằng nhau, trung bình hai tỉ lệ chính là tỉ lệ gộp. Điều đó không đúng với hai số bán ban đầu.
+
+@loi_chep|denominator
+Người soát bản phát hiện 6 lỗi trong 30 trang của Lộc và 8 lỗi trong 80 trang của Miên.
+Bản của ai có nhiều lỗi hơn tính trên mỗi trang?|Lộc có trung bình 0,2 lỗi mỗi trang, Miên có 0,1. Đếm lỗi mà bỏ số trang sẽ đảo thứ tự so sánh.
+Tòa soạn muốn tính tiền cho từng lỗi phải sửa. Bản nào tốn nhiều lượt sửa hơn?|Nếu mỗi lỗi cần một lượt sửa, bản Miên cần tám lượt so với sáu của Lộc. Câu hỏi này xét tổng việc phải làm.
+Nếu một lỗi lặp có thể sửa đồng loạt chỉ bằng một thao tác?|Tám lỗi chưa chắc cần tám thao tác. Phải biết lỗi nào có thể sửa chung thì mới tính được công sửa.
+Nếu trang của Lộc ít chữ hơn hẳn, so lỗi trên trang đã công bằng chưa?|Một trang có thể chứa rất ít hoặc rất nhiều chữ. Muốn đo lỗi theo lượng chữ đã chép thì nên tính trên cùng số chữ.
+Có thể suy ra chính xác bao nhiêu trang của Miên bị lỗi không?|Tám lỗi có thể cùng nằm trên một trang hoặc rải ra nhiều trang. Phải biết vị trí lỗi mới đếm được số trang có lỗi.
+Nếu mỗi trang nhiều nhất một lỗi?|Khi ấy tám lỗi nằm trên tám trang khác nhau. Điều kiện mới đã nối số lỗi với số trang.
+
+@that_lac|denominator
+Tuyến xe đông khách ghi nhận 9 vụ quên đồ trong 900 lượt đi. Tuyến vắng ghi 3 vụ trong 150 lượt.
+Tuyến vắng ít vụ hơn, vậy đi một lượt ở đó ít gặp vụ quên đồ hơn?|Theo sổ, tuyến vắng có 2 vụ trên 100 lượt, tuyến đông có 1. Tính theo lượt đi thì thứ tự ngược với số vụ.
+Nhân viên phải tiếp nhận nhiều vụ hơn ở tuyến nào?|Tuyến đông ghi chín vụ, nhiều hơn ba vụ của tuyến vắng. Khối lượng hồ sơ phụ thuộc số vụ thực tế.
+Nếu hai vụ cùng của một người thì có thay số hồ sơ không?|Nếu mỗi vụ mở một hồ sơ, số hồ sơ giữ nguyên. Chỉ số người khác nhau bị quên đồ mới giảm.
+Chín vụ có cho biết chín món đồ đã mất hẳn không?|Một vụ có thể gồm vài món và đồ có thể đã được trả lại. Sổ vụ quên đồ không phải sổ đồ mất hẳn.
+Nếu chỉ tuyến đông nhắc khách báo cả những món đã tìm lại ngay?|Hai tuyến đang ghi theo cách khác nhau. So tỉ lệ từ hai sổ có thể phản ánh cách báo tin hơn là chuyện quên đồ.
+Muốn so lại thì thống nhất điều gì?|Đặt cùng tiêu chí thế nào là một vụ và cùng thời gian theo dõi. Sau đó chia số vụ hợp lệ cho số lượt đi của từng tuyến.
+
+@lo_mem|denominator
+Xưởng A loại 15 viên ngói trong 500 viên. Xưởng B loại 12 viên trong 200 viên.
+Nếu chọn ngẫu nhiên một viên trong lô vừa nung, lô nào có tỉ lệ bị loại cao hơn?|Lô B loại 6%, còn lô A loại 3%. Xưởng A bỏ nhiều viên hơn vì lô của họ lớn hơn.
+Thợ dọn chỉ hỏi phải khuân bao nhiêu viên loại. Trả lời thế nào?|Hai lô có tổng cộng 27 viên phải khuân. Công dọn tính trên số viên nên chưa cần đổi sang phần trăm.
+Nếu ngói B nặng gấp đôi thì số viên có nói hết sức khuân không?|Cùng một viên nhưng khối lượng phải nhấc khác nhau. Cần xem cả cân nặng hoặc cách vận chuyển.
+Nếu xưởng B kiểm kỹ hơn, có thể bảo lò B nhất định nung kém hơn không?|Kiểm kỹ có thể phát hiện những vết mà xưởng A cho qua. Phải dùng cùng tiêu chuẩn trước khi quy chênh lệch cho lò.
+Giả sử đem cả hai lô đi kiểm lại nhưng chỉ lấy ngói đã qua vòng đầu?|Những viên bị loại ban đầu đã biến mất khỏi mẫu mới. Kết quả chỉ nói về phần từng xưởng cho qua.
+Muốn so chất lượng ngay khi ra lò thì lấy mẫu ở đâu?|Lấy mẫu trước khâu loại của từng xưởng. Cùng một nhóm kiểm nên dùng cùng tiêu chí cho cả hai mẫu.
+
+@cho_xin|denominator
+Điểm giữ xe ở sân đình từ chối 5 lượt trong 50 lượt xin gửi. Bãi cạnh hồ từ chối 8 lượt trong 200 lượt.
+Người đi gửi dễ bị từ chối hơn ở đâu theo các lượt đã ghi?|Sân đình từ chối 10%, còn bãi hồ là 4%. Tám lượt lớn hơn năm nhưng thuộc một lượng người xin gửi lớn hơn nhiều.
+Nếu muốn biết nơi nào đã phải tìm chỗ khác cho nhiều lượt xe hơn?|Bãi hồ đã từ chối tám lượt, sân đình năm lượt. Đó là số lượt phải tìm phương án khác, chưa chắc là số người khác nhau.
+Một người bị từ chối ở cả hai bãi thì tổng lượt có đếm hai lần không?|Có hai lần xin gửi riêng biệt. Muốn đếm người thì mới cần nhận diện và gộp hai lượt của người ấy.
+Bãi đình treo biển hết chỗ từ ngoài ngõ. Sổ có thể hụt ai?|Người thấy biển rồi quay đi không ghé hỏi. Nếu họ không vào sổ, tỉ lệ chỉ tính trên những lượt thực sự xin gửi.
+Nếu chỉ khảo sát lúc tan hội thì có dùng tỉ lệ ấy cho buổi sáng vắng được không?|Lúc tan hội số chỗ trống và nhu cầu khác buổi sáng. Cần ghi riêng các khung giờ mới biết hai lúc có giống nhau không.
+Khi nào gộp được để tả đúng cả ngày?|Cộng số lượt từ chối của mọi khung giờ rồi chia cho tổng lượt xin gửi trong ngày. Khung đông sẽ tự có trọng lượng lớn hơn.
+
+@qua_chin|denominator
+Rổ thứ nhất dập 3 quả trong 60 quả mận. Rổ thứ hai dập 2 quả trong 20 quả.
+Rổ nào có phần mận dập lớn hơn?|Rổ thứ hai dập một phần mười, rổ đầu chỉ một phần hai mươi. So số quả dập riêng lẻ sẽ bỏ qua kích cỡ hai rổ.
+Người làm mứt nhặt hết mận dập ra trước. Rổ nào cho nhiều quả dập hơn?|Rổ đầu có ba quả, rổ sau có hai. Đếm để nhặt quả là hỏi số lượng chứ không hỏi tỉ lệ.
+Thế có biết rổ đầu cho nhiều cân mận làm mứt hơn?|Chưa biết khối lượng từng quả và phần phải gọt bỏ. Nhiều quả hơn vẫn có thể cho ít thịt quả hơn.
+Nếu đổ chung hai rổ, cứ lấy 5% cộng 10% được chứ?|Cả chậu có năm quả dập trong tám mươi quả. Hai phần trăm riêng không thể cộng thành phần trăm của chậu.
+Nếu chỉ nhặt ngẫu nhiên từ rổ thứ hai, có dùng tỉ lệ chung không?|Lúc ấy chỉ hai mươi quả trong rổ thứ hai có thể được chọn. Trong đó có hai quả dập.
+Nếu trước tiên bốc thăm chọn một trong hai rổ với cơ hội bằng nhau?|Rổ nhỏ lúc ấy được chọn ngang rổ lớn. Nguy cơ lấy quả dập là trung bình của 5% và 10%, tức 7,5%.
+
+@lich_hen|denominator
+Ngày chợ có 6 người lỡ hẹn trong 60 người đã đặt. Ngày thường có 4 trong 20 người đã đặt.
+Ngày nào có tỉ lệ lỡ hẹn cao hơn?|Ngày thường có một phần năm khách lỡ hẹn, ngày chợ là một phần mười. Mẫu số phải là số người đã hẹn của từng ngày.
+Chủ tiệm muốn đếm số chỗ bỏ trống do lỡ hẹn, có cứ lấy sáu và bốn không?|Chỉ đúng nếu mỗi người giữ một chỗ và chỗ ấy không có khách thay. Khách đi ngang vào ngồi có thể lấp chỗ trống.
+Nếu mọi người vắng đều đã báo hủy từ hôm trước?|Phải xem quy ước có tính hủy sớm là lỡ hẹn không. Tiệm có thời gian mở lại chỗ nên hai việc ảnh hưởng khác nhau.
+Nếu một ngày tiệm nhận nhiều lịch hơn vì mở cửa lâu, chỉ so số lỡ hẹn có ổn?|Số lịch nhiều tạo nhiều dịp lỡ hẹn. Muốn so khả năng một khách bỏ hẹn phải chia cho số lịch đã nhận.
+Nếu đếm cả người đi ngang chưa từng hẹn vào mẫu số?|Tỉ lệ sẽ lẫn người không có lịch để mà lỡ. Mẫu số nên chỉ gồm các lịch hẹn thuộc diện đang xét.
+Nếu đổi câu hỏi thành phần khách tới tiệm có đặt lịch trước?|Mẫu số lúc đó là tất cả khách thực sự đã tới. Tử số là những khách trong nhóm ấy có đặt trước.
+
+@muoi_den|denominator
+Bẫy đèn ở vườn A bắt 30 con côn trùng trong 6 đêm. Bẫy ở vườn B bắt 18 con trong 2 đêm.
+Bẫy nào bắt được nhiều con hơn mỗi đêm theo sổ?|Vườn A trung bình năm con mỗi đêm, vườn B chín con. Tổng ba mươi con ở A trải trên nhiều đêm hơn.
+Có thể kết luận vườn B chắc chắn nhiều côn trùng hơn không?|Hai bẫy có thể khác độ sáng hoặc đặt ở vị trí khác nhau. Số bắt được trên đêm còn phụ thuộc cách bắt.
+Nếu hai bẫy giống nhau nhưng hai đêm ở B đều sau mưa?|Điều kiện thời tiết vẫn lệch. Nên đặt bẫy hai vườn trong cùng những đêm để so.
+Trời tắt điện suốt một đêm ở A mà vẫn ghi đủ sáu đêm hoạt động thì sao?|Bẫy không hoạt động trong đêm mất điện. Muốn tính theo đêm bẫy chạy phải bỏ khoảng đó khỏi thời gian hoạt động.
+Nếu chỉ hỏi người kiểm bẫy đã phải ghi bao nhiêu cá thể tất cả?|Họ đã ghi 48 con từ hai vườn. Tổng số đếm không cần chia cho số đêm.
+Nếu có con được thả rồi lọt bẫy lần nữa, 48 có còn là số cá thể khác nhau?|Đó sẽ là số lượt bắt. Không đánh dấu cá thể thì chưa biết có bao nhiêu con khác nhau.
+
+@phieu_goi|denominator
+Ca sáng tổng đài bỏ lỡ 8 cuộc trong 400 cuộc gọi đến. Ca chiều bỏ lỡ 5 cuộc trong 100 cuộc.
+Nếu tính trên một cuộc gọi tới, ca nào dễ không bắt máy hơn?|Ca chiều bỏ lỡ 5%, ca sáng chỉ 2%. Ca sáng đông cuộc hơn nên dù tỉ lệ thấp vẫn bỏ lỡ nhiều cuộc hơn.
+Quản lý định phạt ca sáng chỉ vì tám lớn hơn năm. Trước hết cần hỏi mục tiêu nào?|Nếu xét khả năng bắt được một cuộc thì phải so tỉ lệ. Nếu chỉ tính số cuộc cần gọi lại thì lại cần số tuyệt đối.
+Nếu một khách gọi lại ba lần vì không ai nghe?|Sổ vẫn có ba lượt gọi nhỡ. Muốn biết số khách cần gọi lại thì nên gộp các lượt cùng một người.
+Nếu buổi chiều máy đổ chuông ngắn hơn, có thể quy hết cho người trực?|Thời gian chuông ngắn có thể làm người trực ít kịp nhấc máy. Phải xét cách cài máy cùng với cách trực.
+Có thể dùng số người trực làm mẫu số để trả lời nguy cơ của một cuộc gọi không?|Số người trực giúp tính việc trên mỗi nhân viên. Nguy cơ của một cuộc gọi phải tính trên số cuộc gọi tới.
+Nếu đổi câu hỏi thành mỗi nhân viên cần gọi bù mấy cuộc?|Khi ấy lấy số cuộc cần gọi bù chia cho số nhân viên chia việc. Cũng cần biết có gộp cuộc trùng số hay không.
+
+@la_thu|denominator
+Đợt thư mời đầu có 24 người nhận lời trong 120 người nhận thư. Đợt sau có 15 người nhận lời trong 50 người nhận thư.
+Tính trên số người nhận thư, đợt nào có tỉ lệ nhận lời cao hơn?|Đợt sau đạt 30%, đợt đầu 20%. Đợt đầu có nhiều người nhận lời hơn vì thư được gửi đến nhiều người hơn.
+Người xếp ghế muốn biết hai đợt cộng được mấy lời nhận thì sao?|Có 39 lời nhận. Để xếp đúng số ghế còn phải biết có ai nhận lời ở cả hai đợt không.
+Nếu hai danh sách người nhận thư hoàn toàn khác nhau?|Khi ấy 39 lời nhận là của 39 người khác nhau. Số người đến thực tế vẫn có thể khác số đã nhận lời.
+Nếu muốn biết ai thích buổi gặp, coi mọi người im lặng là không thích được không?|Có người thích nhưng vướng giờ hoặc chưa kịp trả lời. Im lặng không nói rõ cảm tình của họ.
+Đợt sau chỉ gửi người từng tới năm ngoái. Tỉ lệ cao hơn có phải nhờ lời mời viết hay hơn?|Nhóm nhận đã khác vì họ có kinh nghiệm với buổi gặp. Muốn thử cách viết nên so hai lời mời trên những nhóm người tương đương.
+Nếu ngẫu nhiên chia khách cũ thành hai nhóm nhận hai bản?|So tỉ lệ nhận lời giữa hai nhóm sẽ bớt lẫn với chuyện quen buổi gặp. Kết quả trước hết áp dụng cho nhóm khách cũ.
+
+@hat_vo|denominator
+Máy sàng báo lỗi ở 10 trong 1.000 hạt. Kiểm tay cả mẻ thấy đúng 2 hạt vỡ và cả hai đều đã bị máy báo.
+Trong mười hạt bị báo có mấy hạt thật sự vỡ?|Có hai hạt vỡ trong mười hạt bị báo, tức một phần năm. Tám hạt còn lại bị báo nhầm.
+Máy có bỏ sót hạt vỡ nào trong mẻ này không?|Không bỏ sót hạt nào trong hai hạt vỡ đã kiểm. Điều đó khác với việc mọi hạt bị báo đều vỡ.
+Vì sao hai lời nhận xét ấy không mâu thuẫn?|Một lời bắt đầu từ hai hạt thật sự vỡ. Lời kia bắt đầu từ cả mười hạt máy đánh dấu.
+Chủ xưởng nghe máy báo liền bỏ cả mười hạt. Việc ấy loại nhầm mấy hạt nguyên?|Tám hạt nguyên cũng bị bỏ. Có thể kiểm lại nhóm bị báo nếu muốn giữ phần hạt tốt.
+Nếu mẻ sau có nhiều hạt vỡ hơn, cứ lấy đúng một phần năm số báo làm số vỡ được không?|Một phần năm đo trên mẻ đầu. Khi số hạt vỡ trong mẻ thay đổi, thành phần nhóm bị báo cũng có thể đổi.
+Muốn kiểm xem máy có bỏ sót ở mẻ sau, chỉ nhìn hạt bị báo đủ chưa?|Phải kiểm cả hạt không bị báo. Hạt vỡ bị bỏ sót chỉ có thể nằm trong phần đó.
+
+@lo_gom|aggregate
+Với món dễ, tổ Lam nung đạt 9/10 món, tổ Nâu đạt 80/100. Với món khó, Lam đạt 30/100, Nâu đạt 2/10.
+Xét riêng từng loại, tổ nào có tỉ lệ đạt cao hơn?|Tổ Lam nhỉnh hơn ở cả món dễ lẫn món khó. Món dễ là 90% so với 80%, món khó là 30% so với 20%.
+Gộp hai loại trong sổ thì tổ nào có nhiều món đạt hơn?|Nâu đạt 82 món còn Lam đạt 39, trên cùng 110 món mỗi tổ. Nâu nhận phần lớn món dễ nên thứ tự gộp bị đảo.
+Nếu tuần tới mỗi tổ cùng nhận mười món dễ và mười món khó, theo tỉ lệ cũ thì sao?|Lam dự kiến đạt mười hai món, Nâu mười món. Khi hai tổ nhận cùng cơ cấu món, lợi thế của Lam trong từng loại hiện rõ.
+Tại sao không thể căn cứ riêng vào 82 món để khuyên giao toàn bộ món khó cho Nâu?|Trong 82 món ấy có tới 80 món dễ. Đơn hàng toàn món khó cần xét kết quả riêng của món khó.
+Nếu xưởng chỉ cần kiểm đếm thành phẩm tuần vừa rồi thì dùng số nào?|Dùng số đạt thực tế của từng tổ, 39 và 82. Không cần đổi cơ cấu khi chỉ đếm hàng đã ra lò.
+Nếu quản đốc hỏi nguyên nhân vì sao Lam giỏi hơn ở món khó thì bảng này có đủ?|Bảng cho thấy tỉ lệ đạt chênh nhau. Tay nghề, cách chia món hoặc men dùng khác nhau đều cần được xem thêm.
+
+@sua_ao|aggregate
+Thợ Bình sửa đạt 18 trong 20 áo mỏng và 6 trong 10 áo dày. Thợ Vân đạt 8 trong 10 áo mỏng và 50 trong 100 áo dày.
+Trong từng loại áo ai đạt tỉ lệ cao hơn?|Bình đạt 90% ở áo mỏng và 60% ở áo dày. Hai mức đó đều cao hơn 80% và 50% tương ứng của Vân.
+Vân có tới 58 áo đạt còn Bình chỉ có 24. Có phải Vân đạt tỉ lệ cao hơn?|Vân nhận 110 áo trong khi Bình nhận 30. So tổng số đạt không cho biết phần đạt trên toàn bộ áo.
+Nếu chỉ cần biết tuần rồi ai giao được nhiều áo đạt hơn?|Vân giao được 58 áo đạt, nhiều hơn Bình. Câu hỏi về số giao không cần chia cho số nhận.
+Vì sao không nên dự đoán đơn toàn áo dày bằng tỉ lệ gộp của Bình?|Phần lớn áo Bình nhận trước đó là áo mỏng và dễ sửa đạt hơn. Dùng chung sẽ kéo dự đoán cho áo dày lên cao.
+Nếu hai người cùng sửa mười áo dày theo đúng tỉ lệ cũ?|Bình dự kiến đạt sáu áo, Vân năm áo. Cỡ lô giống nhau nên có thể đối chiếu ngay số dự kiến.
+Nếu áo dày của Vân đều bị rách nặng hơn?|Ngay trong nhóm áo dày độ khó còn lệch. Muốn so tay nghề nên xét thêm mức hư hỏng.
+
+@phat_com|aggregate
+Bếp phát 90 trong 100 suất nội trú đúng giờ và 5 trong 10 suất giao xa đúng giờ. Người ghi sổ lấy trung bình 90% và 50%.
+Con số 70% ấy trả lời được câu hỏi tất cả suất ăn có bao nhiêu phần đúng giờ không?|Có 95 suất đúng giờ trong 110 suất. Lấy trung bình hai tỉ lệ đã cho mười suất giao xa sức nặng ngang một trăm suất nội trú.
+Nếu muốn chấm hai đội giao nhận ngang nhau thì 70% có dùng được?|Dùng được nếu quy ước mỗi đội chiếm nửa điểm. Đó là điểm trung bình của đội, khác với tỉ lệ của từng suất ăn.
+Nếu tách đội nội trú thành hai tổ trên giấy thì điểm đều theo tổ có thể đổi không?|Có, hai tổ nội trú có thể chiếm hai phần điểm. Kết quả tính theo từng suất vẫn giữ nguyên nếu các suất không đổi.
+Nếu ngày mai toàn giao xa, lấy tỉ lệ chung hôm nay để hẹn giờ có hợp lý?|Suất nội trú chiếm phần lớn tỉ lệ chung. Ngày toàn giao xa nên tham khảo riêng nhóm giao xa và điều kiện đường sá.
+Nếu chuyển mười suất nội trú thành giao xa nhưng chưa biết kết quả ngày mai?|Cơ cấu suất đã đổi, chưa thể chốt số đúng giờ. Chỉ có thể dự kiến nếu giả sử tỉ lệ từng tuyến vẫn giữ.
+Điều gì cần giữ trong sổ để tháng sau tính được cả hai cách?|Giữ số đúng giờ và tổng số suất của từng đội. Chỉ giữ một điểm 70% sẽ làm mất quy mô mỗi đội.
+
+@cho_gach|aggregate
+Đội Đỏ giao đúng hẹn 9/10 chuyến ngắn và 40/100 chuyến dài. Đội Xanh đạt 80/100 chuyến ngắn và 3/10 chuyến dài.
+Chủ kho thấy Xanh đúng 83 chuyến còn Đỏ chỉ 49. Nếu giao chuyến dài nên nhìn đâu?|Nhìn riêng chuyến dài thì Đỏ đạt 40%, Xanh đạt 30%. Phần lớn chuyến đúng hẹn của Xanh là chuyến ngắn.
+Gộp tất cả thì thứ tự hai đội ra sao?|Mỗi đội có 110 chuyến, Xanh đúng 83 còn Đỏ đúng 49. Xanh đứng trên khi gộp dù đứng sau trong cả hai nhóm.
+Nếu mỗi đội nhận một nửa chuyến ngắn, một nửa chuyến dài?|Theo tỉ lệ từng loại đã ghi, Đỏ dự kiến đúng 65%, Xanh 55%. Cân lại hai loại chuyến đã bỏ lợi thế nhận nhiều chuyến ngắn.
+Chỉ nhìn chuyến ngắn có thể nói Đỏ chắc chắn sẽ đúng chuyến kế tiếp không?|Đỏ từng đúng chín trong mười chuyến ngắn. Một tỉ lệ cao vẫn để ngỏ khả năng trễ ở chuyến kế.
+Nếu mục tiêu là biết kỳ này khách nào cần nhận lời xin lỗi, nên điều chỉnh cơ cấu tuyến không?|Hãy dùng danh sách chuyến trễ thực tế. Chia lại trọng lượng của các tuyến không xác định được khách nào đã chờ.
+Chỉ có bốn tỉ số trong bảng thì lập được danh sách tên khách không?|Bảng cho số lượng, chưa có tên hay mã chuyến. Phải ghép với sổ giao từng chuyến.
+
+@nguoi_doc|aggregate
+Phòng đọc sáng có 10 người, mỗi người ở trung bình 60 phút. Chiều có 30 người, mỗi người ở trung bình 20 phút.
+Lấy 40 phút làm thời gian trung bình mỗi lượt cả ngày có đúng không?|Sáng có 600 phút đọc, chiều cũng có 600 phút. Chia 1.200 phút cho 40 lượt được 30 phút mỗi lượt.
+Buổi nào đóng góp nhiều thời gian đọc hơn?|Hai buổi bằng nhau về tổng số phút dù số người khác nhau. Ít người ở lâu có thể đạt cùng tổng với nhiều người ở ngắn.
+Nếu một người ghé cả sáng lẫn chiều thì 30 phút còn là trung bình mỗi lượt không?|Vẫn đúng nếu mỗi lần ghé được tính là một lượt. Muốn tính theo từng người khác nhau thì phải gộp các lần ghé của cùng người.
+Nếu chỉ hỏi trung bình của hai con số ghi ở bảng sáng và chiều?|Trung bình không trọng số của 60 và 20 là 40 phút. Con số ấy cho hai buổi vai trò ngang nhau.
+Nếu chiều mai lượng người tăng gấp đôi mà thời gian mỗi lượt vẫn trung bình 20 phút?|Trung bình cả ngày sẽ nghiêng thêm về 20 phút nếu buổi sáng như cũ. Mỗi lượt mới ở chiều ngắn hơn mức chung hôm trước.
+Biết trung bình giảm, có suy ra người nào cũng đọc ngắn hơn?|Không. Chỉ riêng việc thêm nhiều lượt đọc ngắn đã kéo trung bình xuống dù từng nhóm giữ nguyên.
+
+@tra_xanh|aggregate
+Năm trước cửa hàng bán 90 gói trà thường giá 20 nghìn và 10 gói trà ngon giá 80 nghìn. Năm nay bán 10 gói thường và 90 gói ngon, giá mỗi loại giữ nguyên.
+Khách thấy giá trung bình mỗi gói tăng, có phải cửa hàng tăng giá niêm yết?|Giá từng loại vẫn thế. Người mua chọn nhiều trà ngon hơn nên một gói bán ra trung bình đắt hơn.
+Tính thử bình quân hai năm để xem mức tăng đến từ đâu?|Năm trước bình quân 26 nghìn đồng một gói, năm nay 74 nghìn. Mỗi năm đều bán một trăm gói nhưng phần trà ngon đã đổi từ mười lên chín mươi.
+Nếu mua đúng một gói mỗi loại ở cả hai năm, tiền có đổi không?|Hai lần đều trả 100 nghìn đồng. Giỏ hàng cố định giữ nguyên cả loại lẫn số lượng để so giá.
+Nếu chỉ ghi tổng tiền và tổng số gói thì có phát hiện được nguyên nhân ấy không?|Hai tổng cho phép tính giá bình quân. Muốn biết do giá hay do khách đổi loại phải có số bán và giá của từng loại.
+Nếu năm sau cả hai loại cùng giảm giá, bình quân nhất định giảm chứ?|Chưa chắc nếu khách chuyển mạnh sang loại đắt. Phải biết cơ cấu mua cùng với giá mới.
+Nếu người mua vẫn chọn hai loại theo đúng tỉ lệ năm nay?|Khi tỉ trọng giữ nguyên mà cả hai giá cùng hạ, bình quân sẽ giảm. Không còn thay đổi cơ cấu để kéo giá chung lên.
+
+@cho_diem|aggregate
+Điểm trung bình bài đọc của lớp nhỏ tăng từ 6 lên 7. Lớp lớn tăng từ 8 lên 9, nhưng người ghi sổ bảo điểm trung bình cả trường có thể giảm.
+Nếu số bài của từng lớp giữ nguyên qua hai kỳ, lời ấy có đúng?|Mỗi lớp cùng tăng một điểm và có trọng lượng cũ. Điểm trung bình gộp khi ấy cũng tăng một điểm.
+Nếu kỳ sau hầu hết bài đều của lớp nhỏ, còn kỳ trước hầu hết của lớp lớn?|Điểm chung có thể giảm vì kỳ trước nghiêng về mức 8 còn kỳ sau nghiêng về mức 7. Cần biết số bài từng lớp để tính thật.
+Thế có thể dùng chuyện điểm chung giảm để bảo lớp nhỏ học sút?|Điểm riêng lớp nhỏ đã tăng từ 6 lên 7. Thay đổi trong số bài của mỗi lớp có thể làm điểm chung đi theo hướng khác.
+Muốn biết một học sinh cụ thể có tiến bộ thì hai điểm lớp cho biết gì?|Chúng mô tả cả lớp. Phải xem bài của chính em ở hai kỳ mới so được em ấy.
+Nếu chỉ học sinh làm đủ cả hai bài mới được tính lại?|Hai kỳ sẽ có cùng nhóm người để so. Kết quả thu hẹp vào nhóm làm đủ bài, còn những em vắng vẫn chưa được xét.
+Nếu nhiều em nghỉ bài sau vì bận mùa gặt?|Nhóm làm đủ có thể khác nhóm phải nghỉ. Cần nói rõ việc vắng bài trước khi khái quát cho cả lớp.
+
+@ban_ve|aggregate
+Rạp có phòng nhỏ 20 ghế bán hết vé và phòng lớn 100 ghế bán được 50 vé. Người quản lý nói rạp lấp được ba phần tư số ghế.
+Ông ấy đã tính nhầm ở đâu?|Ông lấy trung bình của 100% và 50% như thể hai phòng bằng nhau. Cả rạp chỉ bán 70 trong 120 ghế.
+Nếu chọn ngẫu nhiên một phòng rồi hỏi tỉ lệ lấp đầy của phòng đó, ba phần tư có ý nghĩa không?|Có, nếu hai phòng có cơ hội được chọn ngang nhau. Đó là trung bình hai phòng chứ không phải phần ghế đã bán của cả rạp.
+Nếu chọn ngẫu nhiên một ghế trong rạp thay cho chọn phòng?|Ghế ở phòng lớn có nhiều cơ hội xuất hiện hơn vì phòng ấy đông ghế. Khả năng chọn trúng ghế đã bán là 70 trên 120.
+Rạp muốn tìm chỗ cho nhóm 25 người chưa mua vé. Nhìn tổng ghế trống đủ để hứa họ ngồi liền nhau?|Còn 50 ghế trống nhưng có thể nằm rải rác. Muốn hứa chỗ liền nhau phải xem sơ đồ ghế.
+Nếu hủy suất phòng nhỏ trước giờ chiếu thì tỉ lệ bán trên ghế còn mở là bao nhiêu?|Phòng còn mở bán 50 trên 100 ghế, tức một nửa. Vé phòng hủy cần được xử lý riêng.
+Có thể bảo khách vừa chê suất ở phòng lớn hơn trước vì tỉ lệ chung giảm không?|Số vé phòng lớn vẫn là 50. Tỉ lệ chung đổi vì bỏ cả phòng nhỏ đã bán hết.
+
+@may_cat|aggregate
+Máy cũ cắt đạt 8/10 tấm mỏng và 50/100 tấm dày. Máy mới đạt 70/100 tấm mỏng và 4/10 tấm dày.
+Nếu đổi hết việc cắt tấm dày sang máy mới vì tổng số tấm đạt cao hơn, nên xem lại gì?|Ở tấm dày máy cũ đạt 50%, máy mới 40%. Tổng của máy mới cao nhờ nhận nhiều tấm mỏng.
+Máy nào có tỉ lệ tốt hơn trong nhóm tấm mỏng?|Máy cũ đạt tám phần mười, máy mới bảy phần mười. Số tấm mỏng đạt của máy mới nhiều hơn vì nó được giao nhiều hơn.
+Nếu cùng nhận 100 tấm mỏng như nhau, theo sổ cũ dự kiến chênh mấy tấm đạt?|Máy cũ dự kiến đạt 80 tấm, máy mới 70 tấm. Chênh mười tấm là dự kiến theo tỉ lệ quan sát.
+Nếu thời gian cho mỗi tấm khác nhau, chọn máy có tỉ lệ đạt cao có chắc cho nhiều hàng hơn mỗi giờ?|Máy chậm có thể đạt nhiều hơn trên một tấm nhưng cắt được ít tấm mỗi giờ. Cần thêm thời gian chạy.
+Nếu cả hai máy chạy cùng số giờ trong kỳ, có thể so sản lượng đạt thực tế mỗi giờ không?|Có thể so tổng tấm đạt trong cùng số giờ. Kết quả vẫn gắn với cơ cấu tấm mỗi máy đã nhận.
+Muốn dự đoán cho một hợp đồng chỉ có tấm dày cần ghi thêm gì?|Ghi số tấm dày đạt và giờ chạy riêng cho loại dày. Giờ lẫn cả hai loại chưa cho biết năng suất của đơn hàng ấy.
+
+@hai_sao|aggregate
+Mẻ lúa giống X thu 50 kg trên một sào đất cao và 180 kg trên sáu sào đất trũng. Giống Y thu 240 kg trên sáu sào đất cao và 20 kg trên một sào đất trũng.
+Nếu so trên cùng loại đất thì giống nào thu được nhiều kg mỗi sào hơn?|Đất cao cho X 50 và Y 40 kg mỗi sào. Ở đất trũng X cũng hơn, 30 so với 20 kg mỗi sào.
+Vì sao cân cả hai ruộng lại thấy Y nhiều thóc hơn?|Y thu 260 kg còn X thu 230 kg trên cùng bảy sào. Phần lớn đất của Y là đất cao, vốn cho nhiều thóc hơn trong cả hai đợt trồng.
+Nếu mỗi giống cùng trồng một sào cao và một sào trũng với mức thu cũ?|X dự kiến được 80 kg, Y được 60 kg. Cùng cơ cấu đất thì chênh lệch trong từng loại đất hiện ra trong tổng.
+Số cân này đã đủ chứng minh giống X tự nó tốt hơn ở mọi chân ruộng chưa?|Cách tưới hay chăm bón từng thửa vẫn có thể khác. Muốn tách tác dụng của giống nên thử trong điều kiện tương đương.
+Nếu chỉ cần báo lượng thóc đã chở về kho thì dùng 230 và 260 được chứ?|Được nếu toàn bộ số thu hoạch ấy đều đã chở về. So giống là việc khác với cộng thóc nhập kho.
+Nếu thóc X cân lúc ướt còn thóc Y cân khi đã phơi?|Hai số cân không cùng tình trạng hạt. Muốn so sản lượng hạt khô phải cân ở độ ẩm tương đương.
+

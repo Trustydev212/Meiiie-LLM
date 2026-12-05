@@ -1,0 +1,16 @@
+{
+  "name": "Meiiie · Trợ lý tiếng Việt",
+  "short_name": "Meiiie",
+  "description": "Trò chuyện, làm thơ lục bát và viết tiếng Việt tự nhiên cùng Meiiie.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#C2563A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

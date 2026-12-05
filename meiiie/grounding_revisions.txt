@@ -1,0 +1,150 @@
+@B nem_chen attribute
+v=xanh rêu|nâu mật|xám tro|đỏ gạch|trắng ngà
+x=hoa khế|lá me|vảy cá|bông lúa
+Mình đặt chén men {old}, vẽ {x}. Đọc lại mẫu chén giúp mình. ~ Chén mình chọn có hình {x} trên nền men {old}. Mẫu thế nào nhỉ?
+Chén men {old}, họa tiết {x}.
+Mình chỉ sai màu men, sửa thành {new} nhé. ~ Chỗ màu men mình nhìn nhầm, phải là {new}.
+Mình sửa màu men thành {new}.
+Chốt lại, chén màu gì và vẽ gì?
+Men {new}, vẽ {x}.
+
+@B tiem_man attribute
+v=viền lượn sóng|viền răng cưa|viền gấp đôi|viền cuốn nhỏ
+x=vải đũi|vải bố mỏng|vải lanh|vải thô
+Tấm rèm bằng {x}, mình dặn thợ may {old}. Thợ cần may kiểu viền nào?
+May {old}.
+Khoan, viền phải là {new} cơ. ~ Mình đọc nhầm dòng bên cạnh, đổi sang {new}.
+Vậy sẽ may {new}.
+Nhắn lại cho thợ cả chất vải lẫn kiểu viền nhé.
+Rèm bằng {x}, may {new}.
+
+@B hu_hat attribute
+v=nắp bần|nắp thiếc|nắp tre|nắp sứ
+x=hạt bí rang|đậu phộng da cá|mè đen|hạt điều rang
+Hũ đựng {x} dùng {old}. Nhắc mình mua loại nắp nào?
+Mua {old}.
+À, nắp mình cần là {new}. ~ Sửa hộ mình thành {new}, mình vừa xem lại hũ.
+Đổi sang {new}.
+Hũ đựng gì và đậy bằng gì ấy nhỉ?
+Hũ đựng {x}, đậy bằng {new}.
+
+@B mui_chi attribute
+v=mũi móc xích|mũi đột thưa|mũi xương cá|mũi sa hạt
+x=cành trúc|đôi chuồn chuồn|bụi dương xỉ|chùm sim
+Mẫu thêu {x} dùng {old}. Mình cần tập mũi nào trước?
+Tập {old}.
+Soi kỹ mới thấy, phải thêu bằng {new}. ~ Mình gọi sai tên mũi, sửa lại là {new}.
+Mẫu dùng {new}.
+Nhắc lại hình thêu kèm tên mũi cho mình ghi vào sổ.
+Thêu {x} bằng {new}.
+
+@B coi_den attribute
+v=kính nhám|kính gân|kính vàng|kính hoa
+x=bàn đọc|bàn cắt vải|kệ gốm|góc pha trà
+Mình cần sửa chụp đèn {old} đặt ở {x}. Đèn nằm chỗ nào?
+Đèn ở {x}.
+Mình sờ lại rồi, chụp bằng {new} mới đúng. ~ Chỗ vật liệu ghi nhầm, thay bằng {new}.
+Chụp đèn bằng {new}.
+Để báo thợ, ghi cả chỗ đặt lẫn loại kính thế nào?
+Đèn ở {x}, chụp bằng {new}.
+
+@B phoi_banh count
+v=11|14|17|19|23
+x=bánh tai yến|bánh lưỡi mèo|bánh đồng xu|bánh hạnh nhân
+Mẻ {x} có {old} cái để riêng. Mình vừa nói để riêng mấy cái?
+Để riêng {old} cái.
+Mình vừa đếm lại, con số đúng là {new} cái. ~ Mình ghi nhầm số bánh, phải là {new} cái.
+Mình ghi lại {new} cái.
+Phần để riêng gồm bánh gì, mấy cái?
+Có {new} cái {x}.
+
+@B tem_tui count
+v=16|24|36|48|54
+x=túi quế vụn|túi hồi khô|túi tiêu sọ|túi đinh hương
+Mình cần {old} nhãn cho {x}. Nhãn này dán lên đâu?
+Dán lên {x}.
+Chỗ số nhãn ấy, mình gõ nhầm. Cho mình {new} nhãn nhé.
+Đổi số nhãn thành {new}.
+Viết gọn đơn nhãn vừa sửa giúp mình.
+{new} nhãn cho {x}.
+
+@B so_chuong count
+v=3|4|5|6|7
+x=tiếng mõ tre|tiếng lục lạc|tiếng chuông đồng|tiếng trống da
+Mở màn bằng {old} nhịp {x}. Âm thanh mở màn là gì?
+Mở bằng {x}.
+Nhạc công vừa nhắc, số nhịp phải là {new}. ~ Mình nhầm số nhịp, sửa thành {new} nhé.
+Mở màn {new} nhịp.
+Nhắc nguyên hiệu lệnh mở màn đi.
+Mở màn bằng {new} nhịp {x}.
+
+@B che_phe count
+v=12|15|18|21|27
+x=dây vàng|dây điều|lạt tre|dây gai
+Mỗi bó có {old} cành, buộc bằng {x}. Dùng gì buộc?
+Dùng {x}.
+Mình nhớ sai cách chia bó. Mỗi bó {new} cành mới đúng.
+Chia {new} cành mỗi bó.
+Đến lúc bó thì đếm mấy cành và lấy dây gì?
+Đếm {new} cành rồi buộc bằng {x}.
+
+@B tren_khay count
+v=2|3|4|5|6
+x=khay thiếc|khay song|khay nhôm|khay gỗ sồi
+Tổ mình chuẩn bị {old} {x} để hứng vụn dưới bàn. Phải chuẩn bị loại khay nào?
+Chuẩn bị {x}.
+Mình báo sai số khay. Cần {new} cái mới đúng.
+Số khay là {new}.
+Chốt cả số lượng lẫn loại khay nhé.
+Cần {new} {x}.
+
+@B lap_rem logistics
+v=cửa lấy sáng|ô cửa bếp|cửa buồng may|cửa phòng gác
+x=trước bữa trưa|sau giờ nghỉ|lúc mở xưởng|cuối buổi chiều
+Mình hẹn thợ lắp rèm ở {old}, {x}. Khi nào thợ tới?
+Thợ tới {x}.
+Khoan, mình chỉ sai cửa rồi. Lắp ở {new} nhé.
+Chuyển chỗ lắp sang {new}.
+Thợ tới lúc nào, làm ở cửa nào?
+Thợ tới {x}, lắp rèm ở {new}.
+
+@B cua_go logistics
+v=bàn nguội|gác xép|hiên sau|chái bếp
+x=tấm ván sồi|thanh gỗ dẻ|miếng gỗ thị|cặp nẹp lim
+Để {x} ở {old} cho khô. Mình đang hong thứ gì?
+Đang hong {x}.
+Mình nhớ sai chỗ cất, thật ra để ở {new}.
+Chỗ hong là {new}.
+Muốn tìm đúng món đang hong thì tìm gì, ở đâu?
+Tìm {x} ở {new}.
+
+@B giao_men logistics
+v=lúc dọn quầy|trước buổi cân gạo|sau bữa xế|khi đóng kho
+x=cổng lò gạch|bậc thềm kho thóc|quầy bột|mái hiên lò bánh
+Mình hẹn lấy men ở {x} {old}. Chỗ nhận là đâu?
+Nhận ở {x}.
+Mình lẫn giờ với mẻ trước. Phải đến {new}.
+Vậy đến {new}.
+Đọc lại chỗ hẹn với lúc phải đến nhé.
+Nhận men ở {x} {new}.
+
+@B ghi_am logistics
+v=bên chân cầu thang|trong buồng vải|ngoài chái hiên|sau tấm bình phong
+x=tiếng đục gỗ|tiếng rút sợi|tiếng thoi dệt|tiếng bào tre
+Buổi thu {x} đặt máy {old}. Mình định thu âm gì?
+Thu {x}.
+Chỗ kê máy mình nói nhầm. Đặt {new} mới đúng.
+Đặt máy {new}.
+Máy để đâu, thu tiếng gì?
+Máy đặt {new}, thu {x}.
+
+@B doi_nguoi logistics
+v={g}|{r}
+x=chiếc áo diễn|chiếc khăn trùm|tấm phông vải|dải thắt lưng
+Mình phân {old} đi hấp hơi {x}. Ai nhận việc?
+{old} nhận việc.
+Mình đọc nhầm cột. Người nhận là {new} cơ.
+Giao việc cho {new}.
+Ghi lại ai làm và làm món nào đi.
+{new} đi hấp hơi {x}.
+

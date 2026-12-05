@@ -1,0 +1,84 @@
+"""Unit tests for MeiiieV2 architecture invariants, document isolation, and presets."""
+
+import torch
+
+from meiiie.config import get_preset
+from meiiie.model import MeiiieV2
+
+
+def test_preset_parameter_budgets() -> None:
+    with torch.device("meta"):
+        p60 = MeiiieV2(get_preset("meiiie-60m")).count_parameters()["total"]
+        p160 = MeiiieV2(get_preset("meiiie-160m")).count_parameters()["total"]
+        p500 = MeiiieV2(get_preset("meiiie-500m")).count_parameters()["total"]
+        p1b = MeiiieV2(get_preset("meiiie-1b")).count_parameters()["total"]
+    assert 55_000_000 <= p60 <= 75_000_000, f"Unexpected 60m param count: {p60}"
+    assert 135_000_000 <= p160 <= 180_000_000, f"Unexpected 160m param count: {p160}"
+    assert 420_000_000 <= p500 <= 520_000_000, f"Unexpected 500m param count: {p500}"
+    assert 900_000_000 <= p1b <= 1_100_000_000, f"Unexpected 1b param count: {p1b}"
+
+
+def test_document_boundary_isolation_all_modules() -> None:
+    """Mutating tokens in Doc 1 must produce ZERO change in Doc 2 logits (and vice versa),
+    proving Attention, CanonLayer, SmearGate, and EngramLite never leak across EOS.
+    """
+    torch.manual_seed(0)
+    cfg = get_preset(
+        "meiiie-micro",
+        vocab_size=128,
+        max_seq_len=32,
+        eos_token_id=3,
+        use_smear_gate=True,
+        use_canon=True,
+        use_engram=True,
+        use_attnres=True,
+        use_value_residual=True,
+        use_qk_norm=True,
+    )
+    model = MeiiieV2(cfg).eval()
+    # Non-zero init for Canon / Smear / Engram so any cross-doc leak would be immediately visible
+    with torch.no_grad():
+        model.smear.gate.fill_(0.5)
+        model.engram.mem_proj.weight.normal_(0.0, 0.2)
+        model.engram.gate_proj.bias.fill_(2.0)
+        for layer in model.layers:
+            layer.canon_attn.weight.fill_(0.2)
+            layer.canon_mlp.weight.fill_(0.2)
+
+    # Sequence = [Doc A (len 8, ends with EOS=3)] + [Doc B (len 8)]
+    seq_a = torch.tensor([[10, 11, 12, 13, 14, 15, 16, 3, 20, 21, 22, 23, 24, 25, 26, 27]])
+    seq_b = torch.tensor([[50, 51, 52, 53, 54, 55, 56, 3, 20, 21, 22, 23, 24, 25, 26, 27]])
+
+    with torch.no_grad():
+        logits_a = model(seq_a, respect_doc_boundaries=True)["logits"]
+        logits_b = model(seq_b, respect_doc_boundaries=True)["logits"]
+
+    # Doc B occupies indices 8..15 and must be bit-identical (within fp32 eps) regardless of Doc A
+    max_diff = (logits_a[:, 8:, :] - logits_b[:, 8:, :]).abs().max().item()
+    assert max_diff < 1e-5, f"Cross-document leak detected across EOS: max_diff={max_diff}"
+
+
+def test_looped_depth_and_relu2_forward_backward() -> None:
+    torch.manual_seed(1)
+    cfg = get_preset("meiiie-micro", vocab_size=128, max_seq_len=32, num_loops=2, mlp_type="relu2")
+    model = MeiiieV2(cfg)
+    x = torch.randint(4, 120, (2, 16))
+    y = torch.randint(4, 120, (2, 16))
+    out = model(x, y)
+    assert torch.isfinite(out["loss"])
+    out["loss"].backward()
+    grads_present = sum(1 for p in model.parameters() if p.grad is not None and torch.isfinite(p.grad).all())
+    assert grads_present == sum(1 for _ in model.parameters())
+
+
+def test_generate_greedy_and_nucleus() -> None:
+    torch.manual_seed(2)
+    cfg = get_preset("meiiie-micro", vocab_size=128, max_seq_len=32)
+    model = MeiiieV2(cfg)
+    prompt = torch.tensor([[10, 20, 30]])
+    g1 = model.generate(prompt, max_new_tokens=6, temperature=0.0, eos_token_id=None)
+    g2 = model.generate(prompt, max_new_tokens=6, temperature=0.0, eos_token_id=None)
+    assert g1.shape == (1, 9)
+    assert torch.equal(g1, g2)
+    gs = model.generate(prompt, max_new_tokens=5, temperature=0.8, top_p=0.9, repetition_penalty=1.1, eos_token_id=None)
+    assert gs.shape == (1, 8)

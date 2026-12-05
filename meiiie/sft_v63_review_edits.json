@@ -1,0 +1,32 @@
+[
+  {
+    "source": "5cd_multiturn_clean",
+    "family_id": "mt5cd_93c13b286db75dd9",
+    "original_messages_sha256": "29c36639e99041bea7ac50f332ab69ab95a17a88f4fa3d3b976ecd3bc3f53ed6",
+    "replacements": {
+      "1": "Giây là đơn vị đo thời gian trong hệ SI.",
+      "3": "Mét là đơn vị đo độ dài.",
+      "5": "Một mét bằng 100 cm. Ngược lại, 1 cm bằng 0,01 m.",
+      "7": "Một kilômét bằng 1.000 mét."
+    }
+  },
+  {
+    "source": "verified_luc_bat",
+    "family_id": "lucbat_lb_0072",
+    "original_messages_sha256": "bcedbe353f30999ed86c12e31f4b31ef29debfbd1383583878642927a3c635ff",
+    "replacements": {
+      "0": "Viết tiếp bốn câu trong bài Việt Bắc của Tố Hữu sau hai câu này:\nNhớ gì như nhớ người yêu\nTrăng lên đầu núi, nắng chiều lưng nương",
+      "1": "Nhớ từng bản khói cùng sương\nSớm khuya bếp lửa người thương đi về\nNhớ từng rừng nứa bờ tre\nNgòi Thia, sông Đáy, suối Lê vơi đầy."
+    },
+    "evidence": "https://thnguyenthinuoi.hcm.edu.vn/theo-dau-chan-nguoi/viet-bac/ctfull/133447/1161015"
+  },
+  {
+    "source": "vn_wiki_fact_qa_v1",
+    "family_id": "wiki:1742855",
+    "original_messages_sha256": "b8192336e2d854451021e2c0f228d85d6655d7901862cf9b0d8c6bdec6069fa4",
+    "replacements": {
+      "1": "Khu di tích nhà Trần ở Đông Triều, thành phố Quảng Ninh, được Thủ tướng xếp hạng di tích quốc gia đặc biệt năm 2013."
+    },
+    "evidence": "https://dsvh.gov.vn/khu-di-tich-lich-su-nha-tran-tai-dong-trieu-2972"
+  }
+]
