@@ -278,7 +278,7 @@ def stream_hf_source(
         ds = load_dataset(spec["dataset"], spec["config"], split=spec["split"], streaming=True)
         effective_skip = skip_docs
         if num_shards > 1:
-            n_files = getattr(ds, "num_shards", 0) or 0
+            n_files = int(getattr(ds, "n_shards", None) or getattr(ds, "num_shards", None) or 0)
             if skip_docs > 0 and n_files >= num_shards * 2:
                 # Jump straight to the disjoint second half of HF Parquet files in 0s (zero wasted downloads!)
                 ds = ds.shard(num_shards=num_shards * 2, index=num_shards + shard_index)
@@ -287,12 +287,18 @@ def stream_hf_source(
             elif n_files >= num_shards:
                 ds = ds.shard(num_shards=num_shards, index=shard_index)
                 use_stride = False
-                effective_skip = min(skip_docs, 8_000 if source_key == "finepdfs" else 25_000)
+                effective_skip = min(skip_docs, 200 if source_key == "finepdfs" else 1_000)
             else:
                 use_stride = True
-                effective_skip = min(skip_docs, 8_000 if source_key == "finepdfs" else 25_000)
+                effective_skip = min(skip_docs, 200 if source_key == "finepdfs" else 1_000)
         else:
+            n_files = int(getattr(ds, "n_shards", None) or getattr(ds, "num_shards", None) or 0)
             use_stride = False
+        if shard_index == 0 and epoch == 0:
+            print(
+                f"[stream] {source_key}: n_shards={n_files} | num_workers={num_shards} | stride={use_stride} | skip_docs={effective_skip}",
+                flush=True,
+            )
         skipped = 0
         for idx, row in enumerate(ds):
             if use_stride and (idx % num_shards) != shard_index:
