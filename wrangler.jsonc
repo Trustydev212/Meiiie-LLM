@@ -3,6 +3,12 @@
   "name": "meiiie-chat",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-26",
+  "routes": [
+    {
+      "pattern": "meiiie.holilihu.online",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true
   },
