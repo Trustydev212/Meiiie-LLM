@@ -639,6 +639,28 @@
       return jsonResponse({ ok: true });
     }
 
+    const agentClearMatch = sub.match(/^\/agents\/([^/]+)\/clear$/);
+    if (agentClearMatch && method === "POST") {
+      const id = decodeURIComponent(agentClearMatch[1]);
+      const agent = findAgent(id);
+      if (!agent) return jsonResponse({ error: "not_found" }, 404);
+      const run = activeRuns.get(id);
+      if (run) {
+        run.stopped = true;
+        run.controller.abort();
+        activeRuns.delete(id);
+        emitSSE("draft_end", { id: run.taskId, agentId: id });
+      }
+      DB.messages[id] = [];
+      agent.status = "idle";
+      delete agent.activeModel;
+      agent.snip = "Sẵn sàng cho phiên trò chuyện mới.";
+      agent.t = nowIso();
+      saveStore(DB);
+      emitSSE("agent", hydrateAgent(agent));
+      return jsonResponse({ ok: true });
+    }
+
     const agentExtMatch = sub.match(/^\/agents\/([^/]+)\/ext$/);
     if (agentExtMatch) {
       const id = decodeURIComponent(agentExtMatch[1]);

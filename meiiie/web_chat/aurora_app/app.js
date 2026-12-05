@@ -410,8 +410,9 @@ function drawDraft(id,n){
 async function decide(m,v,bs,extra){if(deciding.has(m.id))return;deciding.add(m.id);bs.querySelectorAll("button").forEach(b=>b.disabled=true);
  try{await api(`/approvals/${m.id}`,{decision:v,...(extra||{})});buzz(v==="approved"?"confirm":"soft");editing.delete(m.id)}catch(e){if(e.status!==409){deciding.delete(m.id);toast("Không ghi nhận được, thử lại");bs.querySelectorAll("button").forEach(b=>b.disabled=false)}}}
 // Sending stays available during work; stopping has its own control.
-function setSendMode(){const b=$("#composer .send");const empty=!$("#input").value.trim(),supported=!!(window.SpeechRecognition||window.webkitSpeechRecognition),voice=empty&&supported;b.classList.toggle("voice",voice);b.disabled=empty&&!supported;b.replaceChildren(I(voice?(rec?"square":"mic"):"arrow-up"));b.setAttribute("aria-label",voice?(rec?"Dừng nhập giọng nói":"Nói để nhập"):"Gửi");$("#micBtn").classList.toggle("hidden",empty||!supported);const stop=$("#composerStop");stop.hidden=cur?.status!=="working";stop.disabled=stopping}
-let stopping=false;async function stopAgent(){if(!cur||stopping)return;stopping=true;setSendMode();try{await api(`/agents/${cur.id}/stop`,{});buzz("soft");toast("Đã dừng")}catch{toast("Không dừng được")}finally{stopping=false;setSendMode()}}
+ function setSendMode(){const b=$("#composer .send");const empty=!$("#input").value.trim(),supported=!!(window.SpeechRecognition||window.webkitSpeechRecognition),voice=empty&&supported;b.classList.toggle("voice",voice);b.disabled=empty&&!supported;b.replaceChildren(I(voice?(rec?"square":"mic"):"arrow-up"));b.setAttribute("aria-label",voice?(rec?"Dừng nhập giọng nói":"Nói để nhập"):"Gửi");$("#micBtn").classList.toggle("hidden",empty||!supported);const stop=$("#composerStop");stop.hidden=cur?.status!=="working";stop.disabled=stopping;const clr=$("#meiiieClearBtn");if(clr)clr.hidden=!cur||!(S.msgs[cur.id]&&S.msgs[cur.id].length)}
+ let stopping=false;async function stopAgent(){if(!cur||stopping)return;stopping=true;setSendMode();try{await api(`/agents/${cur.id}/stop`,{});buzz("soft");toast("Đã dừng")}catch{toast("Không dừng được")}finally{stopping=false;setSendMode()}}
+ async function clearCurrentSession(){if(!cur)return;const id=cur.id;try{await api(`/agents/${id}/clear`,{});S.msgs[id]=[];Object.keys(S.drafts).forEach(k=>{if(S.drafts[k]?.agentId===id)delete S.drafts[k]});nodeCache.clear();closeMenu();buzz("soft");renderThread();renderListSoon();toast("Đã làm mới phiên trò chuyện");$("#input")?.focus()}catch{toast("Không làm mới được phiên")}}
 
 // Outbox: the composer never blocks. Every message gets a client nonce, shows
 // at once, and is delivered in order; retries (offline, reconnect, 429/5xx)
@@ -751,6 +752,8 @@ function buzz(k){try{if(CAP&&CAP.Haptics){if(!haptics||matchMedia("(prefers-redu
 document.querySelectorAll(".mi[data-i]").forEach(s=>s.replaceChildren(I(s.dataset.i,18)));
 setSendMode();
 $("#composerStop").onclick=()=>stopAgent();
+if($("#meiiieClearBtn"))$("#meiiieClearBtn").onclick=()=>clearCurrentSession();
+if($("#tmClear"))$("#tmClear").onclick=()=>clearCurrentSession();
 $("#messages").addEventListener("scroll",()=>{const b=$("#messages");stick=atBottom(b);syncJump();if(b.scrollTop<80&&cur&&(S.msgs[cur.id]||[]).length>(win[cur.id]||PAGE)&&!olderBusy){olderBusy=true;requestAnimationFrame(()=>{loadOlder();olderBusy=false})}},{passive:true});let olderBusy=false;
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(cur&&stick&&!selectionExcerpt?.hasSelection()){const b=$("#messages");b.scrollTop=b.scrollHeight}});if(window.ResizeObserver)new ResizeObserver(syncJump).observe($("#messages"));$("#jumpBtn").onclick=()=>{const b=$("#messages");b.scrollTo({top:b.scrollHeight,behavior:"smooth"});buzz("tap")};
 window.__AURORA={state:()=>S,reload:loadState,current:()=>cur&&cur.id,render:()=>renderThread()};

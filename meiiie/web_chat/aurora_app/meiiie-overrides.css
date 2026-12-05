@@ -21,9 +21,31 @@
   display: none !important;
 }
 
-/* Keep the AI model selector clean and easy to spot */
+/* Keep the AI model selector and Clear Session button clean and easy to spot */
+#thread .composer-model {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
 #thread .composer-model button#composerAI {
   font-weight: 500;
+}
+
+#thread .composer-model button#meiiieClearBtn {
+  margin-left: auto;
+  padding: 2px 10px;
+  min-height: 28px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+#thread .composer-model button#meiiieClearBtn:hover {
+  color: var(--ink);
+  background: var(--sunk);
+  border-color: var(--line-2);
 }
 
 /* Fix Windows Chromium native <select>/<option> white-on-white contrast bug in dark themes */

@@ -24,7 +24,7 @@
 <script src="/app/theme.js"></script>
 <script src="/app/aurora/vendor/i18next.min.js"></script>
 <script src="/app/aurora/locales.js"></script>
-<script src="/app/meiiie-bridge.js?v=3"></script>
+<script src="/app/meiiie-bridge.js?v=4"></script>
 <script src="/app/i18n.js"></script>
 <script src="/app/startup.js"></script>
   <script src="/app/md.js"></script><script src="/app/ux.js"></script>
@@ -48,11 +48,11 @@
 <script src="/app/workspace.js" defer></script>
 <script src="/app/aurora/locale-settings.js" defer></script>
 <script src="/app/aurora/avatar-motion.js" defer></script>
-<script src="/app/app.js" defer></script>
+<script src="/app/app.js?v=4" defer></script>
 <link rel="stylesheet" href="/app/aurora/localization.css">
 <link rel="stylesheet" href="/app/aurora/experience.css">
 <link rel="stylesheet" href="/app/aurora/chat.css">
-<link rel="stylesheet" href="/app/meiiie-overrides.css?v=3">
+<link rel="stylesheet" href="/app/meiiie-overrides.css?v=4">
 </head>
 <body>
 <button type="button" class="workspace-skip" id="workspaceSkip">Đi đến nội dung</button>
@@ -112,7 +112,7 @@
     <div class="scroll" id="messages"></div>
     <button class="jump hidden" id="jumpBtn" type="button" aria-label="Xuống tin mới nhất"></button>
     <section id="uploadQueue" class="upload-queue hidden" aria-label="Ảnh chờ tải lên"></section>
-    <div class="composer-model"><button type="button" id="composerAI" data-noi18n aria-label="Chọn AI cho bot" aria-haspopup="dialog" aria-controls="extSheet"></button><button type="button" id="composerStop" hidden aria-label="Dừng">Dừng</button></div>
+    <div class="composer-model"><button type="button" id="composerAI" data-noi18n aria-label="Chọn AI cho bot" aria-haspopup="dialog" aria-controls="extSheet"></button><button type="button" id="meiiieClearBtn" hidden aria-label="Làm mới phiên trò chuyện" title="Xóa lịch sử phiên hiện tại để Meiiie bắt đầu lại sạch sẽ">↻ Làm mới phiên</button><button type="button" id="composerStop" hidden aria-label="Dừng">Dừng</button></div>
     <form class="composer" id="composer">
       <div class="ask">
         <button type="button" class="fab plus" id="plusBtn" aria-label="Thêm" aria-haspopup="menu"></button>
@@ -133,6 +133,7 @@
   </section>
   <div class="scrim hidden" id="scrim"></div>
   <div class="menu glass hidden" id="threadMenu" role="menu">
+    <button role="menuitem" id="tmClear"><span class="mi" data-i="trash-2"></span>Làm mới phiên chat</button>
     <button role="menuitem" id="tmProfile"><span class="mi" data-i="circle-user"></span>Xem hồ sơ</button>
     <button role="menuitem" id="tmFind"><span class="mi" data-i="search"></span>Tìm trong chat</button>
     <button role="menuitem" id="tmShare"><span class="mi" data-i="share"></span>Chia sẻ</button>
