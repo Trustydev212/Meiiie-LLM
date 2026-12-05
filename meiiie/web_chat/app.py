@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+from collections import deque
 import json
 from pathlib import Path
 import threading
+import time
 from typing import Any
 
 from starlette.applications import Starlette
@@ -19,6 +21,20 @@ from meiiie.web_chat.db import ChatStore, PLANS, make_auto_title, plan_to_dict
 from meiiie.web_chat.engine import MeiiieChatEngine, ROOT_DIR, STARTER_PROMPTS, WRITING_MODES
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+AURORA_DIR = Path(__file__).resolve().parent / "aurora_app"
+PUBLIC_MAX_QUEUE = 12
+PUBLIC_RPM_PER_IP = 18
+PUBLIC_MAX_HISTORY_MSGS = 16
+
+
+def _client_ip(request: Request) -> str:
+    cf_ip = (request.headers.get("cf-connecting-ip") or "").strip()
+    if cf_ip:
+        return cf_ip
+    xff = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if xff:
+        return xff
+    return request.client.host if request.client else "unknown"
 
 
 def _sse(event: str, payload: dict[str, Any]) -> str:
@@ -39,8 +55,30 @@ def create_app(
         default_plan=default_plan,
     )
     chat_engine = engine or MeiiieChatEngine()
+    public_gen_sem = asyncio.Semaphore(1)
+    public_queue_state = {"active": 0, "waiting": 0}
+    public_ip_hits: dict[str, deque[float]] = {}
+
+    def _check_public_ip_limit(ip: str) -> tuple[bool, int]:
+        now = time.monotonic()
+        dq = public_ip_hits.setdefault(ip, deque())
+        while dq and now - dq[0] > 60.0:
+            dq.popleft()
+        if len(dq) >= PUBLIC_RPM_PER_IP:
+            retry_after = max(1, int(60.0 - (now - dq[0])))
+            return False, retry_after
+        dq.append(now)
+        if len(public_ip_hits) > 4096:
+            stale = [k for k, v in public_ip_hits.items() if not v or now - v[-1] > 120.0]
+            for k in stale:
+                public_ip_hits.pop(k, None)
+        return True, 0
 
     async def index(_: Request) -> Response:
+        target = AURORA_DIR / "index.html" if (AURORA_DIR / "index.html").exists() else STATIC_DIR / "index.html"
+        return FileResponse(target, media_type="text/html; charset=utf-8")
+
+    async def legacy_index(_: Request) -> Response:
         return FileResponse(STATIC_DIR / "index.html", media_type="text/html; charset=utf-8")
 
     async def manifest(_: Request) -> Response:
@@ -408,13 +446,205 @@ def create_app(
             },
         )
 
+    async def api_public_models(_: Request) -> JSONResponse:
+        return JSONResponse(
+            {
+                "models": chat_engine.list_models(),
+                "default_model_id": chat_engine.default_model_id(),
+                "modes": chat_engine.list_modes(),
+                "queue": {
+                    "active": public_queue_state["active"],
+                    "waiting": public_queue_state["waiting"],
+                    "max_queue": PUBLIC_MAX_QUEUE,
+                },
+            }
+        )
+
+    async def api_public_chat_stream(request: Request) -> Response:
+        ip = _client_ip(request)
+        allowed, retry_after = _check_public_ip_limit(ip)
+        if not allowed:
+            return JSONResponse(
+                {
+                    "error": f"Bạn đang gửi hơi nhanh, vui lòng thử lại sau {retry_after} giây nhé.",
+                    "code": "rate_limited",
+                    "retry_after": retry_after,
+                },
+                status_code=429,
+            )
+
+        try:
+            body = await request.json()
+        except Exception:
+            return JSONResponse({"error": "Dữ liệu yêu cầu không hợp lệ."}, status_code=400)
+
+        raw_messages = body.get("messages")
+        if not isinstance(raw_messages, list) or not raw_messages:
+            return JSONResponse({"error": "Vui lòng nhập nội dung muốn hỏi Meiiie."}, status_code=400)
+
+        history: list[dict[str, str]] = []
+        for item in raw_messages[-PUBLIC_MAX_HISTORY_MSGS:]:
+            if not isinstance(item, dict):
+                continue
+            role = str(item.get("role") or "").strip().lower()
+            if role == "agent":
+                role = "assistant"
+            content = str(item.get("content") or "").strip()
+            if role in {"user", "assistant"} and content:
+                history.append({"role": role, "content": content[:2400]})
+        if not history or history[-1]["role"] != "user":
+            return JSONResponse({"error": "Không có lượt hỏi hợp lệ để Meiiie trả lời."}, status_code=400)
+
+        model_id = str(body.get("model_id") or chat_engine.default_model_id()).strip()
+        mode_id = str(body.get("mode") or "chat").strip()
+        if mode_id not in WRITING_MODES:
+            mode_id = "chat"
+        fact_bank_enabled = bool(body.get("fact_bank_enabled", True))
+
+        try:
+            model_spec = chat_engine.get_model_spec(model_id)
+        except ValueError as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)
+        if not model_spec.available:
+            model_spec = chat_engine.get_model_spec(chat_engine.default_model_id())
+
+        if public_queue_state["waiting"] >= PUBLIC_MAX_QUEUE:
+            return JSONResponse(
+                {
+                    "error": "Máy chủ demo đang có nhiều người dùng cùng lúc. Vui lòng thử lại sau vài giây nhé.",
+                    "code": "queue_full",
+                },
+                status_code=503,
+            )
+
+        mode_spec = WRITING_MODES[mode_id]
+        max_new_tokens = min(mode_spec.max_new_tokens, 256)
+
+        async def public_event_stream():
+            public_queue_state["waiting"] += 1
+            pos = public_queue_state["waiting"] + public_queue_state["active"]
+            acquired = False
+            cancel_event = threading.Event()
+            try:
+                if public_queue_state["active"] > 0 or public_queue_state["waiting"] > 1:
+                    yield _sse(
+                        "queue",
+                        {
+                            "position": pos,
+                            "active": public_queue_state["active"],
+                            "waiting": public_queue_state["waiting"],
+                            "message": f"Đang có người dùng trước bạn (vị trí #{pos} trong hàng đợi)…",
+                        },
+                    )
+
+                while not acquired:
+                    if await request.is_disconnected():
+                        return
+                    try:
+                        await asyncio.wait_for(public_gen_sem.acquire(), timeout=1.0)
+                        acquired = True
+                    except asyncio.TimeoutError:
+                        yield ": keepalive\n\n"
+
+                public_queue_state["waiting"] = max(0, public_queue_state["waiting"] - 1)
+                public_queue_state["active"] += 1
+
+                yield _sse(
+                    "meta",
+                    {
+                        "model_id": model_spec.id,
+                        "model_name": model_spec.name,
+                        "mode": mode_id,
+                    },
+                )
+
+                loop = asyncio.get_running_loop()
+                queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
+
+                def worker() -> None:
+                    try:
+                        for chunk in chat_engine.stream_reply(
+                            messages=history,
+                            model_id=model_spec.id,
+                            mode_id=mode_id,
+                            max_new_tokens=max_new_tokens,
+                            fact_bank_enabled=fact_bank_enabled,
+                            cancel_event=cancel_event,
+                        ):
+                            loop.call_soon_threadsafe(queue.put_nowait, chunk)
+                    except Exception as exc:
+                        loop.call_soon_threadsafe(queue.put_nowait, {"type": "error", "message": str(exc)})
+                    finally:
+                        loop.call_soon_threadsafe(queue.put_nowait, None)
+
+                threading.Thread(target=worker, daemon=True).start()
+
+                while True:
+                    if await request.is_disconnected():
+                        cancel_event.set()
+                        break
+                    try:
+                        item = await asyncio.wait_for(queue.get(), timeout=0.5)
+                    except asyncio.TimeoutError:
+                        yield ": keepalive\n\n"
+                        continue
+                    if item is None:
+                        break
+                    kind = item.get("type")
+                    if kind == "delta":
+                        text = item.get("text", "")
+                        if text:
+                            yield _sse("delta", {"text": text})
+                    elif kind == "done":
+                        yield _sse(
+                            "done",
+                            {
+                                "content": item.get("content", "").strip(),
+                                "prompt_tokens": int(item.get("prompt_tokens", 0)),
+                                "completion_tokens": int(item.get("completion_tokens", 0)),
+                                "latency_ms": int(item.get("latency_ms", 0)),
+                                "tokens_per_sec": float(item.get("tokens_per_sec", 0.0)),
+                                "stop_reason": item.get("stop_reason", "stop"),
+                                "metadata": item.get("metadata") or {},
+                                "model_id": model_spec.id,
+                                "model_name": model_spec.name,
+                            },
+                        )
+                    elif kind == "error":
+                        yield _sse("error", {"error": item.get("message", "Đã xảy ra lỗi khi sinh câu trả lời.")})
+            except asyncio.CancelledError:
+                cancel_event.set()
+                raise
+            finally:
+                cancel_event.set()
+                if acquired:
+                    public_queue_state["active"] = max(0, public_queue_state["active"] - 1)
+                    public_gen_sem.release()
+                else:
+                    public_queue_state["waiting"] = max(0, public_queue_state["waiting"] - 1)
+
+        return StreamingResponse(
+            public_event_stream(),
+            media_type="text/event-stream; charset=utf-8",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
     routes = [
         Route("/", index),
+        Route("/app", index),
+        Route("/app/", index),
+        Route("/legacy", legacy_index),
         Route("/manifest.webmanifest", manifest),
         Route("/icon.svg", icon),
         Route("/api/health", api_health),
         Route("/api/bootstrap", api_bootstrap),
         Route("/api/models", api_models),
+        Route("/api/public/models", api_public_models),
+        Route("/api/public/chat/stream", api_public_chat_stream, methods=["POST"]),
         Route("/api/me", api_update_me, methods=["PATCH"]),
         Route("/api/plan", api_set_plan, methods=["POST"]),
         Route("/api/tokens/count", api_count_tokens, methods=["POST"]),
@@ -428,6 +658,8 @@ def create_app(
         Route("/api/chat/stream", api_chat_stream, methods=["POST"]),
         Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
     ]
+    if AURORA_DIR.exists():
+        routes.append(Mount("/app", app=StaticFiles(directory=str(AURORA_DIR)), name="aurora_app"))
     app = Starlette(debug=False, routes=routes)
     app.state.store = chat_store
     app.state.engine = chat_engine

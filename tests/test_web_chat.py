@@ -267,6 +267,46 @@ def test_web_chat_api_sse_edit_regenerate_and_plans(tmp_path: Path) -> None:
     assert r_plus.status_code == 200
 
 
+def test_public_aurora_stateless_stream_and_isolation(tmp_path: Path) -> None:
+    store = ChatStore(db_path=tmp_path / "pub.sqlite3", votes_jsonl_path=tmp_path / "v.jsonl", default_plan="free")
+    engine = _StubEngine()
+    app = create_app(store=store, engine=engine)
+    client = TestClient(app)
+
+    # Root serves real Neko Aurora app + bridge
+    idx = client.get("/")
+    assert idx.status_code == 200
+    assert "Meiiie" in idx.text and "/app/meiiie-bridge.js" in idx.text
+    assert client.get("/app/meiiie-bridge.js").status_code == 200
+    assert client.get("/app/app.js").status_code == 200
+    assert client.get("/app/aurora/chat.css").status_code == 200
+
+    # Public models + queue snapshot
+    pm = client.get("/api/public/models")
+    assert pm.status_code == 200
+    pm_data = pm.json()
+    assert pm_data["default_model_id"] == "meiiie-160m-free"
+    assert pm_data["queue"]["max_queue"] > 0
+
+    # Stateless public stream does NOT write into shared server conversations DB
+    r = client.post(
+        "/api/public/chat/stream",
+        json={
+            "messages": [{"role": "user", "content": "Xin chào từ trình duyệt riêng"}],
+            "model_id": "meiiie-160m-free",
+            "mode": "chat",
+        },
+        headers={"CF-Connecting-IP": "203.0.113.42"},
+    )
+    assert r.status_code == 200
+    events = _parse_sse(r.text)
+    ev_names = [e[0] for e in events]
+    assert "meta" in ev_names and "delta" in ev_names and "done" in ev_names
+    done = [e[1] for e in events if e[0] == "done"][-1]
+    assert "Xin chào từ trình duyệt riêng" in done["content"]
+    assert store.list_conversations() == []
+
+
 @pytest.mark.skipif(
     not (ROOT_DIR / "runs" / "meiiie_160m_v2_a100" / "meiiie_sft_v5_compact_fp16.pt").exists(),
     reason="Local Meiiie 160M compact FP16 checkpoint not present",

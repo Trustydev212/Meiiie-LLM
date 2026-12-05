@@ -1,0 +1,27 @@
+/* Minimal overrides to tailor Neko Aurora for Meiiie public web demo
+ * Preserves 100% of Neko Aurora's authentic visual design, themes, avatars, and layout. */
+
+/* Hide desktop/cloud-only controls that do not apply to the stateless public LLM demo */
+#brief,
+#cloudBtn,
+#networkBtn,
+#appsBtn,
+#pmImg,
+#pmGroup,
+#pmRef,
+#menuPage,
+#menuGroup,
+#activityBtn,
+.workspace-list-heading [data-workspace-go="routines"],
+.workspace-nav-button[data-workspace-action="routines"],
+.workspace-nav-button[data-workspace-action="pages"],
+.workspace-nav-button[data-workspace-action="apps"],
+.workspace-nav-button[data-workspace-action="vault"],
+.workspace-nav-button[data-workspace-action="network"] {
+  display: none !important;
+}
+
+/* Keep the AI model selector clean and easy to spot */
+#thread .composer-model button#composerAI {
+  font-weight: 500;
+}
