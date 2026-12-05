@@ -276,20 +276,28 @@ def stream_hf_source(
     tag = spec["domain_tag"]
     for epoch in range(max(1, repeat_epochs)):
         ds = load_dataset(spec["dataset"], spec["config"], split=spec["split"], streaming=True)
+        effective_skip = skip_docs
         if num_shards > 1:
             n_files = getattr(ds, "num_shards", 0) or 0
-            if n_files >= num_shards:
+            if skip_docs > 0 and n_files >= num_shards * 2:
+                # Jump straight to the disjoint second half of HF Parquet files in 0s (zero wasted downloads!)
+                ds = ds.shard(num_shards=num_shards * 2, index=num_shards + shard_index)
+                use_stride = False
+                effective_skip = 0
+            elif n_files >= num_shards:
                 ds = ds.shard(num_shards=num_shards, index=shard_index)
                 use_stride = False
+                effective_skip = min(skip_docs, 8_000 if source_key == "finepdfs" else 25_000)
             else:
                 use_stride = True
+                effective_skip = min(skip_docs, 8_000 if source_key == "finepdfs" else 25_000)
         else:
             use_stride = False
         skipped = 0
         for idx, row in enumerate(ds):
             if use_stride and (idx % num_shards) != shard_index:
                 continue
-            if epoch == 0 and skip_docs > 0 and skipped < skip_docs:
+            if epoch == 0 and effective_skip > 0 and skipped < effective_skip:
                 skipped += 1
                 continue
             txt = row.get(field)
