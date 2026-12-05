@@ -11,7 +11,6 @@
   "containers": [
     {
       "class_name": "MeiiieContainer",
-      "scheduling_policy": "durable_object",
       "image": "./Dockerfile",
       "instance_type": "standard-1",
       "max_instances": 1
