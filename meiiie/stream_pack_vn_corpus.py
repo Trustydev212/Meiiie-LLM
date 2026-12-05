@@ -101,12 +101,13 @@ def score_vietnamese_edu(nfc: str, source_key: str) -> tuple[bool, int, str]:
     """Deterministic Vietnamese educational density gate (0 GPU cost, Phi/SmolLM-Edu style)."""
     if source_key == "wikipedia_vi":
         return True, 6, "ok"
-    non_edu_hits = len(VN_NON_EDU_NEWS_RE.findall(nfc))
+    sample = nfc[:8000]
+    non_edu_hits = len(VN_NON_EDU_NEWS_RE.findall(sample))
     if non_edu_hits >= 2:
         return False, 0, "non_edu_news_gossip"
-    causal_hits = len({m.group(0).casefold() for m in VN_EDU_CAUSAL_RE.finditer(nfc)})
-    domain_hits = len({m.group(0).casefold() for m in VN_EDU_DOMAIN_RE.finditer(nfc)})
-    paras = [p for p in nfc.split("\n\n") if len(p.strip()) >= 80]
+    causal_hits = len({m.group(0).casefold() for m in VN_EDU_CAUSAL_RE.finditer(sample)})
+    domain_hits = len({m.group(0).casefold() for m in VN_EDU_DOMAIN_RE.finditer(sample)})
+    paras = [p for p in sample.split("\n\n") if len(p.strip()) >= 80]
     struct_bonus = 1 if len(paras) >= 3 else 0
     score = min(10, causal_hits + domain_hits + struct_bonus - non_edu_hits)
     min_req = 2 if source_key == "finepdfs" else 4
@@ -344,7 +345,27 @@ def pack_streaming_corpus(
     output_dir.mkdir(parents=True, exist_ok=True)
     tok = Tokenizer.from_file(str(tokenizer_path))
     eos_id = int(tok.token_to_id("<eos>") or 3)
-    exact_frozen, anchor_re = build_frozen_leak_filter()
+    exact_frozen, _ = build_frozen_leak_filter()
+    frozen_shingles: set[tuple[str, ...]] = set()
+    frozen_first_w: set[str] = set()
+    for _p in exact_frozen:
+        _ws = WORD_RE.findall(_p)
+        if len(_ws) >= 6:
+            _t = tuple(_ws[:6])
+            frozen_shingles.add(_t)
+            frozen_first_w.add(_t[0])
+
+    def _is_frozen_leak(norm_cf: str) -> bool:
+        if norm_cf in exact_frozen:
+            return True
+        ws = WORD_RE.findall(norm_cf)
+        n_w = len(ws)
+        if n_w < 6:
+            return False
+        for i in range(n_w - 5):
+            if ws[i] in frozen_first_w and tuple(ws[i : i + 6]) in frozen_shingles:
+                return True
+        return False
 
     mix = parse_source_mix(sources_spec)
     streams = source_streams or {
@@ -491,7 +512,7 @@ def pack_streaming_corpus(
                         )
                     continue
             norm_cf = WS_RE.sub(" ", nfc.casefold()).strip()
-            if norm_cf in exact_frozen or (anchor_re is not None and anchor_re.search(norm_cf) is not None):
+            if _is_frozen_leak(norm_cf):
                 rejects["frozen_benchmark_leak"] += 1
                 continue
 

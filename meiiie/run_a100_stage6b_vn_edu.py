@@ -234,9 +234,9 @@ def main() -> None:
     if not (MANIFEST_JSON.exists() and TRAIN_BIN.exists() and TRAIN_BIN.stat().st_size >= 2_800_000_000):
         shutil.rmtree(PACK_DIR, ignore_errors=True)
         PACK_DIR.mkdir(parents=True, exist_ok=True)
-        n_workers = 8
-        per_worker_tok = target_total_tok // n_workers  # 187.5M tok each -> 1.50B total
-        per_worker_eval = 700_000
+        n_workers = 10
+        per_worker_tok = target_total_tok // n_workers  # 150M tok each -> 1.50B total
+        per_worker_eval = 560_000
         print(
             f"=== [PACK_STAGE6B_VN_EDU_1B5] Launching {n_workers} parallel VN-Edu workers ({per_worker_tok/1e6:.1f}M tok each) ===",
             flush=True,
