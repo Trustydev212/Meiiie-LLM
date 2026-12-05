@@ -353,8 +353,9 @@
       .slice(-14)
       .map((m) => ({
         role: m.role === "user" ? "user" : "assistant",
-        content: m.text,
-      }));
+        content: (m.rawText != null ? m.rawText : String(m.text || "").replace(/\n\n_[^\n]*tok\/s_\s*$/i, "")).trim(),
+      }))
+      .filter((m) => m.content);
 
     let finalContent = "";
     let finalSources = undefined;
@@ -465,9 +466,10 @@
       }
       emitSSE("draft_end", { id: taskId, agentId });
 
-      const textOut = failedText
-        ? failedText
-        : (finalContent || runState.accumulated || "(Meiiie chưa có câu trả lời cho lượt này.)") + footerNote;
+      const rawOut = failedText
+        ? ""
+        : (finalContent || runState.accumulated || "(Meiiie chưa có câu trả lời cho lượt này.)");
+      const textOut = failedText ? failedText : rawOut + footerNote;
 
       const botMsg = {
         id: uid("m"),
@@ -475,6 +477,7 @@
         role: failedText ? "system" : "agent",
         from: agentId,
         text: textOut,
+        rawText: rawOut,
         t: nowIso(),
         taskId,
         sources: finalSources,
