@@ -3,44 +3,47 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#F8F5EF" />
-  <title>Meiiie · Trò chuyện tiếng Việt</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fcfcfd" />
+  <meta name="description" content="Meiiie · Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu bởi Neko Core." />
+  <title>Meiiie · Neko Core</title>
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/fonts.css" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
   <div id="mobile-backdrop" class="mobile-backdrop hidden" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR (Neko Aurora Workspace Panel) -->
     <aside id="sidebar" class="sidebar" aria-label="Lịch sử cuộc trò chuyện">
       <div class="sidebar-top">
         <a href="/" class="brand-lockup" id="btn-home" title="Cuộc trò chuyện mới">
-          <img src="/icon.svg" alt="" class="brand-seal" width="28" height="28" />
-          <span class="brand-name">Meiiie</span>
-          <span class="brand-beta">Việt</span>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/icon.svg" alt="" class="on-light" width="28" height="28" />
+            <img src="/static/icon-dark.svg" alt="" class="on-dark" width="28" height="28" />
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Meiiie</span>
+            <span class="brand-beta">Neko Core</span>
+          </span>
         </a>
-        <button id="btn-close-sidebar" class="icon-btn" title="Thu gọn thanh bên" aria-label="Thu gọn thanh bên">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
-        </button>
+        <div class="sidebar-top-actions">
+          <button id="btn-new-chat" class="round-action-btn" type="button" title="Cuộc trò chuyện mới (Ctrl+K)" aria-label="Cuộc trò chuyện mới">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button id="btn-close-sidebar" class="icon-btn" type="button" title="Thu gọn thanh bên" aria-label="Thu gọn thanh bên">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="sidebar-actions">
-        <button id="btn-new-chat" class="new-chat-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Cuộc trò chuyện mới</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-
-        <div class="search-wrap">
-          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search-input" type="search" placeholder="Tìm lại cuộc trò chuyện..." autocomplete="off" />
-        </div>
+      <div class="sidebar-search">
+        <label class="search-wrap" for="search-input">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search-input" type="search" placeholder="Tìm cuộc trò chuyện..." autocomplete="off" />
+        </label>
       </div>
 
       <nav id="conv-list" class="conv-list" aria-label="Danh sách hội thoại"></nav>
@@ -65,43 +68,56 @@
             </div>
           </div>
         </button>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/meiiie/Meiiie-LLM" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <a href="https://huggingface.co/hacamy123456/Meiiie-350M-v3" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="aurora-credit">Aurora UI</span>
+        </div>
       </div>
     </aside>
 
-    <!-- MAIN COLUMN -->
-    <div class="main-stage">
-      <header class="topbar">
+    <!-- MAIN THREAD (Neko Aurora Centered Floating Header + Bubble Thread) -->
+    <div class="main-stage" id="thread">
+      <header class="topbar float-top">
         <div class="topbar-left">
-          <button id="btn-open-sidebar" class="icon-btn" title="Mở thanh bên" aria-label="Mở thanh bên">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+          <button id="btn-open-sidebar" class="icon-btn" type="button" title="Mở thanh bên" aria-label="Mở thanh bên">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
           </button>
+          <span id="active-conv-title" class="topbar-title"></span>
+        </div>
 
-          <!-- Model selector -->
+        <!-- Centered Aurora `.who` floating pill (Model Picker) -->
+        <div class="topbar-center">
           <div class="model-picker-wrap">
-            <button id="btn-model-picker" class="model-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-              <span class="model-dot"></span>
-              <span id="active-model-name">Meiiie 160M</span>
-              <span id="active-model-tier" class="model-tier-tag">Miễn phí</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <button id="btn-model-picker" class="who-pill" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="who-avatar" aria-hidden="true">
+                <img src="/icon.svg" alt="" class="on-light" width="26" height="26" />
+                <img src="/static/icon-dark.svg" alt="" class="on-dark" width="26" height="26" />
+                <span class="model-dot"></span>
+              </span>
+              <span class="who-copy">
+                <strong id="active-model-name">Meiiie 350M v3</strong>
+                <small id="active-model-tier">Mới nhất · 4B tok</small>
+              </span>
+              <svg class="who-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div id="model-popover" class="model-popover hidden" role="listbox" aria-label="Chọn mô hình Meiiie"></div>
           </div>
         </div>
 
-        <div class="topbar-center">
-          <span id="active-conv-title" class="topbar-title"></span>
-        </div>
-
         <div class="topbar-right">
-          <button id="btn-export" class="icon-btn hidden" title="Xuất cuộc trò chuyện (.md)" aria-label="Xuất cuộc trò chuyện">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <button id="btn-export" class="icon-btn hidden" type="button" title="Xuất cuộc trò chuyện (.md)" aria-label="Xuất cuộc trò chuyện">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </button>
-          <button id="btn-theme" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
-            <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <button id="btn-theme" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+            <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button id="btn-settings" class="icon-btn" title="Cài đặt cá nhân" aria-label="Cài đặt cá nhân">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <button id="btn-settings" class="icon-btn" type="button" title="Cài đặt cá nhân" aria-label="Cài đặt cá nhân">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -111,12 +127,14 @@
         <!-- Empty / Welcome Canvas -->
         <section id="welcome-view" class="welcome-view">
           <div class="welcome-emblem">
-            <img src="/icon.svg" alt="Meiiie" width="46" height="46" />
+            <img src="/icon.svg" alt="Meiiie" class="on-light" width="52" height="52" />
+            <img src="/static/icon-dark.svg" alt="Meiiie" class="on-dark" width="52" height="52" />
           </div>
-          <h1 id="welcome-greeting" class="welcome-heading">Chào buổi sáng, Bạn đọc.</h1>
+          <p class="welcome-eyebrow">CÙNG MEIIIE · 350M TỪ ĐẦU</p>
+          <h1 id="welcome-greeting" class="welcome-heading">Mình bắt đầu từ đâu?</h1>
           <p class="welcome-sub">
-            Trợ lý ngôn ngữ tiếng Việt được huấn luyện từ đầu bởi <strong>Neko Core</strong>.
-            Hôm nay bạn muốn trò chuyện, viết lách hay làm vài câu thơ cùng Meiiie?
+            Mô hình ngôn ngữ tiếng Việt <strong>350M</strong> huấn luyện từ đầu bởi <strong>Neko Core</strong> (48 tầng + Engram-65k).
+            Trò chuyện tự nhiên, làm thơ lục bát hay viết vài dòng tản văn cùng Meiiie.
           </p>
           <div id="starter-grid" class="starter-grid"></div>
         </section>
@@ -125,19 +143,19 @@
         <section id="message-list" class="message-list hidden" aria-live="polite"></section>
       </main>
 
-      <!-- DOUBLE-DECK COMPOSER -->
+      <!-- FLOATING PILL COMPOSER (Neko Aurora `.ask`) -->
       <footer class="composer-dock">
         <div class="composer-inner">
           <div id="edit-banner" class="edit-banner hidden">
             <span>Đang chỉnh sửa câu hỏi trước đó</span>
             <button id="btn-cancel-edit" type="button">Hủy</button>
           </div>
-          <div class="composer-card" id="composer-card">
+          <div class="composer-card ask" id="composer-card">
             <div class="composer-top">
               <textarea
                 id="prompt-input"
                 rows="1"
-                placeholder="Nhắn gì đó với Meiiie bằng tiếng Việt..."
+                placeholder="Nhắn cho Meiiie bằng tiếng Việt..."
                 aria-label="Nhập câu hỏi cho Meiiie"
               ></textarea>
             </div>
@@ -150,16 +168,16 @@
                 </button>
               </div>
               <div class="composer-submit">
-                <span id="draft-token-counter" class="token-counter" title="Số token BPE tiếng Việt của đoạn đang nhập">0 token</span>
+                <span id="draft-token-counter" class="token-counter" title="Số token BPE tiếng Việt của đoạn đang nhập">0 tok</span>
                 <button id="btn-send" class="send-btn" type="button" title="Gửi tin nhắn (Enter)" aria-label="Gửi tin nhắn" disabled>
-                  <svg id="icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-                  <svg id="icon-stop" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                  <svg id="icon-send" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                  <svg id="icon-stop" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
                 </button>
               </div>
             </div>
           </div>
           <p class="composer-footnote">
-            Meiiie chạy trực tiếp trên máy của bạn và đang lớn lên từng ngày, đôi khi có thể nhầm lẫn. Đánh giá hữu ích giúp Meiiie học tốt hơn.
+            Meiiie-350M-v3 (Chặng 6A · 3,96B token) đang lớn lên mỗi ngày nên đôi khi có thể nhầm lẫn. Đánh giá 👍/👎 giúp Meiiie học tốt hơn.
           </p>
         </div>
       </footer>
@@ -171,10 +189,11 @@
     <div class="modal-panel modal-wide">
       <div class="modal-head">
         <div>
-          <h2 id="modal-plans-title">Gói sử dụng &amp; Hạn mức Token</h2>
-          <p class="modal-sub">Theo dõi lượng token BPE tiếng Việt hôm nay và chọn gói phù hợp ngay trên bản cục bộ.</p>
+          <p class="modal-eyebrow">HẠN MỨC &amp; TOKEN</p>
+          <h2 id="modal-plans-title">Gói sử dụng &amp; Lưu lượng hôm nay</h2>
+          <p class="modal-sub">Theo dõi lượng token BPE tiếng Việt (VN-BPE-32k) và tùy chọn mức sử dụng.</p>
         </div>
-        <button class="icon-btn modal-close" data-close-modal="modal-plans" aria-label="Đóng">✕</button>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-plans" aria-label="Đóng">✕</button>
       </div>
       <div id="modal-usage-summary" class="usage-summary-strip"></div>
       <div id="plans-grid" class="plans-grid"></div>
@@ -186,10 +205,11 @@
     <div class="modal-panel">
       <div class="modal-head">
         <div>
+          <p class="modal-eyebrow">TÙY CHỈNH</p>
           <h2 id="modal-settings-title">Cài đặt cá nhân</h2>
-          <p class="modal-sub">Tùy chỉnh tên gọi và giao diện đọc chữ của bạn.</p>
+          <p class="modal-sub">Tùy chỉnh tên gọi, giao diện Neko Aurora và chế độ mặc định.</p>
         </div>
-        <button class="icon-btn modal-close" data-close-modal="modal-settings" aria-label="Đóng">✕</button>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-settings" aria-label="Đóng">✕</button>
       </div>
       <form id="settings-form" class="settings-form">
         <label class="field-label">
@@ -197,10 +217,10 @@
           <input id="input-display-name" type="text" maxlength="48" placeholder="Bạn đọc" />
         </label>
         <label class="field-label">
-          <span>Giao diện</span>
+          <span>Giao diện Neko Aurora</span>
           <select id="select-theme">
-            <option value="light">Giấy Dó &amp; Mực Tàu (Sáng)</option>
-            <option value="dark">Trà Đêm (Tối)</option>
+            <option value="light">Neko Aurora (Sáng)</option>
+            <option value="dark">Neko Aurora (Tối)</option>
           </select>
         </label>
         <label class="field-label">
@@ -213,7 +233,7 @@
           </select>
         </label>
         <div class="privacy-box">
-          <strong>Quyền riêng tư cục bộ:</strong> Toàn bộ hội thoại được lưu trực tiếp trong tệp SQLite trên máy bạn. Không gửi dữ liệu ra máy chủ bên ngoài.
+          <strong>Mã nguồn mở Neko Core:</strong> Meiiie-350M-v3 chạy trực tiếp trên máy chủ demo <code>meiiie.holilihu.online</code>, trọng số &amp; mã nguồn công khai theo giấy phép Apache 2.0.
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-secondary" data-close-modal="modal-settings">Đóng</button>

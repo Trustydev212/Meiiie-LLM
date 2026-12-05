@@ -197,7 +197,7 @@
     const t = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", t);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#171614" : "#F8F5EF");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#131018" : "#fcfcfd");
     els.iconSun.classList.toggle("hidden", t !== "dark");
     els.iconMoon.classList.toggle("hidden", t === "dark");
   }

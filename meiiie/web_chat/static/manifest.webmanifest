@@ -1,11 +1,11 @@
 {
-  "name": "Meiiie · Trợ lý tiếng Việt",
+  "name": "Meiiie · Neko Core",
   "short_name": "Meiiie",
-  "description": "Trò chuyện, làm thơ lục bát và viết tiếng Việt tự nhiên cùng Meiiie.",
+  "description": "Mô hình ngôn ngữ tiếng Việt huấn luyện từ đầu bởi Neko Core (Neko Aurora UI)",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F5EF",
-  "theme_color": "#C2563A",
+  "background_color": "#fcfcfd",
+  "theme_color": "#1767c4",
   "icons": [
     {
       "src": "/icon.svg",

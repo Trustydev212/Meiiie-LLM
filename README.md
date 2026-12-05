@@ -4,6 +4,7 @@
   <p><b>Pure From-Scratch Vietnamese Language Models &amp; Open Evaluation Harness</b><br/>Built by <b>Neko Core</b> (<a href="https://github.com/meiiie">github.com/meiiie</a>)</p>
 
   <p>
+    <a href="https://meiiie.holilihu.online"><img src="https://img.shields.io/badge/Live%20Demo-meiiie.holilihu.online-1767c4?logo=cloudflare" alt="Live Demo"/></a>
     <a href="https://huggingface.co/hacamy123456/Meiiie-350M-v3"><img src="https://img.shields.io/badge/Weights-Meiiie--350M--v3-ffd21e?logo=huggingface" alt="Hugging Face Weights"/></a>
     <a href="docs/blog_meiiie_350m_from_scratch_vi_en.md"><img src="https://img.shields.io/badge/Report-Technical%20Blog-b84a27" alt="Technical Report"/></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-1f6f4a" alt="Apache 2.0"/></a>
