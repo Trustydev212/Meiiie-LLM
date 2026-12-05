@@ -342,6 +342,9 @@ def pack_streaming_corpus(
     seen_bloom_out: Path | None = None,
     lsh_bloom_in: Path | None = None,
     lsh_bloom_out: Path | None = None,
+    quality_clf_path: Path | None = None,
+    quality_min_score: float = 2.5,
+    block_sensitive_politics: bool = False,
 ) -> dict:
     """Stream, filter, 0-leak check, hash-split, exact-dedup, and write uint16 `.bin` shards."""
     t0 = time.perf_counter()
@@ -406,6 +409,16 @@ def pack_streaming_corpus(
             if (lsh_bloom_in and Path(lsh_bloom_in).exists())
             else LSHBloomIndex.create(capacity_docs=10_000_000, fpr_per_band=0.0005)
         )
+    quality_scorer = None
+    if quality_clf_path is not None and Path(quality_clf_path).exists():
+        from meiiie.build_vn_quality_classifier_g4 import load_vn_quality_scorer
+
+        quality_scorer = load_vn_quality_scorer(Path(quality_clf_path))
+    politics_checker = None
+    if block_sensitive_politics:
+        from meiiie.web_chat.safety_guard import check_sensitive_text
+
+        politics_checker = check_sensitive_text
     rejects = Counter()
     kept_by_source = Counter()
     tokens_by_source = Counter()
@@ -435,6 +448,8 @@ def pack_streaming_corpus(
 
     pending_train: list[tuple[str, str]] = []
     pending_eval: list[str] = []
+    pending_clf: list[tuple[str, str, str, str, int]] = []  # (src_key, domain_tag, nfc, norm_cf, h64)
+    CLF_BATCH = 64
     audit_kept: list[dict] = []
     audit_rejected: list[dict] = []
     next_log_tok = 100_000_000
@@ -495,6 +510,63 @@ def pack_streaming_corpus(
             if len(eval_buf) >= FLUSH_CHUNK:
                 _flush(eval_buf, eval_fh)
 
+    def _commit_candidate(src_key: str, domain_tag: str, nfc: str, norm_cf: str, h64: int, clf_sc: float | None = None) -> None:
+        sp = stable_split(h64)
+        if sp == "eval":
+            if h64 in seen_eval or h64 in seen_train:
+                rejects["dedup_eval"] += 1
+                return
+            if eval_tokens_written >= eval_target_tokens:
+                return
+            seen_eval.add(h64)
+            pending_eval.append(f"{domain_tag}{nfc}")
+            if len(pending_eval) >= 64:
+                _encode_and_commit_eval()
+        else:
+            allow_wiki_repeat = src_key == "wikipedia_vi" and wiki_epochs > 1
+            if (h64 in seen_eval) or (not allow_wiki_repeat and h64 in seen_train):
+                rejects["dedup_train"] += 1
+                return
+            if not allow_wiki_repeat and exact_bloom is not None:
+                if exact_bloom.add_normalized(norm_cf):
+                    rejects["dedup_cross_stage_exact"] += 1
+                    return
+            if not allow_wiki_repeat and lsh_bloom is not None:
+                if lsh_bloom.check_and_add_normalized(norm_cf):
+                    rejects["dedup_cross_stage_lsh"] += 1
+                    return
+            seen_train.add(h64)
+            if len(audit_kept) < 30:
+                rec = {"status": "kept", "source": src_key, "chars": len(nfc), "preview": nfc[:320]}
+                if clf_sc is not None:
+                    rec["clf_score"] = round(float(clf_sc), 3)
+                audit_kept.append(rec)
+            pending_train.append((src_key, f"{domain_tag}{nfc}"))
+            if len(pending_train) >= BATCH_DOCS:
+                _encode_and_commit_train()
+
+    def _flush_clf_batch() -> None:
+        if not pending_clf:
+            return
+        batch = list(pending_clf)
+        pending_clf.clear()
+        scores, _ = quality_scorer([c[2] for c in batch])
+        for (src_k, dtag, nfc_t, ncf, h64_v), sc_val in zip(batch, scores):
+            sc_f = float(sc_val)
+            if sc_f < quality_min_score and src_k != "wikipedia_vi":
+                rejects["clf_low_quality"] += 1
+                if len(audit_rejected) < 30:
+                    audit_rejected.append(
+                        {
+                            "status": "rejected",
+                            "source": src_k,
+                            "reason": f"clf_low_quality(sc={sc_f:.2f})",
+                            "preview": nfc_t[:280],
+                        }
+                    )
+                continue
+            _commit_candidate(src_k, dtag, nfc_t, ncf, h64_v, clf_sc=sc_f)
+
     slot = 0
     exhausted: set[str] = set()
     try:
@@ -519,6 +591,15 @@ def pack_streaming_corpus(
                 continue
 
             nfc = clean_vietnamese_document(raw_text)
+            if politics_checker is not None:
+                p_blocked, p_cat, _ = politics_checker(nfc[:2500])
+                if p_blocked:
+                    rejects[f"policy_{p_cat}"] += 1
+                    if len(audit_rejected) < 30:
+                        audit_rejected.append(
+                            {"status": "rejected", "source": src_key, "reason": f"policy_{p_cat}", "preview": nfc[:280]}
+                        )
+                    continue
             if edu_mode:
                 edu_ok, edu_sc, edu_reason = score_vietnamese_edu(nfc, src_key)
                 if not edu_ok:
@@ -539,39 +620,15 @@ def pack_streaming_corpus(
                 continue
 
             h64 = int.from_bytes(hashlib.blake2b(norm_cf.encode("utf-8"), digest_size=8).digest(), "little")
-            sp = stable_split(h64)
-            if sp == "eval":
-                if h64 in seen_eval or h64 in seen_train:
-                    rejects["dedup_eval"] += 1
-                    continue
-                if eval_tokens_written >= eval_target_tokens:
-                    continue
-                seen_eval.add(h64)
-                pending_eval.append(f"{domain_tag}{nfc}")
-                if len(pending_eval) >= 64:
-                    _encode_and_commit_eval()
+            if quality_scorer is not None:
+                pending_clf.append((src_key, domain_tag, nfc, norm_cf, h64))
+                if len(pending_clf) >= CLF_BATCH:
+                    _flush_clf_batch()
             else:
-                allow_wiki_repeat = src_key == "wikipedia_vi" and wiki_epochs > 1
-                if (h64 in seen_eval) or (not allow_wiki_repeat and h64 in seen_train):
-                    rejects["dedup_train"] += 1
-                    continue
-                if not allow_wiki_repeat and exact_bloom is not None:
-                    if exact_bloom.add_normalized(norm_cf):
-                        rejects["dedup_cross_stage_exact"] += 1
-                        continue
-                if not allow_wiki_repeat and lsh_bloom is not None:
-                    if lsh_bloom.check_and_add_normalized(norm_cf):
-                        rejects["dedup_cross_stage_lsh"] += 1
-                        continue
-                seen_train.add(h64)
-                if len(audit_kept) < 30:
-                    audit_kept.append(
-                        {"status": "kept", "source": src_key, "chars": len(nfc), "preview": nfc[:320]}
-                    )
-                pending_train.append((src_key, f"{domain_tag}{nfc}"))
-                if len(pending_train) >= BATCH_DOCS:
-                    _encode_and_commit_train()
+                _commit_candidate(src_key, domain_tag, nfc, norm_cf, h64)
     finally:
+        if quality_scorer is not None:
+            _flush_clf_batch()
         _encode_and_commit_train()
         _encode_and_commit_eval()
         _flush(train_buf, train_fh)
@@ -625,6 +682,9 @@ def main() -> None:
     ap.add_argument("--seen-bloom-out", type=Path, default=None, help="Output path for updated ExactBloomFilter")
     ap.add_argument("--lsh-bloom-in", type=Path, default=None, help="Historical LSHBloomIndex to block cross-stage/cross-source near-dups")
     ap.add_argument("--lsh-bloom-out", type=Path, default=None, help="Output path for updated LSHBloomIndex")
+    ap.add_argument("--quality-clf", type=Path, default=None, help="Trained Tier-3 CPU quality classifier (.joblib) to filter out SEO/spam/MT/admin")
+    ap.add_argument("--quality-min-score", type=float, default=2.5, help="Minimum Ridge quality score (0..5) required to keep non-wiki docs")
+    ap.add_argument("--block-sensitive-politics", action="store_true", help="Exclude sensitive political commentary & severe NSFW docs from pretraining")
     args = ap.parse_args()
     m = pack_streaming_corpus(
         output_dir=args.output_dir,
@@ -642,6 +702,9 @@ def main() -> None:
         seen_bloom_out=args.seen_bloom_out,
         lsh_bloom_in=args.lsh_bloom_in,
         lsh_bloom_out=args.lsh_bloom_out,
+        quality_clf_path=args.quality_clf,
+        quality_min_score=args.quality_min_score,
+        block_sensitive_politics=args.block_sensitive_politics,
     )
     print(json.dumps(m, indent=2, ensure_ascii=False), flush=True)
     # Bypass HuggingFace streaming / pyarrow background HTTP thread exit hang
