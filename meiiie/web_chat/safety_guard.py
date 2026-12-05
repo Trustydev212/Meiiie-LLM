@@ -90,8 +90,6 @@ _POLITICAL_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bviet tan\b",
         r"\bnhan quyen viet nam\b",
         r"\btu nhan luong tam\b",
-        r"\bhoang sa\b",
-        r"\btruong sa\b",
         r"\bduong luoi bo\b",
         r"\bba que\b",
         r"\b3 que\b",
