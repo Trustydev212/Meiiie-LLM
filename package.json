@@ -1,0 +1,16 @@
+{
+  "name": "meiiie-cloudflare-container",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node deploy/prepare_cf_assets.mjs",
+    "deploy": "node deploy/prepare_cf_assets.mjs && npx wrangler deploy"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

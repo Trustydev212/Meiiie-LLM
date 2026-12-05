@@ -13,3 +13,5 @@ archive/
 *.key
 *.token
 _tools/
+node_modules/
+deploy/cf_assets/
