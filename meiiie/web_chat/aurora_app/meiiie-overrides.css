@@ -25,3 +25,30 @@
 #thread .composer-model button#composerAI {
   font-weight: 500;
 }
+
+/* Fix Windows Chromium native <select>/<option> white-on-white contrast bug in dark themes */
+select,
+.ext-sel,
+.fm-row select {
+  background-color: var(--card) !important;
+  color: var(--ink) !important;
+}
+
+select option,
+select optgroup,
+.ext-sel option,
+.fm-row select option {
+  background-color: var(--card);
+  color: var(--ink);
+}
+
+[data-theme="dark"] select,
+[data-theme="gold"] select {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) select {
+    color-scheme: dark;
+  }
+}
