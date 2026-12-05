@@ -25,6 +25,11 @@ from meiiie.eval_suite_v2 import DEFAULT_TOKENIZER
 from meiiie.fact_edit_layer import FactBank, last_user_text, prefill as fact_prefill
 from meiiie.model import MeiiieV2, build_rope_cache
 from meiiie.prosody import check_luc_bat
+from meiiie.web_chat.safety_guard import (
+    check_sensitive_messages,
+    check_sensitive_text,
+    safety_guard_enabled,
+)
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_FACT_BANK = ROOT_DIR / "assets" / "fact_banks" / "vn_geo_2026_sft_v5.pt"
@@ -589,6 +594,27 @@ class MeiiieChatEngine:
         cancel_event: threading.Event | None = None,
     ) -> Iterator[dict]:
         """Yield incremental {'type': 'delta'|'done', ...} dicts using KV-cache decoding."""
+        t0 = time.perf_counter()
+        blocked_in, in_cat, in_refusal = check_sensitive_messages(messages)
+        if blocked_in and in_refusal:
+            yield {"type": "delta", "text": in_refusal}
+            dt = max(time.perf_counter() - t0, 1e-6)
+            yield {
+                "type": "done",
+                "content": in_refusal,
+                "prompt_tokens": sum(self.count_tokens(str(m.get("content") or "")) for m in messages),
+                "completion_tokens": self.count_tokens(in_refusal),
+                "latency_ms": int(dt * 1000),
+                "tokens_per_sec": 0.0,
+                "stop_reason": "safety_guard",
+                "metadata": {
+                    "fact_edit": None,
+                    "luc_bat": None,
+                    "safety_guard": {"triggered": True, "stage": "input", "category": in_cat},
+                },
+            }
+            return
+
         spec = self.get_model_spec(model_id)
         mode = WRITING_MODES.get(mode_id, WRITING_MODES["chat"])
         loaded = self._get_loaded(spec)
@@ -602,11 +628,13 @@ class MeiiieChatEngine:
             prompt_ids = prompt_ids[-(model.cfg.max_seq_len - 16) :]
         prompt_tokens = len(prompt_ids)
 
-        t0 = time.perf_counter()
         generated_ids: list[int] = []
         emitted_text = ""
         stop_reason = "length"
         fact_trace: dict = {"triggered": False}
+        safety_meta: dict | None = None
+        guard_on = safety_guard_enabled()
+        lookahead_chars = 36 if guard_on else 0
 
         with self._infer_lock, torch.inference_mode():
             x = torch.tensor([prompt_ids], dtype=torch.long, device=model_device)
@@ -705,17 +733,50 @@ class MeiiieChatEngine:
                 next_tensor = torch.tensor([[next_id]], dtype=torch.long, device=model_device)
                 seq = torch.cat([seq, next_tensor], dim=1)
 
-                # UTF-8 safe incremental emit (holds incomplete multi-byte trailing chars)
+                # UTF-8 safe incremental emit with tiny lookahead buffer so output guard intercepts before screen
                 decoded = self.tok.decode(generated_ids)
                 safe_decoded = decoded.rstrip("\ufffd")
-                if len(safe_decoded) > len(emitted_text):
-                    delta = safe_decoded[len(emitted_text) :]
-                    emitted_text = safe_decoded
+                if guard_on:
+                    blocked_out, out_cat, out_refusal = check_sensitive_text(safe_decoded)
+                    if blocked_out and out_refusal:
+                        stop_reason = "safety_guard"
+                        safety_meta = {"triggered": True, "stage": "output", "category": out_cat}
+                        emitted_text = out_refusal
+                        yield {"type": "delta", "text": out_refusal}
+                        dt = max(time.perf_counter() - t0, 1e-6)
+                        yield {
+                            "type": "done",
+                            "content": out_refusal,
+                            "prompt_tokens": prompt_tokens,
+                            "completion_tokens": len(generated_ids),
+                            "latency_ms": int(dt * 1000),
+                            "tokens_per_sec": round(len(generated_ids) / dt, 1),
+                            "stop_reason": stop_reason,
+                            "metadata": {
+                                "fact_edit": None,
+                                "luc_bat": None,
+                                "safety_guard": safety_meta,
+                            },
+                        }
+                        return
+                emit_limit = max(0, len(safe_decoded) - lookahead_chars)
+                if emit_limit > len(emitted_text):
+                    delta = safe_decoded[len(emitted_text) : emit_limit]
+                    emitted_text = safe_decoded[:emit_limit]
                     yield {"type": "delta", "text": delta}
 
-        final_text = self.tok.decode(generated_ids).strip()
-        if not emitted_text and final_text:
-            yield {"type": "delta", "text": final_text}
+        raw_final = self.tok.decode(generated_ids).rstrip("\ufffd")
+        final_text = raw_final.strip()
+        if guard_on:
+            blocked_fin, fin_cat, fin_refusal = check_sensitive_text(final_text)
+            if blocked_fin and fin_refusal:
+                final_text = fin_refusal
+                raw_final = fin_refusal
+                stop_reason = "safety_guard"
+                safety_meta = {"triggered": True, "stage": "output", "category": fin_cat}
+                emitted_text = ""
+        if len(raw_final) > len(emitted_text):
+            yield {"type": "delta", "text": raw_final[len(emitted_text) :]}
         dt = max(time.perf_counter() - t0, 1e-6)
         yield {
             "type": "done",
@@ -727,6 +788,7 @@ class MeiiieChatEngine:
             "stop_reason": stop_reason,
             "metadata": {
                 "fact_edit": fact_trace if fact_trace.get("triggered") else None,
-                "luc_bat": self._inspect_prosody(final_text, mode.id),
+                "luc_bat": self._inspect_prosody(final_text, mode.id) if safety_meta is None else None,
+                "safety_guard": safety_meta,
             },
         }

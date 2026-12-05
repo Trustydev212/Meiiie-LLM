@@ -20,6 +20,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
 import time
 import unicodedata
 
@@ -164,7 +165,12 @@ def _upload_chunk_to_drive(local_file: pathlib.Path, remote_dir: str, rclone_bin
 
 def run_active_reading_generation(args: argparse.Namespace) -> None:
     from datasets import load_dataset
-    from vllm import LLM, SamplingParams
+    try:
+        from vllm import LLM, SamplingParams
+    except ImportError:
+        print("[active-reading] vllm not found; installing vllm via pip...", flush=True)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], check=True)
+        from vllm import LLM, SamplingParams
 
     out_dir = pathlib.Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -259,6 +265,13 @@ def run_active_reading_generation(args: argparse.Namespace) -> None:
             )
             if args.drive_remote_dir:
                 _upload_chunk_to_drive(cf, args.drive_remote_dir, args.rclone_bin, args.rclone_conf)
+                if chunk_idx == 1 and (audit_kept or audit_rej):
+                    early_audit = out_dir / "sample_audit_active_reading.jsonl"
+                    early_audit.write_text(
+                        "\n".join(json.dumps(r, ensure_ascii=False) for r in audit_kept + audit_rej) + "\n",
+                        encoding="utf-8",
+                    )
+                    _upload_chunk_to_drive(early_audit, args.drive_remote_dir, args.rclone_bin, args.rclone_conf)
 
     seen_src = 0
     for row in ds:
@@ -323,6 +336,17 @@ def run_active_reading_generation(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    switch_flag = pathlib.Path("/content/meiiie_g4_factory/PHASE2_MODE_CLASSIFIER.flag")
+    if switch_flag.exists():
+        print(
+            "[g4-phase2-switch] PHASE2_MODE_CLASSIFIER.flag detected -> delegating to 3-Tier VN Quality Grader & CPU Classifier (0% AI text)!",
+            flush=True,
+        )
+        from meiiie.build_vn_quality_classifier_g4 import main as clf_main
+
+        clf_main([])
+        return
+
     ap = argparse.ArgumentParser(description="Build grounded VN-ActiveReading dataset on G4 via vLLM.")
     ap.add_argument("--model", default="Qwen/Qwen2.5-14B-Instruct")
     ap.add_argument("--output-dir", required=True)

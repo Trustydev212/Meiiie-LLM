@@ -2,7 +2,7 @@
 
 Runs 100% independently of A100 Stage 6B and NEVER touches user's keep-alive kernel PID 763:
 - Phase G4-1 (48 CPU cores, ~25-35 min): Packs 3.0B BRAND-NEW VN-Edu tokens across 20 parallel workers
-  (`fineweb2:0.45,hplt3:0.35,finepdfs:0.20`, `--edu-mode`, `--skip-docs-offset 300000`) with persistent
+  (`fineweb2:0.65,finepdfs:0.35`, `--edu-mode`, `--skip-docs-offset 300000`) with persistent
   ExactBloom + LSHBloom cross-stage deduplication -> zstd-compresses & pushes shard + merged Bloom filters
   straight to `meiiie_gdrive:Meiiie_Data_Vault/shards/stage7a_vn_edu_3b_v1/` and `ledger/bloom/`.
 - Phase G4-2 (96 GB VRAM Blackwell, vLLM + Qwen2.5-14B-Instruct BF16): Generates 60,000 grounded
@@ -34,7 +34,7 @@ from meiiie.data_ledger import ExactBloomFilter, LSHBloomIndex, archive_file_to_
 
 
 def rclone_push(local_path: pathlib.Path, remote_dir: str) -> None:
-    cmd = ["rclone", "--config", str(RCLONE_CONF), "copy", str(local_path), remote_dir]
+    cmd = ["rclone", "--config", str(RCLONE_CONF), "copy", "--drive-chunk-size", "128M", str(local_path), remote_dir]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"rclone copy failed for {local_path}: {res.stderr[-400:]}")
@@ -49,10 +49,10 @@ def run_phase1_pack_3b_vn_edu(env: dict[str, str]) -> None:
 
     shutil.rmtree(PACK_DIR, ignore_errors=True)
     PACK_DIR.mkdir(parents=True, exist_ok=True)
-    n_workers = 20  # 48 CPU cores available on G4!
+    n_workers = 10  # Divides FineWeb-2's 30 shards evenly (3 shards/worker) & keeps peak RSS < 60 GiB / 176 GiB!
     target_total = 3_000_000_000
-    per_worker = target_total // n_workers  # 150M tok each -> 3.0B total
-    per_eval = 300_000
+    per_worker = target_total // n_workers  # 300M tok each -> 3.0B total
+    per_eval = 600_000
 
     print(f"=== [G4-PHASE-1] Launching {n_workers} parallel VN-Edu+LSHBloom workers ({per_worker/1e6:.0f}M tok each = 3.0B) ===", flush=True)
     t0 = time.perf_counter()
@@ -75,7 +75,7 @@ def run_phase1_pack_3b_vn_edu(env: dict[str, str]) -> None:
             "--eval-target-tokens",
             str(per_eval),
             "--sources",
-            "fineweb2:0.45,hplt3:0.35,finepdfs:0.20",
+            "fineweb2:0.65,finepdfs:0.35",
             "--tokenizer",
             str(TOK),
             "--num-shards",
@@ -102,7 +102,7 @@ def run_phase1_pack_3b_vn_edu(env: dict[str, str]) -> None:
         )
         alive = sum(1 for _, _, p in procs if p.poll() is None)
         print(
-            f"[g4-pack-20way] {tot_mb:.1f} MB / 6000 MB (~{tot_mb/2:.1f}M / 3000M tok) | alive={alive}/{n_workers} | elapsed={(time.perf_counter()-t0)/60:.1f}m",
+            f"[g4-pack-{n_workers}way] {tot_mb:.1f} MB / 6000 MB (~{tot_mb/2:.1f}M / 3000M tok) | alive={alive}/{n_workers} | elapsed={(time.perf_counter()-t0)/60:.1f}m",
             flush=True,
         )
 
@@ -227,48 +227,48 @@ def run_phase1_pack_3b_vn_edu(env: dict[str, str]) -> None:
 
 
 def run_phase2_active_reading(env: dict[str, str]) -> None:
-    print("=== [G4-PHASE-2] Ensuring vLLM is installed for Blackwell 96GB ActiveReading ===", flush=True)
+    print("=== [G4-PHASE-2] Ensuring vLLM is installed for Blackwell 96GB 3-Tier VN Quality Classifier ===", flush=True)
     chk = subprocess.run([sys.executable, "-c", "import vllm"], capture_output=True)
     if chk.returncode != 0:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], check=True)
-    print("=== [G4-PHASE-2] Starting vLLM + Qwen2.5-14B-Instruct VN-ActiveReading (60,000 grounded VN docs) ===", flush=True)
-    ACTIVE_DIR.mkdir(parents=True, exist_ok=True)
+    print("=== [G4-PHASE-2] Starting 3-Tier VN Quality Grader (Qwen2.5 score-only, 0% AI text) + CPU Classifier ===", flush=True)
     cmd = [
         sys.executable,
         "-u",
         "-m",
-        "meiiie.build_active_reading_g4",
+        "meiiie.build_vn_quality_classifier_g4",
         "--model",
         "Qwen/Qwen2.5-14B-Instruct",
+        "--gold-calib",
+        str(CODE / "assets/vn_gold_quality_calib_v1.jsonl"),
         "--output-dir",
-        str(ACTIVE_DIR),
+        str(ROOT / "vn_quality_clf_v1"),
         "--target-docs",
-        "60000",
+        "100000",
         "--batch-size",
-        "128",
+        "256",
         "--chunk-size",
-        "2000",
-        "--max-model-len",
-        "4096",
-        "--max-new-tokens",
-        "420",
-        "--gpu-util",
-        "0.88",
+        "10000",
         "--drive-remote-dir",
-        "meiiie_gdrive:Meiiie_Data_Vault/active_reading/vn_wiki_active_reading_v1",
+        "meiiie_gdrive:Meiiie_Data_Vault/quality_classifier/vn_edu_wit_v1",
         "--rclone-conf",
         str(RCLONE_CONF),
     ]
     res = subprocess.run(cmd, cwd=str(CODE), env=env)
     if res.returncode != 0:
-        raise RuntimeError(f"G4 Phase 2 VN-ActiveReading exited with code {res.returncode}")
-    print("=== [G4-PHASE-2] VN-ACTIVE-READING COMPLETE ===", flush=True)
+        raise RuntimeError(f"G4 Phase 2 3-Tier Quality Classifier exited with code {res.returncode}")
+    print("=== [G4-PHASE-2] 3-TIER VN QUALITY CLASSIFIER COMPLETE ===", flush=True)
 
 
 def main() -> None:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(CODE)
     env["PYTHONUNBUFFERED"] = "1"
+    env["MALLOC_ARENA_MAX"] = "2"
+    env["TOKENIZERS_PARALLELISM"] = "false"
+    env["OMP_NUM_THREADS"] = "2"
+    env["ARROW_NUM_THREADS"] = "2"
+    env["RAYON_NUM_THREADS"] = "2"
     if not RCLONE_CONF.exists():
         raise RuntimeError(f"Missing rclone config at {RCLONE_CONF}")
     run_phase1_pack_3b_vn_edu(env)
