@@ -590,6 +590,9 @@ def rlvr_passed(row, completion, reward):
     task, prompt, spec = _rlvr_fields(row)
     if task == "luc_bat":
         return reward > 0 and check_luc_bat(spec.get("prefix", prompt) + "\n" + completion).compliant
+    if task == "chat_luc_bat":
+        lines = [ln.strip() for ln in completion.splitlines() if ln.strip()]
+        return reward > 0 and len(lines) == int(spec.get("exact_lines", 4)) and check_luc_bat(completion).compliant
     return reward == 1.0
 
 
@@ -767,6 +770,7 @@ def main() -> None:
     parser.add_argument("--gamma", type=float, default=0.5, help="SimPO target reward margin.")
     parser.add_argument("--nll-anchor", type=float, default=0.1, help="Chosen NLL anchor weight for SimPO.")
     parser.add_argument("--group-size", type=int, default=4, help="Group size G for Dr.GRPO-RSI.")
+    parser.add_argument("--max-new-tokens", type=int, default=48, help="Max rollout tokens per sample for Dr.GRPO-RSI.")
     parser.add_argument("--kl-coef", type=float, default=0.02, help="Response-token KL anchor weight for Dr.GRPO-RSI.")
     parser.add_argument("--use-naturalness-gate", action="store_true", help="Apply NIGHT-1 VN naturalness & anti-loop reward shaping strictly secondary to hard correctness.")
     parser.add_argument("--compile", action="store_true", help="Compile training forward with dynamic sequence lengths.")
@@ -821,7 +825,8 @@ def main() -> None:
         )
     else:
         report = run_grpo(
-            model, tok, rows, device, steps=args.steps, group_size=args.group_size, lr=args.lr or 2e-5,
+            model, tok, rows, device, steps=args.steps, group_size=args.group_size,
+            max_new_tokens=args.max_new_tokens, lr=args.lr or 2e-5,
             kl_coef=args.kl_coef, use_kv_cache=args.use_kv_cache, use_naturalness_gate=args.use_naturalness_gate
         )
 

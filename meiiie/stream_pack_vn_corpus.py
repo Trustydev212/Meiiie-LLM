@@ -65,6 +65,55 @@ BOILERPLATE_LINE_RE = re.compile(
     re.I,
 )
 
+# Stage 6B VN-Edu deterministic educational density filter (Direction A: Phi / SmolLM-Edu style)
+VN_NON_EDU_NEWS_RE = re.compile(
+    r"\b(?:"
+    r"tỷ\s+số|vòng\s+bảng|ngoại\s+hạng\s+anh|chuyển\s+nhượng|cầu\s+thủ|huấn\s+luyện\s+viên|bàn\s+thắng|"
+    r"showbiz|hoa\s+hậu|scandal|thảm\s+đỏ|bạn\s+gái\s+cũ|đám\s+cưới\s+của|tử\s+vi\s+hôm\s+nay|con\s+giáp\s+may\s+mắn|"
+    r"giá\s+vàng\s+hôm\s+nay|mua\s+bán\s+nhà\s+đất|căn\s+hộ\s+chung\s+cư|tuyển\s+dụng\s+gấp|mức\s+lương\s+thỏa\s+thuận|"
+    r"bảng\s+giá\s+xe|khởi\s+tố\s+bị\s+can|bắt\s+giữ\s+đối\s+tượng|va\s+chạm\s+giao\s+thông|tai\s+nạn\s+liên\s+hoàn"
+    r")\b",
+    re.I,
+)
+VN_EDU_CAUSAL_RE = re.compile(
+    r"\b(?:"
+    r"nguyên\s+nhân|cơ\s+chế|quá\s+trình|hiện\s+tượng|định\s+nghĩa|khái\s+niệm|"
+    r"đặc\s+điểm|cấu\s+tạo|chức\s+năng|vai\s+trò|tác\s+dụng|phân\s+loại|so\s+sánh|"
+    r"nguyên\s+lý|định\s+luật|công\s+thức|phương\s+pháp|ví\s+dụ|giải\s+thích|"
+    r"vì\s+sao|kết\s+quả\s+là|do\s+đó|bởi\s+vì|dẫn\s+đến|hình\s+thành|biến\s+đổi"
+    r")\b",
+    re.I,
+)
+VN_EDU_DOMAIN_RE = re.compile(
+    r"\b(?:"
+    r"sinh\s+học|vật\s+lý|hóa\s+học|toán\s+học|địa\s+lý|lịch\s+sử|thiên\s+văn|y\s+học|"
+    r"dinh\s+dưỡng|sinh\s+thái|động\s+vật|thực\s+vật|gia\s+cầm|tế\s+bào|năng\s+lượng|"
+    r"nhiệt\s+độ|áp\s+suất|ánh\s+sáng|âm\s+thanh|khí\s+quyển|hệ\s+mặt\s+trời|điện\s+từ|"
+    r"văn\s+học|ngữ\s+pháp|triết\s+học|kinh\s+tế\s+học|giải\s+phẫu|tiến\s+hóa|tự\s+nhiên|"
+    r"khoa\s+học|nghiên\s+cứu|thí\s+nghiệm|phản\s+ứng|chất\s+lỏng|chất\s+khí|kim\s+loại|"
+    r"hệ\s+thống|kiến\s+thức|giáo\s+dục|sách\s+giáo\s+khoa|bài\s+học|tác\s+phẩm"
+    r")\b",
+    re.I,
+)
+
+
+def score_vietnamese_edu(nfc: str, source_key: str) -> tuple[bool, int, str]:
+    """Deterministic Vietnamese educational density gate (0 GPU cost, Phi/SmolLM-Edu style)."""
+    if source_key == "wikipedia_vi":
+        return True, 6, "ok"
+    non_edu_hits = len(VN_NON_EDU_NEWS_RE.findall(nfc))
+    if non_edu_hits >= 2:
+        return False, 0, "non_edu_news_gossip"
+    causal_hits = len({m.group(0).casefold() for m in VN_EDU_CAUSAL_RE.finditer(nfc)})
+    domain_hits = len({m.group(0).casefold() for m in VN_EDU_DOMAIN_RE.finditer(nfc)})
+    paras = [p for p in nfc.split("\n\n") if len(p.strip()) >= 80]
+    struct_bonus = 1 if len(paras) >= 3 else 0
+    score = min(10, causal_hits + domain_hits + struct_bonus - non_edu_hits)
+    min_req = 2 if source_key == "finepdfs" else 4
+    if score < min_req:
+        return False, score, "low_edu_density"
+    return True, score, "ok"
+
 SOURCE_RECIPES: dict[str, dict[str, str]] = {
     "fineweb2": {
         "dataset": "HuggingFaceFW/fineweb-2",
@@ -98,7 +147,7 @@ SOURCE_RECIPES: dict[str, dict[str, str]] = {
 
 
 def build_frozen_leak_filter() -> tuple[set[str], re.Pattern[str] | None]:
-    """Load ALL 7 frozen benchmark prompts + VIVID choices for strict 0-leak quarantine."""
+    """Load ALL frozen benchmark prompts (v2 + VIVID + Benchmark v3) for strict 0-leak quarantine."""
     prompts, _ = frozen_suite()
     vivid_path = ASSETS / "benchmarks/vivid_idioms_eval_v1.jsonl"
     for line in vivid_path.read_text(encoding="utf-8").splitlines():
@@ -106,6 +155,15 @@ def build_frozen_leak_filter() -> tuple[set[str], re.Pattern[str] | None]:
             continue
         row = json.loads(line)
         prompts.extend(c[3:] for c in row.get("choices", []) if len(c) > 3)
+    try:
+        from meiiie.benchmark_v3 import CAUSAL_SCIENCE_50, SHORT_ACK_MULTITURN_30, STRICT_LUC_BAT_20
+
+        prompts.extend(p for _, p, _ in CAUSAL_SCIENCE_50)
+        prompts.extend(item["prompt"] for item in STRICT_LUC_BAT_20)
+        for item in SHORT_ACK_MULTITURN_30:
+            prompts.extend(item["turns"])
+    except Exception:
+        pass
     norm_prompts = [WS_RE.sub(" ", unicodedata.normalize("NFC", p).casefold()).strip() for p in prompts]
     exact_set = {p for p in norm_prompts if len(p) >= 24}
     anchors = sorted({p[:64] for p in norm_prompts if len(p) >= 48})
@@ -202,30 +260,41 @@ def stable_split(h64: int, eval_permille: int = 5) -> str:
     return "eval" if (h64 % 1000) < eval_permille else "train"
 
 
-def stream_hf_source(source_key: str, *, num_shards: int = 1, shard_index: int = 0) -> Iterator[tuple[str, str]]:
+def stream_hf_source(
+    source_key: str,
+    *,
+    num_shards: int = 1,
+    shard_index: int = 0,
+    skip_docs: int = 0,
+    repeat_epochs: int = 1,
+) -> Iterator[tuple[str, str]]:
     """Yield (text, domain_tag) streaming from HuggingFace without downloading full 120GB Parquet."""
     from datasets import load_dataset
 
     spec = SOURCE_RECIPES[source_key]
-    ds = load_dataset(spec["dataset"], spec["config"], split=spec["split"], streaming=True)
-    if num_shards > 1:
-        # Use exact Parquet shard splitting when enough shards exist; fallback to stride if fewer files (e.g., wiki_vi)
-        n_files = getattr(ds, "num_shards", 0) or 0
-        if n_files >= num_shards:
-            ds = ds.shard(num_shards=num_shards, index=shard_index)
-            use_stride = False
-        else:
-            use_stride = True
-    else:
-        use_stride = False
     field = spec["text_field"]
     tag = spec["domain_tag"]
-    for idx, row in enumerate(ds):
-        if use_stride and (idx % num_shards) != shard_index:
-            continue
-        txt = row.get(field)
-        if isinstance(txt, str) and txt:
-            yield txt, tag
+    for epoch in range(max(1, repeat_epochs)):
+        ds = load_dataset(spec["dataset"], spec["config"], split=spec["split"], streaming=True)
+        if num_shards > 1:
+            n_files = getattr(ds, "num_shards", 0) or 0
+            if n_files >= num_shards:
+                ds = ds.shard(num_shards=num_shards, index=shard_index)
+                use_stride = False
+            else:
+                use_stride = True
+        else:
+            use_stride = False
+        skipped = 0
+        for idx, row in enumerate(ds):
+            if use_stride and (idx % num_shards) != shard_index:
+                continue
+            if epoch == 0 and skip_docs > 0 and skipped < skip_docs:
+                skipped += 1
+                continue
+            txt = row.get(field)
+            if isinstance(txt, str) and txt:
+                yield txt, tag
 
 
 def parse_source_mix(spec: str) -> list[tuple[str, float]]:
@@ -251,6 +320,9 @@ def pack_streaming_corpus(
     source_streams: dict[str, Iterator[tuple[str, str]]] | None = None,
     num_shards: int = 1,
     shard_index: int = 0,
+    edu_mode: bool = False,
+    skip_docs_offset: int = 0,
+    wiki_epochs: int = 1,
 ) -> dict:
     """Stream, filter, 0-leak check, hash-split, exact-dedup, and write uint16 `.bin` shards."""
     t0 = time.perf_counter()
@@ -262,7 +334,14 @@ def pack_streaming_corpus(
 
     mix = parse_source_mix(sources_spec)
     streams = source_streams or {
-        k: stream_hf_source(k, num_shards=num_shards, shard_index=shard_index) for k, _ in mix
+        k: stream_hf_source(
+            k,
+            num_shards=num_shards,
+            shard_index=shard_index,
+            skip_docs=(0 if k == "wikipedia_vi" else skip_docs_offset),
+            repeat_epochs=(wiki_epochs if k == "wikipedia_vi" else 1),
+        )
+        for k, _ in mix
     }
     schedule: list[str] = []
     for k, frac in mix:
@@ -383,6 +462,20 @@ def pack_streaming_corpus(
                 continue
 
             nfc = clean_vietnamese_document(raw_text)
+            if edu_mode:
+                edu_ok, edu_sc, edu_reason = score_vietnamese_edu(nfc, src_key)
+                if not edu_ok:
+                    rejects[edu_reason] += 1
+                    if len(audit_rejected) < 30:
+                        audit_rejected.append(
+                            {
+                                "status": "rejected",
+                                "source": src_key,
+                                "reason": f"{edu_reason}(sc={edu_sc})",
+                                "preview": nfc[:280],
+                            }
+                        )
+                    continue
             norm_cf = WS_RE.sub(" ", nfc.casefold()).strip()
             if norm_cf in exact_frozen or (anchor_re is not None and anchor_re.search(norm_cf) is not None):
                 rejects["frozen_benchmark_leak"] += 1
@@ -401,7 +494,8 @@ def pack_streaming_corpus(
                 if len(pending_eval) >= 64:
                     _encode_and_commit_eval()
             else:
-                if h64 in seen_train or h64 in seen_eval:
+                allow_wiki_repeat = src_key == "wikipedia_vi" and wiki_epochs > 1
+                if (h64 in seen_eval) or (not allow_wiki_repeat and h64 in seen_train):
                     rejects["dedup_train"] += 1
                     continue
                 seen_train.add(h64)
@@ -455,6 +549,9 @@ def main() -> None:
     ap.add_argument("--tokenizer", type=Path, default=TOKENIZER)
     ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--shard-index", type=int, default=0)
+    ap.add_argument("--edu-mode", action="store_true", help="Enable Stage 6B VN-Edu high-educational-density filter")
+    ap.add_argument("--skip-docs-offset", type=int, default=0, help="Skip first N docs per web/PDF stream for fresh shards")
+    ap.add_argument("--wiki-epochs", type=int, default=1, help="Upsample clean Wikipedia VI across N epochs (eval still isolated)")
     args = ap.parse_args()
     m = pack_streaming_corpus(
         output_dir=args.output_dir,
@@ -465,6 +562,9 @@ def main() -> None:
         tokenizer_path=args.tokenizer,
         num_shards=args.num_shards,
         shard_index=args.shard_index,
+        edu_mode=args.edu_mode,
+        skip_docs_offset=args.skip_docs_offset,
+        wiki_epochs=args.wiki_epochs,
     )
     print(json.dumps(m, indent=2, ensure_ascii=False), flush=True)
     # Bypass HuggingFace streaming / pyarrow background HTTP thread exit hang

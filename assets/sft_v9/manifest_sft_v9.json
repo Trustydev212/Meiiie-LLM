@@ -1,0 +1,97 @@
+{
+  "train_rows": 10229,
+  "eval_rows": 1097,
+  "added_train": 726,
+  "added_eval": 48,
+  "train_eval_overlap": 0,
+  "trimmed_writing_craft": {
+    "vn_creative_craft_v3": 262,
+    "vn_literary_craft_v2": 180,
+    "vn_literature_idioms_v1": 192
+  },
+  "rejects": {
+    "benchmark_leak": 12
+  },
+  "sources_train_top": [
+    [
+      "vn_multiturn_natural_synth_v81",
+      1351
+    ],
+    [
+      "hoanghai_vn_chat",
+      996
+    ],
+    [
+      "vn_natural_dialogue_v1",
+      600
+    ],
+    [
+      "vn_topic_switch_antibleed_v9",
+      587
+    ],
+    [
+      "vn_history_culture_law_v1",
+      499
+    ],
+    [
+      "vn_everyday_wisdom_v1",
+      494
+    ],
+    [
+      "vn_literature_idioms_v1",
+      450
+    ],
+    [
+      "verified_luc_bat",
+      405
+    ],
+    [
+      "curated_vn_chat",
+      361
+    ],
+    [
+      "vn_creative_craft_v3",
+      320
+    ],
+    [
+      "vn_literary_craft_v2",
+      320
+    ],
+    [
+      "vn_public_books_sft_v1",
+      303
+    ],
+    [
+      "vn_core_concepts_v1",
+      300
+    ],
+    [
+      "vn_step_math_v2",
+      300
+    ],
+    [
+      "math_logic_vn_v1",
+      300
+    ],
+    [
+      "vn_wiki_fact_qa_v1",
+      300
+    ],
+    [
+      "vn_geo_2025_2026_v1",
+      300
+    ],
+    [
+      "vn_practical_writing_v1",
+      300
+    ],
+    [
+      "vn_deep_reasoning_v1",
+      300
+    ],
+    [
+      "vn_code_tools_v1",
+      250
+    ]
+  ]
+}

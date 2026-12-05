@@ -513,6 +513,16 @@ def dispatch_rlvr_reward(response: str, record: Mapping) -> float:
         if spec.get("strict_prosody"):
             return 1.0 if score > 0 and check_luc_bat(poem).compliant else -1.0
         return score
+    if task == "chat_luc_bat":
+        min_lines = int(spec.get("min_lines", 4))
+        exact_lines = int(spec.get("exact_lines", 4))
+        lines = [ln.strip() for ln in response.splitlines() if ln.strip()]
+        if not lines or _invalid(prompt, response):
+            return -1.0
+        base = luc_bat_verifiable_reward(response, min_lines=min_lines, prefix_lines=0)
+        if len(lines) != exact_lines:
+            base = max(-1.0, base - 0.35)
+        return float(base)
     if task == "math":
         return verify_math_numeric(response, expected=spec["answer"], tol=spec.get("tol", 1e-6))
     if task == "format":
