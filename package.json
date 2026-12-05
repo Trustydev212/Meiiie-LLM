@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node deploy/prepare_cf_assets.mjs",
     "prepare:assets": "node deploy/prepare_cf_assets.mjs",
     "deploy": "node deploy/prepare_cf_assets.mjs && npx wrangler deploy"
   },
