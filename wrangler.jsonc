@@ -3,6 +3,9 @@
   "name": "meiiie-chat",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-26",
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": "./deploy/cf_assets",
     "binding": "ASSETS",

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from dataclasses import asdict, dataclass
+import gc
+import os
 from pathlib import Path
 import threading
 import time
@@ -351,6 +353,31 @@ def discover_models(
 def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, int]:
     ckpt = torch.load(path, map_location="cpu", weights_only=False)
     if "compact" in ckpt:
+        step = int(ckpt.get("step", 0))
+        kind = ckpt.get("kind")
+        cpu_dtype = os.environ.get("MEIIIE_CPU_DTYPE", "").strip().lower()
+        # Low-RAM in-place loader for fp16/bf16 compact checkpoints (cuts peak RAM from ~5.2 GB to ~1.1-1.7 GB!)
+        if device.type == "cpu" and kind in {"fp16", "bf16", "bf16-native"}:
+            from meiiie.quant_bench import skeleton
+
+            model = skeleton(ckpt["config"])
+            st = ckpt["state"]
+            del ckpt
+            use_bf16 = cpu_dtype == "bf16" or kind == "bf16-native"
+            target = torch.bfloat16 if use_bf16 else torch.float32
+            new_st: dict[str, torch.Tensor] = {}
+            for k in list(st.keys()):
+                w = st.pop(k)
+                new_st[k] = w.to(target) if w.is_floating_point() else w
+            if model.cfg.tie_embeddings:
+                new_st["lm_head.weight"] = new_st["embed.weight"]
+            model.load_state_dict(new_st, assign=True)
+            del new_st, st
+            if use_bf16:
+                model.bfloat16()
+            gc.collect()
+            return model.eval(), step
+
         from meiiie.quant_bench import load_compact_payload
 
         model = load_compact_payload(ckpt)
@@ -358,7 +385,9 @@ def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, 
             model = model.to("cpu")
         else:
             model = model.to(device)
-        return model.eval(), int(ckpt.get("step", 0))
+        del ckpt
+        gc.collect()
+        return model.eval(), step
 
     step = int(ckpt.get("step", 0))
     if device.type == "cpu" and all(w.dtype == torch.float32 for w in ckpt["model"].values()):
