@@ -23,7 +23,7 @@ from meiiie.chat_format import (
 from meiiie.config import MeiiieConfig
 from meiiie.eval_suite_v2 import DEFAULT_TOKENIZER
 from meiiie.fact_edit_layer import FactBank, last_user_text, prefill as fact_prefill
-from meiiie.model import MeiiieV2
+from meiiie.model import MeiiieV2, build_rope_cache
 from meiiie.prosody import check_luc_bat
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -356,11 +356,12 @@ def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, 
         step = int(ckpt.get("step", 0))
         kind = ckpt.get("kind")
         cpu_dtype = os.environ.get("MEIIIE_CPU_DTYPE", "").strip().lower()
-        # Low-RAM in-place loader for fp16/bf16 compact checkpoints (cuts peak RAM from ~5.2 GB to ~1.1-1.7 GB!)
+        # Low-RAM in-place loader for fp16/bf16 compact checkpoints (zero quant_bench/psutil import; ~1.1 GB RAM in BF16!)
         if device.type == "cpu" and kind in {"fp16", "bf16", "bf16-native"}:
-            from meiiie.quant_bench import skeleton
-
-            model = skeleton(ckpt["config"])
+            cfg = MeiiieConfig(**ckpt["config"])
+            with torch.device("meta"):
+                model = MeiiieV2(cfg)
+            model.rope_cos, model.rope_sin = build_rope_cache(cfg.max_seq_len, cfg.head_dim, cfg.rope_theta)
             st = ckpt["state"]
             del ckpt
             use_bf16 = cpu_dtype == "bf16" or kind == "bf16-native"
