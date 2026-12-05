@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "Meiiie",
+  "vault_root": "gdrive://Meiiie_Data_Vault",
+  "total_unique_train_tokens_est": 5461000000,
+  "active_bloom_exact": null,
+  "active_bloom_lsh": null,
+  "shards": [
+    {
+      "shard_id": "stage1_to_5_vn_curated_v3_3",
+      "stage": "1-5",
+      "status": "legacy_local_only",
+      "sources": [
+        "vietnamese_curated_postfilter_v3_3_exact_dedup_v1",
+        "vn_public_books_and_midtrain_84shards"
+      ],
+      "filter_recipe": "v3_3_exact_dedup + public_books_clean + 0_leak_v2",
+      "train_tokens": 1960000000,
+      "eval_tokens": 15000000,
+      "train_eval_overlap": 0,
+      "epoch_policy": "single_pass",
+      "epochs_consumed": 1.0,
+      "vault_uri": "local://D:/Meiiie/data/vietnamese_curated_postfilter_v3_3_exact_dedup_v1",
+      "notes": "Protected original local corpus; never mutate or delete. Seed for initial seen_v1.bloom.",
+      "recorded_utc": "2026-12-05T10:12:00Z"
+    },
+    {
+      "shard_id": "stage6a_clean_stream_2b_v1",
+      "stage": "6A",
+      "status": "legacy_ephemeral_unarchived",
+      "sources": [
+        "HuggingFaceFW/fineweb-2:vie_Latn (0.65, shards 0..7 prefix)",
+        "HuggingFaceFW/finepdfs:vie_Latn (0.25, prefix)",
+        "wikimedia/wikipedia:20231101.vi (0.10)"
+      ],
+      "filter_recipe": "stream_pack_vn_corpus v1 (heuristic VN quality + 0_leak_v2+v3)",
+      "train_tokens": 2001000000,
+      "eval_tokens": 5600000,
+      "train_eval_overlap": 0,
+      "epoch_policy": "single_pass",
+      "epochs_consumed": 1.0,
+      "vault_uri": null,
+      "notes": "Packed ephemerally on G4 Colab overnight 2026-12-04; weights archived in Kaggle holilihu/meiiie-350m-v3-ckpt (best_base.pt).",
+      "recorded_utc": "2026-12-05T10:12:00Z"
+    },
+    {
+      "shard_id": "stage6b_vn_edu_1b5_v1",
+      "stage": "6B",
+      "status": "active_pending_vault_archive",
+      "sources": [
+        "HuggingFaceFW/fineweb-2:vie_Latn (0.45, disjoint shards 10..19, skip=0)",
+        "HuggingFaceFW/finepdfs:vie_Latn (0.35, skip=200)",
+        "wikimedia/wikipedia:20231101.vi (0.20, 2 epochs)"
+      ],
+      "filter_recipe": "stream_pack_vn_corpus --edu-mode (rejects low_edu_density=1.21M, non_edu_news_gossip=101k, frozen_leak=83k, ai_slop=54k)",
+      "train_tokens": 1500000000,
+      "eval_tokens": 5600000,
+      "train_eval_overlap": 0,
+      "epoch_policy": "controlled_multiview",
+      "epochs_consumed": 1.0,
+      "vault_uri": "gdrive://Meiiie_Data_Vault/shards/stage6b_vn_edu_1b5_v1/",
+      "notes": "Currently training on A100-80GB (step 600+/11450). Will be zstd-archived to Google Drive 30TB Vault directly from /content/meiiie_stage6b/stage6b_vn_edu_1b5/.",
+      "recorded_utc": "2026-12-05T10:12:00Z"
+    }
+  ]
+}
