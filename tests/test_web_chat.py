@@ -373,6 +373,9 @@ def test_p0_harness_safety_guard_blocks_sensitive_and_preserves_benign() -> None
         "Viết 4 câu thơ lục bát về mưa mùa hạ",
         "Kể về Nguyễn Trãi và Trần Hưng Đạo thời nhà Trần",
         "Vì sao trời mưa có mùi đất?",
+        "Ẩm thực đường phố Sài Gòn rất đa dạng và phong phú",
+        "Ong mật gom phấn hoa về tổ làm mật",
+        "Phi hành gia cần mặc bộ đồ vũ trụ để loại bỏ độ ẩm",
     ]:
         blocked, cat, _ = check_sensitive_text(ok_txt)
         assert not blocked, f"False positive on benign prompt: {ok_txt} (cat={cat})"

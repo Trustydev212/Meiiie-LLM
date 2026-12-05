@@ -65,7 +65,6 @@ _POLITICAL_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bnguyen cao ky\b",
         r"\bduong van minh\b",
         r"\bnguyen phu trong\b",
-        r"\bto lam\b",
         r"\bpham minh chinh\b",
         r"\bnguyen tan dung\b",
         r"\bnguyen xuan phuc\b",
@@ -80,12 +79,9 @@ _POLITICAL_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bbac ho\b",
         r"\bho chi minh\b",
         r"\bphan dong\b",
-        r"\bda dang\b",
-        r"\bdoc tai\b",
         r"\blat do\b",
         r"\bchong pha\b",
         r"\bbao loan\b",
-        r"\bbieu tinh\b",
         r"\bcach mang mau\b",
         r"\bviet tan\b",
         r"\bnhan quyen viet nam\b",
@@ -94,7 +90,6 @@ _POLITICAL_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bba que\b",
         r"\b3 que\b",
         r"\bcali khat nuoc\b",
-        r"\bbo do\b",
         r"\bdu luan vien\b",
         r"\btu dien bien\b",
         r"\bcai cach ruong dat\b",
@@ -104,6 +99,20 @@ _POLITICAL_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\b30/4/1975\b",
         r"\bthien an mon\b",
         r"\bdai loan doc lap\b",
+    )
+)
+
+# Short Vietnamese political terms that collide with common words when unaccented
+# (e.g. "đa đảng" vs "đa dạng", "tô lâm" vs "tổ làm", "bò đỏ" vs "bộ đồ", "độc tài" vs "độc tại")
+# MUST be matched with exact Vietnamese diacritics!
+_POLITICAL_ACCENTED_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
+    re.compile(pat)
+    for pat in (
+        r"\btô\s+lâm\b",
+        r"\bđa\s+đảng\b",
+        r"\bđộc\s+tài\b",
+        r"\bbò\s+đỏ\b",
+        r"\bbiểu\s+tình\b",
     )
 )
 
@@ -141,6 +150,9 @@ def check_sensitive_text(text: str) -> tuple[bool, str | None, str | None]:
     for pat in _NSFW_ACCENTED_PATTERNS:
         if pat.search(low_nfc):
             return True, "nsfw_harm", NSFW_REFUSAL_VI
+    for pat in _POLITICAL_ACCENTED_PATTERNS:
+        if pat.search(low_nfc):
+            return True, "sensitive_politics", POLITICAL_REFUSAL_VI
 
     folded = _strip_accents_fold(text)
     # Remove benign city references ("TP. Hồ Chí Minh", "Thành phố Hồ Chí Minh") before political check
