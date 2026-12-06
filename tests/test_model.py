@@ -152,3 +152,18 @@ def test_attnres_partial_keeps_bf16_and_fp32_dtypes() -> None:
 
     for dtype in (torch.bfloat16, torch.float32):
         assert _start_partial(torch.ones(2, dtype=dtype)).dtype == dtype
+
+
+def test_attnres_fp32_scores_survive_fp16_autocast() -> None:
+    """Under FP16 autocast an FP32 partial above 65504 must not be downcast in the score matmul."""
+    from meiiie.model import BlockAttnRes
+
+    mod = BlockAttnRes(4)
+    with torch.no_grad():
+        mod.query.fill_(1.0)
+    blocks = [torch.full((1, 2, 4), 1.0)]
+    partial = torch.full((1, 2, 4), 70_000.0)
+    with torch.autocast(device_type="cpu", dtype=torch.float16):
+        out = mod(blocks, partial)
+    assert out.dtype == torch.float32
+    assert torch.isfinite(out).all()
