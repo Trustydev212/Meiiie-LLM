@@ -198,3 +198,20 @@ def test_branch_out_proj_is_identity_outside_fp16_autocast() -> None:
     assert torch.equal(_branch_out_proj(proj, x), proj(x))
     with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
         assert torch.equal(_branch_out_proj(proj, x.bfloat16()), proj(x.bfloat16()))
+
+
+def test_full_model_fp16_autocast_survives_branch_outputs_beyond_fp16_range() -> None:
+    """End-to-end: every unnormalized residual write exceeds 65504, loss and grads stay finite."""
+    torch.manual_seed(3)
+    cfg = get_preset("meiiie-micro", vocab_size=128, max_seq_len=32)
+    model = MeiiieV2(cfg)
+    with torch.no_grad():
+        for name, p in model.named_parameters():
+            if name.endswith(("o_proj.weight", "down_proj.weight", "mem_proj.weight")):
+                p.normal_(0.0, 1.0).mul_(6000.0)  # fails without the fix, passes with it
+    ids = torch.randint(0, 128, (2, 16))
+    with torch.autocast(device_type="cpu", dtype=torch.float16):
+        out = model(ids, targets=ids)
+    assert torch.isfinite(out["loss"])
+    out["loss"].backward()
+    assert all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None)

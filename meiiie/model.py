@@ -231,6 +231,23 @@ def expand_engram_state_dict(state_dict, old_buckets: int, new_buckets: int):
     return expanded
 
 
+FP16_BRANCH_OUT_SCALE = 16.0
+
+
+def _branch_out_proj(proj: nn.Linear, x: torch.Tensor) -> torch.Tensor:
+    """Residual-branch output projection that cannot overflow FP16 autocast.
+
+    Every consumer of the residual stream is RMS-normalized, so nothing bounds its scale and
+    o_proj/down_proj/mem_proj outputs keep growing during training (>65504 by ~650 steps at 60M on T4).
+    Under FP16 autocast, run the matmul on x/S and rescale in FP32: same math, S x headroom.
+    BF16/FP32 and non-autocast paths are untouched.
+    """
+    if x.dtype != torch.float16 or not torch.is_autocast_enabled(x.device.type):
+        return proj(x)
+    s = FP16_BRANCH_OUT_SCALE
+    return proj(x * (1.0 / s)).float() * s
+
+
 class EngramLite(nn.Module):
     """Context-gated O(1) hashed bigram conditional memory (DeepSeek Engram / BigramHash)."""
 
@@ -261,7 +278,7 @@ class EngramLite(nn.Module):
     def _mix(self, h, input_ids, prev_ids, valid):
         # Deterministic causal hash of (prev_token, curr_token)
         hashed = ((prev_ids * 1000003) ^ (input_ids * 9176)) % self.buckets
-        mem = self.mem_proj(self.table(hashed).to(h.dtype))
+        mem = _branch_out_proj(self.mem_proj, self.table(hashed).to(h.dtype))
         if valid is not None:
             mem = mem * valid
         gate = torch.sigmoid(self.gate_proj(self.gate_norm(h)))
@@ -405,23 +422,6 @@ class GQAAttention(nn.Module):
     def forward(self, x, cos, sin, attn_mask, v0):
         q, k, v, v_layer0 = self._project(x, cos, sin, v0)
         return self._attend(q, k, v, attn_mask, is_causal=attn_mask is None), v_layer0
-
-
-FP16_BRANCH_OUT_SCALE = 16.0
-
-
-def _branch_out_proj(proj: nn.Linear, x: torch.Tensor) -> torch.Tensor:
-    """Residual-branch output projection that cannot overflow FP16 autocast.
-
-    Every consumer of the residual stream is RMS-normalized, so nothing bounds its scale and
-    o_proj/down_proj outputs keep growing during training (>65504 by ~650 steps at 60M on T4).
-    Under FP16 autocast, run the matmul on x/S and rescale in FP32: same math, S x headroom.
-    BF16/FP32 and non-autocast paths are untouched.
-    """
-    if x.dtype != torch.float16 or not torch.is_autocast_enabled(x.device.type):
-        return proj(x)
-    s = FP16_BRANCH_OUT_SCALE
-    return proj(x * (1.0 / s)).float() * s
 
 
 class FeedForward(nn.Module):
