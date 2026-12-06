@@ -268,6 +268,17 @@ class EngramLite(nn.Module):
         return h + gate * mem
 
 
+def _start_partial(delta: torch.Tensor) -> torch.Tensor:
+    """Open a Block AttnRes accumulator, widening FP16 deltas to FP32.
+
+    The partial sums up to 2 * attnres_block_size branch outputs. Small models grow
+    "massive activations" (~2e4 per branch after a few hundred steps), so the FP16 sum
+    exceeds 65504 and turns into inf on FP16-only GPUs (T4, P100, V100). BF16/FP32
+    deltas are left untouched so those training paths are unchanged.
+    """
+    return delta.float() if delta.dtype == torch.float16 else delta
+
+
 class BlockAttnRes(nn.Module):
     """Kimi/Moonshot Block Attention Residuals: softmax depth-wise retrieval over prior block states."""
 
@@ -565,7 +576,7 @@ class MeiiieV2(nn.Module):
             if self.cfg.use_attnres:
                 h_in = layer.attn_res(blocks, partial) if layer.attn_res is not None else blocks[0]
                 delta_a, v0 = layer.forward_delta_attn(h_in, cos, sin, attn_mask, doc_ids, v0)
-                partial = delta_a if partial is None else (partial + delta_a)
+                partial = _start_partial(delta_a) if partial is None else (partial + delta_a)
 
                 h_mlp_in = layer.mlp_res(blocks, partial)
                 delta_m = layer.forward_delta_mlp(h_mlp_in, doc_ids)
@@ -801,7 +812,7 @@ class MeiiieV2(nn.Module):
             # causal triangle starts at zero and is only suitable for prefill.
             delta = layer.attn._attend(q, k, v, attn_mask, is_causal=start == 0 and attn_mask is None)
             if layer.use_attnres:
-                partial = delta if partial is None else partial + delta
+                partial = _start_partial(delta) if partial is None else partial + delta
                 h = layer.mlp_res(blocks, partial)
             else:
                 h = h + delta

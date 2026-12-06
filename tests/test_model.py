@@ -127,3 +127,28 @@ def test_fused_projections_exact_parity_and_blackwell_1b_v4_preset() -> None:
     assert c1b.head_dim == 128
     assert c1b.d_model % 256 == 0 and c1b.ffn_hidden % 256 == 0
     assert c1b.fused_projections is True
+
+
+def test_attnres_partial_survives_fp16_massive_activations() -> None:
+    """Block AttnRes sums several branch outputs; in FP16 ~2e4 per branch overflows 65504."""
+    from meiiie.model import _start_partial
+
+    deltas = [torch.full((1, 2, 4), 21_000.0, dtype=torch.float16) for _ in range(4)]
+    naive = deltas[0]
+    for d in deltas[1:]:
+        naive = naive + d
+    assert not torch.isfinite(naive).all()  # the failure seen at step 398 on Kaggle T4
+
+    partial = _start_partial(deltas[0])
+    for d in deltas[1:]:
+        partial = partial + d
+    assert partial.dtype == torch.float32
+    # 21000 rounds to 20992 in FP16; FP32 accumulation then sums it exactly.
+    assert torch.isfinite(partial).all() and partial.max().item() == 4 * deltas[0].max().item()
+
+
+def test_attnres_partial_keeps_bf16_and_fp32_dtypes() -> None:
+    from meiiie.model import _start_partial
+
+    for dtype in (torch.bfloat16, torch.float32):
+        assert _start_partial(torch.ones(2, dtype=dtype)).dtype == dtype
