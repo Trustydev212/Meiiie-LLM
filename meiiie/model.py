@@ -100,9 +100,15 @@ class RMSNorm(nn.Module):
         self.weight = nn.Parameter(torch.ones(dim))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # CPU inference fast path: single fused C++ AVX kernel (zero FP32 casts/temp tensors).
+        if not torch.is_grad_enabled() and x.device.type == "cpu" and hasattr(F, "rms_norm"):
+            w = self.weight if self.weight.dtype == x.dtype else self.weight.to(x.dtype)
+            return F.rms_norm(x, (x.size(-1),), w, self.eps)
+        # Pure pointwise FP32-variance RMSNorm: Inductor fuses this directly with CanonLayer
+        # into a single Triton kernel and avoids opaque aten::_fused_rms_norm_backward overhead.
         orig_dtype = x.dtype
         x_f = x.float()
-        norm = x_f * torch.rsqrt(x_f.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        norm = x_f * torch.rsqrt(x_f.square().mean(dim=-1, keepdim=True) + self.eps)
         return (norm * self.weight.float()).to(orig_dtype)
 
 
@@ -123,8 +129,8 @@ def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.T
     d2 = x.shape[-1] // 2
     x1 = x[..., :d2]
     x2 = x[..., d2:]
-    c = cos[None, None, :, :].to(x.dtype)
-    s = sin[None, None, :, :].to(x.dtype)
+    c = (cos if cos.dtype == x.dtype else cos.to(x.dtype))[None, None, :, :]
+    s = (sin if sin.dtype == x.dtype else sin.to(x.dtype))[None, None, :, :]
     return torch.cat([x1 * c - x2 * s, x1 * s + x2 * c], dim=-1)
 
 
@@ -164,45 +170,34 @@ class CanonLayer(nn.Module):
             self.weight[:, -1] = 0.0
 
     def forward(self, x: torch.Tensor, doc_ids: Optional[torch.Tensor] = None) -> torch.Tensor:
-        # x: [B, T, D]
-        B, T, D = x.shape
+        # x: [B, T, D]; pure contiguous [B, T, D] 4-tap shifted sum (no transpose / cuDNN conv1d,
+        # fuses directly with preceding RMSNorm inside torch.compile Triton kernels; 100% branchless).
+        T = x.size(1)
         k = self.kernel_size
-        if doc_ids is None:
-            # Fast native CUDA C++ / cuDNN depthwise 1D convolution (exact match to causal shift sum)
-            # weight[:, k-1-offset] multiplies x[:, t-offset], which equals F.conv1d with weight[:, 0..k-1]
-            x_t = x.transpose(1, 2)  # [B, D, T]
-            x_pad = F.pad(x_t, (k - 1, 0))
-            w = self.weight.to(x.dtype).unsqueeze(1)  # [D, 1, k]
-            b = self.bias.to(x.dtype)
-            return x + F.conv1d(x_pad, w, b, groups=D).transpose(1, 2)
-
-        # Document-boundary exact path: compute fast conv1d first, then only fix boundary positions
-        # (fast when documents are long; falls back cleanly to exact masked shifts)
-        x_t = x.transpose(1, 2)
-        x_pad = F.pad(x_t, (k - 1, 0))
-        w = self.weight.to(x.dtype).unsqueeze(1)
-        b = self.bias.to(x.dtype)
-        conv_out = F.conv1d(x_pad, w, b, groups=D).transpose(1, 2)
-
-        # Check if any boundary actually crosses within k-1 tokens
-        has_boundary = (doc_ids[:, 1:] != doc_ids[:, :-1]).any()
-        if not has_boundary:
-            return x + conv_out
-
-        # Only subtract out the leaked cross-document tap contributions (exact to float precision)
+        w = self.weight.to(x.dtype)  # [D, k]
+        out = x * (1.0 + w[:, k - 1]) + self.bias.to(x.dtype)
         for offset in range(1, min(k, T)):
-            crossed = (doc_ids[:, offset:] != doc_ids[:, :-offset])
-            if crossed.any():
-                w_off = self.weight[:, k - 1 - offset].to(x.dtype).view(1, 1, D)
-                leaked = x[:, :-offset, :] * crossed.to(x.dtype).unsqueeze(-1) * w_off
-                conv_out = conv_out.clone()
-                conv_out[:, offset:, :] = conv_out[:, offset:, :] - leaked
-        return x + conv_out
+            shifted = F.pad(x[:, :-offset, :], (0, 0, offset, 0))
+            if doc_ids is not None:
+                same_doc = (doc_ids[:, offset:] == doc_ids[:, :-offset]).to(x.dtype)
+                same_doc = F.pad(same_doc, (offset, 0), value=0.0).unsqueeze(-1)
+                shifted = shifted * same_doc
+            out = out + shifted * w[:, k - 1 - offset]
+        return out
 
     def forward_step(self, x, history, doc_ids):
         """Replay only the receptive field, retaining normalized inputs to this mixer."""
         length = x.size(1)
         width = self.kernel_size - 1
+        # Fast path for single-token autoregressive decode (zero F.pad, zero dead timesteps)
+        if length == 1 and doc_ids is None and history is not None and history.size(1) == width:
+            w = self.weight if self.weight.dtype == x.dtype else self.weight.to(x.dtype)
+            b = self.bias if self.bias.dtype == x.dtype else self.bias.to(x.dtype)
+            out = x * (1.0 + w[:, width]) + b
+            for j in range(width):
+                out = out + history[:, j : j + 1, :] * w[:, j]
+            new_history = torch.cat((history[:, 1:, :], x), dim=1) if width > 1 else x
+            return out, new_history
         if history is not None:
             x = torch.cat((history, x), dim=1)
         local_docs = None
@@ -282,20 +277,21 @@ class BlockAttnRes(nn.Module):
         n_src = len(sources)
         if n_src == 1:
             return sources[0]
-        # Avoid materializing [B, T, D] FP32 RMSNorm copies for every source:
-        # RMSNorm(s) . q == inv_rms(s) * (s . (norm.weight * q))
-        q_w = (self.query * self.norm.weight).float()
-        eps = self.norm.eps
-        logit_list = []
-        for s in sources:
-            s_f = s.float()
-            inv_rms = torch.rsqrt(s_f.pow(2).mean(dim=-1) + eps)
-            logit_list.append(inv_rms * torch.einsum("btd,d->bt", s_f, q_w))
-        weights = F.softmax(torch.stack(logit_list, dim=0), dim=0).to(sources[0].dtype)  # [S, B, T]
-        out = weights[0].unsqueeze(-1) * sources[0]
-        for i in range(1, n_src):
-            out = out + weights[i].unsqueeze(-1) * sources[i]
-        return out
+        # Memory-lean, Triton-fusable BlockAttnRes: avoids both [S,B,T,D] FP32 copy and
+        # slow aten::_fused_rms_norm_backward atomic reductions over S*B*T rows.
+        stacked = torch.stack(sources, dim=0)  # [S, B, T, D]
+        q_w = self.query * self.norm.weight
+        if q_w.dtype != stacked.dtype:
+            q_w = q_w.to(stacked.dtype)
+        if stacked.dtype == torch.float32:
+            dot = torch.matmul(stacked, q_w)
+            inv_rms = torch.rsqrt(stacked.square().mean(dim=-1) + self.norm.eps)
+            weights = F.softmax(dot * inv_rms, dim=0).unsqueeze(-1)
+            return (weights * stacked).sum(dim=0)
+        dot = torch.matmul(stacked, q_w).float()  # [S, B, T]
+        inv_rms = torch.rsqrt(stacked.float().square().mean(dim=-1) + self.norm.eps)  # [S, B, T]
+        weights = F.softmax(dot * inv_rms, dim=0).to(stacked.dtype).unsqueeze(-1)  # [S, B, T, 1]
+        return (weights * stacked).sum(dim=0)
 
 
 class GQAAttention(nn.Module):
@@ -308,11 +304,19 @@ class GQAAttention(nn.Module):
         self.n_rep = cfg.n_heads // cfg.n_kv_heads
         self.use_qk_norm = cfg.use_qk_norm
         self.use_value_residual = cfg.use_value_residual and (layer_idx > 0)
+        self.fused_projections = cfg.fused_projections
 
-        self.q_proj = nn.Linear(cfg.d_model, cfg.n_heads * self.head_dim, bias=False)
-        self.k_proj = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-        self.v_proj = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-        self.o_proj = nn.Linear(cfg.n_heads * self.head_dim, cfg.d_model, bias=False)
+        q_dim = cfg.n_heads * self.head_dim
+        kv_dim = cfg.n_kv_heads * self.head_dim
+        self._q_dim = q_dim
+        self._kv_dim = kv_dim
+        if self.fused_projections:
+            self.qkv_proj = nn.Linear(cfg.d_model, q_dim + 2 * kv_dim, bias=False)
+        else:
+            self.q_proj = nn.Linear(cfg.d_model, q_dim, bias=False)
+            self.k_proj = nn.Linear(cfg.d_model, kv_dim, bias=False)
+            self.v_proj = nn.Linear(cfg.d_model, kv_dim, bias=False)
+        self.o_proj = nn.Linear(q_dim, cfg.d_model, bias=False)
 
         if self.use_qk_norm:
             self.q_norm = RMSNorm(self.head_dim, eps=cfg.rms_norm_eps)
@@ -328,9 +332,16 @@ class GQAAttention(nn.Module):
         v0: Optional[torch.Tensor],
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         B, T, _ = x.shape
-        q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
-        k = self.k_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
-        v = self.v_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        if self.fused_projections:
+            qkv = self.qkv_proj(x)
+            q_raw, k_raw, v_raw = qkv.split((self._q_dim, self._kv_dim, self._kv_dim), dim=-1)
+            q = q_raw.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+            k = k_raw.view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+            v = v_raw.view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        else:
+            q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+            k = self.k_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+            v = self.v_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
 
         if self.use_qk_norm:
             q = self.q_norm(q)
@@ -381,9 +392,13 @@ class FeedForward(nn.Module):
     def __init__(self, cfg: MeiiieConfig) -> None:
         super().__init__()
         self.mlp_type = cfg.mlp_type
+        self.fused_projections = cfg.fused_projections
         if cfg.mlp_type == "swiglu":
-            self.gate_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
-            self.up_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
+            if self.fused_projections:
+                self.gate_up_proj = nn.Linear(cfg.d_model, 2 * cfg.ffn_hidden, bias=False)
+            else:
+                self.gate_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
+                self.up_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
             self.down_proj = nn.Linear(cfg.ffn_hidden, cfg.d_model, bias=False)
         else:
             self.up_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
@@ -391,6 +406,9 @@ class FeedForward(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if self.mlp_type == "swiglu":
+            if self.fused_projections:
+                gate, up = self.gate_up_proj(x).chunk(2, dim=-1)
+                return self.down_proj(F.silu(gate) * up)
             return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
         return self.down_proj(F.relu(self.up_proj(x)).pow(2))
 
@@ -443,6 +461,7 @@ class MeiiieV2(nn.Module):
         super().__init__()
         self.cfg = cfg
         self.checkpoint_blocks = False
+        self.checkpoint_every = 1
         self.embed = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.smear = SmearGate(cfg.d_model) if cfg.use_smear_gate else None
         self.engram = (
@@ -472,6 +491,12 @@ class MeiiieV2(nn.Module):
         self.register_buffer("rope_sin", sin, persistent=False)
 
         self._init_weights()
+
+    def compile_regions(self, mode: str = "default", dynamic: bool = False) -> None:
+        """PyTorch TorchTitan regional compilation: compile per-layer attn/mlp subgraphs without 48L unroll."""
+        for layer in self.layers:
+            layer.forward_delta_attn = torch.compile(layer.forward_delta_attn, mode=mode, dynamic=dynamic)
+            layer.forward_delta_mlp = torch.compile(layer.forward_delta_mlp, mode=mode, dynamic=dynamic)
 
     def _init_weights(self) -> None:
         std = self.cfg.init_std
@@ -539,11 +564,18 @@ class MeiiieV2(nn.Module):
         if not (self.checkpoint_blocks and self.training and torch.is_grad_enabled()):
             return self._run_layer_range(indices, h, cos, sin, attn_mask, doc_ids, v0, blocks, partial)
         width = self.cfg.attnres_block_size
-        for start in range(0, len(indices), width):
-            h, v0, blocks, partial = checkpoint(
-                self._run_layer_range, indices[start:start + width], h, cos, sin, attn_mask,
-                doc_ids, v0, blocks, partial, use_reentrant=False, preserve_rng_state=False,
-            )
+        every = max(1, int(getattr(self, "checkpoint_every", 1)))
+        for blk_idx, start in enumerate(range(0, len(indices), width)):
+            chunk = indices[start:start + width]
+            if blk_idx % every == 0:
+                h, v0, blocks, partial = checkpoint(
+                    self._run_layer_range, chunk, h, cos, sin, attn_mask,
+                    doc_ids, v0, blocks, partial, use_reentrant=False, preserve_rng_state=False,
+                )
+            else:
+                h, v0, blocks, partial = self._run_layer_range(
+                    chunk, h, cos, sin, attn_mask, doc_ids, v0, blocks, partial
+                )
         return h, v0, blocks, partial
 
     def forward(

@@ -95,9 +95,9 @@ function connect(){const previous=es;es=null;previous?.close();const stream=new 
  const on=(type,fn)=>stream.addEventListener(type,e=>{if(es===stream)fn(e)});
  stream.onopen=()=>{if(es!==stream)return;if(esDown){esDown=false;loadState().catch(()=>{})}net()};
  stream.onerror=()=>{if(es!==stream)return;esDown=true;setTimeout(net,2500)};
- on("agent",e=>{const a=JSON.parse(e.data);const was=S.agents.find(x=>x.id===a.id);if(was&&was.status==="working"&&a.status!=="working"&&S.msgs[a.id])loadMsgs(a.id).catch(()=>{});/* adopt server order once a turn ends (messages folded in mid-turn sit before the answer) */if(seen&&seen[a.id]==null)markSeen(a.id);upsert(a);if(cur&&cur.id===a.id){cur=a;markSeen(a.id);renderThread()}renderListSoon()});
+ on("agent",e=>{const a=JSON.parse(e.data);const was=S.agents.find(x=>x.id===a.id);if(was&&was.status==="working"&&a.status!=="working"&&S.msgs[a.id]&&!window.__MEIIIE_BRIDGE)loadMsgs(a.id).catch(()=>{});/* adopt server order once a turn ends (messages folded in mid-turn sit before the answer) */if(seen&&seen[a.id]==null)markSeen(a.id);upsert(a);if(cur&&cur.id===a.id){cur=a;markSeen(a.id);if(!window.__MEIIIE_BRIDGE||was?.status!==a.status)renderThread()}renderListSoon()});
  on("archived",e=>{const {id}=JSON.parse(e.data);S.agents=S.agents.filter(a=>a.id!==id);S.pending=S.pending.filter(m=>m.agentId!==id);renderListSoon()});
- on("message",e=>{const m=JSON.parse(e.data);AURORA_UX.acceptMessage(S,m);
+ on("message",e=>{const m=JSON.parse(e.data);if(m.taskId&&S.drafts[m.taskId])delete S.drafts[m.taskId];AURORA_UX.acceptMessage(S,m);
   S.pending=S.pending.filter(x=>x.id!==m.id);if(m.approval&&m.approval.state==="pending")S.pending.push(m);
   if(cur&&cur.id===m.agentId)renderThread();renderListSoon()});
  on("delta",e=>{const d=JSON.parse(e.data);S.deltaCount=(S.deltaCount||0)+1;const x=S.drafts[d.id]||(S.drafts[d.id]={agentId:d.agentId,from:d.from,text:"",t0:Date.now()});x.text=typeof d.text==="string"?d.text:x.text+d.delta;if(cur&&cur.id===d.agentId)paintDraft(d.id)});
@@ -394,7 +394,8 @@ function dayStampNode(t){const n=el("div","daystamp",dayStamp(t));n.dataset.time
 function syncJump(){const b=$("#messages");$("#jumpBtn").classList.toggle("hidden",atBottom(b))}
 const visible=AURORA_UX.streamText;
 function shown(d){return AURORA_UX.readableDraft(d.text)}
-const reveal=new Map(),draftPaint=new WeakMap();
+const reveal=new Map(),draftPaint=new WeakMap(),draftFast=new WeakMap();
+const MD_SYNTAX_RE=/[*_`#[\]|~>]|^\s*[-+•]\s|^\s*\d+[.)]\s|https?:\/\//m;
 function paintDraft(id){
  if(!S.drafts[id])return;
  if(!document.getElementById("d_"+id)){if(shown(S.drafts[id]))renderThread();return}
@@ -403,9 +404,39 @@ function paintDraft(id){
 }
 function drawDraft(id,n){
  const d=S.drafts[id];if(!d)return;const text=visible(d.text);
- if(draftPaint.get(n)===text)return;
- draftPaint.set(n,text);n.replaceChildren();md(n,text,srcOf(id),true);
- const box=$("#messages");if(stick&&!selectionExcerpt?.hasSelection())box.scrollTop=box.scrollHeight;syncJump();
+ const prev=draftPaint.get(n);if(prev===text)return;
+ draftPaint.set(n,text);
+ // Fast O(1) incremental text-node path for plain Vietnamese prose/poetry during streaming:
+ // avoids destroying/rebuilding the entire DOM & re-running regex markdown from char 0 every frame!
+ const fast=draftFast.get(n);
+ if(!MD_SYNTAX_RE.test(text)){
+  if(fast&&prev!=null&&text.startsWith(prev)&&fast.p.isConnected){
+   const chunk=text.slice(prev.length);
+   if(chunk.includes("\n")){
+    const parts=chunk.split("\n");
+    if(parts[0])fast.tn.appendData(parts[0]);
+    for(let i=1;i<parts.length;i++){
+     if(parts[i]===""&&parts[i-1]===""){const p=el("p");const tn=document.createTextNode("");p.append(tn);n.append(p);fast.p=p;fast.tn=tn}
+     else{fast.p.append(el("br"));const tn=document.createTextNode(parts[i]);fast.p.append(tn);fast.tn=tn}
+    }
+   }else if(chunk){fast.tn.appendData(chunk)}
+  }else{
+   n.classList.add("md");n.replaceChildren();
+   const paras=text.split(/\n{2,}/);
+   let lastP=null,lastTn=null;
+   for(const para of paras){
+    const p=el("p");const lines=para.split("\n");
+    lines.forEach((ln,k)=>{if(k)p.append(el("br"));lastTn=document.createTextNode(ln);p.append(lastTn)});
+    n.append(p);lastP=p;
+   }
+   if(lastP&&lastTn)draftFast.set(n,{p:lastP,tn:lastTn});
+  }
+ }else{
+  draftFast.delete(n);n.replaceChildren();md(n,text,srcOf(id),true);
+ }
+ const box=$("#messages");
+ if(stick&&!selectionExcerpt?.hasSelection()){box.scrollTop=box.scrollHeight;$("#jumpBtn").classList.add("hidden")}
+ else syncJump();
 }
 async function decide(m,v,bs,extra){if(deciding.has(m.id))return;deciding.add(m.id);bs.querySelectorAll("button").forEach(b=>b.disabled=true);
  try{await api(`/approvals/${m.id}`,{decision:v,...(extra||{})});buzz(v==="approved"?"confirm":"soft");editing.delete(m.id)}catch(e){if(e.status!==409){deciding.delete(m.id);toast("Không ghi nhận được, thử lại");bs.querySelectorAll("button").forEach(b=>b.disabled=false)}}}

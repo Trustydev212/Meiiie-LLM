@@ -141,6 +141,27 @@ def safety_guard_enabled() -> bool:
     return os.environ.get("MEIIIE_SAFETY_GUARD", "1").strip().lower() not in {"0", "false", "off", "no"}
 
 
+# First-word stems of sensitive multi-word patterns so normal Vietnamese streams with 0-char delay
+# and only holds back a 28-char lookahead window when a potential sensitive phrase is actually starting.
+_SENSITIVE_TAIL_STEM_RE = re.compile(
+    r"\b(?:"
+    r"viet|vnch|chxhcn|cong|dang|chu|bo|ban|quoc|tong|thu|nguy|ngo|duong|pham|luong|vo|tran|le|truong|bac|ho|"
+    r"phan|lat|chong|bao|cach|nhan|tu|ba|3|cali|du|cai|vuot|thuyen|trai|30/4|thien|dai|"
+    r"to|da|doc|bieu|phim|clip|sex|hiep|loan|con|cai|dua|che|huong"
+    r")\b"
+)
+
+
+def needs_stream_lookahead(text: str, window: int = 32) -> bool:
+    """Return True only when the trailing window might be the start of a sensitive phrase."""
+    if not text or not safety_guard_enabled():
+        return False
+    tail = _strip_accents_fold(text[-window:])
+    if not tail:
+        return False
+    return bool(_SENSITIVE_TAIL_STEM_RE.search(tail))
+
+
 def check_sensitive_text(text: str) -> tuple[bool, str | None, str | None]:
     """Return (blocked, category, refusal_text) for a single text string."""
     if not text or not safety_guard_enabled():

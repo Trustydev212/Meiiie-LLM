@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 from collections import deque
+from contextlib import asynccontextmanager
 import json
+import os
 from pathlib import Path
 import threading
 import time
@@ -660,7 +662,23 @@ def create_app(
     ]
     if AURORA_DIR.exists():
         routes.append(Mount("/app", app=StaticFiles(directory=str(AURORA_DIR)), name="aurora_app"))
-    app = Starlette(debug=False, routes=routes)
+
+    @asynccontextmanager
+    async def _lifespan(_app: Starlette):
+        if os.environ.get("MEIIIE_BG_PRELOAD", "").strip().lower() in {"1", "true", "yes"}:
+            def _warm() -> None:
+                try:
+                    spec = chat_engine.get_model_spec(chat_engine.default_model_id())
+                    if spec.available:
+                        t0 = time.perf_counter()
+                        chat_engine._get_loaded(spec)
+                        print(f"[meiiie.web_chat] Background preloaded {spec.name} in {time.perf_counter()-t0:.2f}s", flush=True)
+                except Exception as exc:
+                    print(f"[meiiie.web_chat] Background preload skipped: {exc}", flush=True)
+            threading.Thread(target=_warm, daemon=True).start()
+        yield
+
+    app = Starlette(debug=False, routes=routes, lifespan=_lifespan)
     app.state.store = chat_store
     app.state.engine = chat_engine
     return app

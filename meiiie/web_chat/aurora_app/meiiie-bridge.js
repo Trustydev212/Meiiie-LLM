@@ -59,7 +59,7 @@
     const avail = serverModels.filter((m) => m.available);
     const list = avail.length
       ? avail
-      : [{ id: "meiiie-350m-v3", name: "Meiiie 350M v3 · Chặng 6A (SFT v8.2)", short_name: "350M v3 · 6A", params_label: "351M" }];
+      : [{ id: "meiiie-350m-v3", name: "Meiiie 350M v3 · Chặng 6B (SFT v10)", short_name: "350M v3 · 6B", params_label: "351M" }];
 
     const menu = [];
     for (const m of list) {
@@ -118,7 +118,7 @@
       {
         id: "meiiie-350m",
         name: "Meiiie 350M",
-        desc: "Trò chuyện tiếng Việt · 350M v3 Chặng 6A (3,96B token từ đầu)",
+        desc: "Trò chuyện tiếng Việt · 350M v3 Chặng 6B SFT v10 (5,46B token · 86,7% đa lượt)",
         av: { shape: 1, color: 0 },
         pin: true,
         status: "idle",
@@ -208,6 +208,9 @@
           parsed.agents.forEach((a) => {
             a.status = "idle";
             delete a.activeModel;
+            if (a.id === "meiiie-350m" && typeof a.desc === "string" && a.desc.includes("Chặng 6A")) {
+              a.desc = "Trò chuyện tiếng Việt · 350M v3 Chặng 6B SFT v10 (5,46B token · 86,7% đa lượt)";
+            }
           });
           return parsed;
         }
@@ -415,13 +418,14 @@
               });
             } else if (evName === "delta") {
               if (data.text) {
+                const hadQueueNotice = !runState.accumulated;
                 runState.accumulated += data.text;
-                emitSSE("delta", {
-                  id: taskId,
-                  agentId,
-                  from: agentId,
-                  text: runState.accumulated,
-                });
+                emitSSE(
+                  "delta",
+                  hadQueueNotice
+                    ? { id: taskId, agentId, from: agentId, text: runState.accumulated }
+                    : { id: taskId, agentId, from: agentId, delta: data.text }
+                );
               }
             } else if (evName === "done") {
               finalContent = (data.content || runState.accumulated || "").trim();
@@ -464,7 +468,6 @@
       if (activeRuns.get(agentId) === runState) {
         activeRuns.delete(agentId);
       }
-      emitSSE("draft_end", { id: taskId, agentId });
 
       const rawOut = failedText
         ? ""
@@ -494,7 +497,9 @@
       agent.snip = (finalContent || runState.accumulated || textOut).replace(/\s+/g, " ").slice(0, 90);
       saveStore(DB);
 
+      // Emit message BEFORE draft_end so Aurora atomically replaces draft in 1 paint (zero blink!)
       emitSSE("message", botMsg);
+      emitSSE("draft_end", { id: taskId, agentId });
       emitSSE("agent", hydrateAgent(agent));
     }
   }

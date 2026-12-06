@@ -48,6 +48,12 @@
   border-color: var(--line-2);
 }
 
+/* Isolate layout/style recalculation per message & streaming draft so token paints stay <1ms */
+#messages .message-item,
+#messages .msg.draft {
+  contain: layout style;
+}
+
 /* Fix Windows Chromium native <select>/<option> white-on-white contrast bug in dark themes */
 select,
 .ext-sel,

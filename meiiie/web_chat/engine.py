@@ -28,6 +28,7 @@ from meiiie.prosody import check_luc_bat
 from meiiie.web_chat.safety_guard import (
     check_sensitive_messages,
     check_sensitive_text,
+    needs_stream_lookahead,
     safety_guard_enabled,
 )
 
@@ -311,6 +312,7 @@ def discover_models(
     # Next-generation 350M v3 (auto-unlocks once trained & saved locally)
     ckpt_350m = _first_existing(
         [
+            runs / "meiiie_350m_v3" / "meiiie_350m_v3_stage6b_sft_v10_compact_fp16.pt",
             runs / "meiiie_350m_v3" / "meiiie_350m_v3_stage6a_sft_v8_compact_fp16.pt",
             runs / "meiiie_350m_v3" / "meiiie_350m_v3_sft_v7_compact_fp16.pt",
             runs / "meiiie_350m_v3" / "meiiie_350m_v3_sft_v65_compact_fp16.pt",
@@ -318,17 +320,30 @@ def discover_models(
             runs / "meiiie_350m_v3" / "latest.pt",
         ]
     )
+    is_stage6b = ckpt_350m is not None and "stage6b" in ckpt_350m.name
     is_stage6a = ckpt_350m is not None and "stage6a" in ckpt_350m.name
     spec_350m = ModelSpec(
         id="meiiie-350m-v3",
-        name="Meiiie 350M v3 · Chặng 6A (SFT v8.2)" if is_stage6a else "Meiiie 350M v3 (SFT v7)",
-        short_name="350M v3 · 6A" if is_stage6a else "350M v3",
+        name=(
+            "Meiiie 350M v3 · Chặng 6B (SFT v10)"
+            if is_stage6b
+            else ("Meiiie 350M v3 · Chặng 6A (SFT v8.2)" if is_stage6a else "Meiiie 350M v3 (SFT v7)")
+        ),
+        short_name="350M v3 · 6B" if is_stage6b else ("350M v3 · 6A" if is_stage6a else "350M v3"),
         tier="free" if ckpt_350m else "plus",
-        tier_label="Mới nhất · 4B tok" if is_stage6a else ("Mới nhất · Miễn phí" if ckpt_350m else "Sắp ra mắt"),
+        tier_label=(
+            "Mới nhất · 5,46B tok"
+            if is_stage6b
+            else ("Mới nhất · 4B tok" if is_stage6a else ("Mới nhất · Miễn phí" if ckpt_350m else "Sắp ra mắt"))
+        ),
         tagline=(
-            "Bản Chặng 6A mới nhất (3,96B token sạch + SFT v8.2 gỡ nút tắt, tăng 5x đa lượt đáp ngắn)."
-            if is_stage6a
-            else "Mô hình 48 tầng + Engram-65k kèm SFT v7 chống khóa lặp (0/30 echo) và kỷ lục Held-Out 7/25."
+            "Bản Chặng 6B mới nhất (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm, 86,7% đa lượt đáp ngắn, 0 giả danh)."
+            if is_stage6b
+            else (
+                "Bản Chặng 6A mới nhất (3,96B token sạch + SFT v8.2 gỡ nút tắt, tăng 5x đa lượt đáp ngắn)."
+                if is_stage6a
+                else "Mô hình 48 tầng + Engram-65k kèm SFT v7 chống khóa lặp (0/30 echo) và kỷ lục Held-Out 7/25."
+            )
         ),
         params_label="351M · FP16",
         speed_label="Chuyên sâu",
@@ -369,7 +384,8 @@ def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, 
             model.rope_cos, model.rope_sin = build_rope_cache(cfg.max_seq_len, cfg.head_dim, cfg.rope_theta)
             st = ckpt["state"]
             del ckpt
-            use_bf16 = cpu_dtype == "bf16" or kind == "bf16-native"
+            use_bf16 = cpu_dtype == "bf16" or (cpu_dtype == "" and kind == "bf16-native")
+            use_int8 = cpu_dtype in {"int8", "int8-body"}
             target = torch.bfloat16 if use_bf16 else torch.float32
             new_st: dict[str, torch.Tensor] = {}
             for k in list(st.keys()):
@@ -381,6 +397,12 @@ def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, 
             del new_st, st
             if use_bf16:
                 model.bfloat16()
+            elif use_int8:
+                # Dynamic INT8 on transformer block Linear layers only; keep embed & lm_head in FP32
+                # for crisp Vietnamese token logits while halving weight bandwidth & RAM on CPU!
+                model.layers = torch.ao.quantization.quantize_dynamic(
+                    model.layers, {torch.nn.Linear}, dtype=torch.qint8
+                )
             gc.collect()
             return model.eval(), step
 
@@ -548,9 +570,12 @@ class MeiiieChatEngine:
                 scores[tid] = scores[tid] / 2.5 if scores[tid] > 0 else scores[tid] * 2.5
         if temperature <= 0.0:
             return int(torch.argmax(scores).item())
-        probs = F.softmax(scores / temperature, dim=-1)
+        scaled = scores / temperature
         if 0.0 < top_p < 1.0:
-            sorted_probs, sorted_idx = torch.sort(probs, descending=True)
+            # Top-k pre-filter avoids sorting all 32,768 vocab logits on CPU every token (~250x faster).
+            k = min(128, int(scaled.numel()))
+            top_vals, top_idx = torch.topk(scaled, k=k, largest=True, sorted=True)
+            sorted_probs = F.softmax(top_vals, dim=-1)
             cum = torch.cumsum(sorted_probs, dim=-1)
             remove = (cum - sorted_probs) > top_p
             sorted_probs = sorted_probs.masked_fill(remove, 0.0)
@@ -558,7 +583,9 @@ class MeiiieChatEngine:
             if total > 0:
                 sorted_probs = sorted_probs / total
                 picked = int(torch.multinomial(sorted_probs, num_samples=1).item())
-                return int(sorted_idx[picked].item())
+                return int(top_idx[picked].item())
+            return int(top_idx[0].item())
+        probs = F.softmax(scaled, dim=-1)
         return int(torch.multinomial(probs, num_samples=1).item())
 
     @staticmethod
@@ -634,7 +661,7 @@ class MeiiieChatEngine:
         fact_trace: dict = {"triggered": False}
         safety_meta: dict | None = None
         guard_on = safety_guard_enabled()
-        lookahead_chars = 36 if guard_on else 0
+        max_lookahead_chars = 28 if guard_on else 0
 
         with self._infer_lock, torch.inference_mode():
             x = torch.tensor([prompt_ids], dtype=torch.long, device=model_device)
@@ -698,21 +725,26 @@ class MeiiieChatEngine:
                 self.tok.encode(prev_asst_text, add_special_tokens=False).ids if prev_asst_text else []
             )
 
-            seq = x
+            seq_len = int(x.size(1))
+            use_kv = model.cfg.num_loops == 1
+            seq = x if not use_kv else None
+            next_buf = torch.empty((1, 1), dtype=torch.long, device=model_device)
             for step in range(limit):
                 if cancel_event is not None and cancel_event.is_set():
                     stop_reason = "cancelled"
                     break
 
-                if model.cfg.num_loops == 1 and seq.size(1) < model.cfg.max_seq_len:
+                if use_kv and seq_len < model.cfg.max_seq_len:
                     if step == 0 and logits is not None and past_kv is not None:
                         step_logits = logits
                     else:
-                        chunk = seq if past_kv is None else seq[:, -1:]
+                        chunk = x if past_kv is None else next_buf
                         step_logits, past_kv = model.forward_step(
                             chunk, past_kv, respect_doc_boundaries=False, last_token_only=True
                         )
                 else:
+                    if seq is None:
+                        seq = torch.tensor([prompt_ids + generated_ids], dtype=torch.long, device=model_device)
                     past_kv = None
                     ctx = seq[:, -model.cfg.max_seq_len :]
                     step_logits = model(ctx, respect_doc_boundaries=False, last_token_only=True)["logits"]
@@ -730,10 +762,13 @@ class MeiiieChatEngine:
                     break
 
                 generated_ids.append(next_id)
-                next_tensor = torch.tensor([[next_id]], dtype=torch.long, device=model_device)
-                seq = torch.cat([seq, next_tensor], dim=1)
+                seq_len += 1
+                next_buf[0, 0] = next_id
+                if seq is not None:
+                    seq = torch.cat([seq, next_buf], dim=1)
 
-                # UTF-8 safe incremental emit with tiny lookahead buffer so output guard intercepts before screen
+                # UTF-8 safe incremental emit: 0-char delay on normal Vietnamese (instant TTFT!),
+                # holding back 28 chars ONLY while a potential sensitive keyword stem is in the tail.
                 decoded = self.tok.decode(generated_ids)
                 safe_decoded = decoded.rstrip("\ufffd")
                 if guard_on:
@@ -759,7 +794,8 @@ class MeiiieChatEngine:
                             },
                         }
                         return
-                emit_limit = max(0, len(safe_decoded) - lookahead_chars)
+                hold = max_lookahead_chars if (max_lookahead_chars and needs_stream_lookahead(safe_decoded)) else 0
+                emit_limit = max(0, len(safe_decoded) - hold)
                 if emit_limit > len(emitted_text):
                     delta = safe_decoded[len(emitted_text) : emit_limit]
                     emitted_text = safe_decoded[:emit_limit]

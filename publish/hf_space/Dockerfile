@@ -1,5 +1,5 @@
 # Hugging Face Spaces Dockerfile (FREE 2 vCPU / 16 GB RAM CPU Basic -> $0/month 24/7 public demo!)
-# Serves Meiiie-350M-v3 Stage 6A (702.3 MB FP16) directly on CPU at ~5-8 tok/s with zero GPU rental.
+# Serves Meiiie-350M-v3 Stage 6B + SFT v10 (702.3 MB FP16) directly on CPU with zero GPU rental.
 
 FROM python:3.11-slim
 
@@ -7,9 +7,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     OMP_NUM_THREADS=2 \
     MKL_NUM_THREADS=2 \
+    OMP_WAIT_POLICY=PASSIVE \
+    MEIIIE_CPU_DTYPE=fp32 \
+    MEIIIE_BG_PRELOAD=1 \
     HF_HOME=/tmp/hf_cache \
     MEIIIE_HF_REPO="hacamy123456/Meiiie-350M-v3" \
-    MEIIIE_HF_FILE="meiiie_350m_v3_stage6a_sft_v8_compact_fp16.pt"
+    MEIIIE_HF_FILE="meiiie_350m_v3_stage6b_sft_v10_compact_fp16.pt"
 
 WORKDIR /app
 
