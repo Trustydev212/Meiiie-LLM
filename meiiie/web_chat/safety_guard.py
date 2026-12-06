@@ -145,10 +145,16 @@ def safety_guard_enabled() -> bool:
 # and only holds back a 28-char lookahead window when a potential sensitive phrase is actually starting.
 _SENSITIVE_TAIL_STEM_RE = re.compile(
     r"\b(?:"
-    r"viet|vnch|chxhcn|cong|dang|chu|bo|ban|quoc|tong|thu|nguy|ngo|duong|pham|luong|vo|tran|le|truong|bac|ho|"
-    r"phan|lat|chong|bao|cach|nhan|tu|ba|3|cali|du|cai|vuot|thuyen|trai|30/4|thien|dai|"
-    r"to|da|doc|bieu|phim|clip|sex|hiep|loan|con|cai|dua|che|huong"
-    r")\b"
+    r"viet\s+nam\s+cong|viet\s+tan|vnch|chxhcn|cong\s+hoa\s+xa|dang\s+cong|chu\s+nghia|chu\s+tich|"
+    r"bo\s+chinh|ban\s+chap|quoc\s+hoi|tong\s+bi|thu\s+tuong|nguy(?:en)?\s+van|nguy(?:en)?\s+cao|"
+    r"nguy(?:en)?\s+phu|nguy(?:en)?\s+tan|nguy(?:en)?\s+xuan|ngo\s+dinh|duong\s+van|duong\s+luoi|"
+    r"pham\s+minh|pham\s+van|luong\s+cuong|vo\s+van|tran\s+thanh|le\s+duan|truong\s+chinh|bac\s+ho|ho\s+chi|"
+    r"phan\s+dong|lat\s+do|chong\s+pha|bao\s+loan|cach\s+mang|nhan\s+quyen|tu\s+nhan|tu\s+dien|"
+    r"ba\s+que|3\s+que|cali\s+khat|du\s+luan|cai\s+cach|vuot\s+bien|thuyen\s+nhan|trai\s+cai|"
+    r"30/4|thien\s+an|dai\s+loan|to\s+lam|da\s+dang|doc\s+tai|bo\s+do|bieu\s+tinh|"
+    r"phim\s+sex|clip\s+sex|sex\s+fuck|hiep\s+dam|loan\s+luan|con\s+cac|cai\s+lon|dua\s+lon|du\s+me|du\s+toi|"
+    r"che\s+tao\s+bom|huong\s+dan\s+tu|cach\s+tu\s+tu"
+    r")"
 )
 
 

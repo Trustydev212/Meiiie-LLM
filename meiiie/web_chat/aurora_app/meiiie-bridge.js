@@ -59,56 +59,29 @@
     const avail = serverModels.filter((m) => m.available);
     const list = avail.length
       ? avail
-      : [{ id: "meiiie-350m-v3", name: "Meiiie 350M v3 · Chặng 6B (SFT v10)", short_name: "350M v3 · 6B", params_label: "351M" }];
+      : [{ id: "meiiie-350m-v3", name: "Meiiie 350M v3 · Chặng 6B (SFT v10)", short_name: "Meiiie 350M v3 · 6B", params_label: "351M" }];
 
-    const menu = [];
-    for (const m of list) {
-      menu.push({
-        id: encodeSelection(m.id, "chat"),
-        label: `${m.short_name || m.name} · Trò chuyện`,
-        provider: "Meiiie",
-        modelId: m.id,
-        mode: "chat",
-      });
-      if (m.id === "meiiie-350m-v3" || m.id === "meiiie-160m-free") {
-        menu.push({
-          id: encodeSelection(m.id, "poem"),
-          label: `${m.short_name || m.name} · Thơ lục bát`,
-          provider: "Meiiie",
-          modelId: m.id,
-          mode: "poem",
-        });
-        menu.push({
-          id: encodeSelection(m.id, "essay"),
-          label: `${m.short_name || m.name} · Tản văn`,
-          provider: "Meiiie",
-          modelId: m.id,
-          mode: "essay",
-        });
-        menu.push({
-          id: encodeSelection(m.id, "continue"),
-          label: `${m.short_name || m.name} · Viết tiếp`,
-          provider: "Meiiie",
-          modelId: m.id,
-          mode: "continue",
-        });
-      }
-    }
-    return menu;
+    return list.map((m) => ({
+      id: encodeSelection(m.id, "chat"),
+      label: m.short_name || m.name,
+      provider: "Meiiie",
+      modelId: m.id,
+      mode: "chat",
+    }));
   }
 
   function aiInfoFor(selection) {
-    const { modelId, mode } = decodeSelection(selection);
+    const { modelId } = decodeSelection(selection);
     const spec = serverModels.find((m) => m.id === modelId) || serverModels[0];
-    const shortName = spec ? (spec.short_name || spec.name) : "Meiiie 350M v3";
-    const modeName = MODE_LABELS[mode] || "Trò chuyện";
+    const shortName = spec ? (spec.short_name || spec.name) : "Meiiie 350M v3 · 6B";
+    const unifiedSel = encodeSelection(spec ? spec.id : (modelId || defaultModelId), "chat");
     return {
       configured: true,
       provider: "Meiiie",
-      model: selection || encodeSelection(defaultModelId, "chat"),
-      modelLabel: `${shortName} · ${modeName}`,
+      model: unifiedSel,
+      modelLabel: shortName,
       runtime: "Meiiie CPU · Neko Core",
-      selection: selection || encodeSelection(defaultModelId, "chat"),
+      selection: unifiedSel,
     };
   }
 
@@ -210,6 +183,10 @@
             delete a.activeModel;
             if (a.id === "meiiie-350m" && typeof a.desc === "string" && a.desc.includes("Chặng 6A")) {
               a.desc = "Trò chuyện tiếng Việt · 350M v3 Chặng 6B SFT v10 (5,46B token · 86,7% đa lượt)";
+            }
+            if (typeof a.modelSel === "string" && a.modelSel.includes("::")) {
+              const { modelId } = decodeSelection(a.modelSel);
+              a.modelSel = encodeSelection(modelId, "chat");
             }
           });
           return parsed;
