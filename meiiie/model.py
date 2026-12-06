@@ -400,11 +400,28 @@ class GQAAttention(nn.Module):
                 out = F.scaled_dot_product_attention(q, k_exp, v_exp, is_causal=is_causal)
 
         out = out.transpose(1, 2).contiguous().view(B, T, self.n_heads * self.head_dim)
-        return self.o_proj(out)
+        return _branch_out_proj(self.o_proj, out)
 
     def forward(self, x, cos, sin, attn_mask, v0):
         q, k, v, v_layer0 = self._project(x, cos, sin, v0)
         return self._attend(q, k, v, attn_mask, is_causal=attn_mask is None), v_layer0
+
+
+FP16_BRANCH_OUT_SCALE = 16.0
+
+
+def _branch_out_proj(proj: nn.Linear, x: torch.Tensor) -> torch.Tensor:
+    """Residual-branch output projection that cannot overflow FP16 autocast.
+
+    Every consumer of the residual stream is RMS-normalized, so nothing bounds its scale and
+    o_proj/down_proj outputs keep growing during training (>65504 by ~650 steps at 60M on T4).
+    Under FP16 autocast, run the matmul on x/S and rescale in FP32: same math, S x headroom.
+    BF16/FP32 and non-autocast paths are untouched.
+    """
+    if x.dtype != torch.float16 or not torch.is_autocast_enabled(x.device.type):
+        return proj(x)
+    s = FP16_BRANCH_OUT_SCALE
+    return proj(x * (1.0 / s)).float() * s
 
 
 class FeedForward(nn.Module):
@@ -427,9 +444,9 @@ class FeedForward(nn.Module):
         if self.mlp_type == "swiglu":
             if self.fused_projections:
                 gate, up = self.gate_up_proj(x).chunk(2, dim=-1)
-                return self.down_proj(F.silu(gate) * up)
-            return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
-        return self.down_proj(F.relu(self.up_proj(x)).pow(2))
+                return _branch_out_proj(self.down_proj, F.silu(gate) * up)
+            return _branch_out_proj(self.down_proj, F.silu(self.gate_proj(x)) * self.up_proj(x))
+        return _branch_out_proj(self.down_proj, F.relu(self.up_proj(x)).pow(2))
 
 
 class TransformerBlock(nn.Module):

@@ -167,3 +167,34 @@ def test_attnres_fp32_scores_survive_fp16_autocast() -> None:
         out = mod(blocks, partial)
     assert out.dtype == torch.float32
     assert torch.isfinite(out).all()
+
+
+def test_branch_out_proj_survives_fp16_autocast_overflow() -> None:
+    """o_proj/down_proj outputs beyond 65504 must stay finite and correct under FP16 autocast."""
+    from torch import nn
+
+    from meiiie.model import _branch_out_proj
+
+    torch.manual_seed(0)
+    proj = nn.Linear(8, 4, bias=False)
+    with torch.no_grad():
+        proj.weight.fill_(1.0)
+    x = torch.full((2, 8), 10_000.0)  # true output 80000 > fp16 max
+    with torch.autocast(device_type="cpu", dtype=torch.float16):
+        naive = proj(x.half())
+        safe = _branch_out_proj(proj, x.half())
+    assert not torch.isfinite(naive).all()
+    assert safe.dtype == torch.float32 and torch.isfinite(safe).all()
+    assert torch.allclose(safe, torch.full_like(safe, 80_000.0), rtol=1e-3)
+
+
+def test_branch_out_proj_is_identity_outside_fp16_autocast() -> None:
+    from torch import nn
+
+    from meiiie.model import _branch_out_proj
+
+    proj = nn.Linear(8, 4, bias=False)
+    x = torch.randn(3, 8)
+    assert torch.equal(_branch_out_proj(proj, x), proj(x))
+    with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+        assert torch.equal(_branch_out_proj(proj, x.bfloat16()), proj(x.bfloat16()))
