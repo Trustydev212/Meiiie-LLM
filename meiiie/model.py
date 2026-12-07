@@ -163,6 +163,7 @@ class CanonLayer(nn.Module):
     def __init__(self, dim: int, kernel_size: int = 4) -> None:
         super().__init__()
         self.kernel_size = kernel_size
+        self.use_triton_canon = False
         self.weight = nn.Parameter(torch.zeros(dim, kernel_size))
         self.bias = nn.Parameter(torch.zeros(dim))
         # Initialize as near-identity residual perturbation so early training stays smooth
@@ -170,6 +171,10 @@ class CanonLayer(nn.Module):
             self.weight[:, -1] = 0.0
 
     def forward(self, x: torch.Tensor, doc_ids: Optional[torch.Tensor] = None) -> torch.Tensor:
+        if self.use_triton_canon and doc_ids is None and self.kernel_size == 4 and x.is_cuda:
+            from meiiie.triton_ops import triton_canon4
+
+            return triton_canon4(x, self.weight, self.bias)
         # x: [B, T, D]; pure contiguous [B, T, D] 4-tap shifted sum (no transpose / cuDNN conv1d,
         # fuses directly with preceding RMSNorm inside torch.compile Triton kernels; 100% branchless).
         T = x.size(1)
@@ -469,6 +474,7 @@ class MeiiieV2(nn.Module):
         self.checkpoint_every = 1
         self.use_liger_ce = False
         self._liger_ce_module: Optional[nn.Module] = None
+        self._use_triton_canon = False
         self.embed = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.smear = SmearGate(cfg.d_model) if cfg.use_smear_gate else None
         self.engram = (
@@ -498,6 +504,17 @@ class MeiiieV2(nn.Module):
         self.register_buffer("rope_sin", sin, persistent=False)
 
         self._init_weights()
+
+    @property
+    def use_triton_canon(self) -> bool:
+        return self._use_triton_canon
+
+    @use_triton_canon.setter
+    def use_triton_canon(self, enabled: bool) -> None:
+        self._use_triton_canon = bool(enabled)
+        for mod in self.modules():
+            if isinstance(mod, CanonLayer):
+                mod.use_triton_canon = self._use_triton_canon
 
     def compile_regions(self, mode: str = "default", dynamic: bool = False) -> None:
         """PyTorch TorchTitan regional compilation: compile per-layer attn/mlp subgraphs without 48L unroll."""

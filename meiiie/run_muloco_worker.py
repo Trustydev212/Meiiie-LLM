@@ -1,27 +1,46 @@
-"""Autonomous Fault-Tolerant Multi-Colab MuLoCo Worker & Coordinator Runner.
+"""Persistent In-Process Fault-Tolerant Multi-Colab MuLoCo Worker & Coordinator.
 
 Links 2 to 4+ independent Google Colab Blackwell G4 GPUs (across 1 or multiple accounts) via Google Drive:
-  - Each worker pulls `round_{r:04d}_global.pt`, trains `H` inner NorMuon steps on its own disjoint
-    data partition (`--worker-rank`), uploads a compact ~1.98 GB BF16 weight delta to Drive.
-  - The coordinator waits up to `--quorum-wait-sec` for `--expected-workers` deltas (fault-tolerant:
-    proceeds with >= 1 surviving delta if another Colab hits 24h cutoff), applies Outer SGD Nesterov
-    (`muloco_drive_sync.py`), runs fast held-out `eval_ce` verification on the merged global weights,
-    uploads `round_{r+1:04d}_global.pt` + updates `checkpoints/meiiie_1b_v4/latest.pt`, and starts round r+1.
+  - Initializes MeiiieV2, TorchAO FP8/MXFP8, torch.compile(), and NorMuon optimizer ONCE per process
+    (ZERO subprocess respawn, ZERO per-round torch.compile re-warmup, ZERO 8.5 GB round-trip disk I/O).
+  - Each round r:
+      1. Pulls compact ~2.0 GB BF16 `round_{r:04d}_global.pt` from Drive and copies weights IN-PLACE
+         into the live compiled model (preserving compiled graphs and inner NorMuon momentum buffers).
+      2. Trains H local inner NorMuon steps on this worker's disjoint data slice (`--worker-rank`)
+         using the true global step for WSD LR schedule & Diamond Anneal synchronization.
+      3. Computes compact BF16 pseudo-gradient delta directly in memory (`~1.98 GB`) and pushes to Drive.
+      4. Coordinator waits up to `--quorum-wait-sec` for `--expected-workers` deltas (fault-tolerant:
+         proceeds with >= 1 surviving delta if another Colab hits 24h cutoff), merges via Outer SGD
+         with Nesterov momentum in-process, loads merged weights in-place to run fast held-out `eval_ce`
+         (zero extra VRAM allocation), uploads `round_{r+1:04d}_global.pt`, and asynchronously mirrors
+         `latest.pt` + `muloco_metrics.jsonl` to `checkpoints/` while Round r+1 begins immediately.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
 import pathlib
 import re
 import shutil
 import subprocess
-import sys
 import time
 from typing import Any
 
 import torch
+
+from meiiie.config import MeiiieConfig, get_preset
+from meiiie.kaggle_train_60m import _atomic_torch_save, evaluate_ce_only
+from meiiie.model import MeiiieV2
+from meiiie.muloco_drive_sync import (
+    _extract_model_sd,
+    apply_outer_nesterov_step,
+    compute_weight_delta,
+)
+from meiiie.optim import build_optimizer, safe_fp16_step, safe_step, wsd_lr_multiplier
+from meiiie.train import MemmapPackedDataset, seed_all
 
 
 def _run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -46,28 +65,296 @@ def find_latest_global_round(files: list[str]) -> int | None:
     return best
 
 
-def compute_disjoint_cursor(base_cursor: int, worker_rank: int, round_idx: int, local_steps: int, grad_accum: int, stride: int = 1_100_000) -> int:
+def compute_disjoint_cursor(
+    base_cursor: int,
+    worker_rank: int,
+    round_idx: int,
+    local_steps: int,
+    grad_accum: int,
+    stride: int = 1_100_000,
+) -> int:
     return int(base_cursor + worker_rank * stride + round_idx * local_steps * grad_accum)
 
 
-def _eval_global_ckpt(ckpt_path: pathlib.Path, eval_bin: str, preset: str, seq_len: int) -> float | None:
-    if not eval_bin or not pathlib.Path(eval_bin).exists():
-        return None
-    from meiiie.config import get_preset
-    from meiiie.kaggle_train_60m import MemmapPackedDataset, evaluate_ce_only
-    from meiiie.model import MeiiieV2
+def load_weights_inplace(raw_model: torch.nn.Module, state_dict: dict[str, torch.Tensor]) -> int:
+    """Copy weights into live model parameters/buffers in-place without invalidating torch.compile graphs."""
+    copied = 0
+    with torch.no_grad():
+        named_params = dict(raw_model.named_parameters())
+        named_bufs = dict(raw_model.named_buffers())
+        for name, src in state_dict.items():
+            if name in named_params:
+                dst = named_params[name]
+                dst.data.copy_(src.to(device=dst.device, dtype=dst.dtype, non_blocking=True))
+                copied += 1
+            elif name in named_bufs:
+                dst = named_bufs[name]
+                dst.data.copy_(src.to(device=dst.device, dtype=dst.dtype, non_blocking=True))
+                copied += 1
+    return copied
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    cfg = get_preset(preset, max_seq_len=seq_len)
-    model = MeiiieV2(cfg).to(device)
-    model.load_state_dict(ckpt["model"])
-    eval_ds = MemmapPackedDataset(eval_bin, seq_len=seq_len, dtype="uint16")
-    ce = evaluate_ce_only(model, eval_ds, device, eval_batches=32)
-    del model, ckpt
+
+def _apply_quant_training(raw_model: torch.nn.Module, recipe: str) -> str:
+    """Apply TorchAO FP8 or MXFP8 linear training recipe on hidden Linear layers."""
+    if recipe == "none":
+        return "none"
+
+    def _linear_filter(mod: torch.nn.Module, fqn: str) -> bool:
+        if not isinstance(mod, torch.nn.Linear):
+            return False
+        if fqn.startswith(("embed", "lm_head", "engram")):
+            return False
+        return (mod.in_features % 32 == 0) and (mod.out_features % 32 == 0)
+
+    if recipe.startswith("mxfp8"):
+        from torchao.prototype.mx_formats import MXLinearConfig
+        from torchao.quantization import quantize_
+
+        cfg_name = recipe if recipe != "mxfp8" else "mxfp8_cublas"
+        mx_cfg = MXLinearConfig.from_recipe_name(cfg_name)
+        quantize_(raw_model, config=mx_cfg, filter_fn=_linear_filter)
+        return cfg_name
+
+    from torchao.float8 import Float8LinearConfig, convert_to_float8_training
+
+    fp8_cfg = Float8LinearConfig.from_recipe_name(recipe)
+    convert_to_float8_training(raw_model, config=fp8_cfg, module_filter_fn=_linear_filter)
+    return recipe
+
+
+def _build_persistent_runtime(
+    args: argparse.Namespace,
+    init_ckpt_path: pathlib.Path,
+    local_latest: pathlib.Path,
+    device: torch.device,
+) -> dict[str, Any]:
+    """Initialize model, FP8/MXFP8, NorMuon optimizer, compiled graph, and datasets ONCE."""
     if device.type == "cuda":
-        torch.cuda.empty_cache()
-    return float(ce)
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = True
+        torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = True
+        torch.backends.cudnn.benchmark = True
+        torch.set_float32_matmul_precision("high")
+
+    cfg_kwargs: dict[str, Any] = {"max_seq_len": args.seq_len, "num_loops": 1}
+    if args.tokenizer and pathlib.Path(args.tokenizer).exists():
+        from tokenizers import Tokenizer
+
+        _tok = Tokenizer.from_file(args.tokenizer)
+        cfg_kwargs["vocab_size"] = _tok.get_vocab_size()
+        eos_id = _tok.token_to_id("<eos>")
+        if eos_id is not None:
+            cfg_kwargs["eos_token_id"] = eos_id
+
+    init_obj = torch.load(init_ckpt_path, map_location="cpu", weights_only=False)
+    if isinstance(init_obj, dict) and isinstance(init_obj.get("config"), dict):
+        cfg = MeiiieConfig(**(init_obj["config"] | cfg_kwargs))
+    else:
+        cfg = get_preset(args.preset, **cfg_kwargs)
+
+    raw_model = MeiiieV2(cfg).to(device)
+    raw_model.checkpoint_blocks = bool(args.checkpoint_blocks)
+    raw_model.checkpoint_every = max(1, int(args.checkpoint_every))
+    if args.fused_ce == "liger" and device.type == "cuda":
+        raw_model.use_liger_ce = True
+    if args.triton_canon and device.type == "cuda":
+        raw_model.use_triton_canon = True
+
+    raw_model.load_state_dict(_extract_model_sd(init_obj))
+    del init_obj
+
+    applied_quant = "none"
+    if args.fp8 != "none" and device.type == "cuda":
+        applied_quant = _apply_quant_training(raw_model, args.fp8)
+
+    opt = build_optimizer(raw_model, use_normuon=True, muon_lr=args.muon_lr, adam_lr=args.adam_lr)
+    if local_latest.exists():
+        try:
+            prev_local = torch.load(local_latest, map_location="cpu", weights_only=False)
+            if isinstance(prev_local, dict) and prev_local.get("optimizer") is not None:
+                opt.load_state_dict(prev_local["optimizer"])
+                print(
+                    f"[muloco-{args.worker_id}] Warm-started inner NorMuon optimizer state from {local_latest.name}",
+                    flush=True,
+                )
+            del prev_local
+        except Exception as exc:
+            print(f"[muloco-{args.worker_id}] Starting fresh inner NorMuon state ({exc})", flush=True)
+
+    run_module: torch.nn.Module = raw_model
+    if args.compile and device.type == "cuda":
+        print(
+            f"[muloco-{args.worker_id}] Compiling persistent graph ONCE (mode={args.compile_mode!r}, fp8={applied_quant}, ce={args.fused_ce}, triton_canon={args.triton_canon})...",
+            flush=True,
+        )
+        run_module = torch.compile(raw_model, mode=args.compile_mode, dynamic=False)
+
+    use_bf16 = device.type == "cuda" and torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
+    use_fp16 = device.type == "cuda" and not use_bf16
+    scaler = torch.amp.GradScaler("cuda", init_scale=4096.0, enabled=use_fp16)
+    amp_ctx = (
+        torch.autocast("cuda", dtype=torch.bfloat16 if use_bf16 else torch.float16)
+        if device.type == "cuda"
+        else contextlib.nullcontext()
+    )
+
+    train_ds = MemmapPackedDataset(args.train_bin, seq_len=args.seq_len, dtype="uint16")
+    anneal_ds = MemmapPackedDataset(args.anneal_bin, seq_len=args.seq_len, dtype="uint16") if args.anneal_bin else None
+    eval_ds = MemmapPackedDataset(args.eval_bin, seq_len=args.seq_len, dtype="uint16") if args.eval_bin else None
+    prefetch_stream = torch.cuda.Stream(device=device) if device.type == "cuda" else None
+
+    tokens_per_step = args.micro_batch * args.grad_accum * args.seq_len
+    print(
+        f"[muloco-{args.worker_id}] Persistent runtime ready | {args.preset} ({raw_model.count_parameters()['total']/1e6:.2f}M) "
+        f"| mb={args.micro_batch} ga={args.grad_accum} ({tokens_per_step:,} tok/step) | fp8={applied_quant} | ce={args.fused_ce}",
+        flush=True,
+    )
+    return {
+        "cfg": cfg,
+        "raw_model": raw_model,
+        "model": run_module,
+        "opt": opt,
+        "use_fp16": use_fp16,
+        "scaler": scaler,
+        "amp_ctx": amp_ctx,
+        "train_ds": train_ds,
+        "anneal_ds": anneal_ds,
+        "eval_ds": eval_ds,
+        "prefetch_stream": prefetch_stream,
+        "tokens_per_step": tokens_per_step,
+    }
+
+
+def _train_inner_round(
+    rt: dict[str, Any],
+    args: argparse.Namespace,
+    device: torch.device,
+    *,
+    global_step: int,
+    train_cursor: int,
+    anneal_cursor: int,
+    local_steps: int,
+) -> tuple[int, int, float, int]:
+    """Run H inner NorMuon steps in-process on the live compiled model."""
+    raw_model: MeiiieV2 = rt["raw_model"]
+    model: torch.nn.Module = rt["model"]
+    opt = rt["opt"]
+    use_fp16: bool = rt["use_fp16"]
+    scaler = rt["scaler"]
+    amp_ctx = rt["amp_ctx"]
+    train_ds: MemmapPackedDataset = rt["train_ds"]
+    anneal_ds: MemmapPackedDataset | None = rt["anneal_ds"]
+    prefetch_stream = rt["prefetch_stream"]
+    tokens_per_step: int = rt["tokens_per_step"]
+
+    raw_model.train()
+    decay_start = max(args.warmup_steps, args.max_steps - args.decay_steps)
+    early_mix_start = int(args.early_anneal_start_step) if args.early_anneal_start_step > 0 else args.max_steps
+    skipped_steps = 0
+    nan_streak = 0
+    t0 = time.perf_counter()
+    last_log_t = t0
+    last_log_i = 0
+    last_ce = 0.0
+
+    def _fetch(step_idx: int, micro_idx: int, in_decay: bool) -> tuple[torch.Tensor, torch.Tensor]:
+        nonlocal train_cursor, anneal_cursor
+        use_anneal_batch = False
+        if anneal_ds is not None:
+            if in_decay:
+                # 75% Diamond Anneal + 25% Stage 2 Main during final WSD cooldown
+                decay_micro = (step_idx - decay_start) * args.grad_accum + micro_idx
+                use_anneal_batch = (decay_micro % 4) != 0
+            elif step_idx >= early_mix_start:
+                # Optional 25% early Diamond mix before cooldown
+                mix_micro = (step_idx - early_mix_start) * args.grad_accum + micro_idx
+                use_anneal_batch = (mix_micro % 4) == 0
+        if use_anneal_batch and anneal_ds is not None:
+            idx = anneal_cursor
+            anneal_cursor += 1
+            active_ds = anneal_ds
+        else:
+            idx = train_cursor
+            train_cursor += 1
+            active_ds = train_ds
+        return active_ds.sample_batch(idx, args.micro_batch, device)
+
+    for local_i in range(local_steps):
+        step = min(global_step + local_i, args.max_steps - 1)
+        mult = wsd_lr_multiplier(step, args.max_steps, args.warmup_steps, args.decay_steps, min_lr_ratio=0.0)
+        opt.set_lr_multiplier(mult)
+        opt.zero_grad(set_to_none=True)
+        acc_ce_t = torch.zeros((), device=device, dtype=torch.float32)
+        acc_loss_t = torch.zeros((), device=device, dtype=torch.float32)
+        in_decay = step >= decay_start
+
+        if prefetch_stream is not None:
+            with torch.cuda.stream(prefetch_stream):
+                next_batch = _fetch(step, 0, in_decay)
+        else:
+            next_batch = _fetch(step, 0, in_decay)
+
+        for micro in range(args.grad_accum):
+            if prefetch_stream is not None:
+                torch.cuda.current_stream(device).wait_stream(prefetch_stream)
+            x, y = next_batch
+            if prefetch_stream is not None:
+                x.record_stream(torch.cuda.current_stream(device))
+                y.record_stream(torch.cuda.current_stream(device))
+            if micro + 1 < args.grad_accum:
+                if prefetch_stream is not None:
+                    with torch.cuda.stream(prefetch_stream):
+                        next_batch = _fetch(step, micro + 1, in_decay)
+                else:
+                    next_batch = _fetch(step, micro + 1, in_decay)
+
+            with amp_ctx:
+                out = model(
+                    x,
+                    y,
+                    respect_doc_boundaries=False,
+                    ignore_index_present=False,
+                    return_logits=False,
+                    chunk_tokens=args.ce_chunk_tokens,
+                )
+                loss = out["loss"] / args.grad_accum
+            if use_fp16:
+                scaler.scale(loss).backward()
+            else:
+                loss.backward()
+            acc_ce_t = acc_ce_t + out["ce_loss"].detach().float() / args.grad_accum
+            acc_loss_t = acc_loss_t + out["loss"].detach().float() / args.grad_accum
+
+        if use_fp16:
+            stepped = safe_fp16_step(opt, raw_model, scaler, max_grad_norm=1.0)
+        else:
+            stepped = safe_step(opt, raw_model, max_grad_norm=1.0, loss_tensor=acc_loss_t)
+
+        if not stepped:
+            skipped_steps += 1
+            nan_streak += 1
+            if nan_streak >= 3:
+                raise RuntimeError(f"Aborting: {nan_streak} consecutive non-finite steps at local_i={local_i}")
+            continue
+        nan_streak = 0
+
+        done = local_i + 1
+        if done == 1 or done % args.log_interval == 0 or done == local_steps:
+            now = time.perf_counter()
+            last_ce = float(acc_ce_t.item())
+            avg_tps = (done * tokens_per_step) / max(now - t0, 1e-6)
+            win_steps = done - last_log_i
+            inst_tps = (win_steps * tokens_per_step) / max(now - last_log_t, 1e-6) if win_steps > 0 else avg_tps
+            last_log_t = now
+            last_log_i = done
+            print(
+                f"[muloco-{args.worker_id}] inner {done}/{local_steps} (gstep~{global_step + done}/{args.max_steps}) "
+                f"| ce={last_ce:.4f} | lr_mult={mult:.4f} | anneal={int(in_decay)} | skip={skipped_steps} "
+                f"| inst={inst_tps:,.0f} tok/s | avg={avg_tps:,.0f} tok/s | elapsed={(now - t0)/60:.1f}m",
+                flush=True,
+            )
+
+    return train_cursor, anneal_cursor, last_ce, skipped_steps
 
 
 def run_muloco_loop(args: argparse.Namespace) -> None:
@@ -77,14 +364,16 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
     delta_dir.mkdir(parents=True, exist_ok=True)
     local_run_dir = work_dir / f"worker_{args.worker_id}"
     local_run_dir.mkdir(parents=True, exist_ok=True)
+    local_latest = local_run_dir / "latest.pt"
     rclone_bin = shutil.which("rclone") or "rclone"
     remote_muloco = args.muloco_drive_dir.rstrip("/")
     remote_ckpt = args.ckpt_drive_dir.rstrip("/")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    seed_all(args.seed + args.worker_rank * 997)
 
     t_start = time.perf_counter()
     max_wall_sec = args.max_wall_hours * 3600.0 if args.max_wall_hours > 0 else float("inf")
 
-    # Seed round_0000_global.pt on Drive if coordinator and --seed-ckpt is provided
     if args.is_coordinator and args.seed_ckpt:
         existing = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
         if find_latest_global_round(existing) is None:
@@ -95,6 +384,8 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> {remote_muloco}", flush=True)
             _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(r0_local), f"{remote_muloco}/round_0000_global.pt"])
 
+    rt: dict[str, Any] | None = None
+    async_mirror_proc: subprocess.Popen | None = None
     rounds_done = 0
     cur_round = args.start_round
 
@@ -106,7 +397,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             print(f"[muloco-{args.worker_id}] Reached max_wall_hours={args.max_wall_hours}h. Exiting cleanly.", flush=True)
             break
 
-        # 1. Discover / wait for global round checkpoint on Drive
+        # 1. Discover / pull compact ~2.0 GB BF16 global checkpoint for this round
         wait_start = time.perf_counter()
         while True:
             files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
@@ -130,82 +421,76 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             print(f"[muloco-{args.worker_id}] Pulling {global_name} from Drive...", flush=True)
             _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{global_name}", str(global_local)])
 
-        # 2. Launch inner NorMuon training for H steps on this worker's disjoint data slice
-        local_latest = local_run_dir / "latest.pt"
+        # 2. Initialize compiled runtime ONCE on first round; thereafter copy global weights IN-PLACE (0 recompile!)
+        if rt is None:
+            rt = _build_persistent_runtime(args, global_local, local_latest, device)
+
+        base_obj = torch.load(global_local, map_location="cpu", weights_only=False)
+        base_sd = _extract_model_sd(base_obj)
+        global_step = int(base_obj.get("step", 0))
+        copied = load_weights_inplace(rt["raw_model"], base_sd)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+
         disjoint_cursor = compute_disjoint_cursor(
             args.base_cursor, args.worker_rank, cur_round, args.local_steps, args.grad_accum
         )
-        train_cmd = [
-            sys.executable, "-u", "-m", "meiiie.kaggle_train_60m",
-            "--preset", args.preset,
-            "--train-bin", args.train_bin,
-            "--anneal-bin", args.anneal_bin,
-            "--eval-bin", args.eval_bin,
-            "--tokenizer", args.tokenizer,
-            "--output-dir", str(local_run_dir),
-            "--seq-len", str(args.seq_len),
-            "--micro-batch", str(args.micro_batch),
-            "--grad-accum", str(args.grad_accum),
-            "--max-steps", str(args.max_steps),
-            "--warmup-steps", str(args.warmup_steps),
-            "--decay-steps", str(args.decay_steps),
-            "--muon-lr", str(args.muon_lr),
-            "--adam-lr", str(args.adam_lr),
-            "--eval-interval", "999999",
-            "--save-interval", str(args.local_steps),
-            "--save-interval-minutes", "0",
-            "--log-interval", str(args.log_interval),
-            "--max-wall-hours", "0",
-            "--stop-after-steps", str(args.local_steps),
-            "--force-train-cursor", str(disjoint_cursor),
-            "--compile",
-            "--compile-mode", "default",
-            "--ce-chunk-tokens", str(args.ce_chunk_tokens),
-            "--fused-ce", "chunked",
-            "--fp8", "tensorwise",
-        ]
-        if local_latest.exists():
-            # Keep worker's inner NorMuon momentum, override weights with global Outer Nesterov weights
-            train_cmd += ["--resume", str(local_latest), "--override-weights", str(global_local)]
-        else:
-            train_cmd += ["--resume", str(global_local)]
-
+        anneal_cursor = compute_disjoint_cursor(
+            0, args.worker_rank, cur_round, args.local_steps, args.grad_accum, stride=250_000
+        )
         print(
-            f"[muloco-{args.worker_id}] Round {cur_round} START | H={args.local_steps} | cursor={disjoint_cursor:,}",
+            f"[muloco-{args.worker_id}] Round {cur_round} START (persistent, 0 recompile after R0) | global_step={global_step:,} "
+            f"| H={args.local_steps} | cursor={disjoint_cursor:,} | weights_synced={copied}",
             flush=True,
         )
+
+        # 3. Train H inner NorMuon steps directly in-process
         t_r = time.perf_counter()
-        rc = subprocess.run(train_cmd)
-        if rc.returncode != 0:
-            raise RuntimeError(f"Inner training failed with code {rc.returncode} at round {cur_round}")
-        print(f"[muloco-{args.worker_id}] Round {cur_round} INNER DONE in {(time.perf_counter()-t_r)/60:.1f}m", flush=True)
+        final_train_cursor, final_anneal_cursor, _last_ce, _skips = _train_inner_round(
+            rt,
+            args,
+            device,
+            global_step=global_step,
+            train_cursor=disjoint_cursor,
+            anneal_cursor=anneal_cursor,
+            local_steps=args.local_steps,
+        )
+        print(
+            f"[muloco-{args.worker_id}] Round {cur_round} INNER DONE in {(time.perf_counter()-t_r)/60:.1f}m",
+            flush=True,
+        )
 
-        # 3. Push compact BF16 delta (~1.98 GB) to Drive
-        push_cmd = [
-            sys.executable, "-u", "-m", "meiiie.muloco_drive_sync",
-            "--action", "push-delta",
-            "--base-ckpt", str(global_local),
-            "--worker-ckpt", str(local_latest),
-            "--worker-id", args.worker_id,
-            "--round", str(cur_round),
-            "--delta-dir", str(delta_dir),
-            "--drive-dir", remote_muloco,
-            "--rclone-conf", args.rclone_conf,
-        ]
-        rc_p = subprocess.run(push_cmd)
-        if rc_p.returncode != 0:
-            raise RuntimeError(f"push-delta failed ({rc_p.returncode}) at round {cur_round}")
+        # 4. Compute compact BF16 delta IN MEMORY (~1.98 GB) and push directly to Drive
+        t_sync = time.perf_counter()
+        worker_sd_cpu = {k: v.detach().cpu() for k, v in rt["raw_model"].state_dict().items()}
+        my_delta = compute_weight_delta(base_sd, worker_sd_cpu)
+        del worker_sd_cpu
+        round_tag = f"round_{cur_round:04d}"
+        my_delta_path = delta_dir / f"{round_tag}_delta_{args.worker_id}.pt"
+        torch.save({"round": cur_round, "worker_id": args.worker_id, "delta": my_delta}, my_delta_path)
+        print(
+            f"[muloco-{args.worker_id}] Saved BF16 delta {my_delta_path.name} ({my_delta_path.stat().st_size/1e6:.1f} MB)",
+            flush=True,
+        )
+        _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(my_delta_path), f"{remote_muloco}/{my_delta_path.name}"])
+        print(
+            f"[muloco-{args.worker_id}] Uploaded {my_delta_path.name} in {time.perf_counter()-t_sync:.1f}s",
+            flush=True,
+        )
 
-        # 4. Coordinator waits for quorum, merges Outer Nesterov, evaluates held-out CE, uploads next global round
+        # 5. Coordinator merges deltas IN-PROCESS, runs fast held-out eval_ce on live model, uploads compact next global
         next_round = cur_round + 1
         if args.is_coordinator:
             q_start = time.perf_counter()
-            prefix = f"round_{cur_round:04d}_delta_"
+            prefix = f"{round_tag}_delta_"
             while True:
                 files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
                 found_deltas = sorted(f for f in files if f.startswith(prefix) and f.endswith(".pt"))
                 if len(found_deltas) >= args.expected_workers:
-                    print(f"[muloco-coord] Round {cur_round} quorum met ({len(found_deltas)}/{args.expected_workers}): {found_deltas}", flush=True)
+                    print(
+                        f"[muloco-coord] Round {cur_round} quorum met ({len(found_deltas)}/{args.expected_workers}): {found_deltas}",
+                        flush=True,
+                    )
                     break
                 if (time.perf_counter() - q_start) >= args.quorum_wait_sec and len(found_deltas) >= 1:
                     print(
@@ -215,70 +500,129 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     break
                 time.sleep(10)
 
-            next_global = work_dir / f"round_{next_round:04d}_global.pt"
-            merge_cmd = [
-                sys.executable, "-u", "-m", "meiiie.muloco_drive_sync",
-                "--action", "merge-round",
-                "--base-ckpt", str(global_local),
-                "--round", str(cur_round),
-                "--delta-dir", str(delta_dir),
-                "--drive-dir", remote_muloco,
-                "--rclone-conf", args.rclone_conf,
-                "--outer-lr", str(args.outer_lr),
-                "--outer-momentum", str(args.outer_momentum),
-                "--local-steps", str(args.local_steps),
-                "--outer-state", str(work_dir / "outer_momentum.pt"),
-                "--output-ckpt", str(next_global),
-            ]
-            rc_m = subprocess.run(merge_cmd)
-            if rc_m.returncode != 0:
-                raise RuntimeError(f"merge-round failed ({rc_m.returncode}) at round {cur_round}")
+            # Pull only missing peer deltas (skip re-downloading coordinator's own local delta)
+            deltas: list[dict[str, torch.Tensor]] = []
+            for fname in found_deltas:
+                lp = delta_dir / fname
+                if fname == my_delta_path.name:
+                    deltas.append(my_delta)
+                    continue
+                if not lp.exists():
+                    _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{fname}", str(lp)])
+                deltas.append(torch.load(lp, map_location="cpu", weights_only=False)["delta"])
 
-            # Upload next global round + mirror to checkpoints/meiiie_1b_v4/latest.pt + run held-out eval CE
-            eval_ce = _eval_global_ckpt(next_global, args.eval_bin, args.preset, args.seq_len)
-            merged_meta = torch.load(next_global, map_location="cpu", weights_only=False)
-            g_step = int(merged_meta.get("step", 0))
-            del merged_meta
+            outer_buf_path = work_dir / "outer_momentum.pt"
+            outer_buf = torch.load(outer_buf_path, map_location="cpu", weights_only=False) if outer_buf_path.exists() else None
+            next_sd, next_buf = apply_outer_nesterov_step(
+                base_sd,
+                deltas,
+                outer_buf,
+                outer_lr=args.outer_lr,
+                outer_momentum=args.outer_momentum,
+            )
+            torch.save(next_buf, outer_buf_path)
+            del deltas, outer_buf, next_buf
+
+            compact_sd = {k: (v.to(torch.bfloat16) if v.is_floating_point() else v) for k, v in next_sd.items()}
+            next_global_step = global_step + len(found_deltas) * int(args.local_steps)
+            next_global = work_dir / f"round_{next_round:04d}_global.pt"
+            merged_payload: dict[str, Any] = {
+                "model": compact_sd,
+                "config": base_obj.get("config") or rt["cfg"].to_dict(),
+                "step": next_global_step,
+                "train_cursor": final_train_cursor,
+                "anneal_cursor": final_anneal_cursor,
+                "muloco_round": cur_round,
+                "muloco_workers": [pathlib.Path(f).stem for f in found_deltas],
+            }
+            _atomic_torch_save(merged_payload, next_global)
+            del next_sd, merged_payload
+
+            # Upload next_global to remote_muloco FIRST so peer workers unblock immediately!
+            t_up = time.perf_counter()
+            _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(next_global), f"{remote_muloco}/{next_global.name}"])
+            print(
+                f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_up:.1f}s",
+                flush=True,
+            )
+
+            # Evaluate held-out CE directly on live raw_model (zero extra VRAM allocation!)
+            eval_ce: float | None = None
+            if rt["eval_ds"] is not None:
+                load_weights_inplace(rt["raw_model"], compact_sd)
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                eval_ce = evaluate_ce_only(rt["raw_model"], rt["eval_ds"], device, eval_batches=args.eval_batches)
+
             rec: dict[str, Any] = {
                 "round": cur_round,
                 "next_round": next_round,
-                "global_step": g_step,
-                "global_tokens_b": round(g_step * args.micro_batch * args.grad_accum * args.seq_len / 1e9, 4),
+                "global_step": next_global_step,
+                "global_tokens_b": round(next_global_step * rt["tokens_per_step"] / 1e9, 4),
                 "eval_ce": round(eval_ce, 4) if eval_ce is not None else None,
                 "workers_merged": len(found_deltas),
+                "sync_sec": round(time.perf_counter() - t_sync, 1),
                 "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             }
             print(f"[muloco-coord] MERGED ROUND {cur_round} -> {json.dumps(rec, ensure_ascii=False)}", flush=True)
-            with (work_dir / "muloco_metrics.jsonl").open("a", encoding="utf-8") as mf:
+            metrics_path = work_dir / "muloco_metrics.jsonl"
+            with metrics_path.open("a", encoding="utf-8") as mf:
                 mf.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-            # muloco_drive_sync already uploaded round_{next_round:04d}_global.pt to remote_muloco;
-            # mirror to checkpoints/meiiie_1b_v4/latest.pt for single-file resume convenience
+            # Asynchronously mirror latest.pt + muloco_metrics.jsonl to Drive so Round r+1 starts with 0 wait!
             if remote_ckpt:
-                _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(next_global), f"{remote_ckpt}/latest.pt"])
-                _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(work_dir / "muloco_metrics.jsonl"), f"{remote_ckpt}/muloco_metrics.jsonl"])
+                if async_mirror_proc is not None and async_mirror_proc.poll() is None:
+                    async_mirror_proc.wait()
+                mirror_stage = work_dir / ".mirror_latest.pt"
+                mirror_stage.unlink(missing_ok=True)
+                try:
+                    os.link(next_global, mirror_stage)
+                except OSError:
+                    shutil.copy2(next_global, mirror_stage)
+                cmd_str = (
+                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{mirror_stage}" "{remote_ckpt}/latest.pt" '
+                    f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl" '
+                    f'&& rm -f "{mirror_stage}"'
+                )
+                async_mirror_proc = subprocess.Popen(["/bin/sh", "-c", cmd_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-            # Clean old local global checkpoints (keep only latest 2 to save SSD)
+            # Prune old local checkpoints to save SSD
             for old in sorted(work_dir.glob("round_*_global.pt"))[:-2]:
                 old.unlink(missing_ok=True)
             for old_d in sorted(delta_dir.glob("round_*_delta_*.pt"))[:-8]:
                 old_d.unlink(missing_ok=True)
 
+        del base_obj, base_sd, my_delta
         cur_round = next_round
         rounds_done += 1
 
+    # Save local inner NorMuon optimizer state cleanly on graceful exit
+    if rt is not None:
+        if async_mirror_proc is not None and async_mirror_proc.poll() is None:
+            async_mirror_proc.wait()
+        _atomic_torch_save(
+            {
+                "step": int(cur_round),
+                "model": {k: v.detach().cpu() for k, v in rt["raw_model"].state_dict().items()},
+                "optimizer": rt["opt"].state_dict(),
+                "config": rt["cfg"].to_dict(),
+            },
+            local_latest,
+        )
+        print(f"[muloco-{args.worker_id}] Saved graceful exit state -> {local_latest}", flush=True)
+
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Autonomous Multi-Colab MuLoCo Worker/Coordinator")
+    p = argparse.ArgumentParser(description="Persistent In-Process Multi-Colab MuLoCo Worker/Coordinator")
     p.add_argument("--worker-id", required=True, help="Unique ID (e.g. w0, w1, w2)")
     p.add_argument("--worker-rank", type=int, required=True, help="0, 1, 2, 3... for disjoint data slicing")
     p.add_argument("--is-coordinator", action="store_true", default=False)
     p.add_argument("--expected-workers", type=int, default=2)
-    p.add_argument("--quorum-wait-sec", type=int, default=360)
+    p.add_argument("--quorum-wait-sec", type=int, default=480)
     p.add_argument("--seed-ckpt", default="", help="Optional local checkpoint to seed round_0000_global.pt")
     p.add_argument("--start-round", type=int, default=-1, help="-1 auto-discovers latest global round on Drive")
     p.add_argument("--max-rounds", type=int, default=0, help="0 = unlimited until max-wall-hours")
-    p.add_argument("--local-steps", type=int, default=200)
+    p.add_argument("--local-steps", type=int, default=500, help="Inner NorMuon steps H per MuLoCo round (default 500)")
     p.add_argument("--outer-lr", type=float, default=0.7)
     p.add_argument("--outer-momentum", type=float, default=0.7)
     p.add_argument("--work-dir", default="/content/meiiie_lab/muloco_run")
@@ -296,12 +640,23 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-steps", type=int, default=95367)
     p.add_argument("--warmup-steps", type=int, default=500)
     p.add_argument("--decay-steps", type=int, default=14305)
+    p.add_argument("--early-anneal-start-step", type=int, default=0, help="Optional step to start 25%% early Diamond mixing before WSD decay.")
     p.add_argument("--muon-lr", type=float, default=0.008)
     p.add_argument("--adam-lr", type=float, default=3e-4)
     p.add_argument("--ce-chunk-tokens", type=int, default=16384)
+    p.add_argument("--fused-ce", default="chunked", choices=["chunked", "liger"])
+    p.add_argument("--fp8", default="tensorwise", choices=["none", "tensorwise", "rowwise", "mxfp8", "mxfp8_cublas"])
+    p.add_argument("--compile", action="store_true", default=True)
+    p.add_argument("--no-compile", dest="compile", action="store_false")
+    p.add_argument("--compile-mode", default="default", choices=["default", "reduce-overhead", "max-autotune", "max-autotune-no-cudagraphs"])
+    p.add_argument("--triton-canon", action="store_true", default=False)
+    p.add_argument("--checkpoint-blocks", action="store_true", default=False)
+    p.add_argument("--checkpoint-every", type=int, default=1)
+    p.add_argument("--eval-batches", type=int, default=32)
     p.add_argument("--log-interval", type=int, default=20)
-    p.add_argument("--base-cursor", type=int, default=100000)
+    p.add_argument("--base-cursor", type=int, default=104000)
     p.add_argument("--max-wall-hours", type=float, default=22.5)
+    p.add_argument("--seed", type=int, default=20261128)
     return p.parse_args()
 
 

@@ -54,3 +54,41 @@ def test_model_liger_flag_falls_back_cleanly_on_cpu() -> None:
     out = m(x, y, return_logits=False)
     assert torch.isfinite(out["loss"])
     assert torch.isfinite(out["ce_loss"])
+
+
+def test_triton_canon4_cpu_fallback_and_inplace_weight_sync() -> None:
+    from meiiie.run_muloco_worker import load_weights_inplace
+    from meiiie.triton_ops import canon4_reference, triton_canon4
+
+    torch.manual_seed(42)
+    x = torch.randn(2, 16, 32, requires_grad=True)
+    w = torch.randn(32, 4, requires_grad=True)
+    b = torch.randn(32, requires_grad=True)
+
+    y_ref = canon4_reference(x, w, b)
+    x2 = x.detach().clone().requires_grad_(True)
+    w2 = w.detach().clone().requires_grad_(True)
+    b2 = b.detach().clone().requires_grad_(True)
+    y_op = triton_canon4(x2, w2, b2)
+    assert torch.allclose(y_ref, y_op, atol=1e-5)
+
+    grad_out = torch.randn_like(y_ref)
+    y_ref.backward(grad_out)
+    y_op.backward(grad_out)
+    assert torch.allclose(x.grad, x2.grad, atol=1e-5)
+    assert torch.allclose(w.grad, w2.grad, atol=1e-5)
+    assert torch.allclose(b.grad, b2.grad, atol=1e-5)
+
+    cfg = MeiiieConfig(
+        vocab_size=128, d_model=32, n_layers=2, n_heads=4, n_kv_heads=2,
+        ffn_hidden=64, max_seq_len=16, use_engram=False,
+    )
+    m = MeiiieV2(cfg)
+    m.use_triton_canon = True
+    assert all(layer.canon_attn.use_triton_canon for layer in m.layers)
+    old_ptr = m.embed.weight.data_ptr()
+    new_sd = {k: torch.full_like(v, 0.25) if v.is_floating_point() else v for k, v in m.state_dict().items()}
+    copied = load_weights_inplace(m, new_sd)
+    assert copied > 0
+    assert m.embed.weight.data_ptr() == old_ptr
+    assert torch.allclose(m.embed.weight, torch.full_like(m.embed.weight, 0.25))
