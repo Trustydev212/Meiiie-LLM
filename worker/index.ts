@@ -14,28 +14,47 @@ export class MeiiieContainer extends Container {
 
 // Edge-cached model catalog so visitors loading the Neko Aurora UI do NOT wake the Container ($0)
 function buildPublicModels(gpuActive: boolean) {
+  const models: Array<Record<string, unknown>> = [];
+  if (gpuActive) {
+    models.push({
+      id: "meiiie-1b-v4-beta",
+      name: "Meiiie 1B v4 [beta] (Chưa luyện hội thoại)",
+      short_name: "Meiiie 1B v4 [beta] · Chưa luyện hội thoại",
+      tier: "free",
+      tier_label: "[beta] · 1,44B tok",
+      tagline:
+        "[beta] Checkpoint pretrain nền 991M tham số (mốc step 5,500 · 1,44 tỷ token · chưa luyện hội thoại SFT). Nên thử viết tiếp văn xuôi hoặc tản văn tiếng Việt.",
+      params_label: "991M · BF16",
+      speed_label: "Blackwell GPU [beta]",
+      available: true,
+      is_default: false,
+      status_label: "Beta · Pretrain nền",
+      size_mb: 1982.0,
+      has_fact_bank: false,
+      loaded: true,
+    });
+  }
+  models.push({
+    id: "meiiie-350m-v3",
+    name: "Meiiie 350M v3 · Chặng 6B (SFT v10)",
+    short_name: "350M v3 · 6B",
+    tier: "free",
+    tier_label: "Mới nhất · 5,46B tok",
+    tagline: gpuActive
+      ? "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm), đang tăng tốc trực tiếp trên Blackwell GPU (tự dự phòng Cloudflare Edge)."
+      : "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm, 86,7% đa lượt đáp ngắn), chạy 24/7 trên Cloudflare Containers.",
+    params_label: "351M · FP16",
+    speed_label: gpuActive ? "Blackwell GPU Turbo" : "Cloudflare Edge",
+    available: true,
+    is_default: true,
+    status_label: "Sẵn sàng",
+    size_mb: 702.3,
+    has_fact_bank: false,
+    loaded: true,
+  });
   return {
     default_model_id: "meiiie-350m-v3",
-    models: [
-      {
-        id: "meiiie-350m-v3",
-        name: "Meiiie 350M v3 · Chặng 6B (SFT v10)",
-        short_name: "350M v3 · 6B",
-        tier: "free",
-        tier_label: "Mới nhất · 5,46B tok",
-        tagline: gpuActive
-          ? "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm), đang tăng tốc trực tiếp trên Blackwell GPU (tự dự phòng Cloudflare Edge)."
-          : "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm, 86,7% đa lượt đáp ngắn), chạy 24/7 trên Cloudflare Containers.",
-        params_label: "351M · FP16",
-        speed_label: gpuActive ? "Blackwell GPU Turbo" : "Cloudflare Edge",
-        available: true,
-        is_default: true,
-        status_label: "Sẵn sàng",
-        size_mb: 702.3,
-        has_fact_bank: false,
-        loaded: true,
-      },
-    ],
+    models,
     modes: [
       { id: "chat", label: "Trò chuyện", short_label: "Trò chuyện", description: "Hỏi đáp tiếng Việt tự nhiên." },
       { id: "poem", label: "Làm thơ lục bát", short_label: "Thơ lục bát", description: "Sáng tác thơ lục bát kèm chấm niêm luật." },

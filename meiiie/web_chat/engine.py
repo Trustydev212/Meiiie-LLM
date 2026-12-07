@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+import contextlib
 from dataclasses import asdict, dataclass
 import gc
 import os
@@ -362,6 +363,31 @@ def discover_models(
     else:
         models.append(spec_350m)
 
+    # Preview Meiiie-1B v4 [beta] base pretrain checkpoint (auto-unlocks on GPU when weights are present)
+    ckpt_1b_v4 = _first_existing(
+        [
+            runs / "meiiie_1b_v4" / "meiiie_1b_v4_step5500_beta_bf16.pt",
+            runs / "meiiie_1b_v4" / "latest.pt",
+        ]
+    )
+    if ckpt_1b_v4 is not None:
+        spec_1b_beta = ModelSpec(
+            id="meiiie-1b-v4-beta",
+            name="Meiiie 1B v4 [beta] (Chưa luyện hội thoại)",
+            short_name="Meiiie 1B v4 [beta] · Chưa luyện hội thoại",
+            tier="free",
+            tier_label="[beta] · 1,44B tok",
+            tagline="[beta] Checkpoint pretrain nền 991M tham số (mốc step 5,500 · 1,44 tỷ token · chưa luyện hội thoại SFT). Nên thử viết tiếp văn xuôi hoặc tản văn tiếng Việt.",
+            params_label="991M · BF16",
+            speed_label="Blackwell GPU [beta]",
+            checkpoint_path=str(ckpt_1b_v4),
+            available=True,
+            is_default=(ckpt_350m is None),
+            status_label="Beta · Pretrain nền",
+            size_mb=_size_mb(ckpt_1b_v4),
+        )
+        models = [spec_1b_beta] + models
+
     if models and not any(m.is_default and m.available for m in models):
         for idx, m in enumerate(models):
             if m.available:
@@ -424,8 +450,14 @@ def _load_checkpoint_model(path: Path, device: torch.device) -> tuple[MeiiieV2, 
         return load_fp32_payload(ckpt).eval(), step
 
     cfg = MeiiieConfig(**ckpt["config"])
-    model = MeiiieV2(cfg).to(device)
+    model = MeiiieV2(cfg)
     model.load_state_dict(ckpt["model"])
+    del ckpt
+    if device.type == "cuda":
+        model = model.to(device=device, dtype=torch.bfloat16)
+    else:
+        model = model.to(device)
+    gc.collect()
     return model.eval(), step
 
 
@@ -649,7 +681,12 @@ class MeiiieChatEngine:
         model_device = next(model.parameters(), torch.empty(0)).device
 
         limit = mode.max_new_tokens if max_new_tokens is None else max(16, min(int(max_new_tokens), 512))
-        prompt_text = self.build_prompt(messages, mode.id, model.cfg.max_seq_len, limit)
+        if spec.id == "meiiie-1b-v4-beta":
+            user_msgs = [str(m.get("content") or "").strip() for m in messages if m.get("role") == "user"]
+            raw_u = user_msgs[-1] if user_msgs else ""
+            prompt_text = f"<|tanvan|>{raw_u}" if mode.id in {"essay", "continue"} else raw_u
+        else:
+            prompt_text = self.build_prompt(messages, mode.id, model.cfg.max_seq_len, limit)
         prompt_ids = self.tok.encode(prompt_text, add_special_tokens=False).ids or [self.eos_id]
         if len(prompt_ids) >= model.cfg.max_seq_len:
             prompt_ids = prompt_ids[-(model.cfg.max_seq_len - 16) :]
@@ -662,8 +699,13 @@ class MeiiieChatEngine:
         safety_meta: dict | None = None
         guard_on = safety_guard_enabled()
         max_lookahead_chars = 28 if guard_on else 0
+        amp_ctx = (
+            torch.autocast("cuda", dtype=torch.bfloat16)
+            if model_device.type == "cuda"
+            else contextlib.nullcontext()
+        )
 
-        with self._infer_lock, torch.inference_mode():
+        with self._infer_lock, torch.inference_mode(), amp_ctx:
             x = torch.tensor([prompt_ids], dtype=torch.long, device=model_device)
             past_kv = None
             logits = None
