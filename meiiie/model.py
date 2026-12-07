@@ -622,6 +622,13 @@ class MeiiieV2(nn.Module):
         flat_h = h.reshape(-1, h.size(-1)).contiguous()
         flat_y = targets.reshape(-1).contiguous()
         liger_out = self._liger_ce_module(self.lm_head.weight, flat_h, flat_y)
+        if hasattr(liger_out, "loss"):
+            total_l = liger_out.loss.float()
+            z_raw = getattr(liger_out, "z_loss", None)
+            if z_raw is not None:
+                z_loss = z_raw.float()
+                return total_l - z_loss, z_loss
+            return total_l, torch.zeros_like(total_l)
         if isinstance(liger_out, tuple):
             total_l, z_loss = liger_out[0].float(), liger_out[1].float()
             return total_l - z_loss, z_loss

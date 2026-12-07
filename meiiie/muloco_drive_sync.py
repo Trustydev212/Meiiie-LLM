@@ -123,7 +123,7 @@ def main() -> None:
         torch.save({"round": args.round, "worker_id": args.worker_id, "delta": delta}, out_p)
         print(f"[muloco] Saved BF16 delta {out_p.name} ({out_p.stat().st_size / 1e6:.1f} MB)", flush=True)
         if args.drive_dir:
-            _rclone(args.rclone_conf, "copyto", "--drive-chunk-size", "128M", "--buffer-size", "128M", str(out_p), f"{args.drive_dir.rstrip('/')}/{out_p.name}")
+            _rclone(args.rclone_conf, "copyto", "--drive-chunk-size", "32M", "--buffer-size", "32M", str(out_p), f"{args.drive_dir.rstrip('/')}/{out_p.name}")
             print(f"[muloco] Uploaded {out_p.name} -> {args.drive_dir}", flush=True)
         return
 
@@ -174,7 +174,7 @@ def main() -> None:
         flush=True,
     )
     if args.drive_dir:
-        _rclone(args.rclone_conf, "copyto", "--drive-chunk-size", "128M", "--buffer-size", "128M", str(out_ckpt), f"{args.drive_dir.rstrip('/')}/{out_ckpt.name}")
+        _rclone(args.rclone_conf, "copyto", "--drive-chunk-size", "32M", "--buffer-size", "32M", str(out_ckpt), f"{args.drive_dir.rstrip('/')}/{out_ckpt.name}")
 
 
 if __name__ == "__main__":

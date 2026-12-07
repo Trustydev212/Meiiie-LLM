@@ -54,9 +54,9 @@ def _rclone_upload_cmd(rclone_bin: str, rclone_conf: str, src: str, dst: str) ->
         rclone_conf,
         "copyto",
         "--drive-chunk-size",
-        "128M",
+        "32M",
         "--buffer-size",
-        "128M",
+        "32M",
         src,
         dst,
     ]
@@ -584,20 +584,13 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             with metrics_path.open("a", encoding="utf-8") as mf:
                 mf.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-            # Asynchronously mirror latest.pt + muloco_metrics.jsonl to Drive so Round r+1 starts with 0 wait!
+            # Server-side Drive->Drive copy (0 bytes upload, ~0.5s!) for checkpoints/latest.pt + async metrics push
             if remote_ckpt:
                 if async_mirror_proc is not None and async_mirror_proc.poll() is None:
                     async_mirror_proc.wait()
-                mirror_stage = work_dir / ".mirror_latest.pt"
-                mirror_stage.unlink(missing_ok=True)
-                try:
-                    os.link(next_global, mirror_stage)
-                except OSError:
-                    shutil.copy2(next_global, mirror_stage)
                 cmd_str = (
-                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto --drive-chunk-size 128M --buffer-size 128M "{mirror_stage}" "{remote_ckpt}/latest.pt" '
-                    f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl" '
-                    f'&& rm -f "{mirror_stage}"'
+                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{remote_muloco}/{next_global.name}" "{remote_ckpt}/latest.pt" '
+                    f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl"'
                 )
                 async_mirror_proc = subprocess.Popen(["/bin/sh", "-c", cmd_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
