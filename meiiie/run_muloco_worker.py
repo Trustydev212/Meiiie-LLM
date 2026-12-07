@@ -819,16 +819,30 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 deltas.append(torch.load(lp, map_location="cpu", weights_only=False)["delta"])
 
             outer_buf_path = work_dir / "outer_momentum.pt"
-            outer_buf = torch.load(outer_buf_path, map_location="cpu", weights_only=False) if outer_buf_path.exists() else None
-            next_sd, next_buf = apply_outer_nesterov_step(
-                base_sd,
-                deltas,
-                outer_buf,
-                outer_lr=args.outer_lr,
-                outer_momentum=args.outer_momentum,
-            )
-            torch.save(next_buf, outer_buf_path)
-            del deltas, outer_buf, next_buf
+            if len(deltas) == 1:
+                # Solo GPU guard: bypass Outer Nesterov amplification when K==1 so single-GPU
+                # preserves exact pure inner NorMuon weights without overshooting the loss valley.
+                d0 = deltas[0]
+                next_sd = {
+                    k: (
+                        (base_t.detach().float().cpu() - d0[k].detach().float().cpu()).to(base_t.dtype)
+                        if (base_t.is_floating_point() and k in d0)
+                        else base_t.detach().clone().cpu()
+                    )
+                    for k, base_t in base_sd.items()
+                }
+                del deltas
+            else:
+                outer_buf = torch.load(outer_buf_path, map_location="cpu", weights_only=False) if outer_buf_path.exists() else None
+                next_sd, next_buf = apply_outer_nesterov_step(
+                    base_sd,
+                    deltas,
+                    outer_buf,
+                    outer_lr=args.outer_lr,
+                    outer_momentum=args.outer_momentum,
+                )
+                torch.save(next_buf, outer_buf_path)
+                del deltas, outer_buf, next_buf
 
             compact_sd = {k: (v.to(torch.bfloat16) if v.is_floating_point() else v) for k, v in next_sd.items()}
             next_global_step = global_step + len(found_deltas) * int(args.local_steps)
