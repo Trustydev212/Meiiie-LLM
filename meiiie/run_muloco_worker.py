@@ -225,7 +225,7 @@ def _hub_upload_delta(hub_url: str, token: str, src: pathlib.Path, fname: str) -
 
 
 def _r2_req_json(method: str, url: str, token: str, body: bytes | None = None) -> dict[str, Any]:
-    hdr = {"Authorization": f"Bearer {token}"}
+    hdr = {"Authorization": f"Bearer {token}", "User-Agent": "Meiiie-MuLoCo/1.0"}
     if body is not None:
         hdr["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=body, headers=hdr, method=method)
@@ -265,7 +265,11 @@ def r2_upload_multipart(
                 req = urllib.request.Request(
                     f"{base}/mpu/{key}/{upload_id}/{part_num}",
                     data=chunk,
-                    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream"},
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Content-Type": "application/octet-stream",
+                        "User-Agent": "Meiiie-MuLoCo/1.0",
+                    },
                     method="PUT",
                 )
                 with urllib.request.urlopen(req, timeout=120) as resp:
@@ -286,7 +290,7 @@ def r2_delete_key(r2_url: str, token: str, key: str) -> None:
     try:
         req = urllib.request.Request(
             f"{r2_url.rstrip('/')}/file/{key}",
-            headers={"Authorization": f"Bearer {token}"},
+            headers={"Authorization": f"Bearer {token}", "User-Agent": "Meiiie-MuLoCo/1.0"},
             method="DELETE",
         )
         with urllib.request.urlopen(req, timeout=30):
