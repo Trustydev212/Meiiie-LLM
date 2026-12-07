@@ -92,3 +92,44 @@ def test_triton_canon4_cpu_fallback_and_inplace_weight_sync() -> None:
     assert copied > 0
     assert m.embed.weight.data_ptr() == old_ptr
     assert torch.allclose(m.embed.weight, torch.full_like(m.embed.weight, 0.25))
+
+
+def test_muloco_http_hub_auth_put_get(tmp_path) -> None:
+    import urllib.error
+    import urllib.request
+
+    from meiiie.run_muloco_worker import start_muloco_http_hub
+
+    work = tmp_path / "work"
+    deltas = work / "deltas"
+    work.mkdir()
+    deltas.mkdir()
+    (work / "round_0002_global.pt").write_bytes(b"GLOBAL_WEIGHTS_BYTES")
+
+    srv = start_muloco_http_hub(work, deltas, port=0, token="secret-tok-123")
+    port = srv.server_address[1]
+    base = f"http://127.0.0.1:{port}"
+    try:
+        # Unauthorized must be rejected with 403
+        try:
+            urllib.request.urlopen(f"{base}/list", timeout=5)
+            raise AssertionError("Expected 403 for unauthorized request")
+        except urllib.error.HTTPError as e:
+            assert e.code == 403
+
+        hdr = {"Authorization": "Bearer secret-tok-123"}
+        req_get = urllib.request.Request(f"{base}/file/round_0002_global.pt", headers=hdr)
+        with urllib.request.urlopen(req_get, timeout=5) as r:
+            assert r.read() == b"GLOBAL_WEIGHTS_BYTES"
+
+        req_put = urllib.request.Request(
+            f"{base}/delta/round_0002_delta_w0.pt",
+            data=b"DELTA_W0_BYTES",
+            headers={**hdr, "Content-Length": str(len(b"DELTA_W0_BYTES"))},
+            method="PUT",
+        )
+        with urllib.request.urlopen(req_put, timeout=5) as r:
+            assert r.status == 200
+        assert (deltas / "round_0002_delta_w0.pt").read_bytes() == b"DELTA_W0_BYTES"
+    finally:
+        srv.shutdown()

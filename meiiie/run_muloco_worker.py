@@ -20,12 +20,14 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import pathlib
 import re
 import shutil
 import subprocess
+import threading
 import time
 from typing import Any
 
@@ -67,6 +69,157 @@ def _rclone_ls(rclone_bin: str, rclone_conf: str, remote_dir: str) -> list[str]:
     if proc.returncode != 0:
         return []
     return [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+
+
+_SAFE_FILE_RE = re.compile(r"^[A-Za-z0-9_.-]+\.(?:pt|jsonl)$")
+
+
+def start_muloco_http_hub(
+    work_dir: pathlib.Path,
+    delta_dir: pathlib.Path,
+    port: int,
+    token: str,
+) -> ThreadingHTTPServer:
+    """Start authenticated streaming HTTP file hub on coordinator (eliminates Drive 403 rate limits)."""
+    auth_header = f"Bearer {token}" if token else ""
+
+    class _HubHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, fmt: str, *a: Any) -> None:
+            return
+
+        def _check_auth(self) -> bool:
+            if not auth_header:
+                return True
+            if self.headers.get("Authorization", "") != auth_header:
+                self.send_response(403)
+                self.send_header("Content-Length", "9")
+                self.end_headers()
+                self.wfile.write(b"Forbidden")
+                return False
+            return True
+
+        def do_GET(self) -> None:
+            if not self._check_auth():
+                return
+            if self.path == "/list":
+                names = sorted(
+                    {p.name for p in work_dir.glob("round_*_global.pt")}
+                    | {p.name for p in delta_dir.glob("round_*_delta_*.pt")}
+                )
+                body = json.dumps({"files": names}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if self.path.startswith("/file/"):
+                fname = self.path[len("/file/") :]
+                if not _SAFE_FILE_RE.fullmatch(fname):
+                    self.send_response(400)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                target = work_dir / fname
+                if not target.exists():
+                    target = delta_dir / fname
+                if not target.exists():
+                    self.send_response(404)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                size = target.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(size))
+                self.end_headers()
+                with target.open("rb") as f:
+                    while True:
+                        chunk = f.read(4 * 1024 * 1024)
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                return
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def do_PUT(self) -> None:
+            if not self._check_auth():
+                return
+            if not self.path.startswith("/delta/"):
+                self.send_response(404)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            fname = self.path[len("/delta/") :]
+            if not _SAFE_FILE_RE.fullmatch(fname):
+                self.send_response(400)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            tmp_p = delta_dir / f".{fname}.tmp.{threading.get_ident()}"
+            dst_p = delta_dir / fname
+            rem = length
+            with tmp_p.open("wb") as f:
+                while rem > 0:
+                    chunk = self.rfile.read(min(4 * 1024 * 1024, rem))
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    rem -= len(chunk)
+            if rem != 0:
+                tmp_p.unlink(missing_ok=True)
+                self.send_response(400)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            os.replace(tmp_p, dst_p)
+            body = b"OK"
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = ThreadingHTTPServer(("127.0.0.1", port), _HubHandler)
+    th = threading.Thread(target=srv.serve_forever, daemon=True)
+    th.start()
+    return srv
+
+
+def _hub_list(hub_url: str, token: str) -> list[str]:
+    cmd = ["curl", "-fsS", "--max-time", "20"]
+    if token:
+        cmd += ["-H", f"Authorization: Bearer {token}"]
+    cmd.append(f"{hub_url.rstrip('/')}/list")
+    proc = _run(cmd, check=False)
+    if proc.returncode != 0:
+        return []
+    try:
+        return list(json.loads(proc.stdout).get("files", []))
+    except Exception:
+        return []
+
+
+def _hub_download(hub_url: str, token: str, fname: str, dst: pathlib.Path) -> None:
+    tmp = dst.with_name(f".{dst.name}.dl")
+    cmd = ["curl", "-fsSL", "--retry", "5", "--retry-delay", "3", "-o", str(tmp)]
+    if token:
+        cmd += ["-H", f"Authorization: Bearer {token}"]
+    cmd.append(f"{hub_url.rstrip('/')}/file/{fname}")
+    _run(cmd, check=True)
+    os.replace(tmp, dst)
+
+
+def _hub_upload_delta(hub_url: str, token: str, src: pathlib.Path, fname: str) -> None:
+    cmd = ["curl", "-fsS", "--retry", "5", "--retry-delay", "3", "-T", str(src)]
+    if token:
+        cmd += ["-H", f"Authorization: Bearer {token}"]
+    cmd.append(f"{hub_url.rstrip('/')}/delta/{fname}")
+    _run(cmd, check=True)
 
 
 def find_latest_global_round(files: list[str]) -> int | None:
@@ -388,16 +541,27 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
 
     t_start = time.perf_counter()
     max_wall_sec = args.max_wall_hours * 3600.0 if args.max_wall_hours > 0 else float("inf")
+    use_coord_hub = bool(args.is_coordinator and args.hub_port > 0)
+    use_peer_hub = bool((not args.is_coordinator) and args.hub_url)
+    hub_server: ThreadingHTTPServer | None = None
+    if use_coord_hub:
+        hub_server = start_muloco_http_hub(work_dir, delta_dir, args.hub_port, args.hub_token)
+        print(f"[muloco-coord] Embedded HTTP MuLoCo Hub listening on 127.0.0.1:{args.hub_port}", flush=True)
 
     if args.is_coordinator and args.seed_ckpt:
-        existing = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+        existing = (
+            [p.name for p in work_dir.glob("round_*_global.pt")]
+            if use_coord_hub
+            else _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+        )
         if find_latest_global_round(existing) is None:
             seed_p = pathlib.Path(args.seed_ckpt)
             r0_local = work_dir / "round_0000_global.pt"
             if seed_p != r0_local:
                 shutil.copy2(seed_p, r0_local)
-            print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> {remote_muloco}", flush=True)
-            _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(r0_local), f"{remote_muloco}/round_0000_global.pt"])
+            if not use_coord_hub:
+                print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> {remote_muloco}", flush=True)
+                _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(r0_local), f"{remote_muloco}/round_0000_global.pt"))
 
     rt: dict[str, Any] | None = None
     async_mirror_proc: subprocess.Popen | None = None
@@ -415,7 +579,12 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         # 1. Discover / pull compact ~2.0 GB BF16 global checkpoint for this round
         wait_start = time.perf_counter()
         while True:
-            files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+            if use_coord_hub:
+                files = [p.name for p in work_dir.glob("round_*_global.pt")]
+            elif use_peer_hub:
+                files = _hub_list(args.hub_url, args.hub_token)
+            else:
+                files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
             latest_r = find_latest_global_round(files)
             if cur_round < 0:
                 if latest_r is not None:
@@ -427,14 +596,23 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     cur_round = latest_r
                 break
             if (time.perf_counter() - wait_start) > 3600:
-                raise TimeoutError(f"Timed out waiting for round_{cur_round:04d}_global.pt on {remote_muloco}")
-            time.sleep(10)
+                raise TimeoutError(f"Timed out waiting for round_{cur_round:04d}_global.pt")
+            time.sleep(5 if (use_coord_hub or use_peer_hub) else 10)
 
         global_name = f"round_{cur_round:04d}_global.pt"
         global_local = work_dir / global_name
         if not global_local.exists():
-            print(f"[muloco-{args.worker_id}] Pulling {global_name} from Drive...", flush=True)
-            _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{global_name}", str(global_local)])
+            t_dl = time.perf_counter()
+            if use_peer_hub:
+                print(f"[muloco-{args.worker_id}] Pulling {global_name} from Coordinator HTTP Hub...", flush=True)
+                _hub_download(args.hub_url, args.hub_token, global_name, global_local)
+            else:
+                print(f"[muloco-{args.worker_id}] Pulling {global_name} from Drive...", flush=True)
+                _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{global_name}", str(global_local)])
+            print(
+                f"[muloco-{args.worker_id}] Pulled {global_name} ({global_local.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_dl:.1f}s",
+                flush=True,
+            )
 
         # 2. Initialize compiled runtime ONCE on first round; thereafter copy global weights IN-PLACE (0 recompile!)
         if rt is None:
@@ -475,7 +653,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             flush=True,
         )
 
-        # 4. Compute compact BF16 delta IN MEMORY (~1.98 GB) and push directly to Drive
+        # 4. Compute compact BF16 delta IN MEMORY (~1.98 GB) and push via HTTP Hub or Drive
         t_sync = time.perf_counter()
         worker_sd_cpu = {k: v.detach().cpu() for k, v in rt["raw_model"].state_dict().items()}
         my_delta = compute_weight_delta(base_sd, worker_sd_cpu)
@@ -487,19 +665,29 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             f"[muloco-{args.worker_id}] Saved BF16 delta {my_delta_path.name} ({my_delta_path.stat().st_size/1e6:.1f} MB)",
             flush=True,
         )
-        _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(my_delta_path), f"{remote_muloco}/{my_delta_path.name}"))
-        print(
-            f"[muloco-{args.worker_id}] Uploaded {my_delta_path.name} in {time.perf_counter()-t_sync:.1f}s",
-            flush=True,
-        )
+        if use_peer_hub:
+            _hub_upload_delta(args.hub_url, args.hub_token, my_delta_path, my_delta_path.name)
+            print(
+                f"[muloco-{args.worker_id}] Pushed {my_delta_path.name} to HTTP Hub in {time.perf_counter()-t_sync:.1f}s",
+                flush=True,
+            )
+        elif not use_coord_hub:
+            _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(my_delta_path), f"{remote_muloco}/{my_delta_path.name}"))
+            print(
+                f"[muloco-{args.worker_id}] Uploaded {my_delta_path.name} in {time.perf_counter()-t_sync:.1f}s",
+                flush=True,
+            )
 
-        # 5. Coordinator merges deltas IN-PROCESS, runs fast held-out eval_ce on live model, uploads compact next global
+        # 5. Coordinator merges deltas IN-PROCESS, runs fast held-out eval_ce on live model, publishes next global
         next_round = cur_round + 1
         if args.is_coordinator:
             q_start = time.perf_counter()
             prefix = f"{round_tag}_delta_"
             while True:
-                files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+                if use_coord_hub:
+                    files = [p.name for p in delta_dir.glob(f"{prefix}*.pt")]
+                else:
+                    files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
                 found_deltas = sorted(f for f in files if f.startswith(prefix) and f.endswith(".pt"))
                 if len(found_deltas) >= args.expected_workers:
                     print(
@@ -513,7 +701,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                         flush=True,
                     )
                     break
-                time.sleep(10)
+                time.sleep(3 if use_coord_hub else 10)
 
             # Pull only missing peer deltas (skip re-downloading coordinator's own local delta)
             deltas: list[dict[str, torch.Tensor]] = []
@@ -553,13 +741,18 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             _atomic_torch_save(merged_payload, next_global)
             del next_sd, merged_payload
 
-            # Upload next_global to remote_muloco FIRST so peer workers unblock immediately!
-            t_up = time.perf_counter()
-            _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(next_global), f"{remote_muloco}/{next_global.name}"))
-            print(
-                f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_up:.1f}s",
-                flush=True,
-            )
+            if not use_coord_hub:
+                t_up = time.perf_counter()
+                _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(next_global), f"{remote_muloco}/{next_global.name}"))
+                print(
+                    f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_up:.1f}s",
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[muloco-coord] Published {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) on HTTP Hub immediately!",
+                    flush=True,
+                )
 
             # Evaluate held-out CE directly on live raw_model (zero extra VRAM allocation!)
             eval_ce: float | None = None
@@ -584,15 +777,30 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             with metrics_path.open("a", encoding="utf-8") as mf:
                 mf.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-            # Server-side Drive->Drive copy (0 bytes upload, ~0.5s!) for checkpoints/latest.pt + async metrics push
+            # Non-blocking Drive durability mirror (never stalls GPU training even if Drive rate-limits!)
             if remote_ckpt:
                 if async_mirror_proc is not None and async_mirror_proc.poll() is None:
-                    async_mirror_proc.wait()
-                cmd_str = (
-                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{remote_muloco}/{next_global.name}" "{remote_ckpt}/latest.pt" '
-                    f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl"'
-                )
-                async_mirror_proc = subprocess.Popen(["/bin/sh", "-c", cmd_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    # Don't block next round if previous Drive backup is still retrying
+                    pass
+                elif use_coord_hub:
+                    stage = work_dir / ".async_drive_latest.pt"
+                    stage.unlink(missing_ok=True)
+                    try:
+                        os.link(next_global, stage)
+                    except OSError:
+                        shutil.copy2(next_global, stage)
+                    cmd_str = (
+                        f'"{rclone_bin}" --config "{args.rclone_conf}" copyto --drive-chunk-size 32M --low-level-retries 20 "{stage}" "{remote_ckpt}/latest.pt" '
+                        f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl" '
+                        f'; rm -f "{stage}"'
+                    )
+                    async_mirror_proc = subprocess.Popen(["/bin/sh", "-c", cmd_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    cmd_str = (
+                        f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{remote_muloco}/{next_global.name}" "{remote_ckpt}/latest.pt" '
+                        f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl"'
+                    )
+                    async_mirror_proc = subprocess.Popen(["/bin/sh", "-c", cmd_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
             # Prune old local checkpoints to save SSD
             for old in sorted(work_dir.glob("round_*_global.pt"))[:-2]:
@@ -620,11 +828,18 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         print(f"[muloco-{args.worker_id}] Saved graceful exit state -> {local_latest}", flush=True)
 
 
+    if hub_server is not None:
+        hub_server.shutdown()
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Persistent In-Process Multi-Colab MuLoCo Worker/Coordinator")
     p.add_argument("--worker-id", required=True, help="Unique ID (e.g. w0, w1, w2)")
     p.add_argument("--worker-rank", type=int, required=True, help="0, 1, 2, 3... for disjoint data slicing")
     p.add_argument("--is-coordinator", action="store_true", default=False)
+    p.add_argument("--hub-port", type=int, default=0, help="Coordinator embedded HTTP Hub port (e.g. 18999) for 20s direct sync bypassing Drive rate limits.")
+    p.add_argument("--hub-url", default="", help="Peer worker Coordinator HTTP Hub URL (e.g. https://xxxx.trycloudflare.com).")
+    p.add_argument("--hub-token", default="", help="Bearer auth token for Coordinator HTTP Hub.")
     p.add_argument("--expected-workers", type=int, default=2)
     p.add_argument("--quorum-wait-sec", type=int, default=480)
     p.add_argument("--seed-ckpt", default="", help="Optional local checkpoint to seed round_0000_global.pt")
