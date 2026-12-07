@@ -106,6 +106,7 @@ def main() -> None:
     p.add_argument("--rclone-conf", default="/root/.config/rclone/rclone.conf")
     p.add_argument("--outer-lr", type=float, default=0.7)
     p.add_argument("--outer-momentum", type=float, default=0.7)
+    p.add_argument("--local-steps", type=int, default=0, help="Local steps H per worker so merged global step advances by len(deltas)*H.")
     p.add_argument("--outer-state", default="", help="Path to persistent outer momentum buffer .pt")
     p.add_argument("--output-ckpt", default="", help="Output merged global checkpoint .pt (merge-round)")
     args = p.parse_args()
@@ -151,6 +152,8 @@ def main() -> None:
     out_ckpt = pathlib.Path(args.output_ckpt or (delta_dir / f"{round_tag}_global.pt"))
     merged_payload = dict(base_obj)
     merged_payload["model"] = next_sd
+    if args.local_steps > 0 and "step" in merged_payload:
+        merged_payload["step"] = int(merged_payload["step"]) + len(deltas) * int(args.local_steps)
     merged_payload["muloco_round"] = args.round
     merged_payload["muloco_workers"] = [df.stem for df in delta_files]
     torch.save(merged_payload, out_ckpt)

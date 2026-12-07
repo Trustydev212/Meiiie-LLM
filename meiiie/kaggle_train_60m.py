@@ -142,6 +142,9 @@ def main() -> None:
     parser.add_argument("--tokenizer", default=None)
     parser.add_argument("--output-dir", default="runs/meiiie_60m_v2")
     parser.add_argument("--resume", default=None)
+    parser.add_argument("--override-weights", default="", help="Optional global checkpoint path whose model weights override --resume weights (for MuLoCo outer sync).")
+    parser.add_argument("--force-train-cursor", type=int, default=-1, help="Optional explicit train_cursor override (>=0) for disjoint MuLoCo worker data sharding.")
+    parser.add_argument("--stop-after-steps", type=int, default=0, help="Optional local step budget (>0) to save checkpoint cleanly and exit (for MuLoCo inner rounds).")
     parser.add_argument("--init-from-weights", default=None, help="Initialize model weights only (fresh optimizer/schedule/cursors) for continued pretraining / mid-training.")
     parser.add_argument("--expand-engram-buckets", type=int, default=0,
                         help="Tile the input Engram table to this multiple of its bucket count (weights-only initialization).")
@@ -270,6 +273,19 @@ def main() -> None:
                 f"Initialized weights-only from {args.init_from_weights} (src_step={src_step}) with fresh optimizer, WSD schedule, and data cursors.",
                 flush=True,
             )
+
+    if args.override_weights:
+        ov_ckpt = torch.load(args.override_weights, map_location="cpu", weights_only=False)
+        ov_sd = ov_ckpt["model"] if isinstance(ov_ckpt, dict) and "model" in ov_ckpt else ov_ckpt
+        raw_model.load_state_dict(ov_sd)
+        if is_master:
+            print(f"[muloco] Overrode model weights from {args.override_weights}", flush=True)
+        del ov_ckpt, ov_sd
+
+    if args.force_train_cursor >= 0:
+        train_cursor = int(args.force_train_cursor)
+        if is_master:
+            print(f"[muloco] Forced disjoint train_cursor={train_cursor:,}", flush=True)
 
     if args.fp8 != "none" and device.type == "cuda":
         from torchao.float8 import Float8LinearConfig, convert_to_float8_training
@@ -535,14 +551,16 @@ def main() -> None:
             hit_wall = dt >= max_wall_sec
 
         reached_end = last_completed_step == args.max_steps
+        hit_local_budget = bool(args.stop_after_steps > 0 and (last_completed_step - start_step) >= args.stop_after_steps)
+        should_stop_early = hit_wall or hit_local_budget
 
-        # On wall limit, step interval, or time interval, SAVE FIRST so eval cannot jeopardize checkpoint persistence
+        # On wall limit, local MuLoCo budget, step interval, or time interval, SAVE FIRST so eval cannot jeopardize checkpoint persistence
         time_due = bool(
             args.save_interval_minutes > 0.0
             and (time.perf_counter() - last_save_t) >= (args.save_interval_minutes * 60.0)
         )
-        if is_master and (last_completed_step % args.save_interval == 0 or time_due or reached_end or hit_wall):
-            _save_full_checkpoint(last_completed_step, completed=reached_end, blocking_sync=bool(reached_end or hit_wall))
+        if is_master and (last_completed_step % args.save_interval == 0 or time_due or reached_end or should_stop_early):
+            _save_full_checkpoint(last_completed_step, completed=reached_end, blocking_sync=bool(reached_end or should_stop_early))
             last_save_t = time.perf_counter()
 
         if is_master and (last_completed_step % args.eval_interval == 0 or reached_end or hit_wall):
@@ -603,10 +621,11 @@ def main() -> None:
                     out_dir / "base_done.json",
                 )
 
-        if hit_wall:
+        if should_stop_early:
             if is_master:
+                reason = f"stop_after_steps={args.stop_after_steps}" if hit_local_budget else f"{args.max_wall_hours}h safety limit"
                 print(
-                    f"[wall-limit] Reached {args.max_wall_hours}h safety limit at step {last_completed_step}/{args.max_steps}. Exiting cleanly for resume.",
+                    f"[stop-clean] Reached {reason} at step {last_completed_step}/{args.max_steps}. Exiting cleanly.",
                     flush=True,
                 )
             break
