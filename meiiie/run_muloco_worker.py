@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -30,6 +31,7 @@ import subprocess
 import threading
 import time
 from typing import Any
+import urllib.request
 
 import torch
 
@@ -220,6 +222,77 @@ def _hub_upload_delta(hub_url: str, token: str, src: pathlib.Path, fname: str) -
         cmd += ["-H", f"Authorization: Bearer {token}"]
     cmd.append(f"{hub_url.rstrip('/')}/delta/{fname}")
     _run(cmd, check=True)
+
+
+def _r2_req_json(method: str, url: str, token: str, body: bytes | None = None) -> dict[str, Any]:
+    hdr = {"Authorization": f"Bearer {token}"}
+    if body is not None:
+        hdr["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=hdr, method=method)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def r2_upload_multipart(
+    r2_url: str,
+    token: str,
+    src: pathlib.Path,
+    key: str,
+    *,
+    part_mb: int = 50,
+    workers: int = 4,
+) -> None:
+    """Fast parallel multipart upload to Cloudflare R2 Worker (50 MB parts, ~100-200 MB/s, 0 rate limits)."""
+    base = r2_url.rstrip("/")
+    size = src.stat().st_size
+    if size <= 20 * 1024 * 1024:
+        cmd = ["curl", "-fsS", "--retry", "5", "--retry-delay", "2", "-X", "PUT", "-H", f"Authorization: Bearer {token}", "--data-binary", f"@{src}", f"{base}/file/{key}"]
+        _run(cmd, check=True)
+        return
+    init = _r2_req_json("POST", f"{base}/mpu/{key}", token)
+    upload_id = init["uploadId"]
+    part_bytes = part_mb * 1024 * 1024
+    num_parts = (size + part_bytes - 1) // part_bytes
+
+    def _upload_one(part_num: int) -> dict[str, Any]:
+        offset = (part_num - 1) * part_bytes
+        length = min(part_bytes, size - offset)
+        for attempt in range(5):
+            try:
+                with src.open("rb") as f:
+                    f.seek(offset)
+                    chunk = f.read(length)
+                req = urllib.request.Request(
+                    f"{base}/mpu/{key}/{upload_id}/{part_num}",
+                    data=chunk,
+                    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream"},
+                    method="PUT",
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except Exception:
+                if attempt == 4:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        raise RuntimeError("unreachable")
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        parts = list(ex.map(_upload_one, range(1, num_parts + 1)))
+    parts.sort(key=lambda p: int(p["partNumber"]))
+    _r2_req_json("POST", f"{base}/mpu/{key}/{upload_id}/complete", token, json.dumps({"parts": parts}).encode("utf-8"))
+
+
+def r2_delete_key(r2_url: str, token: str, key: str) -> None:
+    try:
+        req = urllib.request.Request(
+            f"{r2_url.rstrip('/')}/file/{key}",
+            headers={"Authorization": f"Bearer {token}"},
+            method="DELETE",
+        )
+        with urllib.request.urlopen(req, timeout=30):
+            pass
+    except Exception:
+        pass
 
 
 def find_latest_global_round(files: list[str]) -> int | None:
@@ -541,25 +614,35 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
 
     t_start = time.perf_counter()
     max_wall_sec = args.max_wall_hours * 3600.0 if args.max_wall_hours > 0 else float("inf")
-    use_coord_hub = bool(args.is_coordinator and args.hub_port > 0)
-    use_peer_hub = bool((not args.is_coordinator) and args.hub_url)
+    use_r2 = bool(args.r2_url)
+    use_coord_hub = bool((not use_r2) and args.is_coordinator and args.hub_port > 0)
+    use_peer_hub = bool((not use_r2) and (not args.is_coordinator) and args.hub_url)
     hub_server: ThreadingHTTPServer | None = None
     if use_coord_hub:
         hub_server = start_muloco_http_hub(work_dir, delta_dir, args.hub_port, args.hub_token)
         print(f"[muloco-coord] Embedded HTTP MuLoCo Hub listening on 127.0.0.1:{args.hub_port}", flush=True)
+    elif use_r2:
+        print(f"[muloco-{args.worker_id}] Using Cloudflare R2 Edge Transport ({args.r2_url})", flush=True)
 
     if args.is_coordinator and args.seed_ckpt:
         existing = (
-            [p.name for p in work_dir.glob("round_*_global.pt")]
-            if use_coord_hub
-            else _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+            _hub_list(args.r2_url, args.r2_token)
+            if use_r2
+            else (
+                [p.name for p in work_dir.glob("round_*_global.pt")]
+                if use_coord_hub
+                else _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+            )
         )
         if find_latest_global_round(existing) is None:
             seed_p = pathlib.Path(args.seed_ckpt)
             r0_local = work_dir / "round_0000_global.pt"
             if seed_p != r0_local:
                 shutil.copy2(seed_p, r0_local)
-            if not use_coord_hub:
+            if use_r2:
+                print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> R2", flush=True)
+                r2_upload_multipart(args.r2_url, args.r2_token, r0_local, "round_0000_global.pt")
+            elif not use_coord_hub:
                 print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> {remote_muloco}", flush=True)
                 _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(r0_local), f"{remote_muloco}/round_0000_global.pt"))
 
@@ -579,7 +662,9 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         # 1. Discover / pull compact ~2.0 GB BF16 global checkpoint for this round
         wait_start = time.perf_counter()
         while True:
-            if use_coord_hub:
+            if use_r2:
+                files = _hub_list(args.r2_url, args.r2_token)
+            elif use_coord_hub:
                 files = [p.name for p in work_dir.glob("round_*_global.pt")]
             elif use_peer_hub:
                 files = _hub_list(args.hub_url, args.hub_token)
@@ -597,13 +682,16 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 break
             if (time.perf_counter() - wait_start) > 3600:
                 raise TimeoutError(f"Timed out waiting for round_{cur_round:04d}_global.pt")
-            time.sleep(5 if (use_coord_hub or use_peer_hub) else 10)
+            time.sleep(5 if (use_r2 or use_coord_hub or use_peer_hub) else 10)
 
         global_name = f"round_{cur_round:04d}_global.pt"
         global_local = work_dir / global_name
         if not global_local.exists():
             t_dl = time.perf_counter()
-            if use_peer_hub:
+            if use_r2:
+                print(f"[muloco-{args.worker_id}] Pulling {global_name} from Cloudflare R2...", flush=True)
+                _hub_download(args.r2_url, args.r2_token, global_name, global_local)
+            elif use_peer_hub:
                 print(f"[muloco-{args.worker_id}] Pulling {global_name} from Coordinator HTTP Hub...", flush=True)
                 _hub_download(args.hub_url, args.hub_token, global_name, global_local)
             else:
@@ -665,7 +753,14 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             f"[muloco-{args.worker_id}] Saved BF16 delta {my_delta_path.name} ({my_delta_path.stat().st_size/1e6:.1f} MB)",
             flush=True,
         )
-        if use_peer_hub:
+        if use_r2:
+            if not args.is_coordinator:
+                r2_upload_multipart(args.r2_url, args.r2_token, my_delta_path, my_delta_path.name)
+                print(
+                    f"[muloco-{args.worker_id}] Pushed {my_delta_path.name} to Cloudflare R2 in {time.perf_counter()-t_sync:.1f}s",
+                    flush=True,
+                )
+        elif use_peer_hub:
             _hub_upload_delta(args.hub_url, args.hub_token, my_delta_path, my_delta_path.name)
             print(
                 f"[muloco-{args.worker_id}] Pushed {my_delta_path.name} to HTTP Hub in {time.perf_counter()-t_sync:.1f}s",
@@ -684,7 +779,9 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             q_start = time.perf_counter()
             prefix = f"{round_tag}_delta_"
             while True:
-                if use_coord_hub:
+                if use_r2:
+                    files = sorted(set(_hub_list(args.r2_url, args.r2_token)) | {my_delta_path.name})
+                elif use_coord_hub:
                     files = [p.name for p in delta_dir.glob(f"{prefix}*.pt")]
                 else:
                     files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
@@ -701,7 +798,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                         flush=True,
                     )
                     break
-                time.sleep(3 if use_coord_hub else 10)
+                time.sleep(3 if (use_r2 or use_coord_hub) else 10)
 
             # Pull only missing peer deltas (skip re-downloading coordinator's own local delta)
             deltas: list[dict[str, torch.Tensor]] = []
@@ -711,7 +808,10 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     deltas.append(my_delta)
                     continue
                 if not lp.exists():
-                    _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{fname}", str(lp)])
+                    if use_r2:
+                        _hub_download(args.r2_url, args.r2_token, fname, lp)
+                    else:
+                        _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{fname}", str(lp)])
                 deltas.append(torch.load(lp, map_location="cpu", weights_only=False)["delta"])
 
             outer_buf_path = work_dir / "outer_momentum.pt"
@@ -741,7 +841,21 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             _atomic_torch_save(merged_payload, next_global)
             del next_sd, merged_payload
 
-            if not use_coord_hub:
+            if use_r2:
+                t_up = time.perf_counter()
+                r2_upload_multipart(args.r2_url, args.r2_token, next_global, next_global.name)
+                print(
+                    f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) -> Cloudflare R2 in {time.perf_counter()-t_up:.1f}s",
+                    flush=True,
+                )
+                # Keep R2 bucket inside 10 GB free tier: delete consumed peer deltas + old globals (>2 rounds old)
+                for fname in found_deltas:
+                    if fname != my_delta_path.name:
+                        r2_delete_key(args.r2_url, args.r2_token, fname)
+                r2_globals = sorted(f for f in _hub_list(args.r2_url, args.r2_token) if re.fullmatch(r"round_\d{4}_global\.pt", f))
+                for old_g in r2_globals[:-2]:
+                    r2_delete_key(args.r2_url, args.r2_token, old_g)
+            elif not use_coord_hub:
                 t_up = time.perf_counter()
                 _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(next_global), f"{remote_muloco}/{next_global.name}"))
                 print(
@@ -782,7 +896,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 if async_mirror_proc is not None and async_mirror_proc.poll() is None:
                     # Don't block next round if previous Drive backup is still retrying
                     pass
-                elif use_coord_hub:
+                elif use_r2 or use_coord_hub:
                     stage = work_dir / ".async_drive_latest.pt"
                     stage.unlink(missing_ok=True)
                     try:
@@ -837,7 +951,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--worker-id", required=True, help="Unique ID (e.g. w0, w1, w2)")
     p.add_argument("--worker-rank", type=int, required=True, help="0, 1, 2, 3... for disjoint data slicing")
     p.add_argument("--is-coordinator", action="store_true", default=False)
-    p.add_argument("--hub-port", type=int, default=0, help="Coordinator embedded HTTP Hub port (e.g. 18999) for 20s direct sync bypassing Drive rate limits.")
+    p.add_argument("--r2-url", default="", help="Cloudflare R2 Worker URL for ultra-fast parallel multipart sync (0 rate limits, 0 egress).")
+    p.add_argument("--r2-token", default="", help="Bearer auth token for Cloudflare R2 Worker.")
+    p.add_argument("--hub-port", type=int, default=0, help="Coordinator embedded HTTP Hub port (e.g. 18999) for direct sync.")
     p.add_argument("--hub-url", default="", help="Peer worker Coordinator HTTP Hub URL (e.g. https://xxxx.trycloudflare.com).")
     p.add_argument("--hub-token", default="", help="Bearer auth token for Coordinator HTTP Hub.")
     p.add_argument("--expected-workers", type=int, default=2)
