@@ -207,22 +207,77 @@ def _hub_list(hub_url: str, token: str) -> list[str]:
         return []
 
 
-def _hub_download(hub_url: str, token: str, fname: str, dst: pathlib.Path) -> None:
-    tmp = dst.with_name(f".{dst.name}.dl")
-    cmd = ["curl", "-fsSL", "--retry", "5", "--retry-delay", "3", "-o", str(tmp)]
+def _hub_download_cmd(hub_url: str, token: str, fname: str, tmp: pathlib.Path) -> list[str]:
+    cmd = [
+        "curl",
+        "-fsSL",
+        "--connect-timeout",
+        "20",
+        "--speed-time",
+        "30",
+        "--speed-limit",
+        "100000",
+        "--retry",
+        "5",
+        "--retry-delay",
+        "3",
+        "-o",
+        str(tmp),
+    ]
     if token:
         cmd += ["-H", f"Authorization: Bearer {token}"]
     cmd.append(f"{hub_url.rstrip('/')}/file/{fname}")
-    _run(cmd, check=True)
-    os.replace(tmp, dst)
+    return cmd
+
+
+def _hub_download(hub_url: str, token: str, fname: str, dst: pathlib.Path) -> None:
+    tmp = dst.with_name(f".{dst.name}.dl")
+    try:
+        _run(_hub_download_cmd(hub_url, token, fname, tmp), check=True)
+        os.replace(tmp, dst)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def _hub_upload_delta(hub_url: str, token: str, src: pathlib.Path, fname: str) -> None:
-    cmd = ["curl", "-fsS", "--retry", "5", "--retry-delay", "3", "-T", str(src)]
+    cmd = [
+        "curl",
+        "-fsS",
+        "--connect-timeout",
+        "20",
+        "--speed-time",
+        "30",
+        "--speed-limit",
+        "100000",
+        "--retry",
+        "5",
+        "--retry-delay",
+        "3",
+        "-T",
+        str(src),
+    ]
     if token:
         cmd += ["-H", f"Authorization: Bearer {token}"]
     cmd.append(f"{hub_url.rstrip('/')}/delta/{fname}")
     _run(cmd, check=True)
+
+
+def save_outer_momentum_state(path: pathlib.Path, round_idx: int, buf: dict[str, torch.Tensor]) -> None:
+    """Atomically save round-tagged Outer Nesterov momentum so crash retries are idempotent."""
+    _atomic_torch_save({"round": int(round_idx), "buf": buf}, path)
+
+
+def load_outer_momentum_state(path: pathlib.Path, current_round: int) -> dict[str, torch.Tensor] | None:
+    """Load Outer Nesterov momentum only if saved from an earlier round (prevents double-application on crash retry)."""
+    if not path.exists():
+        return None
+    obj = torch.load(path, map_location="cpu", weights_only=False)
+    if isinstance(obj, dict) and "round" in obj and "buf" in obj:
+        if int(obj["round"]) >= int(current_round):
+            return None
+        return obj["buf"]
+    return obj
 
 
 def _r2_req_json(method: str, url: str, token: str, body: bytes | None = None) -> dict[str, Any]:
@@ -859,7 +914,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         my_delta = compute_weight_delta(base_sd, worker_sd_fp32)
         round_tag = f"round_{cur_round:04d}"
         my_delta_path = delta_dir / f"{round_tag}_delta_{args.worker_id}.pt"
-        torch.save(
+        _atomic_torch_save(
             {
                 "round": cur_round,
                 "worker_id": args.worker_id,
@@ -956,7 +1011,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     torch.cuda.synchronize(device)
                 del deltas
             else:
-                outer_buf = torch.load(outer_buf_path, map_location="cpu", weights_only=False) if outer_buf_path.exists() else None
+                outer_buf = load_outer_momentum_state(outer_buf_path, current_round=cur_round)
                 next_sd_fp32, next_buf = apply_outer_nesterov_step(
                     base_sd,
                     deltas,
@@ -965,7 +1020,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     outer_momentum=args.outer_momentum,
                     delta_weights=[float(s) for s in delta_steps],
                 )
-                torch.save(next_buf, outer_buf_path)
+                save_outer_momentum_state(outer_buf_path, cur_round, next_buf)
                 load_weights_inplace(rt["raw_model"], next_sd_fp32)
                 if device.type == "cuda":
                     torch.cuda.synchronize(device)

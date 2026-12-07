@@ -36,11 +36,27 @@ def _make_grad_scaler(device: torch.device):
 
 
 def _make_adamw(model: torch.nn.Module, lr: float, weight_decay: float = 0.01) -> torch.optim.AdamW:
-    all_cuda = all(p.is_cuda for p in model.parameters())
+    decay_params: list[torch.nn.Parameter] = []
+    no_decay_params: list[torch.nn.Parameter] = []
+    seen: set[int] = set()
+    for name, p in model.named_parameters():
+        if not p.requires_grad or id(p) in seen:
+            continue
+        seen.add(id(p))
+        if p.ndim >= 2 and not name.startswith(("embed.", "lm_head.", "engram.table.")):
+            decay_params.append(p)
+        else:
+            no_decay_params.append(p)
+    groups = []
+    if decay_params:
+        groups.append({"params": decay_params, "lr": lr, "weight_decay": weight_decay})
+    if no_decay_params:
+        groups.append({"params": no_decay_params, "lr": lr, "weight_decay": 0.0})
+    all_cuda = all(p.is_cuda for g in groups for p in g["params"])
     try:
-        return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, betas=(0.9, 0.95), fused=all_cuda)
+        return torch.optim.AdamW(groups, betas=(0.9, 0.95), eps=1e-8, fused=all_cuda)
     except (RuntimeError, TypeError):
-        return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, betas=(0.9, 0.95))
+        return torch.optim.AdamW(groups, betas=(0.9, 0.95), eps=1e-8)
 
 
 def per_token_logp(
@@ -722,7 +738,11 @@ def run_grpo(
         if not math.isfinite(float(loss.item())):
             raise RuntimeError(f"Non-finite Dr.GRPO loss at step {step+1}: {loss.item()}")
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+        grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=False)
+        if not torch.isfinite(grad_norm):
+            opt.zero_grad(set_to_none=True)
+            skipped_zero_adv += 1
+            continue
         opt.step()
         if (step + 1) % max(1, steps // 8) == 0 or step == 0:
             print(
@@ -773,6 +793,7 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=48, help="Max rollout tokens per sample for Dr.GRPO-RSI.")
     parser.add_argument("--kl-coef", type=float, default=0.02, help="Response-token KL anchor weight for Dr.GRPO-RSI.")
     parser.add_argument("--use-naturalness-gate", action="store_true", help="Apply NIGHT-1 VN naturalness & anti-loop reward shaping strictly secondary to hard correctness.")
+    parser.add_argument("--checkpoint-blocks", action="store_true", help="Enable activation checkpointing on transformer blocks (for 1B+ GRPO/SFT VRAM safety).")
     parser.add_argument("--compile", action="store_true", help="Compile training forward with dynamic sequence lengths.")
     args = parser.parse_args()
 
@@ -784,6 +805,7 @@ def main() -> None:
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     cfg = MeiiieConfig(**ckpt["config"])
     model = MeiiieV2(cfg).to(device)
+    model.checkpoint_blocks = bool(args.checkpoint_blocks)
     model.load_state_dict(ckpt["model"])
     checkpoint_step = ckpt.get("step", 0)
     del ckpt
@@ -833,7 +855,10 @@ def main() -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     report["elapsed_sec"] = round(time.perf_counter() - t0, 2)
-    torch.save({"step": checkpoint_step, "stage": args.stage, "model": model.state_dict(), "config": cfg.to_dict()}, out_dir / f"meiiie_{args.stage}.pt")
+    target_ckpt = out_dir / f"meiiie_{args.stage}.pt"
+    tmp_ckpt = target_ckpt.with_name(target_ckpt.name + ".tmp")
+    torch.save({"step": checkpoint_step, "stage": args.stage, "model": model.state_dict(), "config": cfg.to_dict()}, tmp_ckpt)
+    tmp_ckpt.replace(target_ckpt)
     (out_dir / f"{args.stage}_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
 

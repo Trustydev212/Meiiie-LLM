@@ -451,16 +451,28 @@ def extract_final_number(text: str) -> float | None:
         return None
     cleaned = re.sub(r"<nghi>.*?</nghi>", "", text, flags=re.DOTALL | re.IGNORECASE).strip()
     target = cleaned or text
-    # Prefer explicit answer marker if present
-    marker = re.search(
-        r"(?:đáp án|đáp số|kết quả|trả lời|x\s*=|lãi|diện tích|phải trả|đầy bể|tuổi|tổng)[^\n]{0,40}?("
-        + _NUM_TOKEN_RE.pattern
-        + r")",
-        target,
-        flags=re.IGNORECASE,
+    # Prefer the LAST explicit conclusion marker so problem restatements at the start never shadow the final answer.
+    explicit_matches = list(
+        re.finditer(
+            r"(?:đáp án|đáp số|kết quả|chốt|trả lời)[^\n]{0,40}?(" + _NUM_TOKEN_RE.pattern + r")",
+            target,
+            flags=re.IGNORECASE,
+        )
     )
-    if marker:
-        val = _parse_vn_number(marker.group(1))
+    for m in reversed(explicit_matches):
+        val = _parse_vn_number(m.group(1))
+        if val is not None:
+            return val
+    # Otherwise check the LAST domain conclusion phrase (e.g. "phải trả 576", "con 11 tuổi").
+    domain_matches = list(
+        re.finditer(
+            r"(?:x\s*=|lãi|diện tích|phải trả|đầy bể|tuổi|tổng)[^\n]{0,40}?(" + _NUM_TOKEN_RE.pattern + r")",
+            target,
+            flags=re.IGNORECASE,
+        )
+    )
+    for m in reversed(domain_matches):
+        val = _parse_vn_number(m.group(1))
         if val is not None:
             return val
     nums = _NUM_TOKEN_RE.findall(target)
@@ -511,12 +523,17 @@ def grade_code_item(item: CodeItem, response: str, timeout_sec: float = 4.0) -> 
     if not has_fn:
         return {"item_id": item.item_id, "ast_ok": True, "passed": False, "error": f"missing_func:{item.func_name}"}
 
-    # Block obviously dangerous imports/calls before executing in isolated subprocess
+    # Block obviously dangerous imports and dynamic execution calls before running in isolated subprocess
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             mods = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
             if any(m.split(".")[0] in {"os", "sys", "subprocess", "shutil", "socket", "pathlib", "urllib"} for m in mods):
                 return {"item_id": item.item_id, "ast_ok": True, "passed": False, "error": "disallowed_import"}
+        elif isinstance(node, ast.Call):
+            fn = node.func
+            name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else "")
+            if name in {"__import__", "eval", "exec", "open", "compile"}:
+                return {"item_id": item.item_id, "ast_ok": True, "passed": False, "error": "disallowed_call"}
 
     harness = f"{code}\n\n{item.test_code}\nprint('PASS_OK')\n"
     with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as tf:
@@ -639,9 +656,58 @@ def _run_vllm_inference(model_id: str, prompts: list[dict[str, str]], max_tokens
     return {row["item_id"]: o.outputs[0].text.strip() for row, o in zip(prompts, outs)}
 
 
+def _run_meiiie_inference(
+    ckpt_path: str,
+    tokenizer_path: str,
+    prompts: list[dict[str, str]],
+    max_tokens: int,
+) -> dict[str, str]:
+    import torch
+    from tokenizers import Tokenizer
+
+    from meiiie.chat_format import decode_assistant_reply, format_messages_prompt, get_stop_token_ids
+    from meiiie.config import MeiiieConfig
+    from meiiie.model import MeiiieV2
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    cfg = MeiiieConfig(**ckpt["config"])
+    dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+    model = MeiiieV2(cfg).to(device=device, dtype=dtype)
+    model.load_state_dict(ckpt["model"])
+    model.eval()
+    del ckpt
+
+    tok = Tokenizer.from_file(tokenizer_path)
+    eos_id = tok.token_to_id("<eos>") or 3
+    stop_ids = get_stop_token_ids(tok)
+    out: dict[str, str] = {}
+    for row in prompts:
+        prompt_text = format_messages_prompt([{"role": "user", "content": row["prompt"]}], add_generation_prompt=True)
+        ids = tok.encode(prompt_text, add_special_tokens=False).ids
+        x = torch.tensor([ids], dtype=torch.long, device=device)
+        budget = min(max_tokens, max(16, cfg.max_seq_len - len(ids) - 1))
+        with torch.no_grad():
+            gen = model.generate(
+                x,
+                max_new_tokens=budget,
+                temperature=0.2,
+                top_p=0.9,
+                repetition_penalty=1.08,
+                eos_token_id=eos_id,
+                stop_token_ids=stop_ids,
+                use_cache=True,
+            )
+        new_ids = gen[0, len(ids) :].tolist()
+        out[row["item_id"]] = decode_assistant_reply(tok, new_ids).strip()
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="4-Axis Vietnamese Benchmark (Meiiie-1B v4 vs Qwen3.5-4B)")
     p.add_argument("--predictions-jsonl", default="", help="Score offline predictions JSONL ({item_id, response})")
+    p.add_argument("--meiiie-ckpt", default="", help="Evaluate a native Meiiie .pt checkpoint directly")
+    p.add_argument("--tokenizer", default="", help="Tokenizer JSON path required with --meiiie-ckpt")
     p.add_argument("--vllm-model", default="", help="Run live vLLM model evaluation (e.g. Qwen/Qwen3.5-4B)")
     p.add_argument("--dump-prompts", default="", help="Export all 28 benchmark prompts to JSONL")
     p.add_argument("--output-json", default="", help="Write full evaluation report JSON")
@@ -664,13 +730,17 @@ def main() -> None:
                 continue
             obj = json.loads(line)
             preds[obj["item_id"]] = obj.get("response", "")
+    elif args.meiiie_ckpt:
+        if not args.tokenizer:
+            p.error("--tokenizer is required with --meiiie-ckpt")
+        preds = _run_meiiie_inference(args.meiiie_ckpt, args.tokenizer, prompts, args.max_tokens)
     elif args.vllm_model:
         preds = _run_vllm_inference(args.vllm_model, prompts, args.max_tokens, args.gpu_util)
     else:
-        p.error("Provide --predictions-jsonl, --vllm-model, or --dump-prompts")
+        p.error("Provide --predictions-jsonl, --meiiie-ckpt, --vllm-model, or --dump-prompts")
 
     report = score_predictions(preds)
-    report["model"] = args.vllm_model or args.predictions_jsonl
+    report["model"] = args.meiiie_ckpt or args.vllm_model or args.predictions_jsonl
     if args.output_json:
         out_j = pathlib.Path(args.output_json)
         out_j.parent.mkdir(parents=True, exist_ok=True)
