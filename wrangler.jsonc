@@ -12,9 +12,6 @@
   "observability": {
     "enabled": true
   },
-  "vars": {
-    "COLAB_GPU_URL": ""
-  },
   "assets": {
     "directory": "./deploy/cf_assets",
     "binding": "ASSETS",
