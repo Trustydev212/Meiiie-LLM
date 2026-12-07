@@ -12,10 +12,13 @@
   "observability": {
     "enabled": true
   },
+  "vars": {
+    "MAINTENANCE_MODE": "true"
+  },
   "assets": {
     "directory": "./deploy/cf_assets",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   "containers": [
     {

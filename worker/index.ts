@@ -1,9 +1,11 @@
 import { Container } from "@cloudflare/containers";
+import { renderMaintenanceHtml } from "./maintenance";
 
 export interface Env {
   MEIIIE_CONTAINER: DurableObjectNamespace<MeiiieContainer>;
   ASSETS: Fetcher;
   COLAB_GPU_URL?: string;
+  MAINTENANCE_MODE?: string;
 }
 
 export class MeiiieContainer extends Container {
@@ -95,6 +97,38 @@ async function proxyToColabGpu(request: Request, url: URL, gpuBaseUrl: string, b
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const isMaintenance = (env.MAINTENANCE_MODE || "").trim().toLowerCase() === "true";
+
+    // 0. Full-site Maintenance Mode (zero container wake, instant editorial page)
+    if (isMaintenance) {
+      if (url.pathname.startsWith("/api/")) {
+        return new Response(
+          JSON.stringify({
+            status: "maintenance",
+            message: "Meiiie đang tạm bảo trì để tập trung huấn luyện thế hệ Meiiie 1B v4.",
+          }),
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "no-store",
+              "Retry-After": "3600",
+              "X-Meiiie-Mode": "maintenance",
+            },
+          },
+        );
+      }
+      return new Response(renderMaintenanceHtml(), {
+        status: 503,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          "Retry-After": "3600",
+          "X-Meiiie-Mode": "maintenance",
+        },
+      });
+    }
+
     const gpuUrl = (env.COLAB_GPU_URL || "").trim();
 
     // 1. Serve /api/public/models at the Edge without waking the container

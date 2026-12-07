@@ -62,16 +62,24 @@ def format_direct_chat_document(obj: dict[str, Any]) -> str:
                 has_turn = True
         return "".join(parts) if has_turn else ""
 
-    q = str(obj.get("question_vi") or obj.get("prompt") or obj.get("instruction") or "").strip()
-    a = str(obj.get("answer_vi") or obj.get("response") or obj.get("output") or "").strip()
+    q = str(obj.get("question_vi") or obj.get("user") or obj.get("prompt") or obj.get("instruction") or "").strip()
+    a = str(obj.get("answer_vi") or obj.get("assistant") or obj.get("response") or obj.get("output") or "").strip()
     if not (q and a) or "\u2014" in (q + a):
         return ""
     return f"<|hoithoai|><|user|>{q}<|end|><|assistant|>{a}<|end|>"
 
 
 def format_nghi_dialogue_document(obj: dict[str, Any]) -> str:
-    """Format verified Science/Math/Code `<nghi>` dialogue cleanly."""
-    return format_gsm8k_document(obj)
+    """Format verified Science/Logic/Math/Code `<nghi>` dialogue cleanly."""
+    fmt = format_gsm8k_document(obj)
+    if fmt:
+        return fmt
+    q = str(obj.get("question") or "").strip()
+    nghi = str(obj.get("reasoning") or "").strip()
+    ans = str(obj.get("answer") or "").strip()
+    if not (q and nghi and ans) or "\u2014" in (q + nghi + ans):
+        return ""
+    return f"<|hoithoai|><|user|>{q}<|end|><|assistant|><nghi>\n{nghi}\n</nghi>\n{ans}<|end|>"
 
 
 def _glob_jsonl(directory: pathlib.Path) -> list[pathlib.Path]:
@@ -160,11 +168,17 @@ def run_stage2_packer(args: argparse.Namespace) -> dict[str, Any]:
                 continue
             _ingest("finemath_4plus", obj.get("text", ""), main_mult=4, anneal_mult=8, eval_prob=0.02)
 
-    # 3. World Satire & Literary Classics
+    # 3. World Satire, Literary Classics & Phase 7 Dry-Wit Soul
     for folder in ["literary_and_stem_gold_v2", "literary_gold__world_classics_transcreated_v1"]:
         for p in _glob_jsonl(work_dir / folder):
+            is_wit_chat = ("dry_wit" in p.name.lower()) or ("satire_qa" in p.name.lower())
             for obj in iter_zst_jsonl(p):
-                _ingest("world_satire_lit", obj.get("text", ""), main_mult=4, anneal_mult=8, eval_prob=0.03)
+                if is_wit_chat:
+                    fmt = format_direct_chat_document(obj)
+                    if fmt:
+                        _ingest("vn_satire_wit_qa", fmt, main_mult=6, anneal_mult=10, eval_prob=0.02)
+                else:
+                    _ingest("world_satire_lit", obj.get("text", ""), main_mult=4, anneal_mult=8, eval_prob=0.03)
 
     # 4. Balanced Direct Vietnamese Chat + Satire Q&A + Cultural Dry-Wit (cures <|hoithoai|> math bias!)
     sft_dir = work_dir / "sft_and_rlvr"
@@ -181,18 +195,22 @@ def run_stage2_packer(args: argparse.Namespace) -> dict[str, Any]:
             if fmt:
                 _ingest(tag, fmt, main_mult=m_mult, anneal_mult=a_mult, eval_prob=0.02)
 
-    # 5. Clean Scrubbed SciQ + AI2 ARC Causal Science `<nghi>`
+    # 5. Clean Scrubbed SciQ + AI2 ARC + Phase 7 Commonsense/OpenBook Logic `<nghi>`
     for p in _glob_jsonl(work_dir / "diamond_clean_v1"):
-        if "sciq" not in p.name and "arc" not in p.name:
+        pname = p.name.lower()
+        is_logic_v5 = "logic_mcq" in pname
+        if not (is_logic_v5 or "sciq" in pname or "arc" in pname):
             continue
         for obj in iter_zst_jsonl(p):
-            ok, reason = audit_mcq_science_row(obj)
-            if not ok:
-                scrub_dropped[f"science:{reason}"] = scrub_dropped.get(f"science:{reason}", 0) + 1
-                continue
+            if not is_logic_v5:
+                ok, reason = audit_mcq_science_row(obj)
+                if not ok:
+                    scrub_dropped[f"science:{reason}"] = scrub_dropped.get(f"science:{reason}", 0) + 1
+                    continue
             fmt = format_nghi_dialogue_document(obj)
             if fmt:
-                _ingest("vn_science_nghi", fmt, main_mult=3, anneal_mult=6, eval_prob=0.02)
+                tag = "vn_logic_mcq_nghi" if is_logic_v5 else "vn_science_nghi"
+                _ingest(tag, fmt, main_mult=3, anneal_mult=6, eval_prob=0.02)
 
     # 6. AST-Verified Python Code `<nghi>` (scrubbed for zero CJK / valid AST)
     for p in _glob_jsonl(work_dir / "rlvr_code_vi_v1"):
