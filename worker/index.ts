@@ -3,6 +3,7 @@ import { Container } from "@cloudflare/containers";
 export interface Env {
   MEIIIE_CONTAINER: DurableObjectNamespace<MeiiieContainer>;
   ASSETS: Fetcher;
+  COLAB_GPU_URL?: string;
 }
 
 export class MeiiieContainer extends Container {
@@ -12,55 +13,103 @@ export class MeiiieContainer extends Container {
 }
 
 // Edge-cached model catalog so visitors loading the Neko Aurora UI do NOT wake the Container ($0)
-const EDGE_PUBLIC_MODELS = {
-  default_model_id: "meiiie-350m-v3",
-  models: [
-    {
-      id: "meiiie-350m-v3",
-      name: "Meiiie 350M v3 · Chặng 6B (SFT v10)",
-      short_name: "350M v3 · 6B",
-      tier: "free",
-      tier_label: "Mới nhất · 5,46B tok",
-      tagline: "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm, 86,7% đa lượt đáp ngắn), chạy 24/7 trên Cloudflare Containers.",
-      params_label: "351M · FP16",
-      speed_label: "Cloudflare Edge",
-      available: true,
-      is_default: true,
-      status_label: "Sẵn sàng",
-      size_mb: 702.3,
-      has_fact_bank: false,
-      loaded: true,
-    },
-  ],
-  modes: [
-    { id: "chat", label: "Trò chuyện", short_label: "Trò chuyện", description: "Hỏi đáp tiếng Việt tự nhiên." },
-    { id: "poem", label: "Làm thơ lục bát", short_label: "Thơ lục bát", description: "Sáng tác thơ lục bát kèm chấm niêm luật." },
-    { id: "essay", label: "Viết tản văn", short_label: "Tản văn", description: "Viết tản văn và lời chúc giàu hình ảnh Việt." },
-    { id: "continue", label: "Viết tiếp đoạn văn", short_label: "Viết tiếp", description: "Viết nối tiếp từ câu mở đầu của bạn." },
-  ],
-  queue: { active: 0, waiting: 0, max_queue: 12 },
-};
+function buildPublicModels(gpuActive: boolean) {
+  return {
+    default_model_id: "meiiie-350m-v3",
+    models: [
+      {
+        id: "meiiie-350m-v3",
+        name: "Meiiie 350M v3 · Chặng 6B (SFT v10)",
+        short_name: "350M v3 · 6B",
+        tier: "free",
+        tier_label: "Mới nhất · 5,46B tok",
+        tagline: gpuActive
+          ? "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm), đang tăng tốc trực tiếp trên Blackwell GPU (tự dự phòng Cloudflare Edge)."
+          : "Bản Chặng 6B (5,46B token sạch + SFT v10 Lõi Khôn & Duyên Ngầm, 86,7% đa lượt đáp ngắn), chạy 24/7 trên Cloudflare Containers.",
+        params_label: "351M · FP16",
+        speed_label: gpuActive ? "Blackwell GPU Turbo" : "Cloudflare Edge",
+        available: true,
+        is_default: true,
+        status_label: "Sẵn sàng",
+        size_mb: 702.3,
+        has_fact_bank: false,
+        loaded: true,
+      },
+    ],
+    modes: [
+      { id: "chat", label: "Trò chuyện", short_label: "Trò chuyện", description: "Hỏi đáp tiếng Việt tự nhiên." },
+      { id: "poem", label: "Làm thơ lục bát", short_label: "Thơ lục bát", description: "Sáng tác thơ lục bát kèm chấm niêm luật." },
+      { id: "essay", label: "Viết tản văn", short_label: "Tản văn", description: "Viết tản văn và lời chúc giàu hình ảnh Việt." },
+      { id: "continue", label: "Viết tiếp đoạn văn", short_label: "Viết tiếp", description: "Viết nối tiếp từ câu mở đầu của bạn." },
+    ],
+    queue: { active: 0, waiting: 0, max_queue: 12 },
+  };
+}
+
+async function proxyToColabGpu(request: Request, url: URL, gpuBaseUrl: string, bodyBuf?: ArrayBuffer): Promise<Response | null> {
+  const target = new URL(url.pathname + url.search, gpuBaseUrl.replace(/\/+$/, ""));
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const resp = await fetch(target.toString(), {
+      method: request.method,
+      headers,
+      body: bodyBuf !== undefined ? bodyBuf : undefined,
+      redirect: "manual",
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    if (resp.status >= 500) {
+      return null;
+    }
+    const outHeaders = new Headers(resp.headers);
+    outHeaders.set("X-Meiiie-Backend", "colab-blackwell-gpu");
+    return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: outHeaders });
+  } catch {
+    clearTimeout(timer);
+    return null;
+  }
+}
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const gpuUrl = (env.COLAB_GPU_URL || "").trim();
 
     // 1. Serve /api/public/models at the Edge without waking the container
     if (url.pathname === "/api/public/models" && request.method === "GET") {
-      return new Response(JSON.stringify(EDGE_PUBLIC_MODELS), {
+      return new Response(JSON.stringify(buildPublicModels(Boolean(gpuUrl))), {
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=60",
+          "Cache-Control": "public, max-age=30",
         },
       });
     }
 
-    // 2. Route live inference & health checks to the single warm container instance (max_instances = 1)
+    // 2. Route live inference & health checks: try Colab Blackwell GPU first, seamlessly fall back to Cloudflare Container
     if (url.pathname.startsWith("/api/")) {
+      const hasBody = request.method !== "GET" && request.method !== "HEAD";
+      const bodyBuf = hasBody ? await request.arrayBuffer() : undefined;
+
+      if (gpuUrl) {
+        const gpuResp = await proxyToColabGpu(request, url, gpuUrl, bodyBuf);
+        if (gpuResp) {
+          return gpuResp;
+        }
+      }
+
       const id = env.MEIIIE_CONTAINER.idFromName("meiiie-primary");
       const stub = env.MEIIIE_CONTAINER.get(id);
-      return stub.fetch(request);
+      const fallbackReq = hasBody
+        ? new Request(request.url, { method: request.method, headers: request.headers, body: bodyBuf })
+        : request;
+      const cfResp = await stub.fetch(fallbackReq);
+      const outHeaders = new Headers(cfResp.headers);
+      outHeaders.set("X-Meiiie-Backend", "cloudflare-container");
+      return new Response(cfResp.body, { status: cfResp.status, statusText: cfResp.statusText, headers: outHeaders });
     }
 
     // 3. Serve Neko Aurora UI straight from Cloudflare Workers Static Assets ($0)

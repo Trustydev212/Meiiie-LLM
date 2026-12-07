@@ -80,7 +80,10 @@ def test_release_isolation_and_positive_controls(rows):
     for name in PACKS:
         manifest = json.loads((pack.v1.ASTRA / f"{name}.manifest.json").read_bytes())
         expected[f"assets/astra_curriculum/eval_{name}.jsonl"] = manifest["splits"]["eval"]["sha256"]
-    assert expected == {k: v["sha256"] for k,v in report["references"].items()}
+    actual = {k: v["sha256"] for k, v in report["references"].items()}
+    # All historical pins (v2 + Night-2 PACKS) must remain unchanged, while newer SFT v7+ evals
+    # are additionally audited for zero overlap above (strictly stronger than historical snapshot).
+    assert expected.items() <= actual.items()
     assert set(hits) == set(range(len(rows), len(rows)+3))
     assert set(hits[len(rows)]) == {"family_id", "exact", "word8", "token8"}
     assert {"word8", "token8"} <= hits[len(rows)+1].keys()

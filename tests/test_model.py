@@ -82,3 +82,48 @@ def test_generate_greedy_and_nucleus() -> None:
     assert torch.equal(g1, g2)
     gs = model.generate(prompt, max_new_tokens=5, temperature=0.8, top_p=0.9, repetition_penalty=1.1, eos_token_id=None)
     assert gs.shape == (1, 8)
+
+
+def test_fused_projections_exact_parity_and_blackwell_1b_v4_preset() -> None:
+    torch.manual_seed(99)
+    base_cfg = get_preset("meiiie-micro", vocab_size=64, max_seq_len=32, n_layers=3, fused_projections=False)
+    fused_cfg = get_preset("meiiie-micro", vocab_size=64, max_seq_len=32, n_layers=3, fused_projections=True)
+
+    m_base = MeiiieV2(base_cfg).eval()
+    m_fused = MeiiieV2(fused_cfg).eval()
+
+    # Copy exact weights from unfused -> fused
+    with torch.no_grad():
+        sd = m_base.state_dict()
+        fsd = m_fused.state_dict()
+        for k, v in sd.items():
+            if k in fsd:
+                fsd[k].copy_(v)
+        for i in range(base_cfg.n_layers):
+            fsd[f"layers.{i}.attn.qkv_proj.weight"].copy_(
+                torch.cat([
+                    sd[f"layers.{i}.attn.q_proj.weight"],
+                    sd[f"layers.{i}.attn.k_proj.weight"],
+                    sd[f"layers.{i}.attn.v_proj.weight"],
+                ], dim=0)
+            )
+            fsd[f"layers.{i}.mlp.gate_up_proj.weight"].copy_(
+                torch.cat([
+                    sd[f"layers.{i}.mlp.gate_proj.weight"],
+                    sd[f"layers.{i}.mlp.up_proj.weight"],
+                ], dim=0)
+            )
+        m_fused.load_state_dict(fsd)
+
+    x = torch.randint(4, 60, (2, 16))
+    y = torch.roll(x, shifts=-1, dims=1)
+    out_b = m_base(x, y, return_logits=True)
+    out_f = m_fused(x, y, return_logits=True)
+    assert (out_b["logits"] - out_f["logits"]).abs().max().item() < 1e-5
+    assert (out_b["loss"] - out_f["loss"]).abs().item() < 1e-6
+
+    # Verify meiiie-1b-v4 Blackwell Tensor Core & FlashAttention-4 alignment
+    c1b = get_preset("meiiie-1b-v4")
+    assert c1b.head_dim == 128
+    assert c1b.d_model % 256 == 0 and c1b.ffn_hidden % 256 == 0
+    assert c1b.fused_projections is True

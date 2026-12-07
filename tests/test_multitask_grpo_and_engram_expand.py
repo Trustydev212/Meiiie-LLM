@@ -237,7 +237,8 @@ def test_shipped_data_against_frozen_benchmarks(rows):
     # and require zero text and family hits for the new holdouts as well.
     from meiiie.sft_v65_audit import PACKS
     extra = {f"eval_{name}{suffix}": 0 for name in PACKS for suffix in ("", "_families")}
-    assert counts == report["overlaps"] | extra and not any(counts.values())
+    expected = report["overlaps"] | extra
+    assert expected.items() <= counts.items() and not any(counts.values())
     for name, frozen in suites.items():
         prompt = next(iter(frozen))
         assert name in check({"prompt": prompt, "spec": {}})

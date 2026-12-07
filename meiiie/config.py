@@ -134,6 +134,20 @@ PRESETS: dict[str, dict] = {
         engram_dim=256,
         attnres_block_size=4,
     ),
+    # Half-depth growth seed for Meiiie-1B v4 (~550M, 10L x 2048, head_dim=128, exact 2x depth-growth twin)
+    "meiiie-550m-v4": dict(
+        vocab_size=32768,
+        d_model=2048,
+        n_layers=10,
+        n_heads=16,
+        n_kv_heads=4,
+        ffn_hidden=5632,
+        max_seq_len=2048,
+        engram_buckets=65536,
+        engram_dim=256,
+        attnres_block_size=4,
+        fused_projections=True,
+    ),
     # Blackwell/FlashAttention-4 hardware-aligned 1B v4 (~991M, head_dim=128, all dims % 256 == 0, fused QKV/GateUp)
     "meiiie-1b-v4": dict(
         vocab_size=32768,

@@ -117,16 +117,38 @@ class Index:
                 self.add(s)
 
 
+POST_V65_CURRICULUM = frozenset({
+    "vn_chat_luc_bat_v1",
+    "vn_everyday_rich_chat_v1",
+    "vn_multiturn_recovery_v1",
+})
+POST_V65_BENCHMARKS = frozenset({
+    "vn_causal_science_50_v1.jsonl",
+    "vn_short_ack_multiturn_30_v1.jsonl",
+    "vn_strict_luc_bat_20_v1.jsonl",
+})
+
+
+def _is_downstream_sft_master(path: Path) -> bool:
+    """Exclude top-level sft_v6+ masters that ingest PACKS downstream, keeping curriculum_references."""
+    if not path.parts:
+        return False
+    top = path.parts[0]
+    return top.startswith("sft_v") and top[5:].isdigit() and int(top[5:]) >= 6
+
+
 def reference_paths():
     paths = set()
     for directory in [OUT, ASSETS/"benchmarks", ASSETS/"eval_prompts",
                       ASSETS/"curriculum_references", *ASSETS.glob("sft_v*"), ASSETS/"simpo_v5"]:
         paths.update(directory.rglob("*.jsonl"))
-    for name in PACKS:
+    for name in (*PACKS, *POST_V65_CURRICULUM):
         paths -= {OUT/f"{name}.jsonl", OUT/f"eval_{name}.jsonl"}
-    # Once PACKS are published into sft_v6 (v6.5+), exclude the live sft_v6 master from self-overlap checks;
-    # pre_sft_v63 and pre_sft_v64 preserve the frozen prior master baselines.
-    paths -= {ASSETS/"sft_v6"/"train_sft.jsonl", ASSETS/"sft_v6"/"eval_sft.jsonl"}
+    for name in POST_V65_BENCHMARKS:
+        paths.discard(ASSETS/"benchmarks"/name)
+    # Once PACKS are published into sft_v6 (v6.5+) and inherited by sft_v7+, exclude downstream masters
+    # from self-overlap checks; pre_sft_v63 and pre_sft_v64 preserve the frozen prior master baselines.
+    paths = {p for p in paths if not _is_downstream_sft_master(p.relative_to(ASSETS))}
     required = {OUT/f"{prefix}{pack}.jsonl" for pack in (set(ASTRA_COUNTS) | set(NEW_PACKS)) - set(PACKS)
                 for prefix in ("", "eval_")}
     required.update(ASSETS/"curriculum_references"/rev/"sft_v6"/f"{split}_sft.jsonl"

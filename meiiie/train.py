@@ -52,6 +52,9 @@ class MemmapPackedDataset:
         self.num_blocks = (len(self.tokens) - 1) // seq_len
         self.windows = np.lib.stride_tricks.sliding_window_view(self.tokens, seq_len + 1)[::seq_len]
         self.stride = 1
+        self._pin_bufs: list[torch.Tensor] = []
+        self._pin_batch_size = 0
+        self._pin_slot = 0
         if shuffle_blocks and self.num_blocks > 3:
             # Deterministic coprime stride mixes all shards uniformly with zero block repetition per epoch
             cand = max(1, (self.num_blocks * 618033) // 1_000_000) | 1
@@ -59,13 +62,28 @@ class MemmapPackedDataset:
                 cand += 2
             self.stride = cand
 
+    def _get_pinned_buffer(self, batch_size: int, sample_dtype: np.dtype) -> torch.Tensor:
+        if batch_size != self._pin_batch_size or not self._pin_bufs:
+            torch_dtype = torch.from_numpy(np.empty(0, dtype=sample_dtype)).dtype
+            self._pin_bufs = [
+                torch.empty((batch_size, self.seq_len + 1), dtype=torch_dtype, pin_memory=True)
+                for _ in range(2)
+            ]
+            self._pin_batch_size = batch_size
+            self._pin_slot = 0
+        buf = self._pin_bufs[self._pin_slot]
+        self._pin_slot ^= 1
+        return buf
+
     def sample_batch(self, step: int, batch_size: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
         first = (step * batch_size * self.stride) % self.num_blocks
         blocks = (first + np.arange(batch_size, dtype=np.int64) * self.stride) % self.num_blocks
         packed = self.windows[blocks]
         if device.type == "cuda":
-            # Transfer native-width tokens once, then widen on the device for embedding and CE.
-            t = torch.from_numpy(packed).pin_memory().to(device, non_blocking=True).long()
+            # Reuse double-buffered pinned host tensor to avoid per-microbatch cudaHostAlloc/Free syncs.
+            buf = self._get_pinned_buffer(batch_size, packed.dtype)
+            buf.numpy()[:] = packed
+            t = buf.to(device, non_blocking=True).long()
         else:
             t = torch.from_numpy(packed.astype(np.int64)).to(device)
         return t[:, :-1], t[:, 1:]

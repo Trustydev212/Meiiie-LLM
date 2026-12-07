@@ -117,8 +117,13 @@ class Guard:
             if len(rows) != expected:
                 raise ValueError("Incomplete science multihop corpus")
             self.titles.update(title_key(t) for r in rows for t in ([r["title"]] if "title" in r else r["titles"]))
+        post_v65_evals = {
+            "eval_vn_chat_luc_bat_v1.jsonl",
+            "eval_vn_everyday_rich_chat_v1.jsonl",
+            "eval_vn_multiturn_recovery_v1.jsonl",
+        }
         for path in sorted(OUT.glob("eval_*.jsonl")):
-            if path.name in {"eval_" + VERSION + ".jsonl", "eval_vn_wiki_fact_qa_v1.jsonl"}:
+            if path.name in {"eval_" + VERSION + ".jsonl", "eval_vn_wiki_fact_qa_v1.jsonl"} | post_v65_evals:
                 continue
             rows = read_rows(path)
             self.counts[path.name] = len(rows)

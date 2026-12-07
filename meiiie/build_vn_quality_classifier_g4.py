@@ -188,6 +188,7 @@ def train_lightweight_cpu_classifier(
     scores: list[float],
     gold_docs: list[dict[str, Any]],
     out_model_path: pathlib.Path,
+    keep_threshold: float = 2.5,
 ) -> dict[str, Any]:
     """Train a fast pure-CPU TF-IDF (word + char_wb) + Ridge/Logistic quality scorer and evaluate on Gold Calibration."""
     try:
@@ -205,13 +206,13 @@ def train_lightweight_cpu_classifier(
     t0 = time.perf_counter()
     vec = FeatureUnion(
         [
-            ("word", TfidfVectorizer(ngram_range=(1, 2), max_features=60_000, sublinear_tf=True, min_df=2, dtype=np.float32)),
-            ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), max_features=60_000, sublinear_tf=True, min_df=3, dtype=np.float32)),
+            ("word", TfidfVectorizer(ngram_range=(1, 2), max_features=80_000, sublinear_tf=True, min_df=2, dtype=np.float32)),
+            ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), max_features=80_000, sublinear_tf=True, min_df=3, dtype=np.float32)),
         ]
     )
     X = vec.fit_transform(texts)
     y = np.asarray(scores, dtype=np.float32)
-    y_bin = (y >= 3.0).astype(np.int32)
+    y_bin = (y >= float(keep_threshold)).astype(np.int32)
 
     reg = Ridge(alpha=3.0)
     reg.fit(X, y)
@@ -220,10 +221,11 @@ def train_lightweight_cpu_classifier(
     clf.fit(X, y_bin)
 
     bundle = {
-        "format": "meiiie_vn_quality_clf_v1",
+        "format": "meiiie_vn_quality_clf_v2",
         "vectorizer": vec,
         "regressor": reg,
         "classifier": clf,
+        "keep_threshold": float(keep_threshold),
         "train_docs": len(texts),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
@@ -248,7 +250,7 @@ def train_lightweight_cpu_classifier(
     tb = max(time.perf_counter() - tb0, 1e-6)
     cpu_docs_per_sec = len(bench_texts) / tb
 
-    metrics_reg = compute_calibration_metrics(gold_y, pred_reg.tolist(), keep_threshold=2.5)
+    metrics_reg = compute_calibration_metrics(gold_y, pred_reg.tolist(), keep_threshold=max(1.5, float(keep_threshold) - 0.25))
     metrics_prob = compute_calibration_metrics(gold_y, (pred_prob * 5.0).tolist(), keep_threshold=2.5)
     return {
         "model_path": str(out_model_path),
@@ -298,17 +300,21 @@ def run_g4_3tier_pipeline(args: argparse.Namespace) -> None:
     gold_docs = [json.loads(line) for line in gold_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     print(f"[vn-clf-g4] Loaded {len(gold_docs)} Antigravity hand-graded Gold Calibration docs.", flush=True)
 
-    print(f"[vn-clf-g4] Loading vLLM model={args.model} (BF16 prefill-heavy grader, util={args.gpu_util})...", flush=True)
-    llm = LLM(
-        model=args.model,
-        dtype="bfloat16",
-        gpu_memory_utilization=args.gpu_util,
-        max_model_len=args.max_model_len,
-        enable_prefix_caching=True,
-        trust_remote_code=False,
-    )
+    print(f"[vn-clf-g4] Loading vLLM model={args.model} (util={args.gpu_util}, trust_remote={args.trust_remote_code})...", flush=True)
+    llm_kwargs: dict[str, Any] = {
+        "model": args.model,
+        "gpu_memory_utilization": args.gpu_util,
+        "max_model_len": args.max_model_len,
+        "enable_prefix_caching": True,
+        "trust_remote_code": args.trust_remote_code,
+    }
+    if "fp8" not in args.model.lower():
+        llm_kwargs["dtype"] = "bfloat16"
+    if "qwen4" in args.model.lower() or "qwen3.8" in args.model.lower() or "qwen3.5" in args.model.lower():
+        llm_kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
+    llm = LLM(**llm_kwargs)
     tok = llm.get_tokenizer()
-    sampling = SamplingParams(temperature=0.0, max_tokens=32)
+    sampling = SamplingParams(temperature=0.0, max_tokens=48)
 
     def _build_prompt(doc_text: str) -> str:
         messages = [
@@ -316,6 +322,11 @@ def run_g4_3tier_pipeline(args: argparse.Namespace) -> None:
             *FEW_SHOT_MESSAGES,
             {"role": "user", "content": f"Đánh giá văn bản sau:\n{doc_text[:1500]}"},
         ]
+        for kw in ({"enable_thinking": False}, {}):
+            try:
+                return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kw)
+            except TypeError:
+                continue
         return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
     # ── TIER 1 <-> TIER 2 CALIBRATION CHECK ON ANTIGRAVITY GOLD SET ──
@@ -349,7 +360,7 @@ def run_g4_3tier_pipeline(args: argparse.Namespace) -> None:
             }
         )
 
-    calib_metrics = compute_calibration_metrics(gold_y, qwen_y, keep_threshold=3.0)
+    calib_metrics = compute_calibration_metrics(gold_y, qwen_y, keep_threshold=args.keep_threshold)
     calib_report = {
         "model": args.model,
         "gold_calib_file": str(gold_path.name),
@@ -376,8 +387,8 @@ def run_g4_3tier_pipeline(args: argparse.Namespace) -> None:
         "finepdfs": iter(load_dataset("HuggingFaceFW/finepdfs", name="vie_Latn", split="train", streaming=True)),
         "wikipedia_vi": iter(load_dataset("wikimedia/wikipedia", "20231101.vi", split="train", streaming=True)),
     }
-    # Skip calibration offsets cleanly (0 overlap with Gold Calibration!)
-    for k, skip_n in [("fineweb2", 5000), ("finepdfs", 1000), ("wikipedia_vi", 500)]:
+    # Skip calibration & prior-run offsets cleanly (0 overlap with Gold Calibration or v1!)
+    for k, skip_n in [("fineweb2", args.skip_fw2), ("finepdfs", args.skip_fpdf), ("wikipedia_vi", args.skip_wiki)]:
         for _ in range(skip_n):
             try:
                 next(streams[k])
@@ -480,8 +491,10 @@ def run_g4_3tier_pipeline(args: argparse.Namespace) -> None:
 
     # ── TIER 3: TRAIN LIGHTWEIGHT 0-GPU CPU QUALITY CLASSIFIER ──
     print(f"[vn-clf-g4] Training Tier-3 CPU Quality Classifier on {len(train_texts)} graded real VN docs...", flush=True)
-    clf_path = out_dir / "vn_quality_clf_v1.joblib"
-    clf_report = train_lightweight_cpu_classifier(train_texts, train_scores, gold_docs, clf_path)
+    clf_path = out_dir / args.model_out_name
+    clf_report = train_lightweight_cpu_classifier(
+        train_texts, train_scores, gold_docs, clf_path, keep_threshold=args.keep_threshold
+    )
     full_report = {
         "graded_docs": graded_total,
         "parse_fail_bulk": parse_fail_bulk,
@@ -507,9 +520,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--chunk-size", type=int, default=10_000)
     p.add_argument("--max-model-len", type=int, default=3072)
-    p.add_argument("--gpu-util", type=float, default=0.88)
+    p.add_argument("--gpu-util", type=float, default=0.82)
     p.add_argument("--min-spearman", type=float, default=0.60)
-    p.add_argument("--drive-remote-dir", default="meiiie_gdrive:Meiiie_Data_Vault/quality_classifier/vn_edu_wit_v1")
+    p.add_argument("--keep-threshold", type=float, default=2.0)
+    p.add_argument("--trust-remote-code", action="store_true")
+    p.add_argument("--model-out-name", default="vn_quality_clf_v2_qwen4.joblib")
+    p.add_argument("--skip-fw2", type=int, default=200_000)
+    p.add_argument("--skip-fpdf", type=int, default=30_000)
+    p.add_argument("--skip-wiki", type=int, default=2_000)
+    p.add_argument("--drive-remote-dir", default="meiiie_gdrive:Meiiie_Data_Vault/quality_classifier/vn_edu_wit_qwen4_v2")
     p.add_argument("--rclone-bin", default="rclone")
     p.add_argument("--rclone-conf", default="/root/.config/rclone/rclone.conf")
     return p.parse_args(argv)

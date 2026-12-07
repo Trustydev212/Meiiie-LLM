@@ -1137,6 +1137,7 @@
       renderStarters();
       renderConversations();
       renderThread();
+      if (location.hash === "#plans") openPlansModal();
     } catch (err) {
       showToast("Không tải được dữ liệu khởi tạo từ máy chủ cục bộ.", { error: true, duration: 8000 });
     }

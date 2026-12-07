@@ -15,6 +15,8 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import time
 
 import torch
@@ -158,8 +160,17 @@ def main() -> None:
     parser.add_argument("--doc-boundary-mask", action="store_true", default=False, help="Force explicit O(T^2) per-document bool attention mask.")
     parser.add_argument("--mask-eos-targets", action="store_true", help="Exclude next-token targets after EOS from training loss.")
     parser.add_argument("--compile", action="store_true", default=False, help="Compile model forward/backward with dynamic=False.")
+    parser.add_argument("--compile-mode", default="default", choices=["default", "reduce-overhead", "max-autotune", "max-autotune-no-cudagraphs"], help="torch.compile optimization mode.")
+    parser.add_argument("--compile-scope", default="full", choices=["full", "regional"], help="Compile full model graph or per-layer regions (TorchTitan style for deep 48L models).")
+    parser.add_argument("--ce-chunk-tokens", type=int, default=4096, help="LM-head cross-entropy chunk size in tokens (set >= micro_batch*seq_len on 80-96GB GPUs to avoid recompute).")
+    parser.add_argument("--fused-ce", default="chunked", choices=["chunked", "liger"], help="LM-head CE backend: chunked PyTorch or Liger-Kernel Triton FusedLinearCrossEntropy (saves ~8-10GB VRAM on 1B+).")
+    parser.add_argument("--save-interval-minutes", type=float, default=0.0, help="Optional wall-clock checkpoint backup interval in minutes (e.g. 30.0 for Colab 24h preemption safety).")
+    parser.add_argument("--fp8", default="none", choices=["none", "tensorwise", "rowwise"], help="Optional TorchAO FP8 linear training recipe on Hopper/Blackwell.")
     parser.add_argument("--checkpoint-blocks", action="store_true", help="Recompute groups of transformer blocks during backward.")
+    parser.add_argument("--checkpoint-every", type=int, default=1, help="Selective activation checkpointing stride (1=all blocks, 2=50%%, 3=33%% recompute).")
     parser.add_argument("--ema-decay", type=float, default=0.0, help="Optional cooldown EMA decay (e.g. 0.995) activated during WSD decay phase.")
+    parser.add_argument("--drive-ckpt-dir", default="", help="Optional rclone remote dir (e.g. meiiie_gdrive:Meiiie_Data_Vault/checkpoints/meiiie_1b_v4) for zero-loss checkpoint auto-backup.")
+    parser.add_argument("--rclone-conf", default="/root/.config/rclone/rclone.conf", help="Path to rclone.conf when --drive-ckpt-dir is set.")
     parser.add_argument("--seed", type=int, default=20261128)
     args = parser.parse_args()
     if args.expand_engram_buckets and not args.init_from_weights:
@@ -170,7 +181,10 @@ def main() -> None:
     seed_all(args.seed + rank)
     if device.type == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = True
+        torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = True
         torch.backends.cudnn.benchmark = True
+        torch.set_float32_matmul_precision("high")
 
     cfg_kwargs: dict = {"max_seq_len": args.seq_len, "num_loops": args.num_loops}
     if args.tokenizer and Path(args.tokenizer).exists():
@@ -183,6 +197,24 @@ def main() -> None:
             cfg_kwargs["eos_token_id"] = eos_id
     if args.resume and args.init_from_weights:
         raise ValueError("Cannot pass both --resume and --init-from-weights; pick one.")
+    out_dir = Path(args.output_dir)
+    rclone_bin = shutil.which("rclone") or "rclone"
+    if args.resume == "auto":
+        local_latest = out_dir / "latest.pt"
+        if not local_latest.exists() and args.drive_ckpt_dir and is_master:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            remote_latest = f"{args.drive_ckpt_dir.rstrip('/')}/latest.pt"
+            rc = subprocess.run(
+                [rclone_bin, "--config", args.rclone_conf, "copyto", remote_latest, str(local_latest)],
+                capture_output=True, text=True,
+            )
+            if rc.returncode == 0 and local_latest.exists():
+                print(f"[drive-resume] Pulled {remote_latest} -> {local_latest} ({local_latest.stat().st_size/1e6:.1f} MB)", flush=True)
+            else:
+                local_latest.unlink(missing_ok=True)
+        if world_size > 1:
+            dist.barrier()
+        args.resume = str(local_latest) if local_latest.exists() else None
     checkpoint_path = args.init_from_weights or args.resume
     ckpt = (torch.load(checkpoint_path, map_location="cpu", weights_only=False)
             if checkpoint_path else None)
@@ -198,21 +230,25 @@ def main() -> None:
             cfg.engram_buckets = args.expand_engram_buckets
     raw_model = MeiiieV2(cfg).to(device)
     raw_model.checkpoint_blocks = args.checkpoint_blocks
-    opt = build_optimizer(raw_model, use_normuon=True, muon_lr=args.muon_lr, adam_lr=args.adam_lr)
+    raw_model.checkpoint_every = max(1, int(args.checkpoint_every))
+    if args.fused_ce == "liger" and device.type == "cuda":
+        raw_model.use_liger_ce = True
+        if is_master:
+            print("Enabled LigerFusedLinearCrossEntropyLoss (Triton fused LM-head + softcap + z-loss).", flush=True)
 
     start_step = 0
     train_cursor = 0
     anneal_cursor = 0
     ema_state: dict[str, torch.Tensor] | None = None
     ema_updates = 0
-    out_dir = Path(args.output_dir)
     if is_master:
         out_dir.mkdir(parents=True, exist_ok=True)
         cfg.save(out_dir / "config.json")
 
+    resume_opt_sd = None
     if args.resume:
         raw_model.load_state_dict(ckpt["model"])
-        opt.load_state_dict(ckpt["optimizer"])
+        resume_opt_sd = ckpt["optimizer"]
         start_step = int(ckpt["step"])
         train_cursor = int(ckpt.get("train_cursor", start_step * args.grad_accum))
         anneal_cursor = int(ckpt.get("anneal_cursor", 0))
@@ -235,11 +271,37 @@ def main() -> None:
                 flush=True,
             )
 
+    if args.fp8 != "none" and device.type == "cuda":
+        from torchao.float8 import Float8LinearConfig, convert_to_float8_training
+
+        fp8_cfg = Float8LinearConfig.from_recipe_name(args.fp8)
+
+        def _fp8_filter(mod: torch.nn.Module, fqn: str) -> bool:
+            if not isinstance(mod, torch.nn.Linear):
+                return False
+            if fqn.startswith(("embed", "lm_head", "engram")):
+                return False
+            return (mod.in_features % 16 == 0) and (mod.out_features % 16 == 0)
+
+        convert_to_float8_training(raw_model, config=fp8_cfg, module_filter_fn=_fp8_filter)
+        if is_master:
+            print(f"Enabled TorchAO FP8 training recipe={args.fp8} on hidden Linear layers.", flush=True)
+
+    opt = build_optimizer(raw_model, use_normuon=True, muon_lr=args.muon_lr, adam_lr=args.adam_lr)
+    if resume_opt_sd is not None:
+        opt.load_state_dict(resume_opt_sd)
+        del resume_opt_sd
+
     run_module: torch.nn.Module = raw_model
     if args.compile and device.type == "cuda":
-        if is_master:
-            print("Enabling torch.compile(dynamic=False) for fixed-shape pretraining...", flush=True)
-        run_module = torch.compile(raw_model, dynamic=False)
+        if args.compile_scope == "regional":
+            if is_master:
+                print(f"Enabling TorchTitan regional compile (mode={args.compile_mode!r}, dynamic=False) across {len(raw_model.layers)} layers...", flush=True)
+            raw_model.compile_regions(mode=args.compile_mode, dynamic=False)
+        else:
+            if is_master:
+                print(f"Enabling torch.compile(mode={args.compile_mode!r}, dynamic=False) for fixed-shape pretraining...", flush=True)
+            run_module = torch.compile(raw_model, mode=args.compile_mode, dynamic=False)
     if world_size > 1:
         model: torch.nn.Module = DDP(run_module, device_ids=[local_rank] if device.type == "cuda" else None)
     else:
@@ -274,11 +336,44 @@ def main() -> None:
     max_wall_sec = args.max_wall_hours * 3600.0 if args.max_wall_hours and args.max_wall_hours > 0 else float("inf")
     metrics_path = out_dir / "train_metrics.jsonl"
     t0 = time.perf_counter()
+    last_save_t = t0
     last_completed_step = start_step
     nan_streak = 0
     skipped_steps = 0
 
-    def _save_full_checkpoint(step_num: int, completed: bool) -> None:
+    drive_upload_proc: subprocess.Popen | None = None
+
+    def _sync_files_to_drive(files: list[tuple[Path, str]], *, blocking: bool = False) -> None:
+        nonlocal drive_upload_proc
+        if not (is_master and args.drive_ckpt_dir):
+            return
+        if drive_upload_proc is not None and drive_upload_proc.poll() is None:
+            drive_upload_proc.wait()
+        remote_base = args.drive_ckpt_dir.rstrip("/")
+        cmds = []
+        for local_p, remote_name in files:
+            if not local_p.exists():
+                continue
+            stage_p = out_dir / f".upload_stage_{remote_name}"
+            stage_p.unlink(missing_ok=True)
+            try:
+                os.link(local_p, stage_p)
+            except OSError:
+                shutil.copy2(local_p, stage_p)
+            cmds.append(
+                f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{stage_p}" "{remote_base}/{remote_name}" && rm -f "{stage_p}"'
+            )
+        if not cmds:
+            return
+        shell_cmd = " ; ".join(cmds)
+        if blocking:
+            subprocess.run(["/bin/sh", "-c", shell_cmd], check=False)
+            print(f"[drive-ckpt] Synced {[n for _, n in files]} -> {remote_base} (blocking)", flush=True)
+        else:
+            drive_upload_proc = subprocess.Popen(["/bin/sh", "-c", shell_cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            print(f"[drive-ckpt] Queued async backup {[n for _, n in files]} -> {remote_base}", flush=True)
+
+    def _save_full_checkpoint(step_num: int, completed: bool, *, blocking_sync: bool = False) -> None:
         payload = {
             "step": step_num,
             "completed": completed,
@@ -291,12 +386,37 @@ def main() -> None:
             "ema_state": {k: v.to(raw_model.state_dict()[k].dtype) for k, v in ema_state.items()} if ema_state is not None else None,
         }
         _atomic_torch_save(payload, out_dir / "latest.pt")
+        sync_list: list[tuple[Path, str]] = [
+            (out_dir / "latest.pt", "latest.pt"),
+            (out_dir / "config.json", "config.json"),
+            (metrics_path, "train_metrics.jsonl"),
+        ]
         if ema_state is not None:
             _atomic_torch_save(
                 {"step": step_num, "completed": completed, "model": payload["ema_state"], "config": cfg.to_dict()},
                 out_dir / "latest_ema.pt",
             )
+            sync_list.append((out_dir / "latest_ema.pt", "latest_ema.pt"))
         print(f"[ckpt] atomically saved latest.pt at step {step_num} (completed={completed}, ema_updates={ema_updates})", flush=True)
+        _sync_files_to_drive(sync_list, blocking=blocking_sync or completed)
+
+    prefetch_stream = torch.cuda.Stream(device=device) if device.type == "cuda" else None
+
+    def _fetch_micro_batch(step_idx: int, micro_idx: int, use_anneal: bool) -> tuple[torch.Tensor, torch.Tensor]:
+        nonlocal train_cursor, anneal_cursor
+        decay_micro = (step_idx - decay_start) * args.grad_accum + micro_idx
+        if use_anneal and (decay_micro % 4 != 0):
+            idx = anneal_cursor * world_size + rank
+            anneal_cursor += 1
+            active_ds = anneal_ds
+        else:
+            idx = train_cursor * world_size + rank
+            train_cursor += 1
+            active_ds = train_ds
+        x_b, y_b = active_ds.sample_batch(idx, args.micro_batch, device)
+        if args.mask_eos_targets:
+            y_b = y_b.masked_fill(x_b == cfg.eos_token_id, -100)  # x and y share packed storage
+        return x_b, y_b
 
     for step in range(start_step, args.max_steps):
         mult = wsd_lr_multiplier(step, args.max_steps, args.warmup_steps, args.decay_steps, min_lr_ratio=0.0)
@@ -307,19 +427,25 @@ def main() -> None:
         in_decay = step >= decay_start
         in_anneal = (anneal_ds is not None) and in_decay
 
+        if prefetch_stream is not None:
+            with torch.cuda.stream(prefetch_stream):
+                next_batch = _fetch_micro_batch(step, 0, in_anneal)
+        else:
+            next_batch = _fetch_micro_batch(step, 0, in_anneal)
+
         for micro in range(args.grad_accum):
-            decay_micro = (step - decay_start) * args.grad_accum + micro
-            if in_anneal and (decay_micro % 4 != 0):
-                idx = anneal_cursor * world_size + rank
-                anneal_cursor += 1
-                active_ds = anneal_ds
-            else:
-                idx = train_cursor * world_size + rank
-                train_cursor += 1
-                active_ds = train_ds
-            x, y = active_ds.sample_batch(idx, args.micro_batch, device)
-            if args.mask_eos_targets:
-                y = y.masked_fill(x == cfg.eos_token_id, -100)  # x and y share packed storage
+            if prefetch_stream is not None:
+                torch.cuda.current_stream(device).wait_stream(prefetch_stream)
+            x, y = next_batch
+            if prefetch_stream is not None:
+                x.record_stream(torch.cuda.current_stream(device))
+                y.record_stream(torch.cuda.current_stream(device))
+            if micro + 1 < args.grad_accum:
+                if prefetch_stream is not None:
+                    with torch.cuda.stream(prefetch_stream):
+                        next_batch = _fetch_micro_batch(step, micro + 1, in_anneal)
+                else:
+                    next_batch = _fetch_micro_batch(step, micro + 1, in_anneal)
             sync_ctx = model.no_sync() if (world_size > 1 and micro < args.grad_accum - 1) else contextlib.nullcontext()
             with sync_ctx:
                 with amp_ctx:
@@ -329,6 +455,7 @@ def main() -> None:
                         respect_doc_boundaries=bool(args.doc_boundary_mask),
                         ignore_index_present=args.mask_eos_targets,
                         return_logits=False,
+                        chunk_tokens=args.ce_chunk_tokens,
                     )
                     loss = out["loss"] / args.grad_accum
                 if use_fp16:
@@ -352,18 +479,25 @@ def main() -> None:
             continue
         nan_streak = 0
 
-        # Cooldown EMA weight averaging (only on verified finite applied updates during WSD decay)
+        # Cooldown EMA weight averaging (fused _foreach update on verified finite applied updates)
         if is_master and args.ema_decay > 0.0 and in_decay:
             with torch.no_grad():
+                sd_now = raw_model.state_dict()
                 if ema_state is None:
-                    ema_state = {k: v.detach().float().clone() for k, v in raw_model.state_dict().items()}
+                    ema_state = {k: v.detach().float().clone() for k, v in sd_now.items()}
                 else:
                     d_ema = args.ema_decay
-                    for k, v in raw_model.state_dict().items():
+                    ema_floats = []
+                    src_floats = []
+                    for k, v in sd_now.items():
                         if v.is_floating_point():
-                            ema_state[k].mul_(d_ema).add_(v.detach().float(), alpha=1.0 - d_ema)
+                            ema_floats.append(ema_state[k])
+                            src_floats.append(v.detach().float())
                         else:
                             ema_state[k].copy_(v.detach())
+                    if ema_floats:
+                        torch._foreach_mul_(ema_floats, d_ema)
+                        torch._foreach_add_(ema_floats, src_floats, alpha=1.0 - d_ema)
                 ema_updates += 1
 
         last_completed_step = step + 1
@@ -402,9 +536,14 @@ def main() -> None:
 
         reached_end = last_completed_step == args.max_steps
 
-        # On wall limit or checkpoint interval, SAVE FIRST so eval cannot jeopardize checkpoint persistence
-        if is_master and (last_completed_step % args.save_interval == 0 or reached_end or hit_wall):
-            _save_full_checkpoint(last_completed_step, completed=reached_end)
+        # On wall limit, step interval, or time interval, SAVE FIRST so eval cannot jeopardize checkpoint persistence
+        time_due = bool(
+            args.save_interval_minutes > 0.0
+            and (time.perf_counter() - last_save_t) >= (args.save_interval_minutes * 60.0)
+        )
+        if is_master and (last_completed_step % args.save_interval == 0 or time_due or reached_end or hit_wall):
+            _save_full_checkpoint(last_completed_step, completed=reached_end, blocking_sync=bool(reached_end or hit_wall))
+            last_save_t = time.perf_counter()
 
         if is_master and (last_completed_step % args.eval_interval == 0 or reached_end or hit_wall):
             ev = run_eval_and_probes(raw_model, eval_ds, args.tokenizer, device, eval_batches=64 if reached_end else 32)
@@ -444,6 +583,14 @@ def main() -> None:
                         "best_ckpt": "best_base.pt",
                     },
                     out_dir / "base_done.json",
+                )
+                _sync_files_to_drive(
+                    [
+                        (out_dir / "best_base.pt", "best_base.pt"),
+                        (out_dir / "base_done.json", "base_done.json"),
+                        (out_dir / f"eval_step_{last_completed_step}.json", f"eval_step_{last_completed_step}.json"),
+                    ],
+                    blocking=True,
                 )
             elif hit_wall:
                 _atomic_write_json(

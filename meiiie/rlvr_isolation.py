@@ -26,14 +26,31 @@ def prompt_views(row):
     return dict.fromkeys(texts)
 
 
+POST_RLVR_V2_EVALS = frozenset({
+    "eval_vn_chat_luc_bat_v1.jsonl",
+    "eval_vn_everyday_rich_chat_v1.jsonl",
+    "eval_vn_multiturn_recovery_v1.jsonl",
+})
+
+
 def reference_paths():
     astra = ASSETS / "astra_curriculum"
-    required = {p.with_name("eval_" + p.name) for p in astra.glob("*.jsonl") if not p.name.startswith("eval_")}
+    required = {
+        p.with_name("eval_" + p.name)
+        for p in astra.glob("*.jsonl")
+        if not p.name.startswith("eval_") and ("eval_" + p.name) not in POST_RLVR_V2_EVALS
+    }
     required.update(ASSETS / name for name in FROZEN)
     required.add(ASSETS / "sft_v6/eval_sft.jsonl")
-    splits = [astra, *ASSETS.glob("sft_v[0-9]*"), *ASSETS.glob("simpo_v[0-9]*"), ASSETS / "curriculum_references"]
+    sft_dirs = [
+        d for d in ASSETS.glob("sft_v[0-9]*")
+        if d.name[5:].isdigit() and int(d.name[5:]) <= 6
+    ]
+    splits = [astra, *sft_dirs, *ASSETS.glob("simpo_v[0-9]*"), ASSETS / "curriculum_references"]
     for directory in splits:
-        required.update(directory.rglob("eval_*.jsonl"))
+        for p in directory.rglob("eval_*.jsonl"):
+            if p.name not in POST_RLVR_V2_EVALS:
+                required.add(p)
     return sorted(required)
 
 

@@ -62,8 +62,9 @@ def frozen_fields():
         add("eval_" + name, (m["content"] for r in rows for m in r["messages"]
                               if m["role"] == "user" or name.startswith("vn_wiki")))
         add(name + "_eval_families", (r["family_id"] for r in rows))
+    post_stage4_evals = {"eval_vn_chat_luc_bat_v1"}
     for path in sorted(ASTRA.glob("eval_*.jsonl")):
-        if path.stem in suites:
+        if path.stem in suites or path.stem in post_stage4_evals:
             continue
         rows = read_rows(path)
         add(path.stem, (m["content"] for r in rows for m in r["messages"] if m["role"] == "user"))

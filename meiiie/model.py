@@ -462,6 +462,8 @@ class MeiiieV2(nn.Module):
         self.cfg = cfg
         self.checkpoint_blocks = False
         self.checkpoint_every = 1
+        self.use_liger_ce = False
+        self._liger_ce_module: Optional[nn.Module] = None
         self.embed = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.smear = SmearGate(cfg.d_model) if cfg.use_smear_gate else None
         self.engram = (
@@ -661,6 +663,26 @@ class MeiiieV2(nn.Module):
             if return_logits:
                 nll, lse = _token_statistics(logits, targets)
                 ce_loss, z_loss = _reduce_statistics(nll, lse, targets, self.cfg.z_loss_weight, ignore_index_present)
+            elif self.use_liger_ce and h.is_cuda:
+                if self._liger_ce_module is None:
+                    from liger_kernel.transformers import LigerFusedLinearCrossEntropyLoss
+
+                    self._liger_ce_module = LigerFusedLinearCrossEntropyLoss(
+                        ignore_index=-100,
+                        lse_square_scale=float(self.cfg.z_loss_weight),
+                        softcap=float(cap) if (cap and cap > 0) else None,
+                        return_z_loss=bool(self.cfg.z_loss_weight > 0),
+                    )
+                flat_h = h.reshape(-1, h.size(-1))
+                flat_y = targets.reshape(-1)
+                liger_out = self._liger_ce_module(self.lm_head.weight, flat_h, flat_y)
+                if isinstance(liger_out, tuple):
+                    total_l, z_loss = liger_out[0].float(), liger_out[1].float()
+                    ce_loss = total_l - z_loss
+                else:
+                    total_l = liger_out.float()
+                    ce_loss = total_l
+                    z_loss = torch.zeros_like(total_l)
             else:
                 ce_loss, z_loss = chunked_cross_entropy_and_z_loss(
                     h, self.lm_head.weight, targets, cap, self.cfg.z_loss_weight, chunk_tokens, ignore_index_present

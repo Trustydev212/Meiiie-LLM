@@ -70,15 +70,18 @@ def test_all_ignored_backward_and_block_recompute():
         m.zero_grad(set_to_none=True)
         dense["loss"].backward()
         expected = {n: p.grad.clone() for n, p in m.named_parameters() if p.grad is not None}
-        m.zero_grad(set_to_none=True)
-        m.checkpoint_blocks = True
-        out = m(x, labels, return_logits=False, chunk_tokens=3, respect_doc_boundaries=False)
-        out["loss"].backward()
-        assert difference(out["loss"], dense["loss"]) < 1e-5
-        for n, p in m.named_parameters():
-            if n in expected:
-                assert difference(p.grad, expected[n]) < 1e-5, n
+        for every in (1, 2):
+            m.zero_grad(set_to_none=True)
+            m.checkpoint_blocks = True
+            m.checkpoint_every = every
+            out = m(x, labels, return_logits=False, chunk_tokens=3, respect_doc_boundaries=False)
+            out["loss"].backward()
+            assert difference(out["loss"], dense["loss"]) < 1e-5
+            for n, p in m.named_parameters():
+                if n in expected:
+                    assert difference(p.grad, expected[n]) < 1e-5, (every, n)
         m.checkpoint_blocks = False
+        m.checkpoint_every = 1
 
 
 @torch.no_grad()

@@ -129,3 +129,38 @@ def test_safe_step_blocks_nonfinite_before_mutating_weights_or_adamw_state() -> 
         assert torch.equal(p, before[n]), f"Weight {n} mutated on nonfinite step!"
     # AdamW state must remain completely empty (uncorrupted)
     assert all(len(o.state) == 0 for o in opt.optimizers)
+
+
+def test_batched_polar_express_normuon_matches_serial_and_tightens_spectrum() -> None:
+    from meiiie.optim import NorMuon, newton_schulz_orthogonalize
+
+    torch.manual_seed(123)
+    # 1. Verify Polar Express 5-step spectrum is strictly tighter than classic NS-5
+    G = torch.randn(64, 192)
+    q_pe = newton_schulz_orthogonalize(G, steps=5, polar_express=True)
+    q_ns = newton_schulz_orthogonalize(G, steps=5, polar_express=False)
+    sv_pe = torch.linalg.svdvals(q_pe)
+    sv_ns = torch.linalg.svdvals(q_ns)
+    assert sv_pe.min().item() > sv_ns.min().item() + 0.10
+    assert sv_pe.min().item() > 0.82
+
+    # 2. Verify multi-bucket batched NorMuon matches single-matrix NorMuon step-for-step
+    shapes = [(32, 32), (32, 32), (96, 32), (96, 32), (32, 96)]
+    params_batched = [torch.nn.Parameter(torch.randn(s) * 0.02) for s in shapes]
+    params_serial = [torch.nn.Parameter(p.detach().clone()) for p in params_batched]
+
+    opt_batched = NorMuon(params_batched, lr=0.02, weight_decay=0.01, polar_express=True)
+    opts_serial = [NorMuon([p], lr=0.02, weight_decay=0.01, polar_express=True) for p in params_serial]
+
+    for _ in range(3):
+        grads = [torch.randn(s) for s in shapes]
+        for pb, ps, g in zip(params_batched, params_serial, grads):
+            pb.grad = g.clone()
+            ps.grad = g.clone()
+        opt_batched.step()
+        for o in opts_serial:
+            o.step()
+
+    for pb, ps in zip(params_batched, params_serial):
+        diff = (pb.detach() - ps.detach()).abs().max().item()
+        assert diff < 1e-6, f"Batched NorMuon diverged from serial: max_diff={diff}"

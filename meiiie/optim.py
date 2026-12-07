@@ -9,33 +9,63 @@ import torch
 from torch.optim import AdamW, Optimizer
 
 
-def newton_schulz_orthogonalize(G: torch.Tensor, steps: int = 5, eps: float = 1e-7) -> torch.Tensor:
-    """5-step quintic Newton-Schulz orthogonalization (Keller Jordan Muon).
+POLAR_EXPRESS_COEFFS: tuple[tuple[float, float, float], ...] = (
+    (8.156554524902461, -22.48329292557795, 15.878769915207462),
+    (4.042929935166739, -2.808917465908714, 0.5000178451051316),
+    (3.8916678022926607, -2.772484153217685, 0.5060648178503393),
+    (3.285753657755655, -2.3681294933425376, 0.46449024233003106),
+    (2.3465413258596377, -1.7097828382687081, 0.42323551169305323),
+)
 
-    Uses BF16 Tensor Cores on Ampere+ CUDA (sm_80+) with FP32 Frobenius normalization
-    for ~2x faster optimizer steps while matching FP32 polar geometry.
+
+def newton_schulz_orthogonalize_batched(
+    G: torch.Tensor,
+    steps: int = 5,
+    eps: float = 1e-7,
+    polar_express: bool = True,
+) -> torch.Tensor:
+    """Batched quintic orthogonalization over [N, R, C] via torch.bmm.
+
+    Uses Amsel et al. Polar Express minimax coefficients (BF16 safety factor 1.02)
+    when polar_express=True and steps == 5, falling back to classic Muon NS-5 otherwise.
+    Runs in BF16 Tensor Cores on Ampere+ (sm_80+) with FP32 Frobenius normalization.
     """
-    assert G.ndim == 2
-    a, b, c = 3.4445, -4.7750, 2.0315
+    assert G.ndim == 3, f"Expected 3D tensor [N, R, C], got {tuple(G.shape)}"
     use_bf16 = G.is_cuda and torch.cuda.get_device_capability(G.device)[0] >= 8
-    X = G.float()
-    transposed = X.size(0) > X.size(1)
-    if transposed:
-        X = X.T
-    X = X / (X.norm() + eps)
+    use_pe = polar_express and steps == len(POLAR_EXPRESS_COEFFS)
+    safety = 1.02 if use_pe else 1.0
+    norms = G.float().flatten(1).norm(dim=1).view(-1, 1, 1)
+    X = G.float() / (norms * safety + eps)
     if use_bf16:
         X = X.bfloat16()
-    for _ in range(steps):
-        A = X @ X.T
-        B = b * A + c * (A @ A)
-        X = a * X + B @ X
+    transposed = X.size(1) > X.size(2)
     if transposed:
-        X = X.T
+        X = X.transpose(1, 2).contiguous()
+
+    coeffs = POLAR_EXPRESS_COEFFS if use_pe else ((3.4445, -4.7750, 2.0315),) * steps
+    for a, b, c in coeffs:
+        A = torch.bmm(X, X.transpose(1, 2))
+        B = torch.baddbmm(A, A, A, beta=b, alpha=c)
+        X = torch.baddbmm(X, B, X, beta=a, alpha=1.0)
+
+    if transposed:
+        X = X.transpose(1, 2).contiguous()
     return X.to(G.dtype)
 
 
+def newton_schulz_orthogonalize(
+    G: torch.Tensor,
+    steps: int = 5,
+    eps: float = 1e-7,
+    polar_express: bool = True,
+) -> torch.Tensor:
+    """5-step quintic Polar Express / Newton-Schulz orthogonalization for a 2D matrix."""
+    assert G.ndim == 2
+    return newton_schulz_orthogonalize_batched(G.unsqueeze(0), steps=steps, eps=eps, polar_express=polar_express)[0]
+
+
 class NorMuon(Optimizer):
-    """Muon with row-wise adaptive RMS normalization (NorMuon 2025/2026) for 2D hidden matrices."""
+    """Shape-grouped Batched NorMuon (Polar Express + row-wise adaptive RMS + Cautious WD)."""
 
     def __init__(
         self,
@@ -47,6 +77,7 @@ class NorMuon(Optimizer):
         ns_steps: int = 5,
         nesterov: bool = True,
         eps: float = 1e-7,
+        polar_express: bool = True,
     ) -> None:
         defaults = dict(
             lr=lr,
@@ -56,6 +87,7 @@ class NorMuon(Optimizer):
             ns_steps=ns_steps,
             nesterov=nesterov,
             eps=eps,
+            polar_express=polar_express,
         )
         super().__init__(params, defaults)
 
@@ -74,7 +106,10 @@ class NorMuon(Optimizer):
             ns_steps = group["ns_steps"]
             nesterov = group["nesterov"]
             eps = group["eps"]
+            polar_express = group.get("polar_express", True)
 
+            # Group 2D matrices by (shape, dtype, device) so 48-layer models run ~6 bmm calls instead of 336 loops.
+            buckets: dict[tuple, list[tuple[torch.nn.Parameter, torch.Tensor, torch.Tensor, torch.Tensor]]] = {}
             for p in group["params"]:
                 if p.grad is None:
                     continue
@@ -87,30 +122,47 @@ class NorMuon(Optimizer):
                     state["momentum_buffer"] = torch.zeros_like(p)
                     state["row_rms_sq"] = torch.ones((p.size(0), 1), device=p.device, dtype=torch.float32)
 
-                buf = state["momentum_buffer"]
-                buf.mul_(mu).add_(g)
-                update = g.add(buf, alpha=mu) if nesterov else buf
+                key = (tuple(p.shape), p.dtype, p.device)
+                buckets.setdefault(key, []).append((p, g, state["momentum_buffer"], state["row_rms_sq"]))
 
-                ortho = newton_schulz_orthogonalize(update, steps=ns_steps, eps=eps).float()
+            for (shape, dtype, _device), items in buckets.items():
+                params = [it[0] for it in items]
+                grads = [it[1] for it in items]
+                bufs = [it[2] for it in items]
+                rms_list = [it[3] for it in items]
+
+                torch._foreach_mul_(bufs, mu)
+                torch._foreach_add_(bufs, grads)
+                if nesterov:
+                    updates = torch._foreach_add(grads, bufs, alpha=mu)
+                else:
+                    updates = bufs
+
+                stacked_u = torch.stack(updates, dim=0)  # [N, R, C]
+                ortho = newton_schulz_orthogonalize_batched(
+                    stacked_u, steps=ns_steps, eps=eps, polar_express=polar_express
+                ).float()
 
                 # NorMuon: preserve neuron/row-level adaptive scale while normalizing matrix geometry
-                row_rms_sq = state["row_rms_sq"]
+                row_rms_sq = torch.stack(rms_list, dim=0)  # [N, R, 1]
                 cur_row_sq = ortho.pow(2).mean(dim=-1, keepdim=True)
                 row_rms_sq.mul_(beta2).add_(cur_row_sq, alpha=1.0 - beta2)
+                torch._foreach_copy_(rms_list, list(row_rms_sq.unbind(0)))
+
                 normed = ortho / torch.sqrt(row_rms_sq + eps)
                 # Moonlight Muon RMS-aligned target: per-entry RMS == 0.2 (keeps zero update zero)
-                rms = normed.norm() / math.sqrt(p.numel())
+                numel = shape[0] * shape[1]
+                rms = normed.flatten(1).norm(dim=1).view(-1, 1, 1) / math.sqrt(numel)
                 scale = torch.where(rms > eps, 0.2 / rms.clamp_min(eps), torch.zeros_like(rms))
-                normed = normed * scale
+                normed_p = (normed * scale).to(dtype)
+                normed_list = list(normed_p.unbind(0))
 
                 if wd > 0.0:
                     # Cautious Weight Decay (modded-nanogpt 2025/2026): decay only where update aligns with weight sign
-                    normed_p = normed.to(p.dtype)
-                    cwd_mask = (normed_p * p > 0).to(p.dtype)
-                    p.addcmul_(p, cwd_mask, value=-lr * wd)
-                    p.add_(normed_p, alpha=-lr)
-                else:
-                    p.add_(normed.to(p.dtype), alpha=-lr)
+                    stacked_p = torch.stack(params, dim=0)
+                    cwd_masks = list((normed_p * stacked_p > 0).to(dtype).unbind(0))
+                    torch._foreach_addcmul_(params, params, cwd_masks, value=-lr * wd)
+                torch._foreach_add_(params, normed_list, alpha=-lr)
 
         return loss
 
