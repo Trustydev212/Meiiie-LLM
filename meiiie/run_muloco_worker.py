@@ -47,6 +47,21 @@ def _run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess[s
     return subprocess.run(cmd, text=True, capture_output=True, check=check)
 
 
+def _rclone_upload_cmd(rclone_bin: str, rclone_conf: str, src: str, dst: str) -> list[str]:
+    return [
+        rclone_bin,
+        "--config",
+        rclone_conf,
+        "copyto",
+        "--drive-chunk-size",
+        "128M",
+        "--buffer-size",
+        "128M",
+        src,
+        dst,
+    ]
+
+
 def _rclone_ls(rclone_bin: str, rclone_conf: str, remote_dir: str) -> list[str]:
     proc = _run([rclone_bin, "--config", rclone_conf, "lsf", remote_dir], check=False)
     if proc.returncode != 0:
@@ -472,7 +487,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             f"[muloco-{args.worker_id}] Saved BF16 delta {my_delta_path.name} ({my_delta_path.stat().st_size/1e6:.1f} MB)",
             flush=True,
         )
-        _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(my_delta_path), f"{remote_muloco}/{my_delta_path.name}"])
+        _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(my_delta_path), f"{remote_muloco}/{my_delta_path.name}"))
         print(
             f"[muloco-{args.worker_id}] Uploaded {my_delta_path.name} in {time.perf_counter()-t_sync:.1f}s",
             flush=True,
@@ -540,7 +555,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
 
             # Upload next_global to remote_muloco FIRST so peer workers unblock immediately!
             t_up = time.perf_counter()
-            _run([rclone_bin, "--config", args.rclone_conf, "copyto", str(next_global), f"{remote_muloco}/{next_global.name}"])
+            _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(next_global), f"{remote_muloco}/{next_global.name}"))
             print(
                 f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_up:.1f}s",
                 flush=True,
@@ -580,7 +595,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 except OSError:
                     shutil.copy2(next_global, mirror_stage)
                 cmd_str = (
-                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto "{mirror_stage}" "{remote_ckpt}/latest.pt" '
+                    f'"{rclone_bin}" --config "{args.rclone_conf}" copyto --drive-chunk-size 128M --buffer-size 128M "{mirror_stage}" "{remote_ckpt}/latest.pt" '
                     f'&& "{rclone_bin}" --config "{args.rclone_conf}" copyto "{metrics_path}" "{remote_ckpt}/muloco_metrics.jsonl" '
                     f'&& rm -f "{mirror_stage}"'
                 )
