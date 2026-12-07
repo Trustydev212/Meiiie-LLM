@@ -150,12 +150,17 @@ def main() -> None:
     )
     torch.save(next_buf, outer_buf_path)
     out_ckpt = pathlib.Path(args.output_ckpt or (delta_dir / f"{round_tag}_global.pt"))
-    merged_payload = dict(base_obj)
-    merged_payload["model"] = next_sd
-    if args.local_steps > 0 and "step" in merged_payload:
-        merged_payload["step"] = int(merged_payload["step"]) + len(deltas) * int(args.local_steps)
-    merged_payload["muloco_round"] = args.round
-    merged_payload["muloco_workers"] = [df.stem for df in delta_files]
+    # Compact global transport (~2.0 GB BF16 weights + metadata instead of 8.5 GB full optimizer state)
+    compact_sd = {k: (v.to(torch.bfloat16) if v.is_floating_point() else v) for k, v in next_sd.items()}
+    merged_payload: dict[str, Any] = {
+        "model": compact_sd,
+        "config": base_obj.get("config"),
+        "step": int(base_obj.get("step", 0)) + (len(deltas) * int(args.local_steps) if args.local_steps > 0 else 0),
+        "train_cursor": int(base_obj.get("train_cursor", 0)),
+        "anneal_cursor": int(base_obj.get("anneal_cursor", 0)),
+        "muloco_round": args.round,
+        "muloco_workers": [df.stem for df in delta_files],
+    }
     torch.save(merged_payload, out_ckpt)
     print(
         json.dumps(

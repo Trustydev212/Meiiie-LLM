@@ -251,7 +251,7 @@ def main() -> None:
     resume_opt_sd = None
     if args.resume:
         raw_model.load_state_dict(ckpt["model"])
-        resume_opt_sd = ckpt["optimizer"]
+        resume_opt_sd = ckpt.get("optimizer")
         start_step = int(ckpt["step"])
         train_cursor = int(ckpt.get("train_cursor", start_step * args.grad_accum))
         anneal_cursor = int(ckpt.get("anneal_cursor", 0))

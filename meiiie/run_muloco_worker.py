@@ -54,8 +54,7 @@ def _eval_global_ckpt(ckpt_path: pathlib.Path, eval_bin: str, preset: str, seq_l
     if not eval_bin or not pathlib.Path(eval_bin).exists():
         return None
     from meiiie.config import get_preset
-    from meiiie.dataset import MemmapPackedDataset
-    from meiiie.kaggle_train_60m import evaluate_ce_only
+    from meiiie.kaggle_train_60m import MemmapPackedDataset, evaluate_ce_only
     from meiiie.model import MeiiieV2
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -121,7 +120,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     print(f"[muloco-{args.worker_id}] Fast-forwarding from round {cur_round} -> {latest_r}", flush=True)
                     cur_round = latest_r
                 break
-            if (time.perf_counter() - wait_start) > 1200:
+            if (time.perf_counter() - wait_start) > 3600:
                 raise TimeoutError(f"Timed out waiting for round_{cur_round:04d}_global.pt on {remote_muloco}")
             time.sleep(10)
 
