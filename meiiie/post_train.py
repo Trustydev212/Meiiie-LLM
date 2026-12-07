@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
 import contextlib
 import copy
 import json
 import math
-from pathlib import Path
 import random
 import time
+from collections import defaultdict
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
@@ -20,7 +20,9 @@ from meiiie.config import MeiiieConfig
 from meiiie.model import MeiiieV2
 from meiiie.prosody import check_luc_bat
 from meiiie.verifiers_vn import (
-    dispatch_rlvr_reward, luc_bat_verifiable_reward, rlvr_fields as _rlvr_fields,
+    dispatch_rlvr_reward,
+    luc_bat_verifiable_reward as luc_bat_verifiable_reward,
+    rlvr_fields as _rlvr_fields,
 )
 
 
@@ -168,7 +170,7 @@ def simpo_loss(
     if not collect_metrics:
         return loss, {}
     values = torch.stack((loss, pref_loss, chosen_nll, margin.mean(), (margin > 0).float().mean()))
-    return loss, dict(zip(("simpo_loss", "pref_loss", "chosen_nll", "mean_margin", "win_rate"), values.detach().tolist()))
+    return loss, dict(zip(("simpo_loss", "pref_loss", "chosen_nll", "mean_margin", "win_rate"), values.detach().tolist(), strict=True))
 
 
 def grpo_loss(
@@ -251,7 +253,7 @@ def _encode_pair(
     require_complete_eos: bool = True,
 ) -> tuple[list[int], list[int]] | None:
     p_ids = tok.encode(prompt_text, add_special_tokens=False).ids
-    r_ids = tok.encode(response_text, add_special_tokens=False).ids + [eos_id]
+    r_ids = [*tok.encode(response_text, add_special_tokens=False).ids, eos_id]
     if len(p_ids) >= max_len:
         return None
     full = p_ids + r_ids
@@ -332,8 +334,6 @@ def run_sft_stage(
 ) -> dict:
     rng = random.Random(seed)
     eos_id = tok.token_to_id("<eos>") or 3
-    end_id = tok.token_to_id(END_TOKEN)
-    stop_ids = tuple(x for x in (eos_id, end_id) if x is not None)
     pad_id = tok.token_to_id("<pad>") or 0
 
     max_len = min(max_len, model.cfg.max_seq_len)
@@ -425,7 +425,7 @@ def run_sft_stage(
             micro_batches = [next(batch_iter) for _ in range(grad_accum)]
             mb_tok_counts = [max(0, sum(int(sum(m)) for _, m in pairs)) for pairs in micro_batches]
             total_step_toks = max(1, sum(mb_tok_counts))
-            for pairs, mb_toks in zip(micro_batches, mb_tok_counts):
+            for pairs, mb_toks in zip(micro_batches, mb_tok_counts, strict=True):
                 if mb_toks <= 0:
                     continue
                 if neft_handle is not None:
@@ -813,8 +813,12 @@ def main() -> None:
         model.compile(dynamic=True)
     tok = Tokenizer.from_file(args.tokenizer)
 
-    rows = [json.loads(l) for l in Path(args.data).read_text(encoding="utf-8").splitlines() if l.strip()]
-    eval_rows = [json.loads(l) for l in Path(args.eval_data).read_text(encoding="utf-8").splitlines() if l.strip()] if args.eval_data else []
+    rows = [json.loads(line) for line in Path(args.data).read_text(encoding="utf-8").splitlines() if line.strip()]
+    eval_rows = (
+        [json.loads(line) for line in Path(args.eval_data).read_text(encoding="utf-8").splitlines() if line.strip()]
+        if args.eval_data
+        else []
+    )
 
     t0 = time.perf_counter()
     if args.stage == "sft":

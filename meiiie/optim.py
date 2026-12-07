@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import math
-from typing import Iterable
+from collections.abc import Iterable
 
 import torch
 from torch.optim import AdamW, Optimizer
-
 
 POLAR_EXPRESS_COEFFS: tuple[tuple[float, float, float], ...] = (
     (8.156554524902461, -22.48329292557795, 15.878769915207462),
@@ -183,15 +182,15 @@ class HybridOptimizer:
             opt.step()
 
     def set_lr_multiplier(self, mult: float) -> None:
-        for opt, base_group_lrs in zip(self.optimizers, self.base_lrs):
-            for g, base_lr in zip(opt.param_groups, base_group_lrs):
+        for opt, base_group_lrs in zip(self.optimizers, self.base_lrs, strict=True):
+            for g, base_lr in zip(opt.param_groups, base_group_lrs, strict=True):
                 g["lr"] = base_lr * mult
 
     def state_dict(self) -> dict:
         return {"optimizers": [opt.state_dict() for opt in self.optimizers]}
 
     def load_state_dict(self, state: dict) -> None:
-        for opt, sd in zip(self.optimizers, state["optimizers"]):
+        for opt, sd in zip(self.optimizers, state["optimizers"], strict=True):
             opt.load_state_dict(sd)
 
 

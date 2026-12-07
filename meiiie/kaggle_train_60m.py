@@ -12,12 +12,11 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
-import math
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import time
+from pathlib import Path
 
 import torch
 import torch.distributed as dist
@@ -28,7 +27,6 @@ from meiiie.eval_vn import evaluate_generation_surface
 from meiiie.model import MeiiieV2, expand_engram_state_dict
 from meiiie.optim import build_optimizer, safe_fp16_step, safe_step, wsd_lr_multiplier
 from meiiie.train import MemmapPackedDataset, seed_all
-
 
 PROBE_PROMPTS = [
     "<|tanvan|>Chiều cuối thu, cơn mưa rào vừa tạnh để lại mùi đất ẩm nồng dọc con ngõ nhỏ lát gạch nghiêng.",
@@ -41,7 +39,7 @@ def setup_distributed() -> tuple[int, int, int, torch.device]:
     if "RANK" in os.environ and "WORLD_SIZE" in os.environ:
         rank = int(os.environ["RANK"])
         world_size = int(os.environ["WORLD_SIZE"])
-        local_rank = int(os.environ.get("LOCAL_RANK", 0))
+        local_rank = int(os.environ.get("LOCAL_RANK", "0"))
         dist.init_process_group(backend="nccl" if torch.cuda.is_available() else "gloo")
         if torch.cuda.is_available():
             torch.cuda.set_device(local_rank)
@@ -209,7 +207,7 @@ def main() -> None:
             remote_latest = f"{args.drive_ckpt_dir.rstrip('/')}/latest.pt"
             rc = subprocess.run(
                 [rclone_bin, "--config", args.rclone_conf, "copyto", remote_latest, str(local_latest)],
-                capture_output=True, text=True,
+                capture_output=True, text=True, check=False,
             )
             if rc.returncode == 0 and local_latest.exists():
                 print(f"[drive-resume] Pulled {remote_latest} -> {local_latest} ({local_latest.stat().st_size/1e6:.1f} MB)", flush=True)

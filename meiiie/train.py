@@ -6,14 +6,14 @@ import argparse
 import contextlib
 import json
 import math
-from pathlib import Path
 import random
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
 
-from meiiie.config import MeiiieConfig, get_preset
+from meiiie.config import get_preset
 from meiiie.data_clean import iter_clean_parquet
 from meiiie.eval_vn import evaluate_bpc
 from meiiie.model import MeiiieV2
@@ -228,10 +228,10 @@ def run_ab_loop_vietnamese(
 
     train_ids: list[int] = []
     for d in train_docs:
-        train_ids.extend(tok.encode(d, add_special_tokens=False).ids + [eos_id])
+        train_ids.extend([*tok.encode(d, add_special_tokens=False).ids, eos_id])
     eval_ids: list[int] = []
     for d in eval_docs:
-        eval_ids.extend(tok.encode(d, add_special_tokens=False).ids + [eos_id])
+        eval_ids.extend([*tok.encode(d, add_special_tokens=False).ids, eos_id])
 
     seq_len = 128
     batch_size = 4

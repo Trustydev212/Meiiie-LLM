@@ -59,6 +59,54 @@ def compute_weight_delta(
     return delta
 
 
+def pack_int8_delta(delta: dict[str, torch.Tensor]) -> dict[str, Any]:
+    """Compress >=2D pseudo-gradients with per-row symmetric INT8 (~50% smaller, ~0.000 loss impact per INTELLECT-1/Streaming DiLoCo).
+
+    1D / scalar parameters (RMSNorm, BlockAttnRes queries, SmearGate, biases) stay exact FP32 (<2 MB total).
+    """
+    packed: dict[str, Any] = {}
+    for k, t in delta.items():
+        cpu_t = t.detach().cpu()
+        if cpu_t.is_floating_point() and cpu_t.ndim >= 2 and cpu_t.numel() > 0:
+            f32 = cpu_t.float()
+            abs_max = f32.abs().amax(dim=-1, keepdim=True)
+            scale = (abs_max / 127.0).clamp_min(1e-12)
+            q = torch.round(f32 / scale).clamp(-127.0, 127.0).to(torch.int8)
+            packed[k] = {"q": q, "s": scale.to(torch.float16)}
+        else:
+            packed[k] = cpu_t.float() if cpu_t.is_floating_point() else cpu_t
+    return packed
+
+
+def unpack_delta(payload: dict[str, Any]) -> dict[str, torch.Tensor]:
+    """Unpack either INT8 per-row compressed deltas or legacy BF16/FP32 deltas into FP32/BF16 CPU tensors."""
+    raw = payload["delta"] if isinstance(payload, dict) and "delta" in payload and isinstance(payload["delta"], dict) else payload
+    out: dict[str, torch.Tensor] = {}
+    for k, v in raw.items():
+        if isinstance(v, dict) and "q" in v and "s" in v:
+            out[k] = v["q"].float() * v["s"].float()
+        elif isinstance(v, torch.Tensor):
+            out[k] = v.detach().cpu()
+    return out
+
+
+def validate_delta_finite(
+    delta: dict[str, torch.Tensor],
+    expected_keys: set[str] | None = None,
+) -> tuple[bool, str]:
+    """Verify a worker delta is non-empty, schema-consistent, and strictly finite (no NaN/Inf poisoning)."""
+    if not delta:
+        return False, "empty delta"
+    if expected_keys is not None:
+        missing = expected_keys - set(delta.keys())
+        if missing:
+            return False, f"missing {len(missing)} keys (e.g. {sorted(missing)[:3]})"
+    for k, t in delta.items():
+        if t.is_floating_point() and not bool(torch.isfinite(t).all().item()):
+            return False, f"non-finite values in tensor '{k}'"
+    return True, "ok"
+
+
 def apply_outer_nesterov_step(
     base_sd: dict[str, torch.Tensor],
     worker_deltas: list[dict[str, torch.Tensor]],
@@ -88,7 +136,7 @@ def apply_outer_nesterov_step(
             next_sd[name] = base_t.detach().clone().cpu()
             continue
         avg_g = torch.zeros_like(base_t, dtype=torch.float32, device="cpu")
-        for wd, w_coef in zip(worker_deltas, norm_w):
+        for wd, w_coef in zip(worker_deltas, norm_w, strict=True):
             avg_g.add_(wd[name].detach().float().cpu(), alpha=w_coef)
 
         v_prev = prev_buf[name].detach().float().cpu() if name in prev_buf else torch.zeros_like(avg_g)

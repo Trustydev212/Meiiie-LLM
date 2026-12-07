@@ -27,8 +27,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
-import textwrap
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from typing import Any
 
 from meiiie.build_satire_and_stem_transcreate_v2 import audit_vietnamese_satire_and_stem
@@ -653,7 +652,7 @@ def _run_vllm_inference(model_id: str, prompts: list[dict[str, str]], max_tokens
         formatted.append(tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True))
     sp = SamplingParams(temperature=0.2, top_p=0.9, max_tokens=max_tokens)
     outs = llm.generate(formatted, sp)
-    return {row["item_id"]: o.outputs[0].text.strip() for row, o in zip(prompts, outs)}
+    return {row["item_id"]: o.outputs[0].text.strip() for row, o in zip(prompts, outs, strict=True)}
 
 
 def _run_meiiie_inference(

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 import json
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
@@ -64,7 +64,7 @@ class MeiiieConfig:
         Path(path).write_text(json.dumps(self.to_dict(), indent=2) + "\n", encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "MeiiieConfig":
+    def load(cls, path: str | Path) -> MeiiieConfig:
         return cls(**json.loads(Path(path).read_text(encoding="utf-8")))
 
 

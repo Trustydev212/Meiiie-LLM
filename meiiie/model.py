@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -81,16 +80,16 @@ _SDPA_SUPPORTS_GQA = _detect_sdpa_gqa()
 class LayerCache:
     key: torch.Tensor
     value: torch.Tensor
-    canon_attn: Optional[torch.Tensor]
-    canon_mlp: Optional[torch.Tensor]
+    canon_attn: torch.Tensor | None
+    canon_mlp: torch.Tensor | None
 
 
 @dataclass
 class KVCache:
     layers: list[LayerCache]
-    prev_embed: Optional[torch.Tensor]
+    prev_embed: torch.Tensor | None
     prev_ids: torch.Tensor
-    doc_ids: Optional[torch.Tensor]
+    doc_ids: torch.Tensor | None
 
 
 class RMSNorm(nn.Module):
@@ -148,7 +147,7 @@ class SmearGate(nn.Module):
         super().__init__()
         self.gate = nn.Parameter(torch.zeros(d_model))
 
-    def forward(self, x: torch.Tensor, doc_ids: Optional[torch.Tensor] = None) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, doc_ids: torch.Tensor | None = None) -> torch.Tensor:
         prev = F.pad(x[:, :-1, :], (0, 0, 1, 0))
         if doc_ids is not None:
             same_doc = (doc_ids[:, 1:] == doc_ids[:, :-1]).to(x.dtype)
@@ -170,7 +169,7 @@ class CanonLayer(nn.Module):
         with torch.no_grad():
             self.weight[:, -1] = 0.0
 
-    def forward(self, x: torch.Tensor, doc_ids: Optional[torch.Tensor] = None) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, doc_ids: torch.Tensor | None = None) -> torch.Tensor:
         if self.use_triton_canon and doc_ids is None and self.kernel_size == 4 and x.is_cuda:
             from meiiie.triton_ops import triton_canon4
 
@@ -251,7 +250,7 @@ class EngramLite(nn.Module):
         self,
         h: torch.Tensor,
         input_ids: torch.Tensor,
-        doc_ids: Optional[torch.Tensor] = None,
+        doc_ids: torch.Tensor | None = None,
     ) -> torch.Tensor:
         prev_ids = F.pad(input_ids[:, :-1], (1, 0), value=0)
         valid = None
@@ -277,8 +276,8 @@ class BlockAttnRes(nn.Module):
         self.norm = RMSNorm(d_model, eps=eps)
         self.query = nn.Parameter(torch.zeros(d_model))
 
-    def forward(self, blocks: list[torch.Tensor], partial: Optional[torch.Tensor]) -> torch.Tensor:
-        sources = blocks if partial is None else blocks + [partial]
+    def forward(self, blocks: list[torch.Tensor], partial: torch.Tensor | None) -> torch.Tensor:
+        sources = blocks if partial is None else [*blocks, partial]
         n_src = len(sources)
         if n_src == 1:
             return sources[0]
@@ -339,7 +338,7 @@ class GQAAttention(nn.Module):
         x: torch.Tensor,
         cos: torch.Tensor,
         sin: torch.Tensor,
-        v0: Optional[torch.Tensor],
+        v0: torch.Tensor | None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         B, T, _ = x.shape
         if self.fused_projections:
@@ -446,9 +445,9 @@ class TransformerBlock(nn.Module):
         h_in: torch.Tensor,
         cos: torch.Tensor,
         sin: torch.Tensor,
-        attn_mask: Optional[torch.Tensor],
-        doc_ids: Optional[torch.Tensor],
-        v0: Optional[torch.Tensor],
+        attn_mask: torch.Tensor | None,
+        doc_ids: torch.Tensor | None,
+        v0: torch.Tensor | None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         x = self.attn_norm(h_in)
         if self.use_canon:
@@ -458,7 +457,7 @@ class TransformerBlock(nn.Module):
     def forward_delta_mlp(
         self,
         h_in: torch.Tensor,
-        doc_ids: Optional[torch.Tensor],
+        doc_ids: torch.Tensor | None,
     ) -> torch.Tensor:
         x = self.mlp_norm(h_in)
         if self.use_canon:
@@ -473,7 +472,7 @@ class MeiiieV2(nn.Module):
         self.checkpoint_blocks = False
         self.checkpoint_every = 1
         self.use_liger_ce = False
-        self._liger_ce_module: Optional[nn.Module] = None
+        self._liger_ce_module: nn.Module | None = None
         self._use_triton_canon = False
         self.embed = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.smear = SmearGate(cfg.d_model) if cfg.use_smear_gate else None
@@ -555,12 +554,12 @@ class MeiiieV2(nn.Module):
         h: torch.Tensor,
         cos: torch.Tensor,
         sin: torch.Tensor,
-        attn_mask: Optional[torch.Tensor],
-        doc_ids: Optional[torch.Tensor],
-        v0: Optional[torch.Tensor],
+        attn_mask: torch.Tensor | None,
+        doc_ids: torch.Tensor | None,
+        v0: torch.Tensor | None,
         blocks: list[torch.Tensor],
-        partial: Optional[torch.Tensor],
-    ) -> tuple[torch.Tensor, Optional[torch.Tensor], list[torch.Tensor], Optional[torch.Tensor]]:
+        partial: torch.Tensor | None,
+    ) -> tuple[torch.Tensor, torch.Tensor | None, list[torch.Tensor], torch.Tensor | None]:
         block_size = self.cfg.attnres_block_size
         for idx in indices:
             layer = self.layers[idx]
@@ -574,7 +573,7 @@ class MeiiieV2(nn.Module):
                 partial = partial + delta_m
 
                 if (idx + 1) % block_size == 0:
-                    blocks = blocks + [partial]
+                    blocks = [*blocks, partial]
                     partial = None
                 h = h_mlp_in + delta_m
             else:
@@ -638,16 +637,16 @@ class MeiiieV2(nn.Module):
     def forward(
         self,
         input_ids: torch.Tensor,
-        targets: Optional[torch.Tensor] = None,
-        doc_ids: Optional[torch.Tensor] = None,
+        targets: torch.Tensor | None = None,
+        doc_ids: torch.Tensor | None = None,
         respect_doc_boundaries: bool = True,
-        ignore_index_present: Optional[bool] = None,
-        return_logits: Optional[bool] = None,
+        ignore_index_present: bool | None = None,
+        return_logits: bool | None = None,
         last_token_only: bool = False,
         return_token_logp: bool = False,
         chunk_tokens: int = 4096,
     ) -> dict[str, torch.Tensor]:
-        B, T = input_ids.shape
+        _B, T = input_ids.shape
         if T > self.cfg.max_seq_len:
             raise ValueError(f"Sequence length {T} exceeds max_seq_len {self.cfg.max_seq_len}")
 
@@ -665,8 +664,8 @@ class MeiiieV2(nn.Module):
             h = self.engram(h, input_ids, doc_ids)
 
         blocks: list[torch.Tensor] = [h]
-        partial: Optional[torch.Tensor] = None
-        v0: Optional[torch.Tensor] = None
+        partial: torch.Tensor | None = None
+        v0: torch.Tensor | None = None
 
         if self.cfg.num_loops == 1 or self.cfg.n_layers < 4:
             h, v0, blocks, partial = self._run_blocks(
@@ -687,7 +686,7 @@ class MeiiieV2(nn.Module):
                     g = torch.sigmoid(self.loop_gates[r - 1](self.loop_norm(h_prev)))
                     h = h_prev + g * (h_next - h_prev)
                     if self.cfg.use_attnres:
-                        blocks = blocks + [h]
+                        blocks = [*blocks, h]
                         partial = None
                 else:
                     h = h_next
@@ -735,7 +734,7 @@ class MeiiieV2(nn.Module):
     def forward_step(
         self,
         input_ids: torch.Tensor,
-        past_kv: Optional[KVCache] = None,
+        past_kv: KVCache | None = None,
         *,
         respect_doc_boundaries: bool = True,
         last_token_only: bool = False,
@@ -858,14 +857,14 @@ class MeiiieV2(nn.Module):
         temperature: float = 0.0,
         top_p: float = 0.9,
         repetition_penalty: float = 1.0,
-        eos_token_id: Optional[int] = None,
-        stop_token_ids: Optional[tuple[int, ...] | list[int]] = None,
+        eos_token_id: int | None = None,
+        stop_token_ids: tuple[int, ...] | list[int] | None = None,
         use_cache: bool = True,
         num_return_sequences: int = 1,
-        row_seeds: Optional[list[int]] = None,
+        row_seeds: list[int] | None = None,
         stop_check_interval: int = 1,
         *,
-        _prefill: Optional[tuple[torch.Tensor, KVCache]] = None,
+        _prefill: tuple[torch.Tensor, KVCache] | None = None,
     ) -> torch.Tensor:
         self.eval()
         eos = self.cfg.eos_token_id if eos_token_id is None else eos_token_id
