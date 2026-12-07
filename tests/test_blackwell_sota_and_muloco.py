@@ -10,23 +10,50 @@ from meiiie.muloco_drive_sync import apply_outer_nesterov_step, compute_weight_d
 
 
 def test_muloco_delta_and_outer_nesterov_math() -> None:
-    base = {"w": torch.tensor([10.0, 20.0], dtype=torch.float32), "int_buf": torch.tensor([7], dtype=torch.long)}
-    w0 = {"w": torch.tensor([9.0, 18.0], dtype=torch.float32), "int_buf": torch.tensor([7], dtype=torch.long)}
-    w1 = {"w": torch.tensor([7.0, 16.0], dtype=torch.float32), "int_buf": torch.tensor([7], dtype=torch.long)}
+    from meiiie.muloco_drive_sync import pack_transport_state_dict
+
+    base = {
+        "w": torch.tensor([[10.0, 20.0]], dtype=torch.float32),
+        "norm": torch.tensor([1.000123, 0.999877], dtype=torch.float32),
+        "int_buf": torch.tensor([7], dtype=torch.long),
+    }
+    w0 = {
+        "w": torch.tensor([[9.0, 18.0]], dtype=torch.float32),
+        "norm": torch.tensor([1.000000, 0.999800], dtype=torch.float32),
+        "int_buf": torch.tensor([7], dtype=torch.long),
+    }
+    w1 = {
+        "w": torch.tensor([[7.0, 16.0]], dtype=torch.float32),
+        "norm": torch.tensor([1.000100, 0.999700], dtype=torch.float32),
+        "int_buf": torch.tensor([7], dtype=torch.long),
+    }
 
     d0 = compute_weight_delta(base, w0)
     d1 = compute_weight_delta(base, w1)
     assert "int_buf" not in d0
+    # 2D matrices transport in BF16, 1D norms/gates preserve full FP32 precision!
     assert d0["w"].dtype == torch.bfloat16
-    assert torch.allclose(d0["w"].float(), torch.tensor([1.0, 2.0]), atol=1e-2)
-    assert torch.allclose(d1["w"].float(), torch.tensor([3.0, 4.0]), atol=1e-2)
+    assert d0["norm"].dtype == torch.float32
+    assert torch.allclose(d0["w"].float(), torch.tensor([[1.0, 2.0]]), atol=1e-2)
+    assert torch.allclose(d1["w"].float(), torch.tensor([[3.0, 4.0]]), atol=1e-2)
+
+    packed = pack_transport_state_dict(base)
+    assert packed["w"].dtype == torch.bfloat16
+    assert packed["norm"].dtype == torch.float32
+    assert torch.equal(packed["norm"], base["norm"])
 
     # Round 1: avg_g = [2.0, 3.0], v1 = avg_g = [2.0, 3.0], nesterov_g = (1 + 0.7) * avg_g = [3.4, 5.1]
     # next_w = [10, 20] - 0.7 * [3.4, 5.1] = [7.62, 16.43]
     next_sd, buf1 = apply_outer_nesterov_step(base, [d0, d1], None, outer_lr=0.7, outer_momentum=0.7)
-    assert torch.allclose(next_sd["w"], torch.tensor([7.62, 16.43]), atol=2e-2)
+    assert torch.allclose(next_sd["w"], torch.tensor([[7.62, 16.43]]), atol=2e-2)
     assert torch.equal(next_sd["int_buf"], torch.tensor([7], dtype=torch.long))
-    assert torch.allclose(buf1["w"], torch.tensor([2.0, 3.0]), atol=2e-2)
+    assert torch.allclose(buf1["w"], torch.tensor([[2.0, 3.0]]), atol=2e-2)
+
+    # Weighted outer average for heterogeneous local_steps (e.g. H=300 vs H=100 -> 3:1 weight)
+    next_w, buf_w = apply_outer_nesterov_step(base, [d0, d1], None, outer_lr=0.7, outer_momentum=0.0, delta_weights=[300.0, 100.0])
+    # weighted avg = 0.75 * [1, 2] + 0.25 * [3, 4] = [1.5, 2.5]; next = [10, 20] - 0.7 * [1.5, 2.5] = [8.95, 18.25]
+    assert torch.allclose(buf_w["w"], torch.tensor([[1.5, 2.5]]), atol=2e-2)
+    assert torch.allclose(next_w["w"], torch.tensor([[8.95, 18.25]]), atol=2e-2)
 
     # Round 2 with carried momentum buffer accumulates smoothly
     next_sd2, buf2 = apply_outer_nesterov_step(next_sd, [d0], buf1, outer_lr=0.5, outer_momentum=0.7)

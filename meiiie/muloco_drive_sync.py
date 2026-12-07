@@ -25,21 +25,37 @@ from typing import Any
 import torch
 
 
+def pack_transport_state_dict(sd: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+    """Pack compact transport checkpoint: BF16 for large >=2D matrices, FP32 for sensitive 1D params (norms/gates/biases).
+
+    Preserving 1D params in FP32 adds <2 MB out of ~2.1 GB (<0.1%) while preventing
+    cumulative BF16 truncation drift on RMSNorm, BlockAttnRes queries, and SmearGate.
+    """
+    packed: dict[str, torch.Tensor] = {}
+    for k, v in sd.items():
+        t = v.detach().cpu()
+        if t.is_floating_point():
+            packed[k] = t.to(torch.bfloat16) if t.ndim >= 2 else t.to(torch.float32)
+        else:
+            packed[k] = t
+    return packed
+
+
 def compute_weight_delta(
     base_sd: dict[str, torch.Tensor],
     worker_sd: dict[str, torch.Tensor],
     *,
     delta_dtype: torch.dtype = torch.bfloat16,
 ) -> dict[str, torch.Tensor]:
-    """Compute compact pseudo-gradient delta = base - worker in BF16 for Drive transport."""
+    """Compute compact pseudo-gradient delta = base - worker (BF16 for >=2D, FP32 for 1D)."""
     delta: dict[str, torch.Tensor] = {}
     for k, base_t in base_sd.items():
         if k not in worker_sd:
             continue
         w_t = worker_sd[k]
         if base_t.is_floating_point():
-            d = (base_t.detach().float() - w_t.detach().float()).to(delta_dtype).cpu()
-            delta[k] = d
+            d_f32 = base_t.detach().float().cpu() - w_t.detach().float().cpu()
+            delta[k] = d_f32.to(delta_dtype) if base_t.ndim >= 2 else d_f32
     return delta
 
 
@@ -50,11 +66,19 @@ def apply_outer_nesterov_step(
     *,
     outer_lr: float = 0.7,
     outer_momentum: float = 0.7,
+    delta_weights: list[float] | None = None,
 ) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
-    """Apply exact DiLoCo / MuLoCo Outer SGD with Nesterov momentum across K worker deltas."""
+    """Apply exact DiLoCo / MuLoCo Outer SGD with Nesterov momentum across K worker deltas in FP32."""
     if not worker_deltas:
         raise ValueError("worker_deltas must contain at least 1 worker delta")
-    k_workers = float(len(worker_deltas))
+    if delta_weights is not None:
+        if len(delta_weights) != len(worker_deltas) or sum(delta_weights) <= 0:
+            raise ValueError("delta_weights must match worker_deltas with positive sum")
+        total_w = float(sum(delta_weights))
+        norm_w = [float(w) / total_w for w in delta_weights]
+    else:
+        norm_w = [1.0 / float(len(worker_deltas))] * len(worker_deltas)
+
     next_sd: dict[str, torch.Tensor] = {}
     next_buf: dict[str, torch.Tensor] = {}
     prev_buf = outer_momentum_buf or {}
@@ -64,9 +88,8 @@ def apply_outer_nesterov_step(
             next_sd[name] = base_t.detach().clone().cpu()
             continue
         avg_g = torch.zeros_like(base_t, dtype=torch.float32, device="cpu")
-        for wd in worker_deltas:
-            avg_g.add_(wd[name].detach().float().cpu())
-        avg_g.div_(k_workers)
+        for wd, w_coef in zip(worker_deltas, norm_w):
+            avg_g.add_(wd[name].detach().float().cpu(), alpha=w_coef)
 
         v_prev = prev_buf[name].detach().float().cpu() if name in prev_buf else torch.zeros_like(avg_g)
         v_new = outer_momentum * v_prev + avg_g
@@ -150,8 +173,8 @@ def main() -> None:
     )
     torch.save(next_buf, outer_buf_path)
     out_ckpt = pathlib.Path(args.output_ckpt or (delta_dir / f"{round_tag}_global.pt"))
-    # Compact global transport (~2.0 GB BF16 weights + metadata instead of 8.5 GB full optimizer state)
-    compact_sd = {k: (v.to(torch.bfloat16) if v.is_floating_point() else v) for k, v in next_sd.items()}
+    # Compact global transport (BF16 2D matrices + FP32 1D norms/gates)
+    compact_sd = pack_transport_state_dict(next_sd)
     merged_payload: dict[str, Any] = {
         "model": compact_sd,
         "config": base_obj.get("config"),
