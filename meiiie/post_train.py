@@ -182,16 +182,20 @@ def grpo_loss(
     old_avg_logp: torch.Tensor | None = None,
     old_token_logp: torch.Tensor | None = None,
     clip_eps: float = 0.2,
+    clip_eps_high: float | None = None,
     use_dr_grpo: bool = True,
+    use_cispo: bool = False,
     max_tokens_norm: float | None = None,
     current_token_logp: torch.Tensor | None = None,
     collect_metrics: bool = True,
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """Critic-free Dr. GRPO / GRPO loss over a group of G completions.
+    """Critic-free Dr. GRPO / CISPO / GRPO loss over a group of G completions.
 
-    Dr. GRPO (Liu et al., 2025/2026) removes std-normalization spikes and dynamic
-    length-padding bias by centering rewards (`r - mean(r)`) and normalizing token
-    losses by a fixed generation budget `G * max_tokens_norm`.
+    - Dr. GRPO (Liu et al., 2025/2026) centers rewards (`r - mean(r)`) and normalizes
+      token losses by a fixed generation budget `G * max_tokens_norm`.
+    - CISPO (MiniMax Forge V2.0 / M1, 2025/2026) clips only the stop-gradient importance
+      sampling weight `sg[clip(ratio, 1 - eps_low, 1 + eps_high)] * adv * logp` so rare
+      reasoning/reflection tokens keep non-zero bounded gradients even under ratio clipping.
     """
     cur_tok_logp = current_token_logp
     if cur_tok_logp is None:
@@ -199,6 +203,8 @@ def grpo_loss(
     mask = response_mask.float()
     G = max(1, input_ids.size(0))
     fixed_d = float(max_tokens_norm or input_ids.size(1))
+    eps_low = float(clip_eps)
+    eps_high = float(clip_eps if clip_eps_high is None else clip_eps_high)
 
     r = rewards.float().to(cur_tok_logp.device)
     if use_dr_grpo:
@@ -206,13 +212,22 @@ def grpo_loss(
     else:
         adv = (r - r.mean()) / (r.std(unbiased=False) + 1e-6)
 
-    if old_token_logp is not None:
+    if old_token_logp is not None and use_cispo:
+        # MiniMax CISPO: clip importance-sampling weight inside stop-gradient; preserve gradient flow on all tokens
+        log_ratio = (cur_tok_logp.detach() - old_token_logp.detach()).clamp(-10.0, 10.0)
+        is_weight = torch.clamp(torch.exp(log_ratio), max(0.0, 1.0 - eps_low), 1.0 + eps_high).detach()
+        per_tok = -(is_weight * adv.detach().unsqueeze(-1) * cur_tok_logp) * mask
+        if use_dr_grpo:
+            loss = per_tok.sum() / (G * fixed_d)
+        else:
+            loss = (per_tok.sum(dim=-1) / mask.sum(dim=-1).clamp(min=1.0)).mean()
+    elif old_token_logp is not None:
         # Exact per-token PPO/Dr.GRPO ratio clipping (no sequence-average dilution)
         log_ratio = (cur_tok_logp - old_token_logp.detach()).clamp(-10.0, 10.0)
         ratio = torch.exp(log_ratio)
         adv_b = adv.detach().unsqueeze(-1)
         surr1 = ratio * adv_b
-        surr2 = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps) * adv_b
+        surr2 = torch.clamp(ratio, max(0.0, 1.0 - eps_low), 1.0 + eps_high) * adv_b
         per_tok = -torch.minimum(surr1, surr2) * mask
         if use_dr_grpo:
             loss = per_tok.sum() / (G * fixed_d)
@@ -223,7 +238,7 @@ def grpo_loss(
         cur_avg = (cur_tok_logp * mask).sum(dim=-1) / mask.sum(dim=-1).clamp(min=1.0)
         ratio = torch.exp((cur_avg - old_avg_logp.detach()).clamp(-10.0, 10.0))
         surr1 = ratio * adv.detach()
-        surr2 = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps) * adv.detach()
+        surr2 = torch.clamp(ratio, max(0.0, 1.0 - eps_low), 1.0 + eps_high) * adv.detach()
         loss = -torch.minimum(surr1, surr2).mean()
     else:
         # Fresh on-policy Dr. GRPO: -(adv[:, None] * token_logp * mask).sum() / (G * max_new_tokens)
@@ -241,6 +256,7 @@ def grpo_loss(
         "max_reward": float(r.max().item()),
         "adv_std": float(adv.std(unbiased=False).item()),
         "dr_grpo": float(use_dr_grpo),
+        "cispo": float(use_cispo),
     }
 
 
@@ -625,6 +641,10 @@ def run_grpo(
     seed: int = 20261130,
     use_kv_cache: bool = True,
     use_naturalness_gate: bool = False,
+    use_cispo: bool = False,
+    clip_eps_low: float = 0.2,
+    clip_eps_high: float = 0.28,
+    rl_epochs: int = 1,
 ) -> dict:
     rng = random.Random(seed)
     eos_id = tok.token_to_id("<eos>") or 3
@@ -711,42 +731,56 @@ def run_grpo(
             continue
 
         rewards_t = torch.tensor(rewards, dtype=torch.float32, device=device)
-        model.train()
         inp, tgt, msk = _collate_masked(pairs, pad_id, device)
-        opt.zero_grad(set_to_none=True)
-        with amp_ctx:
-            cur_lp = per_token_logp(model, inp, tgt, respect_doc_boundaries=False)
-            loss, _ = grpo_loss(
-                model,
-                inp,
-                tgt,
-                msk,
-                rewards_t,
-                use_dr_grpo=True,
-                max_tokens_norm=float(max_new_tokens),
-                current_token_logp=cur_lp,
-                collect_metrics=False,
-            )
-            if ref_model is not None and kl_coef > 0.0:
-                with torch.no_grad():
-                    ref_lp = per_token_logp(ref_model, inp, tgt, respect_doc_boundaries=False)
-                log_r = (ref_lp - cur_lp).clamp(-10.0, 10.0)
-                # Schulman k3 unbiased non-negative KL estimator on response tokens
-                kl_tok = torch.exp(log_r) - log_r - 1.0
-                kl_val = (kl_tok * msk.float()).sum() / msk.float().sum().clamp(min=1.0)
-                loss = loss + kl_coef * kl_val
-        if not math.isfinite(float(loss.item())):
-            raise RuntimeError(f"Non-finite Dr.GRPO loss at step {step+1}: {loss.item()}")
-        loss.backward()
-        grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=False)
-        if not torch.isfinite(grad_norm):
+        n_rl_epochs = max(1, int(rl_epochs))
+        old_tok_lp: torch.Tensor | None = None
+        if use_cispo or n_rl_epochs > 1:
+            model.eval()
+            with torch.no_grad(), amp_ctx:
+                old_tok_lp = per_token_logp(model, inp, tgt, respect_doc_boundaries=False).detach()
+        ref_lp: torch.Tensor | None = None
+        if ref_model is not None and kl_coef > 0.0:
+            with torch.no_grad(), amp_ctx:
+                ref_lp = per_token_logp(ref_model, inp, tgt, respect_doc_boundaries=False).detach()
+
+        model.train()
+        for _ep in range(n_rl_epochs):
             opt.zero_grad(set_to_none=True)
-            skipped_zero_adv += 1
-            continue
-        opt.step()
+            with amp_ctx:
+                cur_lp = per_token_logp(model, inp, tgt, respect_doc_boundaries=False)
+                loss, _ = grpo_loss(
+                    model,
+                    inp,
+                    tgt,
+                    msk,
+                    rewards_t,
+                    old_token_logp=old_tok_lp,
+                    clip_eps=clip_eps_low,
+                    clip_eps_high=clip_eps_high,
+                    use_dr_grpo=True,
+                    use_cispo=use_cispo,
+                    max_tokens_norm=float(max_new_tokens),
+                    current_token_logp=cur_lp,
+                    collect_metrics=False,
+                )
+                if ref_lp is not None and kl_coef > 0.0:
+                    log_r = (ref_lp - cur_lp).clamp(-10.0, 10.0)
+                    # Schulman k3 unbiased non-negative KL estimator on response tokens
+                    kl_tok = torch.exp(log_r) - log_r - 1.0
+                    kl_val = (kl_tok * msk.float()).sum() / msk.float().sum().clamp(min=1.0)
+                    loss = loss + kl_coef * kl_val
+            if not math.isfinite(float(loss.item())):
+                raise RuntimeError(f"Non-finite {'CISPO' if use_cispo else 'Dr.GRPO'} loss at step {step+1}: {loss.item()}")
+            loss.backward()
+            grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=False)
+            if not torch.isfinite(grad_norm):
+                opt.zero_grad(set_to_none=True)
+                raise RuntimeError(f"Non-finite {'CISPO' if use_cispo else 'Dr.GRPO'} gradient at step {step+1}")
+            opt.step()
         if (step + 1) % max(1, steps // 8) == 0 or step == 0:
+            tag = "CISPO-RSI" if use_cispo else "Dr.GRPO-RSI"
             print(
-                f"[Dr.GRPO-RSI] step {step+1}/{steps} | mean_r={mean_r:.3f} | max_r={max_r:.3f} | skip0={skipped_zero_adv}",
+                f"[{tag}] step {step+1}/{steps} | mean_r={mean_r:.3f} | max_r={max_r:.3f} | skip0={skipped_zero_adv}",
                 flush=True,
             )
     task_metrics = {}
@@ -791,7 +825,11 @@ def main() -> None:
     parser.add_argument("--nll-anchor", type=float, default=0.1, help="Chosen NLL anchor weight for SimPO.")
     parser.add_argument("--group-size", type=int, default=4, help="Group size G for Dr.GRPO-RSI.")
     parser.add_argument("--max-new-tokens", type=int, default=48, help="Max rollout tokens per sample for Dr.GRPO-RSI.")
-    parser.add_argument("--kl-coef", type=float, default=0.02, help="Response-token KL anchor weight for Dr.GRPO-RSI.")
+    parser.add_argument("--kl-coef", type=float, default=0.02, help="Response-token KL anchor weight for Dr.GRPO/CISPO-RSI.")
+    parser.add_argument("--use-cispo", action="store_true", help="Enable MiniMax CISPO (stop-gradient clipped IS weight) instead of PPO/GRPO objective clipping.")
+    parser.add_argument("--clip-eps-low", type=float, default=0.2, help="Lower importance-sampling clip bound for CISPO/GRPO.")
+    parser.add_argument("--clip-eps-high", type=float, default=0.28, help="Upper importance-sampling clip bound for CISPO/GRPO.")
+    parser.add_argument("--rl-epochs", type=int, default=1, help="Policy gradient epochs per rollout group.")
     parser.add_argument("--use-naturalness-gate", action="store_true", help="Apply NIGHT-1 VN naturalness & anti-loop reward shaping strictly secondary to hard correctness.")
     parser.add_argument("--checkpoint-blocks", action="store_true", help="Enable activation checkpointing on transformer blocks (for 1B+ GRPO/SFT VRAM safety).")
     parser.add_argument("--compile", action="store_true", help="Compile training forward with dynamic sequence lengths.")
@@ -851,9 +889,21 @@ def main() -> None:
         )
     else:
         report = run_grpo(
-            model, tok, rows, device, steps=args.steps, group_size=args.group_size,
-            max_new_tokens=args.max_new_tokens, lr=args.lr or 2e-5,
-            kl_coef=args.kl_coef, use_kv_cache=args.use_kv_cache, use_naturalness_gate=args.use_naturalness_gate
+            model,
+            tok,
+            rows,
+            device,
+            steps=args.steps,
+            group_size=args.group_size,
+            max_new_tokens=args.max_new_tokens,
+            lr=args.lr or 2e-5,
+            kl_coef=args.kl_coef,
+            use_kv_cache=args.use_kv_cache,
+            use_naturalness_gate=args.use_naturalness_gate,
+            use_cispo=args.use_cispo,
+            clip_eps_low=args.clip_eps_low,
+            clip_eps_high=args.clip_eps_high,
+            rl_epochs=args.rl_epochs,
         )
 
     out_dir = Path(args.output_dir)

@@ -418,6 +418,135 @@ def compute_elastic_quorum(
     return target, sorted(active)
 
 
+def r2_head_object(r2_url: str, token: str, key: str) -> tuple[int | None, bool]:
+    """Query R2 object byte size and byte-range support via HEAD /file/{key}."""
+    try:
+        req = urllib.request.Request(
+            f"{r2_url.rstrip('/')}/file/{key}",
+            headers={"Authorization": f"Bearer {token}", "User-Agent": "Meiiie-MuLoCo/1.0"},
+            method="HEAD",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            cl = resp.headers.get("Content-Length")
+            ar = (resp.headers.get("Accept-Ranges") or "").lower()
+            size = int(cl) if cl is not None and cl.isdigit() else None
+            return size, ("bytes" in ar)
+    except OSError:
+        return None, False
+
+
+def r2_download_parallel(
+    r2_url: str,
+    token: str,
+    key: str,
+    dst: pathlib.Path,
+    *,
+    chunk_mb: int = 64,
+    workers: int = 4,
+) -> None:
+    """Fast parallel HTTP Range-GET download from Cloudflare R2 Worker (transparent fallback to curl)."""
+    size, accepts_ranges = r2_head_object(r2_url, token, key)
+    chunk_bytes = max(4, int(chunk_mb)) * 1024 * 1024
+    if not accepts_ranges or size is None or size <= chunk_bytes or workers <= 1:
+        _hub_download(r2_url, token, key, dst)
+        return
+
+    base = r2_url.rstrip("/")
+    tmp = dst.with_name(f".{dst.name}.dl.{threading.get_ident()}")
+    ranges: list[tuple[int, int]] = []
+    offset = 0
+    while offset < size:
+        end = min(size - 1, offset + chunk_bytes - 1)
+        ranges.append((offset, end))
+        offset = end + 1
+
+    try:
+        with tmp.open("wb") as f:
+            f.truncate(size)
+
+        def _fetch_range(span: tuple[int, int]) -> int:
+            start, end = span
+            expected = end - start + 1
+            for attempt in range(5):
+                try:
+                    req = urllib.request.Request(
+                        f"{base}/file/{key}",
+                        headers={
+                            "Authorization": f"Bearer {token}",
+                            "Range": f"bytes={start}-{end}",
+                            "User-Agent": "Meiiie-MuLoCo/1.0",
+                        },
+                        method="GET",
+                    )
+                    with urllib.request.urlopen(req, timeout=120) as resp:
+                        if resp.status != 206:
+                            raise OSError(f"Expected HTTP 206 for range {start}-{end}, got {resp.status}")
+                        written = 0
+                        with tmp.open("r+b") as out_f:
+                            out_f.seek(start)
+                            while True:
+                                buf = resp.read(2 * 1024 * 1024)
+                                if not buf:
+                                    break
+                                out_f.write(buf)
+                                written += len(buf)
+                        if written != expected:
+                            raise OSError(f"Short range read for {key} ({start}-{end}): {written}/{expected}")
+                        return written
+                except OSError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(min(12, 2 * (attempt + 1)))
+            raise RuntimeError("unreachable")
+
+        with ThreadPoolExecutor(max_workers=min(workers, len(ranges))) as ex:
+            total = sum(ex.map(_fetch_range, ranges))
+        if total != size:
+            raise OSError(f"Parallel download byte mismatch for {key}: {total}/{size}")
+        os.replace(tmp, dst)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        # Safe single-stream fallback if parallel range fetch hits a transient edge error
+        _hub_download(r2_url, token, key, dst)
+
+
+def resolve_active_workers_estimate(
+    base_obj: dict[str, Any] | None,
+    *,
+    last_merged_k: int = 0,
+    elastic_k: int = 1,
+    expected_workers: int = 1,
+) -> int:
+    """Resolve true active cluster size K without Coordinator start-of-round K=1 race.
+
+    When Coordinator starts round r+1 right after uploading round_{r+1}_global.pt, remote workers
+    have not yet downloaded it or updated their heartbeats to round r+1. Carrying forward
+    `last_workers_merged` from both in-memory state and the global checkpoint prevents K_est from
+    dropping to 1 (which would corrupt WSD decay LR progression and trigger inner solo EMA).
+    """
+    ckpt_k = 0
+    if isinstance(base_obj, dict):
+        if base_obj.get("last_workers_merged") is not None:
+            ckpt_k = int(base_obj["last_workers_merged"])
+        elif isinstance(base_obj.get("muloco_workers"), list):
+            ckpt_k = len(base_obj["muloco_workers"])
+    return max(1, int(expected_workers), int(last_merged_k), ckpt_k, int(elastic_k))
+
+
+def sync_metrics_history_from_r2(r2_url: str, token: str, metrics_path: pathlib.Path) -> bool:
+    """Restore existing R2 `muloco_metrics.jsonl` locally on Coordinator failover so history is never overwritten."""
+    if metrics_path.exists() and metrics_path.stat().st_size > 0:
+        return False
+    size, _ = r2_head_object(r2_url, token, "muloco_metrics.jsonl")
+    if not size or size <= 0:
+        return False
+    try:
+        _hub_download(r2_url, token, "muloco_metrics.jsonl", metrics_path)
+        return metrics_path.exists() and metrics_path.stat().st_size > 0
+    except Exception:
+        return False
+
+
 def r2_upload_multipart(
     r2_url: str,
     token: str,
@@ -425,7 +554,7 @@ def r2_upload_multipart(
     key: str,
     *,
     part_mb: int = 50,
-    workers: int = 4,
+    workers: int = 8,
 ) -> None:
     """Fast parallel multipart upload to Cloudflare R2 Worker (50 MB parts, ~100-200 MB/s, 0 rate limits)."""
     base = r2_url.rstrip("/")
@@ -707,6 +836,14 @@ def _build_persistent_runtime(
 
     run_module: torch.nn.Module = raw_model
     if args.compile and device.type == "cuda":
+        if args.compile_mode in {"max-autotune", "max-autotune-no-cudagraphs"}:
+            try:
+                import torch._inductor.config as inductor_cfg
+
+                inductor_cfg.epilogue_fusion = True
+                inductor_cfg.aggressive_fusion = True
+            except Exception:
+                pass
         print(
             f"[muloco-{args.worker_id}] Compiling persistent graph ONCE (mode={args.compile_mode!r}, fp8={applied_quant}, ce={args.fused_ce}, triton_canon={args.triton_canon})...",
             flush=True,
@@ -973,6 +1110,29 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 print(f"[muloco-{args.worker_id}] Seeding round_0000_global.pt -> {remote_muloco}", flush=True)
                 _run(_rclone_upload_cmd(rclone_bin, args.rclone_conf, str(r0_local), f"{remote_muloco}/round_0000_global.pt"))
 
+    if args.is_coordinator and use_r2:
+        metrics_local = work_dir / "muloco_metrics.jsonl"
+        if sync_metrics_history_from_r2(args.r2_url, args.r2_token, metrics_local):
+            n_lines = len(metrics_local.read_text(encoding="utf-8").splitlines())
+            print(
+                f"[muloco-{args.worker_id}] Restored {n_lines} historical rounds from R2 muloco_metrics.jsonl (failover-safe)",
+                flush=True,
+            )
+        outer_local = work_dir / "outer_momentum.pt"
+        if not outer_local.exists():
+            hm_size, _ = r2_head_object(args.r2_url, args.r2_token, "outer_momentum_handoff.pt")
+            if hm_size and hm_size > 0:
+                try:
+                    t_hm = time.perf_counter()
+                    r2_download_parallel(args.r2_url, args.r2_token, "outer_momentum_handoff.pt", outer_local, workers=4)
+                    r2_delete_key(args.r2_url, args.r2_token, "outer_momentum_handoff.pt")
+                    print(
+                        f"[muloco-{args.worker_id}] Restored outer_momentum.pt handoff from R2 ({hm_size/1e6:.1f} MB in {time.perf_counter()-t_hm:.1f}s)",
+                        flush=True,
+                    )
+                except Exception as exc:
+                    print(f"[muloco-{args.worker_id}] Skipping outer momentum handoff pull ({exc})", flush=True)
+
     rt: dict[str, Any] | None = None
     async_mirror_proc: subprocess.Popen | None = None
     rounds_done = 0
@@ -982,6 +1142,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
     active_train_cursor: int | None = None
     active_anneal_cursor: int | None = None
     last_global_step = 0
+    last_merged_k = 0
 
     def _save_local_worker_state(step_num: int) -> None:
         if rt is None:
@@ -1043,8 +1204,8 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         if not global_local.exists():
             t_dl = time.perf_counter()
             if use_r2:
-                print(f"[muloco-{args.worker_id}] Pulling {global_name} from Cloudflare R2...", flush=True)
-                _hub_download(args.r2_url, args.r2_token, global_name, global_local)
+                print(f"[muloco-{args.worker_id}] Pulling {global_name} from Cloudflare R2 (parallel)...", flush=True)
+                r2_download_parallel(args.r2_url, args.r2_token, global_name, global_local, workers=4)
             elif use_peer_hub:
                 print(f"[muloco-{args.worker_id}] Pulling {global_name} from Coordinator HTTP Hub...", flush=True)
                 _hub_download(args.hub_url, args.hub_token, global_name, global_local)
@@ -1117,10 +1278,10 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
         in_decay_round = global_step >= decay_start
         base_h = min(int(args.local_steps), int(args.decay_local_steps)) if (in_decay_round and args.decay_local_steps > 0) else int(args.local_steps)
         round_steps = min(base_h, max(1, int(args.max_steps) - global_step))
-        active_k_est = max(1, int(args.expected_workers))
+        elastic_k = max(1, int(args.expected_workers))
         if use_r2 and args.elastic_roster:
             hbs_now = r2_fetch_heartbeats(args.r2_url, args.r2_token)
-            active_k_est, _ = compute_elastic_quorum(
+            elastic_k, _ = compute_elastic_quorum(
                 hbs_now,
                 cur_round,
                 set(),
@@ -1129,6 +1290,12 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 min_workers=max(1, int(args.expected_workers)),
                 self_worker_id=args.worker_id,
             )
+        active_k_est = resolve_active_workers_estimate(
+            base_obj,
+            last_merged_k=last_merged_k,
+            elastic_k=elastic_k,
+            expected_workers=args.expected_workers,
+        )
         _emit_heartbeat(round_idx=cur_round, inner_step=0, local_steps=round_steps, status="training")
         print(
             f"[muloco-{args.worker_id}] Round {cur_round} START (persistent FP32-master, 0 recompile after R0) "
@@ -1206,99 +1373,121 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 flush=True,
             )
 
-        # 5. Coordinator merges valid finite deltas in FP32, evaluates live FP32 model, publishes transport checkpoint
+        # 5. Coordinator merges valid finite deltas in FP32, publishes global checkpoint FIRST (overlap I/O), then evaluates
         next_round = cur_round + 1
         if args.is_coordinator:
             _emit_heartbeat(round_idx=cur_round, inner_step=round_steps, local_steps=round_steps, status="merging")
             q_start = time.perf_counter()
             prefix = f"{round_tag}_delta_"
             delta_id_re = re.compile(rf"^{re.escape(prefix)}([A-Za-z0-9_-]+)\.pt$")
-            while True:
-                if use_r2:
-                    r2_files = _hub_list(args.r2_url, args.r2_token)
-                    files = sorted(set(r2_files) | {my_delta_path.name})
-                elif use_coord_hub:
-                    r2_files = []
-                    files = [p.name for p in delta_dir.glob(f"{prefix}*.pt")]
-                else:
-                    r2_files = []
-                    files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
-                found_deltas = sorted(f for f in files if f.startswith(prefix) and f.endswith(".pt"))
-                found_wids = {
-                    m.group(1)
-                    for f in found_deltas
-                    if (m := delta_id_re.match(f)) is not None
-                }
-                target_quorum = int(args.expected_workers)
-                active_roster: list[str] = sorted(found_wids)
-                if use_r2 and args.elastic_roster:
-                    hbs = r2_fetch_heartbeats(args.r2_url, args.r2_token, files=r2_files)
-                    target_quorum, active_roster = compute_elastic_quorum(
-                        hbs,
-                        cur_round,
-                        found_wids,
-                        time.time(),
-                        stale_sec=float(args.heartbeat_stale_sec),
-                        min_workers=max(1, int(args.expected_workers)),
-                        self_worker_id=args.worker_id,
-                    )
-                if len(found_deltas) >= target_quorum:
-                    print(
-                        f"[muloco-coord] Round {cur_round} quorum met ({len(found_deltas)}/{target_quorum}, roster={active_roster}): {found_deltas}",
-                        flush=True,
-                    )
-                    break
-                if (time.perf_counter() - q_start) >= args.quorum_wait_sec and len(found_deltas) >= 1:
-                    print(
-                        f"[muloco-coord] Round {cur_round} quorum timeout ({args.quorum_wait_sec}s, target={target_quorum}, roster={active_roster}), "
-                        f"proceeding fault-tolerantly with {len(found_deltas)} delta(s): {found_deltas}",
-                        flush=True,
-                    )
-                    break
-                time.sleep(3 if (use_r2 or use_coord_hub) else 10)
-
             expected_float_keys = {k for k, v in base_sd.items() if v.is_floating_point()}
             deltas: list[dict[str, torch.Tensor]] = []
             delta_steps: list[int] = []
             accepted_files: list[str] = []
             rejected_files: list[str] = []
-            for fname in found_deltas:
-                lp = delta_dir / fname
-                if fname == my_delta_path.name:
-                    ok, reason = validate_delta_finite(my_delta, expected_float_keys)
-                    if ok:
-                        deltas.append(my_delta)
-                        delta_steps.append(int(round_steps))
-                        accepted_files.append(fname)
-                    else:
-                        rejected_files.append(f"{fname}:{reason}")
-                        print(f"[muloco-coord] QUARANTINED local delta {fname}: {reason}", flush=True)
-                    continue
-                try:
-                    if not lp.exists():
-                        if use_r2:
-                            _hub_download(args.r2_url, args.r2_token, fname, lp)
-                        else:
-                            _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{fname}", str(lp)])
-                    d_obj = torch.load(lp, map_location="cpu", weights_only=False)
-                    unpacked = unpack_delta(d_obj)
-                    ok, reason = validate_delta_finite(unpacked, expected_float_keys)
-                    if not ok:
-                        rejected_files.append(f"{fname}:{reason}")
-                        print(f"[muloco-coord] QUARANTINED remote delta {fname}: {reason}", flush=True)
-                    else:
-                        deltas.append(unpacked)
-                        delta_steps.append(int(d_obj.get("local_steps", args.local_steps)))
-                        accepted_files.append(fname)
-                    del d_obj
-                except Exception as exc:
-                    rejected_files.append(f"{fname}:{exc}")
-                    print(f"[muloco-coord] QUARANTINED unreadable remote delta {fname}: {exc}", flush=True)
-                finally:
-                    # Immediately reclaim R2 space for remote deltas BEFORE uploading next global (<10 GB Free Tier safety at 5-6 GPUs!)
-                    if use_r2 and fname != my_delta_path.name:
-                        r2_delete_key(args.r2_url, args.r2_token, fname)
 
+            with ThreadPoolExecutor(max_workers=4) as prefetch_ex:
+                prefetch_futs: dict[str, Any] = {}
+                while True:
+                    if use_r2:
+                        r2_files = _hub_list(args.r2_url, args.r2_token)
+                        files = sorted(set(r2_files) | {my_delta_path.name})
+                    elif use_coord_hub:
+                        r2_files = []
+                        files = [p.name for p in delta_dir.glob(f"{prefix}*.pt")]
+                    else:
+                        r2_files = []
+                        files = _rclone_ls(rclone_bin, args.rclone_conf, remote_muloco)
+                    found_deltas = sorted(f for f in files if f.startswith(prefix) and f.endswith(".pt"))
+                    # Overlap I/O: start downloading each remote delta immediately as it lands on R2 during quorum wait
+                    if use_r2:
+                        for fname in found_deltas:
+                            if fname != my_delta_path.name and fname not in prefetch_futs:
+                                lp = delta_dir / fname
+                                if not lp.exists():
+                                    prefetch_futs[fname] = prefetch_ex.submit(
+                                        r2_download_parallel,
+                                        args.r2_url,
+                                        args.r2_token,
+                                        fname,
+                                        lp,
+                                        workers=2,
+                                    )
+                    found_wids = {
+                        m.group(1)
+                        for f in found_deltas
+                        if (m := delta_id_re.match(f)) is not None
+                    }
+                    target_quorum = int(args.expected_workers)
+                    active_roster: list[str] = sorted(found_wids)
+                    if use_r2 and args.elastic_roster:
+                        hbs = r2_fetch_heartbeats(args.r2_url, args.r2_token, files=r2_files)
+                        target_quorum, active_roster = compute_elastic_quorum(
+                            hbs,
+                            cur_round,
+                            found_wids,
+                            time.time(),
+                            stale_sec=float(args.heartbeat_stale_sec),
+                            min_workers=max(1, int(args.expected_workers)),
+                            self_worker_id=args.worker_id,
+                        )
+                    if len(found_deltas) >= target_quorum:
+                        print(
+                            f"[muloco-coord] Round {cur_round} quorum met ({len(found_deltas)}/{target_quorum}, roster={active_roster}): {found_deltas}",
+                            flush=True,
+                        )
+                        break
+                    if (time.perf_counter() - q_start) >= args.quorum_wait_sec and len(found_deltas) >= 1:
+                        print(
+                            f"[muloco-coord] Round {cur_round} quorum timeout ({args.quorum_wait_sec}s, target={target_quorum}, roster={active_roster}), "
+                            f"proceeding fault-tolerantly with {len(found_deltas)} delta(s): {found_deltas}",
+                            flush=True,
+                        )
+                        break
+                    time.sleep(3 if (use_r2 or use_coord_hub) else 10)
+
+                t_quorum_done = time.perf_counter()
+                for fname in found_deltas:
+                    lp = delta_dir / fname
+                    if fname == my_delta_path.name:
+                        ok, reason = validate_delta_finite(my_delta, expected_float_keys)
+                        if ok:
+                            deltas.append(my_delta)
+                            delta_steps.append(int(round_steps))
+                            accepted_files.append(fname)
+                        else:
+                            rejected_files.append(f"{fname}:{reason}")
+                            print(f"[muloco-coord] QUARANTINED local delta {fname}: {reason}", flush=True)
+                        continue
+                    try:
+                        fut = prefetch_futs.get(fname)
+                        if fut is not None:
+                            fut.result()
+                        elif not lp.exists():
+                            if use_r2:
+                                r2_download_parallel(args.r2_url, args.r2_token, fname, lp, workers=2)
+                            else:
+                                _run([rclone_bin, "--config", args.rclone_conf, "copyto", f"{remote_muloco}/{fname}", str(lp)])
+                        d_obj = torch.load(lp, map_location="cpu", weights_only=False)
+                        unpacked = unpack_delta(d_obj)
+                        ok, reason = validate_delta_finite(unpacked, expected_float_keys)
+                        if not ok:
+                            rejected_files.append(f"{fname}:{reason}")
+                            print(f"[muloco-coord] QUARANTINED remote delta {fname}: {reason}", flush=True)
+                        else:
+                            deltas.append(unpacked)
+                            delta_steps.append(int(d_obj.get("local_steps", args.local_steps)))
+                            accepted_files.append(fname)
+                        del d_obj
+                    except Exception as exc:
+                        rejected_files.append(f"{fname}:{exc}")
+                        print(f"[muloco-coord] QUARANTINED unreadable remote delta {fname}: {exc}", flush=True)
+                    finally:
+                        # Immediately reclaim R2 space for remote deltas BEFORE uploading next global (<10 GB Free Tier safety at 5-6 GPUs!)
+                        if use_r2 and fname != my_delta_path.name:
+                            r2_delete_key(args.r2_url, args.r2_token, fname)
+
+            t_dl_done = time.perf_counter()
             if not deltas:
                 raise RuntimeError(f"Round {cur_round} had zero valid finite deltas (rejected={rejected_files})")
 
@@ -1342,18 +1531,16 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
             live_synced_round = next_round
             next_global_step = global_step + sum(delta_steps)
             last_global_step = next_global_step
+            last_merged_k = len(accepted_files)
 
             # Multi-GPU Cooldown FP32 EMA on TRUE outer-merged weights during WSD decay (includes final round!)
             if args.ema_decay > 0.0 and len(accepted_files) > 1 and next_global_step >= decay_start:
                 eff_round_decay = float(args.ema_decay) ** max(1, sum(delta_steps))
                 rt["ema_state"] = update_ema_state_fp32(rt["ema_state"], next_sd_fp32, eff_round_decay)
                 rt["ema_updates"] = int(rt.get("ema_updates", 0)) + 1
+            t_merge_done = time.perf_counter()
 
-            # Evaluate held-out CE directly on live FP32 raw_model (zero extra VRAM, zero BF16 truncation!)
-            eval_ce: float | None = None
-            if rt["eval_ds"] is not None:
-                eval_ce = evaluate_ce_only(rt["raw_model"], rt["eval_ds"], device, eval_batches=args.eval_batches)
-
+            # Publish round_{next}_global.pt FIRST so remote workers pull immediately in parallel with Coordinator eval_ce!
             compact_sd = pack_transport_state_dict(next_sd_fp32)
             next_global = work_dir / f"round_{next_round:04d}_global.pt"
             merged_payload: dict[str, Any] = {
@@ -1364,6 +1551,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 "anneal_cursor": final_anneal_cursor,
                 "muloco_round": cur_round,
                 "muloco_workers": [pathlib.Path(f).stem for f in accepted_files],
+                "last_workers_merged": len(accepted_files),
                 "delta_steps": delta_steps,
             }
             _atomic_torch_save(merged_payload, next_global)
@@ -1371,7 +1559,7 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
 
             if use_r2:
                 t_up = time.perf_counter()
-                r2_upload_multipart(args.r2_url, args.r2_token, next_global, next_global.name)
+                r2_upload_multipart(args.r2_url, args.r2_token, next_global, next_global.name, workers=8)
                 print(
                     f"[muloco-coord] Uploaded {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) -> Cloudflare R2 in {time.perf_counter()-t_up:.1f}s",
                     flush=True,
@@ -1392,6 +1580,13 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                     f"[muloco-coord] Published {next_global.name} ({next_global.stat().st_size/1e6:.1f} MB) on HTTP Hub immediately!",
                     flush=True,
                 )
+            t_pub_done = time.perf_counter()
+
+            # Evaluate held-out CE directly on live FP32 raw_model while workers are already pulling next_global!
+            eval_ce: float | None = None
+            if rt["eval_ds"] is not None:
+                eval_ce = evaluate_ce_only(rt["raw_model"], rt["eval_ds"], device, eval_batches=args.eval_batches)
+            t_eval_done = time.perf_counter()
 
             rec: dict[str, Any] = {
                 "round": cur_round,
@@ -1403,7 +1598,14 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
                 "workers_rejected": len(rejected_files),
                 "delta_steps": delta_steps,
                 "ema_updates": int(rt.get("ema_updates", 0)),
-                "sync_sec": round(time.perf_counter() - t_sync, 1),
+                "sync_sec": round(t_eval_done - t_sync, 1),
+                "phase_sec": {
+                    "quorum": round(t_quorum_done - q_start, 1),
+                    "delta_dl": round(t_dl_done - t_quorum_done, 1),
+                    "merge": round(t_merge_done - t_dl_done, 1),
+                    "publish": round(t_pub_done - t_merge_done, 1),
+                    "eval": round(t_eval_done - t_pub_done, 1),
+                },
                 "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             }
             print(f"[muloco-coord] MERGED ROUND {cur_round} -> {json.dumps(rec, ensure_ascii=False)}", flush=True)
@@ -1496,6 +1698,18 @@ def run_muloco_loop(args: argparse.Namespace) -> None:
 
     # Save local inner NorMuon optimizer state cleanly on graceful exit and deregister heartbeat
     if use_r2:
+        if args.is_coordinator and last_global_step < args.max_steps:
+            outer_local = work_dir / "outer_momentum.pt"
+            if outer_local.exists():
+                try:
+                    t_hm = time.perf_counter()
+                    r2_upload_multipart(args.r2_url, args.r2_token, outer_local, "outer_momentum_handoff.pt", workers=8)
+                    print(
+                        f"[muloco-{args.worker_id}] Uploaded outer_momentum_handoff.pt ({outer_local.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_hm:.1f}s",
+                        flush=True,
+                    )
+                except Exception as exc:
+                    print(f"[muloco-{args.worker_id}] Warning: outer momentum handoff upload failed ({exc})", flush=True)
         r2_delete_key(args.r2_url, args.r2_token, hb_key)
     if rt is not None:
         if async_mirror_proc is not None and async_mirror_proc.poll() is None:
