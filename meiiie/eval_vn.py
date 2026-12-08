@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
-from collections import Counter
 import math
 import random
 import re
-from typing import Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
 import torch
 import torch.nn.functional as F
 
 from meiiie.prosody import check_luc_bat
+
+INVISIBLE_CHAR_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad\ufffd]")
+MARKDOWN_SLOP_RE = re.compile(r"(?:^|\n)\s*(?:#{1,4}\s+|\*\*[^*\n]{2,40}:\*\*)", re.MULTILINE)
 
 VN_AI_SLOP_PATTERNS = (
     re.compile(r"không chỉ\s+(?:là\s+)?[^.!?]{2,60},?\s*mà còn", re.IGNORECASE),
@@ -64,7 +67,7 @@ def paired_bootstrap_ci(
     """Return (mean_delta, ci_low, ci_high) for candidate - baseline."""
     if len(baseline) != len(candidate) or not baseline:
         raise ValueError("baseline and candidate must be non-empty and equal length")
-    diffs = [c - b for b, c in zip(baseline, candidate)]
+    diffs = [c - b for b, c in zip(baseline, candidate, strict=True)]
     rng = random.Random(seed)
     n = len(diffs)
     means = sorted(sum(diffs[rng.randrange(n)] for _ in range(n)) / n for _ in range(samples))
@@ -86,13 +89,13 @@ def evaluate_bpc(
     model.eval()
     total_nll_nats = 0.0
     total_tokens = 0
-    for x, y in token_batches:
-        x = x.to(device)
-        y = y.to(device)
-        logits = model(x)["logits"].float()
-        loss_sum = F.cross_entropy(logits.view(-1, logits.size(-1)), y.view(-1), ignore_index=-100, reduction="sum")
+    for x_batch, y_batch in token_batches:
+        bx = x_batch.to(device)
+        by = y_batch.to(device)
+        logits = model(bx)["logits"].float()
+        loss_sum = F.cross_entropy(logits.view(-1, logits.size(-1)), by.view(-1), ignore_index=-100, reduction="sum")
         total_nll_nats += float(loss_sum.item())
-        total_tokens += int((y != -100).sum().item())
+        total_tokens += int((by != -100).sum().item())
     total_bits = total_nll_nats / math.log(2.0)
     return {
         "nll_per_token": total_nll_nats / max(total_tokens, 1),
@@ -124,3 +127,102 @@ def evaluate_generation_surface(texts: Sequence[str], poem_texts: Sequence[str] 
         passed = sum(1 for p in poem_texts if check_luc_bat(p).compliant)
         result["luc_bat_pass_rate"] = passed / len(poem_texts)
     return result
+
+
+def cadence_byte_and_slop_audit(text: str, *, allow_markdown: bool = False) -> dict[str, Any]:
+    """Cadence-9B style deterministic byte-level & anti-AI-slop gate for Vietnamese SFT/SimPO targets.
+
+    Catches invisible/zero-width Unicode poisoning, U+FFFD corruption, em-dash AI tells,
+    Vietnamese translationese cliches, trigram loops, and unwanted markdown boilerplate.
+    """
+    issues: list[str] = []
+    inv_hits = INVISIBLE_CHAR_RE.findall(text)
+    if inv_hits:
+        issues.append(f"invisible_chars:{len(inv_hits)}")
+    em_dash_hits = text.count("\u2014")
+    if em_dash_hits > 0:
+        issues.append(f"em_dash:{em_dash_hits}")
+    slop_hits = vietnamese_ai_slop_hits(text)
+    if slop_hits > 0:
+        issues.append(f"ai_slop:{slop_hits}")
+    md_hits = 0 if allow_markdown else len(MARKDOWN_SLOP_RE.findall(text))
+    if md_hits >= 2:
+        issues.append(f"markdown_boilerplate:{md_hits}")
+    rep3 = repeated_trigram_fraction(text)
+    if len(text.split()) >= 24 and rep3 >= 0.22:
+        issues.append(f"trigram_loop:{rep3:.2f}")
+    mean_sent, std_sent = sentence_length_stats(text)
+    sanitized = INVISIBLE_CHAR_RE.sub("", text).replace("\u00a0", " ")
+    return {
+        "passed": len(issues) == 0,
+        "issues": issues,
+        "invisible_count": len(inv_hits),
+        "em_dash_count": em_dash_hits,
+        "ai_slop_hits": slop_hits,
+        "markdown_hits": md_hits,
+        "repeated_trigram": round(rep3, 4),
+        "sentence_len_mean": round(mean_sent, 2),
+        "sentence_len_std": round(std_sent, 2),
+        "sanitized": sanitized,
+    }
+
+
+@torch.no_grad()
+def evaluate_cross_lab_bpb_texts(
+    model: torch.nn.Module,
+    encode_fn: Callable[[str], list[int]],
+    texts: Sequence[str],
+    device: torch.device,
+    *,
+    max_seq_len: int = 2048,
+    bos_token_id: int | None = None,
+) -> dict[str, float]:
+    """Tokenizer-agnostic cross-lab Bits-Per-Byte (BPB) evaluator (Meiiie-1B v4 vs Qwen3.5-4B).
+
+    Normalizes total cross-entropy bits by exact UTF-8 byte length of the evaluated text so models
+    with completely different vocabularies (e.g. VN-BPE-32k vs Qwen 151k) compare on one fair axis.
+    Supports both native MeiiieV2 (`out["logits"]`) and HuggingFace CausalLM (`out.logits`).
+    """
+    model.eval()
+    total_nll_nats = 0.0
+    total_tokens = 0
+    total_bytes = 0
+    total_chars = 0
+
+    for raw in texts:
+        text = raw.strip()
+        if not text:
+            continue
+        ids = list(encode_fn(text))
+        if bos_token_id is not None and (not ids or ids[0] != bos_token_id):
+            ids = [int(bos_token_id), *ids]
+        if len(ids) < 2:
+            continue
+        total_bytes += len(text.encode("utf-8"))
+        total_chars += len(text)
+
+        # Non-overlapping windows over the token stream (with 1-token overlap for exact boundary prediction)
+        stride = max(2, int(max_seq_len))
+        pos = 0
+        while pos < len(ids) - 1:
+            chunk = ids[pos : pos + stride + 1]
+            if len(chunk) < 2:
+                break
+            x = torch.tensor([chunk[:-1]], dtype=torch.long, device=device)
+            y = torch.tensor([chunk[1:]], dtype=torch.long, device=device)
+            out = model(x)
+            logits = out["logits"] if isinstance(out, dict) else out.logits
+            loss_sum = F.cross_entropy(logits.float().view(-1, logits.size(-1)), y.view(-1), reduction="sum")
+            total_nll_nats += float(loss_sum.item())
+            total_tokens += int(y.numel())
+            pos += stride
+
+    total_bits = total_nll_nats / math.log(2.0)
+    return {
+        "bpb": total_bits / max(total_bytes, 1),
+        "bpc": total_bits / max(total_chars, 1),
+        "nll_per_token": total_nll_nats / max(total_tokens, 1),
+        "bytes_per_token": total_bytes / max(total_tokens, 1),
+        "total_bytes": float(total_bytes),
+        "total_tokens": float(total_tokens),
+    }

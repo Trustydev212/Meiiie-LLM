@@ -15,6 +15,7 @@ import torch.nn.functional as F
 
 from meiiie.config import MeiiieConfig
 from meiiie.eval_meiiie_vs_qwen35_suite import CODE_ITEMS, MATH_ITEMS, grade_code_item, grade_math_item
+from meiiie.eval_vn import cadence_byte_and_slop_audit, evaluate_cross_lab_bpb_texts
 from meiiie.model import BlockAttnRes, MeiiieV2
 from meiiie.muloco_drive_sync import pack_int8_delta, unpack_delta, validate_delta_finite
 from meiiie.post_train import _make_adamw, grpo_loss, per_token_logp
@@ -412,3 +413,61 @@ def test_cispo_preserves_bounded_gradient_when_ppo_clips_to_zero() -> None:
     # CISPO keeps exact bounded gradient: -(1.28 * 0.5) / (2 * 4) = -0.08
     expected_row0 = torch.full((4,), -(1.28 * 0.5) / 8.0)
     assert torch.allclose(cur_cispo.grad[0], expected_row0, atol=1e-6)
+
+
+def test_cadence_byte_and_slop_audit_catches_invisible_chars_and_ai_tells() -> None:
+    clean_vn = "Trời chiều đổ mưa lất phất. Lão đứng tựa cột hiên, ngó ra khoảng sân ướt mà im lặng."
+    ok_res = cadence_byte_and_slop_audit(clean_vn)
+    assert ok_res["passed"] is True
+    assert ok_res["issues"] == []
+
+    poisoned = (
+        "### Tổng quan\n**Kết luận:** Trong bối cảnh hiện nay\u200b, điều này không chỉ quan trọng, "
+        "mà còn đóng vai trò then chốt trong việc tạo nên bức tranh toàn cảnh \u2014 rất sâu sắc."
+    )
+    bad_res = cadence_byte_and_slop_audit(poisoned)
+    assert bad_res["passed"] is False
+    assert bad_res["invisible_count"] == 1
+    assert bad_res["em_dash_count"] == 1
+    assert bad_res["ai_slop_hits"] >= 3
+    assert bad_res["markdown_hits"] == 2
+    assert "\u200b" not in bad_res["sanitized"]
+
+
+def test_cross_lab_bpb_evaluator_works_for_meiiie_and_hf_style_models() -> None:
+    torch.manual_seed(99)
+    cfg = MeiiieConfig(
+        vocab_size=260,
+        d_model=32,
+        n_layers=1,
+        n_heads=4,
+        n_kv_heads=2,
+        ffn_hidden=64,
+        max_seq_len=32,
+        use_engram=False,
+    )
+    model = MeiiieV2(cfg).eval()
+    texts = ["Hôm nay trời nhẹ lên cao, tôi buồn không hiểu vì sao tôi buồn."]
+
+    def byte_encode(s: str) -> list[int]:
+        return [b + 4 for b in s.encode("utf-8")]
+
+    res_meiiie = evaluate_cross_lab_bpb_texts(model, byte_encode, texts, torch.device("cpu"), max_seq_len=16)
+    assert res_meiiie["bpb"] > 0.0
+    assert res_meiiie["total_bytes"] == len(texts[0].encode("utf-8"))
+    assert res_meiiie["total_tokens"] == len(texts[0].encode("utf-8")) - 1
+
+    # Verify HuggingFace-style `.logits` object output matches identically
+    class _HFWrap(torch.nn.Module):
+        def __init__(self, inner: torch.nn.Module) -> None:
+            super().__init__()
+            self.inner = inner
+
+        def forward(self, x: torch.Tensor):
+            class _Out:
+                logits = self.inner(x)["logits"]
+
+            return _Out()
+
+    res_hf = evaluate_cross_lab_bpb_texts(_HFWrap(model), byte_encode, texts, torch.device("cpu"), max_seq_len=16)
+    assert abs(res_hf["bpb"] - res_meiiie["bpb"]) < 1e-6
